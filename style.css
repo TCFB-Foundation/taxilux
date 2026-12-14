@@ -89,7 +89,7 @@ h2 span { color: var(--yellow); }
   .top nav { gap: 16px; }
   .hero { min-height: 590px; align-items: end; }
   .hero-visual { inset: 0 0 25%; }
-  .hero-visual img { object-position: 64% center; }
+  .hero-visual img { object-position: 40% center; }
   .hero-visual::after { background: linear-gradient(0deg, #171714 2%, #171714a8 27%, transparent 75%); }
   .hero-inner { padding-block: 230px 55px; }
   .classbar-inner { width: 100%; }
