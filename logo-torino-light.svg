@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title">
+  <title id="title">TaxiLux Torino</title>
+  <g fill="#a37b35"><path d="M75 5 78 52 75 54 72 52Z M72 52h6v62h-6z M60 67l7-9v57h-7z M48 80l7-9v45h-7z M36 93l7-9v34h-7z M24 104l7-8v23h-7z M83 58l7 9v48h-7z M95 71l7 9v36h-7z M107 84l7 9v25h-7z M119 96l7 8v15h-7z M4 132Q75 104 146 132Q75 112 4 132Z"/><path d="M161 22h2v112h-2z"/></g>
+  <text x="185" y="83" fill="#111110" font-family="Arial, sans-serif" font-size="54" letter-spacing="9">TAXILUX</text>
+  <path d="M188 112h70M485 112h70" stroke="#a37b35" stroke-width="2"/>
+  <text x="281" y="120" fill="#111110" font-family="Arial, sans-serif" font-size="22" letter-spacing="9">TORINO</text>
+</svg>
