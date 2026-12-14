@@ -1,0 +1,10 @@
+# Registro delle decisioni
+
+| Voce | Stato |
+|---|---|
+| Identità e contatti | TaxiLux, Torino, marchio Torino, 24/7. Telefono e WhatsApp +39 350 923 41 38, email taxilux@gmail.com. Ragione sociale completa e Partita IVA non ancora fornite. |
+| Dati del servizio | Condizioni e canali forniti dal referente, consolidati nel RAD. Pubblicare solo dettagli verificati e concordati. |
+| Capienza | La scheda tecnica di una variante è un riferimento. Per furgoni, modifiche del salone e configurazioni accessibili, la capacità del veicolo assegnato va confermata con la documentazione del mezzo e con l’operatore. |
+| Immagini | Il referente conferma il permesso di usare le foto del catalogo. Mantenere traccia delle fonti e verificare il caricamento. |
+| Profili | Immagini, nominativi e anzianità dei profili esistenti sono dati di esempio. Prima di pubblicare pagine che li presentano come personale reale, sostituirli con dati verificati o usare una descrizione generale della squadra. |
+| Hosting | Repository GitHub privato come base. Il sito pubblico avrà un indirizzo senza dominio personalizzato. GitHub Pages è la preferenza iniziale. GitHub documenta limiti all'uso per attività commerciali e condizioni del piano per repository privati. Verificare l’idoneità dell’uso e del piano prima del rilascio, oppure scegliere un host statico adatto. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
