@@ -44,14 +44,12 @@ function createCar(car) {
   article.dataset.class = car.category;
   const image = article.querySelector("img");
   image.alt = car.name + " in nero";
-  const credit = article.querySelector(".photo-source");
-  credit.setAttribute("aria-label", "Fonte foto: " + car.name + " (nuova scheda)");
   article.querySelector(".car-class").textContent = classes[car.category];
   article.querySelector("h3").textContent = car.name;
   const link = article.querySelector(".car-link");
   link.href = requestLink(car.name);
   link.setAttribute("aria-label", "Richiedi " + car.name + " via email");
-  setPhoto(image, car.alternate ? [car, car.alternate] : [car], credit);
+  setPhoto(image, car.alternate ? [car, car.alternate] : [car]);
   return article;
 }
 
