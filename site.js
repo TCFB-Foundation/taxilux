@@ -23,7 +23,7 @@ function requestLink(model) {
   return "mailto:" + email + "?subject=" + subject + "&body=" + body;
 }
 
-function setPhoto(image, sources) {
+function setPhoto(image, sources, credit) {
   let index = 0;
   const next = () => {
     if (index >= sources.length) {
@@ -31,7 +31,9 @@ function setPhoto(image, sources) {
       image.removeEventListener("error", next);
       return;
     }
-    image.src = sources[index++];
+    const source = sources[index++];
+    if (credit) credit.href = source.page;
+    image.src = source.image;
   };
   image.addEventListener("error", next);
   next();
@@ -42,14 +44,14 @@ function createCar(car) {
   article.dataset.class = car.category;
   const image = article.querySelector("img");
   image.alt = car.name + " in nero";
-  article.querySelector(".photo-source").href = car.page;
-  article.querySelector(".photo-source").setAttribute("aria-label", "Fonte foto: " + car.name + " (nuova scheda)");
+  const credit = article.querySelector(".photo-source");
+  credit.setAttribute("aria-label", "Fonte foto: " + car.name + " (nuova scheda)");
   article.querySelector(".car-class").textContent = classes[car.category];
   article.querySelector("h3").textContent = car.name;
   const link = article.querySelector(".car-link");
   link.href = requestLink(car.name);
   link.setAttribute("aria-label", "Richiedi " + car.name + " via email");
-  setPhoto(image, [car.image]);
+  setPhoto(image, car.alternate ? [car, car.alternate] : [car], credit);
   return article;
 }
 
@@ -78,5 +80,4 @@ for (const link of document.querySelectorAll(".classbar a")) {
   link.addEventListener("click", () => selectClass(link.dataset.class));
 }
 selectClass("all");
-heroCredit.href = heroReference.page;
-setPhoto(hero, [heroReference.image]);
+setPhoto(hero, [heroReference], heroCredit);
