@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaxiLux Torino. Scopri la flotta di berline, SUV e van e richiedi il tuo trasferimento per telefono o email.">
+  <meta name="theme-color" content="#111110">
+  <meta name="robots" content="noindex">
+  <title>TaxiLux Torino — Transfer premium</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="fleet.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header class="top wrap">
+    <a class="wordmark" href="#" aria-label="TaxiLux, pagina iniziale">TAXI<span>LUX</span><i></i></a>
+    <nav aria-label="Navigazione principale"><a href="#flotta">La flotta</a><a href="#contatti">Contatti</a></nav>
+    <a class="button button-outline top-cta" href="tel:+393509234138">Chiama <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-visual">
+        <img id="hero-photo" alt="" fetchpriority="high" referrerpolicy="no-referrer">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Torino, Italia</p>
+          <h1 id="heading">Torino.<br><em>In prima classe.</em></h1>
+          <p>Transfer premium a Torino. Scegli la tua auto, dalla berlina di rappresentanza al van.</p>
+          <a class="button button-yellow" href="#flotta">Scopri la flotta <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <a class="hero-credit" id="hero-credit" target="_blank" rel="noopener noreferrer">Mercedes-Benz Classe S <span aria-hidden="true">↗</span></a>
+    </section>
+    <div class="classbar">
+      <div class="wrap classbar-inner"><strong>25 modelli</strong><a href="#flotta" data-class="signature">Signature</a><a href="#flotta" data-class="business">Business</a><a href="#flotta" data-class="suv">SUV</a><a href="#flotta" data-class="van">Van</a></div>
+    </div>
+    <section id="flotta" class="wrap fleet" aria-labelledby="fleet-heading">
+      <div class="section-head">
+        <div><p class="eyebrow"><span></span> TaxiLux Torino</p><h2 id="fleet-heading">La flotta<span>.</span></h2></div>
+        <p>Berline, SUV e van. Esplora i modelli e indica la tua preferenza quando richiedi un transfer.</p>
+      </div>
+      <div class="filter-row">
+        <div id="filters" class="filters" aria-label="Filtra per classe" role="group"></div>
+        <p id="count" role="status"></p>
+      </div>
+      <div id="cars" class="cars"></div>
+      <noscript><p>Attiva JavaScript per consultare i modelli della flotta.</p></noscript>
+      <p class="photo-note">Le foto illustrano i modelli. Il veicolo per il tuo transfer viene confermato da TaxiLux.</p>
+    </section>
+    <section id="contatti" class="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow"><span></span> Prenotazioni</p><h2 id="contact-heading">Richiedi un transfer<span>.</span></h2><p>Indica data, orario, percorso, numero di passeggeri e modello preferito.</p></div>
+        <div class="contact-actions">
+          <a class="button button-yellow" href="tel:+393509234138">+39 350 923 41 38 <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20TaxiLux">taxilux@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, torna all’inizio">TAXI<span>LUX</span><i></i></a><span>TaxiLux · Torino, Italia</span></footer>
+  <template id="car-card">
+    <article class="car">
+      <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><a class="photo-source" target="_blank" rel="noopener noreferrer">Fonte foto <span aria-hidden="true">↗</span></a></div>
+      <div class="car-info"><div><p class="car-class"></p><h3></h3></div><a class="car-link"><span aria-hidden="true">↗</span></a></div>
+    </article>
+  </template>
+</body>
+</html>

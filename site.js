@@ -1,0 +1,82 @@
+"use strict";
+
+const classes = {
+  signature: "Signature",
+  business: "Business",
+  suv: "SUV",
+  van: "Van",
+};
+const filters = document.querySelector("#filters");
+const count = document.querySelector("#count");
+const grid = document.querySelector("#cars");
+const template = document.querySelector("#car-card");
+const hero = document.querySelector("#hero-photo");
+const heroCredit = document.querySelector("#hero-credit");
+const email = "taxilux@gmail.com";
+
+function requestLink(model) {
+  const subject = encodeURIComponent("Richiesta transfer TaxiLux — " + model);
+  const body = encodeURIComponent(
+    "Buongiorno, vorrei richiedere un transfer.\n\nModello preferito: " + model +
+    "\nData e orario:\nPartenza:\nDestinazione:\nNumero di passeggeri:\n\nGrazie."
+  );
+  return "mailto:" + email + "?subject=" + subject + "&body=" + body;
+}
+
+function setPhoto(image, sources) {
+  let index = 0;
+  const next = () => {
+    if (index >= sources.length) {
+      image.hidden = true;
+      image.removeEventListener("error", next);
+      return;
+    }
+    image.src = sources[index++];
+  };
+  image.addEventListener("error", next);
+  next();
+}
+
+function createCar(car) {
+  const article = template.content.firstElementChild.cloneNode(true);
+  article.dataset.class = car.category;
+  const image = article.querySelector("img");
+  image.alt = car.name + " in nero";
+  article.querySelector(".photo-source").href = car.page;
+  article.querySelector(".photo-source").setAttribute("aria-label", "Fonte foto: " + car.name + " (nuova scheda)");
+  article.querySelector(".car-class").textContent = classes[car.category];
+  article.querySelector("h3").textContent = car.name;
+  const link = article.querySelector(".car-link");
+  link.href = requestLink(car.name);
+  link.setAttribute("aria-label", "Richiedi " + car.name + " via email");
+  setPhoto(image, [car.image]);
+  return article;
+}
+
+function selectClass(category) {
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.class === category));
+  }
+  let visible = 0;
+  for (const card of grid.children) {
+    card.hidden = category !== "all" && card.dataset.class !== category;
+    if (!card.hidden) visible++;
+  }
+  count.textContent = visible + (visible === 1 ? " modello" : " modelli");
+}
+
+grid.append(...fleet.map(createCar));
+for (const [category, label] of Object.entries({ all: "Tutti", ...classes })) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.class = category;
+  button.textContent = label;
+  button.addEventListener("click", () => selectClass(category));
+  filters.append(button);
+}
+for (const link of document.querySelectorAll(".classbar a")) {
+  link.addEventListener("click", () => selectClass(link.dataset.class));
+}
+selectClass("all");
+heroCredit.href = heroReference.page;
+setPhoto(hero, [heroReference.image]);
