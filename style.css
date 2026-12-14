@@ -82,6 +82,12 @@ h2 span { color: var(--yellow); }
 .tariff small { display: block; margin-top: 5px; font-size: .75rem; color: var(--muted); font-weight: 400; }
 .tariff p { margin: 0; color: var(--yellow); font-size: 1.5rem; font-weight: 800; white-space: nowrap; }
 .tariffs-action { margin-top: 22px; }
+.travel-needs { padding-block: 0 clamp(68px, 8vw, 126px); }
+.needs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.need { padding: 22px; border: 1px solid var(--line); background: #191918; }
+.need h3 { margin: 0; font-size: 1.1rem; }
+.need p { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
+.cancellation { margin: 24px 0 0; color: var(--yellow); font-weight: 750; }
 .contact { border-top: 1px solid var(--line); background: #1c1b18; }
 .contact-inner { padding-block: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: 1fr minmax(210px, 27%); gap: 22px; align-items: end; }
 .contact-inner h2 { font-size: clamp(2.9rem, 5.8vw, 6rem); }
@@ -89,7 +95,7 @@ h2 span { color: var(--yellow); }
 .contact-actions { display: grid; gap: 8px; }
 .footer { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .8rem; }
 .footer .wordmark { font-size: 20px; color: var(--paper); }
-@media (max-width: 900px) { .cars, .tariff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .cars, .tariff-grid, .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .top { min-height: 65px; gap: 13px; }
   .top-cta { display: none; }
@@ -105,7 +111,7 @@ h2 span { color: var(--yellow); }
   .section-head > p { margin-top: 16px; }
   .contact-inner { grid-template-columns: 1fr; }
 }
-@media (max-width: 520px) { .cars, .tariff-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .cars, .tariff-grid, .needs-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
