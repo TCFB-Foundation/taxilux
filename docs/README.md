@@ -18,6 +18,7 @@
 | [SCRUM](SCRUM.md) | Obiettivi, responsabilità e piano sprint |
 | [Matrice](MATRICE_TRACCIABILITA.md) | Tracciabilità tra requisiti, architettura, test e schede |
 | [Flotta](FLOTTA.md) | Posti di riferimento e fonti per modello |
+| [Manuali](manuali/README.md) | Manuale d'uso, di manutenzione e di installazione |
 | [Rilascio](RELEASE.md) | Pacchetto di anteprima, collaudo e ripristino |
 
 Il sito esistente è la base del progetto. I documenti distinguono i requisiti concordati dalle proposte tecniche e dagli esiti di test ancora da verificare.

@@ -1,0 +1,100 @@
+# Manuale di manutenzione del sito
+
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-MM-ver1.0.0 |
+| Documento | Manuale di manutenzione |
+| Progetto | TaxiLux Torino |
+| Versione | 1.0.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Denis7Kom (DK) |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Prima versione: cinque procedure eseguite su copia del repository (TL-D7). | Denis7Kom (DK) |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Funzioni](#2-funzioni)
+- [3. Glossario](#3-glossario)
+
+## 1. Introduzione
+
+### 1.1 Scopo
+
+Il sito è statico: nessun database, nessun pannello. Chi lo mantiene modifica i file nel repository e verifica con gli stessi controlli della CI. Il documento descrive le modifiche ricorrenti. Ogni procedura è stata eseguita su una copia del repository il 15/12/2026 e gli esiti riportati sono quelli osservati.
+
+### 1.2 Regola generale
+
+Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](../../CONTRIBUTING.md)). Prezzi, condizioni e contatti si cambiano in entrambe le lingue e nei documenti. I comandi di verifica sono `npm run check` e `npm test`.
+
+## 2. Funzioni
+
+### 2.1. Cambiare una tariffa
+
+| Passi | Riferimento |
+|---|---|
+| 1. Apri `index.html` e `en/index.html` e cerca la voce, ad esempio `<h3>Sauze d’Oulx</h3><p>€277</p>`. | Sezione Tariffe di entrambe le pagine |
+| 2. Cambia l'importo in **entrambe** le pagine. Una sola pagina: `npm test` dà 2 test falliti (importi dell'elenco e parità IT/EN) e `node scripts/check-site.mjs` fallisce. | Esito osservato |
+| 3. Aggiorna la riga TL-R03 del [RAD](../RAD.md) e l'elenco degli importi in `tests/fares.test.mjs`. | Test sugli importi del RAD |
+| 4. Se cambia €100, aggiorna anche acconto e saldo (il minimo è €65,48). | Requisito TL-R03 |
+| 5. Esegui `npm run check` e `npm test`. Con entrambe le pagine cambiate ma senza aggiornare i test, falliscono i due test «sei importi pubblicati» (IT ed EN): è atteso finché l'elenco di riferimento non è aggiornato. | Esito osservato |
+
+### 2.2. Cambiare telefono, WhatsApp o email
+
+| Passi | Riferimento |
+|---|---|
+| 1. Il numero compare in `booking.js` e nei collegamenti di `index.html` e `en/index.html` (pulsante in alto, contatti, testo visibile). | Tre file |
+| 2. Cambia il numero ovunque. Se cambi solo `booking.js`, `npm test` dà 3 test falliti (telefono, WhatsApp IT e WhatsApp EN). | Esito osservato |
+| 3. Aggiorna le costanti dei test in `tests/contacts.test.mjs`, `tests/booking.test.mjs` e `scripts/check-booking.mjs`. | Test dei contatti |
+
+### 2.3. Aggiungere o togliere un modello della flotta
+
+| Passi | Riferimento |
+|---|---|
+| 1. Apri `fleet.js` e aggiungi una riga nell'elenco `fleet`, nella classe giusta, con i campi `name`, `category` (`signature`, `business`, `suv` o `van`), `image`, `page` e `referenceSeats` (posti compreso il conducente). Opzionali: `alternate` con `image` e `page` per la foto di riserva, `wheelchairAvailable`. | `fleet.js` |
+| 2. Controlla la sintassi con `node --check fleet.js`. | Esito osservato: nessun errore |
+| 3. Esegui `npm test`. Dopo aver aggiunto un trentesimo modello, `node scripts/check-site.mjs` passa (30 veicoli) e `npm test` dà 3 test falliti: elenco dei 29 modelli, conteggio per classe, conteggio delle capienze. | Esito osservato |
+| 4. Aggiorna `tests/fleet.test.mjs` (elenco e numeri), [FLOTTA](../FLOTTA.md) con posti e fonte, e il [RAD](../RAD.md) se il catalogo cambia. Il conteggio mostrato nella pagina («n modelli») si calcola da solo in `site.js`. | Requisiti TL-R06 e TL-R05 |
+| 5. Non scrivere una capienza non documentata: ometti `referenceSeats`. La scheda mostrerà «Capienza da confermare con l’operatore». | Regola del catalogo |
+
+### 2.4. Creare e provare il pacchetto di anteprima
+
+| Passi | Riferimento |
+|---|---|
+| 1. Con Node 22 o 24 esegui `node scripts/package-site.mjs <cartella-nuova>`. Il comando crea la cartella con 12 voci: pagine, script, CSS, logo e `assets`. | Esito osservato |
+| 2. Se la cartella esiste già, il comando termina con errore: usa un nome nuovo. | Esito osservato |
+| 3. Servi la cartella via HTTP, ad esempio con `python3 -m http.server` dentro la cartella. Le pagine `index.html` e `en/index.html` rispondono 200. | Esito osservato |
+| 4. Le foto della flotta dipendono dalle fonti esterne: se non sono raggiungibili compare la scheda senza foto. | TC-TL-10 |
+
+### 2.5. Verificare prima del PR
+
+| Passi | Riferimento |
+|---|---|
+| 1. Esegui `npm run check`: controlli di sintassi, pagine, richieste e foto. | Esito osservato: tre messaggi di conferma |
+| 2. Esegui `npm test`: 51 test. | TSR |
+| 3. Opzionale: `npm run test:deno` se Deno è installato. | Non è in CI |
+| 4. Per modifiche visive prova desktop e mobile in entrambe le lingue e riporta i limiti nel PR. | CONTRIBUTING |
+
+## 3. Glossario
+
+| Termine | Significato |
+|---|---|
+| PR | Richiesta di unione di un ramo in `main` |
+| CI | Controlli automatici di GitHub a ogni PR |
+| Pacchetto di anteprima | Cartella con i soli file pubblicabili del sito |
+| Parità IT/EN | Stessi contenuti, importi e sezioni nelle due pagine |
