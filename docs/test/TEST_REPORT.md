@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.3.0 |
+| Riferimento | TL-TR-ver1.4.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Aggiunta l'esecuzione del 15/12/2026 al commit eab9220 con rimando a TIR, TIRT e TSR (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.0 | Esecuzione TL-06: TC-TL-08, 09 e 13 eseguiti, TC-TL-14 in parte, regressione (TL-06). | Denis7Kom (DK) |
+| 15/12/2026 | 1.4.0 | Collaudo pubblico: TC-TL-11 e TC-TL-02 (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -39,6 +40,7 @@
 - [5. Audit del pacchetto di anteprima](#5-audit-del-pacchetto-di-anteprima)
 - [6. Esecuzione del 15/12/2026](#6-esecuzione-del-15122026)
 - [7. Esecuzione TL-06: accessibilità, prestazioni e regressione](#7-esecuzione-tl-06-accessibilità-prestazioni-e-regressione)
+- [8. Collaudo pubblico del 15/12/2026](#8-collaudo-pubblico-del-15122026)
 
 | Attributo | Valore |
 |---|---|
@@ -135,4 +137,20 @@ Differenze rispetto alla baseline: non è Edge su Windows; le foto esterne sono 
 Osservazioni senza esito negativo: il testo della barra delle classi è a 9,92 px e l'etichetta in alto a 11,2 px. Non viola un criterio WCAG AA, ma è il testo più piccolo del sito. Una misura dell'interazione presa durante il caricamento rallentato e lo scorrimento ha dato fino a 448 ms: comprende il lavoro di caricamento e non è attribuibile al filtro, che isolato vale 32–40 ms.
 
 Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di schermo; foto della flotta non caricate; lo script di prova è esterno al repository (richiede Playwright, dipendenza non approvata).
+
+## 8. Collaudo pubblico del 15/12/2026
+
+| Voce | Valore |
+|---|---|
+| Indirizzo | https://tcfb-foundation.github.io/taxilux/ e https://tcfb-foundation.github.io/taxilux/en/ |
+| Commit pubblicato | `cde05e9`, pubblicato da GitHub alle 20:59 UTC; i file del sito sono gli stessi di `bdd39a0` (i commit successivi cambiano solo documenti) |
+| Strumenti | Browser integrato dell'app Claude (Chromium 156, Windows), senza accesso a GitHub; lettura anonima delle pagine e degli script con lo strumento di fetch web |
+
+| Caso | Esito | Evidenza |
+|---|---|---|
+| TC-TL-11 | PASS | HTTPS; `/` e `/en/` rispondono 200 con `lang` `it` ed `en`. `style.css`, `fleet.js`, `site.js`, `booking.js`, `images.js`, favicon, due loghi, foto di apertura e quattro foto degli autisti rispondono 200 con il tipo corretto. `booking.js` e `images.js`, in 404 nella baseline, ora sono presenti. 29 schede; tutte le 29 foto del catalogo caricate dalle fonti esterne entro circa 20 secondi (Hongqi H5, da `resizer.mail.ru`, è l'ultima). Contatti `tel:+393509234138`, `wa.me/393509234138`, `mailto:taxilux@gmail.com`; sei tariffe uguali in IT ed EN; `noindex` presente. |
+| TC-TL-02 | PASS | Dalla pagina italiana **EN** porta a `/taxilux/en/`; dalla pagina inglese **IT** porta a `../`. |
+| TC-TL-14 | PARZIALE | Parte automatica come nell'esecuzione 2. La revisione dei testi con il referente non è avvenuta. |
+
+`drivers.png` risponde 404: è stato rimosso con TL-08 ed è atteso. Nessuna richiesta reale inviata.
 

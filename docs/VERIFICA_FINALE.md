@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-VF-ver1.0.2 |
+| Riferimento | TL-VF-ver1.0.3 |
 | Documento | Verifica finale |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.2 |
+| Versione | 1.0.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Prima versione: controlli eseguiti, differenze corrette, punti non verificati (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | Tolto il punto aperto su `deno test` in CI. (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Aggiornato dopo TL-06. | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.3 | Aggiornato dopo il collaudo pubblico (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -65,20 +66,18 @@ Rapporto della verifica finale dei documenti contro il codice e tra loro (scheda
 
 | Punto | Motivo |
 |---|---|
-| TC-TL-11 (accesso pubblico) | Non eseguito: nessun URL pubblico approvato. TC-TL-13 eseguito in TL-06 |
 | TC-TL-06, 07, 14 | Eseguiti solo in parte (vedi [TIRT](test/TIRT.md)); TC-TL-08 e 09 superati in TL-06 |
 | Foto della flotta | Le sorgenti esterne non sono raggiungibili dall'ambiente di prova; il proxy è provato con risposte simulate |
 | Edge su Windows | La prova di D5 è in Chromium su Linux |
 | Dati del team | Assegnatari e revisori sono designazioni, non verificate sulle revisioni dei PR |
 | Approvazione del referente | «Approvato da» riporta Taxilux Torino (TT); le firme del Team Contract si raccolgono nel file `docs/TEAM_CONTRACT.md`, sezione 2 |
-| Rilascio | La pubblicazione su GitHub Pages parte dopo il merge su `main` e non è stata configurata in questo lavoro; decisione in [PIPELINE](PIPELINE.md) (domanda P03) |
+| Rilascio | Pubblicazione automatica su GitHub Pages decisa; collaudo pubblico superato (Test Report, sezione 8) |
 | Protezione del ramo `main` | Non leggibile dalla sessione |
 
 ## 4. Decisioni aperte
 
 | ID | Decisione | Chi |
 |---|---|---|
-| P03 | Pubblicazione automatica prima dell'approvazione | DK, TT |
 | P04 | Assegnazione dei revisori | Team |
 | — | Foto dei conducenti senza bordi bianchi e avatar centrati sul volto (fase di sviluppo) | DK |
 | — | Issue #6 e #7 ancora aperte | DK |
