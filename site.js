@@ -13,8 +13,17 @@ const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
 const heroCredit = document.querySelector("#hero-credit");
 const email = "taxilux@gmail.com";
+const english = document.documentElement.lang === "en";
 
 function requestLink(model) {
+  if (english) {
+    const subject = encodeURIComponent("TaxiLux transfer request — " + model);
+    const body = encodeURIComponent(
+      "Hello, I would like to request a transfer.\n\nPreferred vehicle: " + model +
+      "\nDate and time:\nPickup:\nDestination:\nNumber of passengers:\n\nThank you."
+    );
+    return "mailto:" + email + "?subject=" + subject + "&body=" + body;
+  }
   const subject = encodeURIComponent("Richiesta transfer TaxiLux — " + model);
   const body = encodeURIComponent(
     "Buongiorno, vorrei richiedere un transfer.\n\nModello preferito: " + model +
@@ -43,12 +52,12 @@ function createCar(car) {
   const article = template.content.firstElementChild.cloneNode(true);
   article.dataset.class = car.category;
   const image = article.querySelector("img");
-  image.alt = car.name + " in nero";
+  image.alt = car.name + (english ? " in black" : " in nero");
   article.querySelector(".car-class").textContent = classes[car.category];
   article.querySelector("h3").textContent = car.name;
   const link = article.querySelector(".car-link");
   link.href = requestLink(car.name);
-  link.setAttribute("aria-label", "Richiedi " + car.name + " via email");
+  link.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via email");
   setPhoto(image, car.alternate ? [car, car.alternate] : [car]);
   return article;
 }
@@ -62,11 +71,12 @@ function selectClass(category) {
     card.hidden = category !== "all" && card.dataset.class !== category;
     if (!card.hidden) visible++;
   }
-  count.textContent = visible + (visible === 1 ? " modello" : " modelli");
+  const unit = english ? (visible === 1 ? "model" : "models") : (visible === 1 ? "modello" : "modelli");
+  count.textContent = visible + " " + unit;
 }
 
 grid.append(...fleet.map(createCar));
-for (const [category, label] of Object.entries({ all: "Tutti", ...classes })) {
+for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti", ...classes })) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.class = category;
