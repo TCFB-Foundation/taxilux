@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.2.1 |
+| Riferimento | TL-TIRT-ver1.3.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.1.0 | Esecuzione 2 (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Esecuzione 3 sul sito pubblico (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.0 | Esecuzione 4: revisione dei testi (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -35,7 +36,8 @@
 - [2. Esecuzione 1 · 15/12/2026 · commit `eab9220`](#2-esecuzione-1--15122026--commit-eab9220)
 - [3. Esecuzione 2 · 15/12/2026 · commit bdd39a0](#3-esecuzione-2--15122026--commit-bdd39a0)
 - [4. Esecuzione 3 · 15/12/2026 · sito pubblico](#4-esecuzione-3--15122026--sito-pubblico)
-- [5. Riepilogo](#5-riepilogo)
+- [5. Esecuzione 4 · 15/12/2026 · revisione dei testi](#5-esecuzione-4--15122026--revisione-dei-testi)
+- [6. Riepilogo](#6-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -86,12 +88,22 @@ Solo i casi rieseguiti nella scheda TL-06. Ambiente nel [TIR](TIR.md), misure ne
 | TC-TL-02 | — | Claude | 15/12/2026 | PASS | Cambio lingua sul sito pubblico. |
 | TC-TL-11 | — | Claude | 15/12/2026 | PASS | Pagine e risorse 200 su HTTPS, foto del catalogo caricate, canali corretti. Dettaglio nel Test Report, sezione 8. |
 
-## 5. Riepilogo
+## 5. Esecuzione 4 · 15/12/2026 · revisione dei testi
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-06 | — | Denis7Kom (DK) | 15/12/2026 | PASS | Testi di attesa e cancellazione rivisti sul sito pubblico. |
+| TC-TL-14 | — | Denis7Kom (DK) | 15/12/2026 | PASS | Testi IT ed EN rivisti; parte automatica superata nell'esecuzione 2. |
+
+TC-TL-07 resta PARZIALE: le fonti tecniche dei mezzi non sono state riaperte.
+
+## 6. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
 | 1 | 10 | 5 | 2 | 0 |
 | 2 (stato aggiornato dei 17 casi) | 13 | 3 | 1 | 0 |
 | 3 (stato aggiornato dei 17 casi) | 14 | 3 | 0 | 0 |
+| 4 (stato aggiornato dei 17 casi) | 16 | 1 | 0 | 0 |
 
-**Esecuzione accettata:** no. Tutti i casi sono stati eseguiti; restano parziali TC-TL-06, 07 e 14, che richiedono la valutazione del referente (TT).
+**Esecuzione accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).

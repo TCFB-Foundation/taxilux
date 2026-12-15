@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.3.4 |
+| Riferimento | TL-MAP-ver1.3.5 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.4 |
+| Versione | 1.3.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 15/12/2026 | 1.3.2 | TL-06 in revisione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.3 | TL-06 completata; TL-07 in revisione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.4 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.5 | TL-07 completata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -47,7 +48,7 @@
 | TL-04 | TL-R05/R06 | Fonti di capienza e accessibilità della flotta | Completata (#4) |
 | TL-05 | TL-R06/R08, TL-NF02/03 | Proxy delle immagini, fallback e peso degli asset | Completata (#5) |
 | TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report | Completata (#6) |
-| TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica | In revisione (#7): collaudo superato, attesa la revisione del referente |
+| TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica | Completata (#7) |
 | TL-08 | TL-R07/R08, TL-NF03 | Foto degli autisti in file separati, senza bordi bianchi, centrate sul volto | Completata (#36) |
 
 ## TL-01 · Prima versione visuale e bilingue

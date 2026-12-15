@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-VF-ver1.0.4 |
+| Riferimento | TL-VF-ver1.0.5 |
 | Documento | Verifica finale |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.4 |
+| Versione | 1.0.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.0.2 | Aggiornato dopo TL-06. | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.3 | Aggiornato dopo il collaudo pubblico (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.4 | Ruolo di DK aggiornato; P04 decisa. | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.5 | Aggiornato dopo TL-07. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -67,7 +68,7 @@ Rapporto della verifica finale dei documenti contro il codice e tra loro (scheda
 
 | Punto | Motivo |
 |---|---|
-| TC-TL-06, 07, 14 | Eseguiti solo in parte (vedi [TIRT](test/TIRT.md)); TC-TL-08 e 09 superati in TL-06 |
+| TC-TL-07 | Parziale: fonti tecniche dei mezzi non riaperte |
 | Foto della flotta | Le sorgenti esterne non sono raggiungibili dall'ambiente di prova; il proxy è provato con risposte simulate |
 | Edge su Windows | La prova di D5 è in Chromium su Linux |
 | Dati del team | Assegnatari e revisori sono designazioni, non verificate sulle revisioni dei PR |
