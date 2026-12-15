@@ -30,3 +30,10 @@ jobs:
       - run: node scripts/check-site.mjs
       - run: node scripts/check-booking.mjs
       - run: node scripts/check-images.mjs
+      - run: node scripts/package-site.mjs "${{ runner.temp }}/taxilux-preview"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: taxilux-preview
+          path: ${{ runner.temp }}/taxilux-preview
+          if-no-files-found: error
+          retention-days: 7
