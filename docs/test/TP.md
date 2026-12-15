@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.2.0 |
+| Riferimento | TL-TP-ver1.2.1 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Approccio per livelli reali (unità, integrazione, sistema), category partition di §11 e nuovi casi TC-TL-15…17 (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.1 | La CI esegue anche `deno test`. (TL-CI2). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -95,7 +96,7 @@ Il contrasto, il focus e i nomi accessibili si verificano secondo WCAG 2.2 AA co
 
 ### 6.3 Test di unità
 
-I test usano `node:test` e `node:assert/strict`, senza dipendenze, e si eseguono con `npm test` (Node) o `deno test --allow-read tests/`. Struttura di ogni file: importazioni da `tests/helpers.mjs`, inizializzazione (i file `fleet.js`, `booking.js` e `images.js` sono eseguiti in un contesto isolato con `node:vm`; la pagina è letta come testo), esecuzione delle asserzioni, nessuna pulizia perché non c'è stato condiviso. Il Proxy delle foto è provato con un nodo immagine simulato. Il contenuto dei file è in [TSR](TSR.md).
+I test usano `node:test` e `node:assert/strict`, senza dipendenze, e si eseguono con `npm test` (Node) e `deno test --allow-read tests/`; la CI esegue entrambi. Struttura di ogni file: importazioni da `tests/helpers.mjs`, inizializzazione (i file `fleet.js`, `booking.js` e `images.js` sono eseguiti in un contesto isolato con `node:vm`; la pagina è letta come testo), esecuzione delle asserzioni, nessuna pulizia perché non c'è stato condiviso. Il Proxy delle foto è provato con un nodo immagine simulato. Il contenuto dei file è in [TSR](TSR.md).
 
 pgTAP non è applicabile: il sito non ha un database. Non si scrivono test per ciò che non esiste.
 

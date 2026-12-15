@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.0.0 |
+| Riferimento | TL-MM-ver1.0.1 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.0.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -16,6 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: cinque procedure eseguite su copia del repository (TL-D7). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.1 | `deno test` eseguito dalla CI. (TL-CI2). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -87,7 +88,7 @@ Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](
 |---|---|
 | 1. Esegui `npm run check`: controlli di sintassi, pagine, richieste e foto. | Esito osservato: tre messaggi di conferma |
 | 2. Esegui `npm test`: 51 test. | TSR |
-| 3. Opzionale: `npm run test:deno` se Deno è installato. | Non è in CI |
+| 3. Opzionale in locale: `npm run test:deno` se Deno è installato. | Eseguito anche dalla CI |
 | 4. Per modifiche visive prova desktop e mobile in entrambe le lingue e riporta i limiti nel PR. | CONTRIBUTING |
 
 ## 3. Glossario

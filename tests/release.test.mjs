@@ -40,8 +40,10 @@ test('stili: ogni url() locale esiste ed è nel pacchetto', () => {
   }
 });
 
-test('CI: esegue npm test e i controlli del progetto', () => {
+test('CI: esegue npm test, deno test e i controlli del progetto', () => {
   const workflow = read('.github/workflows/ci.yml');
   assert.match(workflow, /run: npm test/);
+  assert.match(workflow, /uses: denoland\/setup-deno@v2/);
+  assert.match(workflow, /run: deno test --allow-read tests\//);
   assert.match(workflow, /node scripts\/check-site\.mjs/);
 });

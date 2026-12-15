@@ -15,8 +15,8 @@ node scripts/check-site.mjs
 npm test
 ```
 
-`npm test` esegue i test in `tests/` (`node:test`, nessuna dipendenza): tariffe, contatti, parità IT/EN, flotta, richieste, foto e pacchetto. Gli stessi test girano anche con Deno: `deno test --allow-read tests/` (o `npm run test:deno`). Non esistono test pgTAP perché il sito non ha un database.
+`npm test` esegue i test in `tests/` (`node:test`, nessuna dipendenza): tariffe, contatti, parità IT/EN, flotta, richieste, foto e pacchetto. Gli stessi test girano anche con Deno: `deno test --allow-read tests/` (o `npm run test:deno`); la CI li esegue con entrambi. Non esistono test pgTAP perché il sito non ha un database.
 
-Il workflow CI esegue i controlli e `npm test` nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
+Il workflow CI esegue i controlli, `npm test` e `deno test` nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
 
 Per contribuire, leggere [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e il [codice di condotta](CODE_OF_CONDUCT.md). Le segnalazioni riservate seguono [SECURITY](SECURITY.md).
