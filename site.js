@@ -67,7 +67,7 @@ for (const link of document.querySelectorAll(".classbar a")) {
   link.addEventListener("click", () => selectClass(link.dataset.class));
 }
 selectClass("all");
-mountFleetImage(hero, heroReference, fleet[0], heroCredit);
+mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
   const existing = link.getAttribute("href");
