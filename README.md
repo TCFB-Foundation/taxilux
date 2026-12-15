@@ -12,8 +12,11 @@ Eseguire con Node.js 24:
 node --check fleet.js
 node --check site.js
 node scripts/check-site.mjs
+npm test
 ```
 
-Il workflow CI esegue questi controlli nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
+`npm test` esegue i test in `tests/` (`node:test`, nessuna dipendenza): tariffe, contatti, parità IT/EN, flotta, richieste, foto e pacchetto. Gli stessi test girano anche con Deno: `deno test --allow-read tests/` (o `npm run test:deno`). Non esistono test pgTAP perché il sito non ha un database.
+
+Il workflow CI esegue i controlli e `npm test` nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
 
 Per contribuire, leggere [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e il [codice di condotta](CODE_OF_CONDUCT.md). Le segnalazioni riservate seguono [SECURITY](SECURITY.md).
