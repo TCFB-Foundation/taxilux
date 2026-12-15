@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.2.0 |
+| Riferimento | TL-RAD-ver1.2.1 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Specifica di progetto; Requisiti, scenari, modello statico e dinamico). | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.1 | Link ai file dei diagrammi, tolta la dicitura di proposta su priorità e difficoltà (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -94,19 +95,19 @@ Il sito in italiano presenta 29 modelli, filtri, sei tariffe e collegamenti di c
 
 ### 2.1 Activity diagram
 
-Il processo corrente è illustrato in [AD-TL-01](diagrams/README.md#ad-tl-01--activity-diagram-del-sistema-corrente).
+Il processo corrente è illustrato in [AD-TL-01](diagrams/AD-TL-01.md).
 
 ## 3. Sistema proposto
 
 ### 3.1 Activity diagram
 
-Dal primo schermo si può scegliere se contattare l'operatore o confrontare i servizi, le tariffe e i modelli. Il contatto si apre con una scelta esplicita dell'utente; la conferma arriva dall'operatore. Il flusso, comprese indisponibilità e cambio di canale, è descritto in [AD-TL-02](diagrams/README.md#ad-tl-02--activity-diagram-del-sistema-proposto).
+Dal primo schermo si può scegliere se contattare l'operatore o confrontare i servizi, le tariffe e i modelli. Il contatto si apre con una scelta esplicita dell'utente; la conferma arriva dall'operatore. Il flusso, comprese indisponibilità e cambio di canale, è descritto in [AD-TL-02](diagrams/AD-TL-02.md).
 
 ### 3.2 Requisiti funzionali
 
 **Attori.** Il **Visitatore** consulta il sito e avvia una richiesta. L'**Operatore** (esterno al sito) conferma disponibilità, costi e prenotazione. Le **App di contatto** (telefono, WhatsApp, email) trasportano la richiesta.
 
-Priorità e difficoltà sono una proposta di lavoro, da confermare dal referente. Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
+Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 
 | ID | Descrizione | Priorità | Difficoltà |
 |---|---|---|---|
@@ -144,7 +145,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 
 #### 3.4.2 Casi d'uso
 
-Il diagramma [UCD-TL-01](diagrams/README.md#ucd-tl-01--attori-e-casi-duso) mostra attori e casi d'uso. I testi dei messaggi riportati tra virgolette sono quelli delle pagine.
+Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I testi dei messaggi riportati tra virgolette sono quelli delle pagine.
 
 **UC-TL-01 · Avviare una richiesta di contatto**
 
@@ -278,18 +279,18 @@ Il diagramma [UCD-TL-01](diagrams/README.md#ucd-tl-01--attori-e-casi-duso) mostr
 | RouteFare | Entity | Origine, destinazione e prezzo pubblicato. | solo nel testo HTML delle due pagine |
 | BookingRequest | Entity | Lingua, modello e luogo di partenza usati per comporre il messaggio. | argomenti di `bookingLinks.build` |
 
-Le relazioni sono nel [class diagram CD-TL-01](diagrams/README.md#cd-tl-01--modello-a-oggetti-e-class-diagram-concettuale).
+Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 
 #### 3.4.4 Modello dinamico
 
-- Stato della richiesta: [SCD-TL-01](diagrams/README.md#scd-tl-01--stato-della-richiesta).
-- Lingua e navigazione: [SD-TL-01](diagrams/README.md#sd-tl-01--lingua-e-navigazione).
-- Facade e Adapter per il contatto: [SD-TL-02](diagrams/README.md#sd-tl-02--facade-e-adapter-per-il-contatto).
-- Proxy foto e sorgente di riserva: [SD-TL-03](diagrams/README.md#sd-tl-03--proxy-foto-e-sorgente-di-riserva).
+- Stato della richiesta: [SCD-TL-01](diagrams/SCD-TL-01.md).
+- Lingua e navigazione: [SD-TL-01](diagrams/SD-TL-01.md).
+- Facade e Adapter per il contatto: [SD-TL-02](diagrams/SD-TL-02.md).
+- Proxy foto e sorgente di riserva: [SD-TL-03](diagrams/SD-TL-03.md).
 
 #### 3.4.5 Interfaccia utente
 
-**Percorso di navigazione.** Il percorso è in [UI-TL-01](diagrams/README.md#ui-tl-01--percorso-e-wireframe). In sintesi: Home (primo schermo) → Servizi → Flotta (filtri, schede) → Tariffe → Ogni esigenza → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua.
+**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo) → Servizi → Flotta (filtri, schede) → Tariffe → Ogni esigenza → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua.
 
 **Mockup.** Le immagini sono catture della pagina esistente a 390 × 844 px. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva.
 

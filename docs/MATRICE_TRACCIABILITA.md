@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.1.1 |
+| Riferimento | TL-MT-ver1.1.2 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.1.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,9 +31,15 @@
 
 ## Sommario
 
+- [Come leggere la matrice](#come-leggere-la-matrice)
+- [Requisiti](#requisiti)
+- [Pattern](#pattern)
 
+## Come leggere la matrice
 
 Leggere la matrice da sinistra a destra per individuare come un requisito sarà implementato e verificato. Leggerla al contrario per risalire al motivo di un test o di una scheda. L'associazione indica copertura progettata, non copertura eseguita; quest'ultima è nel [Test Report](test/TEST_REPORT.md).
+
+## Requisiti
 
 | Requisito | Scenario o caso d'uso | Componente o documento | Casi TC-TL | Scheda |
 |---|---|---|---|---|
@@ -49,6 +56,8 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13 | TL-05, TL-06 |
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
+
+## Pattern
 
 | Pattern | Diagramma | Evidenza prevista | Scheda |
 |---|---|---|---|

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DPD-FAC-ver1.1.1 |
+| Riferimento | TL-DPD-FAC-ver1.2.0 |
 | Documento | Design pattern Facade |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Struttura del pattern (definizione, nel progetto, passi, vantaggi, conclusione), diagramma PD e allineamento al codice (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,21 +31,47 @@
 
 ## Sommario
 
+- [Definizione](#definizione)
+- [Nel progetto](#nel-progetto)
+- [Passi](#passi)
+- [Vantaggi](#vantaggi)
+- [Conclusione](#conclusione)
+- [Diagramma](#diagramma)
+- [Verifica](#verifica)
 
+## Definizione
 
-**Problema.** Le schede, le tariffe e i contatti partono da dati diversi. Se ogni sezione formatta da sola testo, destinatario e condizioni, la scelta della lingua e del veicolo può andare persa. Il codice di presentazione finisce per conoscere le peculiarità di ogni canale.
+La **Facade** (facciata) è un oggetto che offre un solo punto d'ingresso a un insieme di operazioni correlate. Come la reception di un albergo: l'ospite parla con una persona, non con cucina, pulizie e manutenzione.
 
-**Soluzione.** La boundary passa alla Facade un oggetto richiesta e il canale. La Facade normalizza gli spazi e preserva i campi sconosciuti come mancanti, valida lingua e canale, completa solo i dati stabiliti dal contesto e chiama l'Adapter. Restituisce una destinazione pronta da aprire o un motivo gestibile dalla boundary. Non invia niente e non calcola disponibilità o prezzo.
+## Nel progetto
 
-| Partecipante | Responsabilità |
-|---|---|
-| Catalogo, tariffe, contatti | Compongono i dati visibili alla persona e invocano la Facade. |
-| BookingFacade | Coordina normalizzazione, scelta del traduttore e selezione dell'Adapter. |
-| BookingRequest | Contiene lingua, modello, volo, partenza, destinazione, data e passeggeri, se disponibili. |
-| ChannelAdapter | Restituisce un URL del canale senza effettuare la navigazione. |
+Le schede della flotta, la sezione Tariffe e la sezione Contatti hanno bisogno di un collegamento di contatto in lingua italiana o inglese. `bookingLinks.build(channel, { locale, model, pickup })` in `booking.js` è la Facade: riceve il canale e i pochi dati disponibili e restituisce il collegamento pronto, oppure `null` se il canale è sconosciuto. Non invia nulla e non calcola prezzi o disponibilità.
 
-**Interazione.** Una richiesta dalla card Mercedes-Benz Sprinter porta il nome esatto del veicolo e lascia aperti data, volo e passeggeri. La Facade sceglie la lingua della pagina, passa il testo all'Adapter email e consegna un link. È la boundary ad aprirlo su azione dell'utente.
+Esempio: la scheda del Mercedes-Benz Sprinter chiama `build("email", { locale: "it", model: "Mercedes-Benz Sprinter" })` e ottiene un `mailto:` con oggetto «Richiesta transfer TaxiLux — Mercedes-Benz Sprinter» e il modello nel campo «Modello preferito». Gli altri campi restano vuoti perché li compila il visitatore.
 
-**Alternativa.** Costruire i link direttamente nella vista è sufficiente con un solo canale. Con tre canali e due lingue, la Facade riduce divergenze. Deve restare piccola, senza dipendenze DOM né logiche commerciali.
+## Passi
 
-**Verifica.** [TC-TL-03/04/12](../test/TCS.md), [diagramma SD-TL-02](../diagrams/README.md), requisiti TL-R02 e TL-R07. La Facade non deve aprire un link in caso di canale non previsto.
+1. La boundary (`site.js`) passa a `build` il canale e i dati noti: lingua, modello, partenza.
+2. La Facade sceglie i testi nella lingua (italiano se la lingua è sconosciuta) e toglie gli spazi esterni a modello e partenza.
+3. Compone oggetto e corpo con saluto e sei campi.
+4. Delega all'Adapter del canale, che codifica il testo.
+5. Restituisce il collegamento. La boundary lo imposta come `href`; il browser lo apre solo quando il visitatore lo attiva.
+
+## Vantaggi
+
+- Le viste non conoscono la sintassi dei canali né i testi per lingua.
+- Italiano e inglese usano la stessa logica: meno rischio di divergenza.
+- Il canale sconosciuto è gestito in un solo punto.
+- Un nuovo canale richiede una nuova funzione nell'oggetto `adapters`, senza toccare le schede.
+
+## Conclusione
+
+Con tre canali e due lingue la Facade è giustificata. Deve restare piccola: senza accesso al DOM e senza logica commerciale. Con un solo canale sarebbe sufficiente costruire il link nella vista.
+
+## Diagramma
+
+[PD-TL-01](../diagrams/PD-TL-01.md) · sequenza [SD-TL-02](../diagrams/SD-TL-02.md).
+
+## Verifica
+
+TL-R02 e TL-R07; [TC-TL-03/04/12](../test/TCS.md); `tests/booking.test.mjs` (canale sconosciuto, lingua di riserva, caratteri speciali, tentativi di iniezione).

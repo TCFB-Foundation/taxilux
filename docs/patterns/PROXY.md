@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DPD-PRX-ver1.1.1 |
+| Riferimento | TL-DPD-PRX-ver1.2.0 |
 | Documento | Design pattern Proxy |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Struttura del pattern (definizione, nel progetto, passi, vantaggi, conclusione), diagramma PD e allineamento al codice (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,19 +31,51 @@
 
 ## Sommario
 
+- [Definizione](#definizione)
+- [Nel progetto](#nel-progetto)
+- [Passi](#passi)
+- [Vantaggi](#vantaggi)
+- [Conclusione](#conclusione)
+- [Diagramma](#diagramma)
+- [Verifica](#verifica)
 
+## Definizione
 
-**Problema.** Il catalogo usa sorgenti esterne con tempi e disponibilità variabili. Far dipendere l'intera scheda dal download impedirebbe al cliente di vedere il modello o inviare la richiesta quando un provider non risponde.
+Il **Proxy** (rappresentante) sta davanti a un oggetto e ne controlla l'accesso. Il proxy *virtuale* ritarda o regola un'operazione costosa, come un'anteprima che si mostra al posto del file pesante.
 
-**Soluzione.** Un proxy virtuale espone la medesima operazione di montaggio del visual della sorgente reale. Per le immagini del catalogo delega al caricamento ritardato del browser e, su errore, prova al massimo una sorgente di riserva. Se falliscono entrambe, il contenitore mantiene dimensioni e nome adiacente. Il visual principale, se incluso nel primo schermo, parte subito.
+## Nel progetto
 
-| Partecipante | Responsabilità |
-|---|---|
-| CardBoundary | Riserva spazio, rende nome, fotografia e azione di richiesta indipendenti. |
-| ImagePort | Contratto di montaggio con sorgenti, testo alternativo e politica eager/lazy. |
-| FleetImageProxy | Applica la priorità e fa un solo tentativo di riserva. |
-| BrowserImage | Imposta le risorse sul nodo immagine e osserva eventi del browser. |
+Il catalogo usa foto di sorgenti esterne, con tempi e disponibilità variabili. `mountFleetImage(image, primary, alternate, credit)` in `images.js` sta davanti al caricamento del browser:
 
-**Limiti.** Il proxy è lato client. Non maschera il referente di una richiesta HTTP e non aggira restrizioni di accesso del provider. Non è un proxy di autenticazione, non installa service worker e non introduce tracciamento. Un'immagine di proprietà ospitata insieme al sito riduce comunque la dipendenza esterna.
+- imposta la sorgente primaria;
+- su errore prova **una sola** sorgente di riserva, se esiste e se è diversa;
+- se anche questa fallisce, o non c'è riserva, nasconde la foto (e il credito, se c'è) e smette di ascoltare l'errore.
 
-**Verifica.** Primaria valida, primaria fallita con riserva valida, entrambe fallite. Nessun loop, scorrimento stabile e richiesta sempre raggiungibile. [TC-TL-10](../test/TCS.md), [SD-TL-03](../diagrams/README.md), TL-R06 e TL-R08.
+La scheda resta utilizzabile: nome, capienza e collegamento di richiesta non dipendono dalla foto, e il contenitore `.car-photo` conserva il rapporto d'aspetto. Le foto del catalogo sono caricate in modo ritardato (`loading="lazy"` nel template); la foto del primo schermo è locale (`assets/hero-s-class.jpg`) con priorità alta.
+
+## Passi
+
+1. `createCar` crea la scheda e chiama `mountFleetImage`.
+2. Il Proxy imposta la sorgente primaria e ascolta l'evento `error`.
+3. Al primo errore, se esiste una riserva diversa, la imposta; altrimenti nasconde la foto.
+4. Al secondo errore nasconde la foto.
+5. Se la foto del primo schermo è già fallita prima dell'esecuzione dello script, l'errore è riconosciuto all'avvio.
+
+## Vantaggi
+
+- Un provider che non risponde non impedisce di vedere il modello né di richiederlo.
+- Nessun ciclo di tentativi.
+- La logica di errore è in un solo posto invece che in ogni scheda.
+- Il layout resta stabile.
+
+## Conclusione
+
+È una variante semplificata del proxy virtuale: non espone la stessa interfaccia di un soggetto reale ma applica una politica di accesso (una riserva, poi foto nascosta). È lato client: non maschera il referente HTTP, non aggira restrizioni dei provider, non usa service worker e non traccia il visitatore.
+
+## Diagramma
+
+[PD-TL-03](../diagrams/PD-TL-03.md) · sequenza [SD-TL-03](../diagrams/SD-TL-03.md) · stati [SCD-TL-02](../diagrams/SCD-TL-02.md).
+
+## Verifica
+
+TL-R06 e TL-R08; [TC-TL-10](../test/TCS.md); `tests/images.test.mjs` (primaria valida, primaria fallita con riserva valida, entrambe fallite, foto già fallita).
