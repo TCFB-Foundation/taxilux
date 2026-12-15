@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MSTG-ver1.0.1 |
+| Riferimento | TL-MSTG-ver1.0.2 |
 | Documento | Struttura dei manuali |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.1 |
+| Versione | 1.0.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -17,12 +17,13 @@
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: indice, modello e regole (TL-D7). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | Regola sui dati non noti (TL-D8). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |

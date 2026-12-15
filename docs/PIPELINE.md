@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-PL-ver1.0.2 |
+| Riferimento | TL-PL-ver1.0.3 |
 | Documento | Audit di repository e pipeline |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.2 |
+| Versione | 1.0.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,12 +18,13 @@
 | 15/12/2026 | 1.0.0 | Prima versione: audit con etichette Esiste, Da predisporre, Proposta, Da verificare (TL-D6). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | `deno test` nella CI (P02 decisa). (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Pubblicazione su GitHub Pages verificata, P03 decisa (TL-07). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.3 | Ruolo di DK aggiornato; P04 decisa. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
@@ -93,7 +94,7 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 | P01 | Convenzione dei nomi dei rami: `feat/tl-01-…` (AGENTS) o altra? | DK |
 | P02 | Aggiungere `denoland/setup-deno` alla CI? Decisa: sì, il 15/12/2026 | DK |
 | P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? Decisa: sì, GitHub Pages da `main`, il 15/12/2026 | DK |
-| P04 | Chi è revisore di ogni scheda? | Team |
+| P04 | Chi è revisore di ogni scheda? Decisa: GodFobos (GF), vedi [SCRUM](SCRUM.md) | Team |
 
 ## 6. Rischi
 
@@ -101,4 +102,4 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 |---|---|---|
 | Pubblicazione automatica a ogni merge | Contenuti non rivisti dal referente vanno online | Merge solo con CI verde e revisione; collaudo pubblico dopo ogni pubblicazione ([RELEASE](RELEASE.md)) |
 | Test di sistema non nel repository | Prove non ripetibili con un comando | Decidere se introdurre Playwright (dipendenza da confermare) |
-| Revisore unico = autore | Controllo incrociato debole | Assegnare i revisori (P04) |
+| Revisore unico = autore | Controllo incrociato debole | Revisore GF designato (P04); l'autore non approva il proprio PR |

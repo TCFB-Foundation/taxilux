@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-VF-ver1.0.3 |
+| Riferimento | TL-VF-ver1.0.4 |
 | Documento | Verifica finale |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.3 |
+| Versione | 1.0.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,12 +19,13 @@
 | 15/12/2026 | 1.0.1 | Tolto il punto aperto su `deno test` in CI. (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Aggiornato dopo TL-06. | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.3 | Aggiornato dopo il collaudo pubblico (TL-07). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.4 | Ruolo di DK aggiornato; P04 decisa. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
@@ -78,6 +79,5 @@ Rapporto della verifica finale dei documenti contro il codice e tra loro (scheda
 
 | ID | Decisione | Chi |
 |---|---|---|
-| P04 | Assegnazione dei revisori | Team |
 | — | Foto dei conducenti senza bordi bianchi e avatar centrati sul volto (fase di sviluppo) | DK |
 | — | Issue #6 e #7 ancora aperte | DK |

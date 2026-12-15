@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.3.3 |
+| Riferimento | TL-MAP-ver1.3.4 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.3 |
+| Versione | 1.3.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,12 +23,13 @@
 | 15/12/2026 | 1.3.1 | TL-08 completata (PR #38). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.2 | TL-06 in revisione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.3 | TL-06 completata; TL-07 in revisione. | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.4 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |

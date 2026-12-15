@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TC-ver1.1.0 |
+| Riferimento | TL-TC-ver1.1.1 |
 | Documento | Team Contract |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.1.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -17,12 +17,13 @@
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: regole già in vigore nel repository, punti aperti segnati (TL-D6). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Canale, tempi di risposta, frequenza dei meeting e criteri di valutazione (TL-D8). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.1 | Firme del 15/12/2026; ruolo di DK come nel contratto firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
@@ -53,12 +54,14 @@ Questo contratto riunisce le regole già in vigore nel repository ([AGENTS](../A
 
 ## 2. Firme dei membri
 
+Tutti i membri hanno firmato il 15/12/2026. L'originale con le firme è nel documento del progetto su Google Drive e non è pubblicato nel repository, che è pubblico.
+
 | Membro | Acronimo | Ruolo | Data | Firma |
 |---|---|---|---|---|
-| Denis7Kom | DK | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore |  |  |
-| Taxilux Torino | TT | Product Owner |  |  |
-| GodFobos | GF | Scrum Master, Sviluppatore, Revisore |  |  |
-| OnImInI-Aizen | OA | Sviluppatore |  |  |
+| Denis7Kom | DK | Project Manager, Scrum Master, Sviluppatore | 15/12/2026 | Firmato |
+| Taxilux Torino | TT | Product Owner | 15/12/2026 | Firmato |
+| GodFobos | GF | Scrum Master, Sviluppatore, Revisore | 15/12/2026 | Firmato |
+| OnImInI-Aizen | OA | Sviluppatore | 15/12/2026 | Firmato |
 
 ## 3. Codice di condotta
 
