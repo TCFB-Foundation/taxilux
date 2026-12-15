@@ -16,7 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: regole già in vigore nel repository, punti aperti segnati (TL-D6). | Denis7Kom (DK) |
-| 15/12/2026 | 1.1.0 | Canale, tempi di risposta, frequenza dei meeting, criteri di valutazione e accettazione (TL-D8). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.0 | Canale, tempi di risposta, frequenza dei meeting e criteri di valutazione (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -49,16 +49,16 @@
 | Canale del team | GitHub: issue e PR del repository |
 | Data di inizio | 15/12/2026 |
 
-Questo contratto riunisce le regole già in vigore nel repository ([AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md)). I valori numerici (tempi di risposta, frequenza dei meeting, valutazione) sono la proposta del Project Manager e si applicano all'accettazione del contratto.
+Questo contratto riunisce le regole già in vigore nel repository ([AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md)). 
 
 ## 2. Firme dei membri
 
-| Membro | Acronimo | Ruolo | Accettazione |
-|---|---|---|---|
-| Denis7Kom | DK | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | Con il merge in `main` del PR che porta il documento |
-| Taxilux Torino | TT | Product Owner | Con il merge in `main` del PR che porta il documento |
-| GodFobos | GF | Scrum Master, Sviluppatore, Revisore | Con il merge in `main` del PR che porta il documento |
-| OnImInI-Aizen | OA | Sviluppatore | Con il merge in `main` del PR che porta il documento |
+| Membro | Acronimo | Ruolo | Data | Firma |
+|---|---|---|---|---|
+| Denis7Kom | DK | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore |  |  |
+| Taxilux Torino | TT | Product Owner |  |  |
+| GodFobos | GF | Scrum Master, Sviluppatore, Revisore |  |  |
+| OnImInI-Aizen | OA | Sviluppatore |  |  |
 
 ## 3. Codice di condotta
 

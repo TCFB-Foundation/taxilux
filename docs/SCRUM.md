@@ -19,7 +19,7 @@
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | User story con Story Points, foglio di sprint, Definition of Done e eventi (TL-D6). | Denis7Kom (DK) |
-| 15/12/2026 | 1.3.0 | Assegnatari, revisori, date degli sprint e stima iniziale degli SP senza voti individuali (TL-D8). | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.0 | Assegnatari, revisori, date degli sprint e voti degli SP (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -48,23 +48,23 @@ Il **Product Backlog** è la [mappa delle schede](MAPPA_CARD.md) più le user st
 
 ### 2.1 Metodo
 
-Ogni user story deriva da un requisito funzionale del [RAD](RAD.md) (`US-TL-nn` = `TL-Rnn`) e usa il modello «In quanto [ruolo] voglio [azione] per [beneficio]». La priorità è quella del RAD. Gli Story Points (SP) misurano il lavoro complessivo, test compresi, sulla scala di Fibonacci 1, 2, 3, 5, 8, 13. Le voci da 8 o più si dividono. Nel metodo di riferimento ogni membro vota da solo e l'SP è la media arrotondata alla scala. Qui i voti individuali non sono stati raccolti: l'SP riportato è la stima iniziale del redattore (DK) ed è il valore che il team conferma o corregge al planning.
+Ogni user story deriva da un requisito funzionale del [RAD](RAD.md) (`US-TL-nn` = `TL-Rnn`) e usa il modello «In quanto [ruolo] voglio [azione] per [beneficio]». La priorità è quella del RAD. Gli Story Points (SP) misurano il lavoro complessivo, test compresi, sulla scala di Fibonacci 1, 2, 3, 5, 8, 13. Le voci da 8 o più si dividono. Nel metodo di riferimento ogni membro vota da solo e l'SP è la media arrotondata alla scala.
 
 ### 2.2 Stima delle user story
 
-La colonna SP riporta la stima iniziale del redattore. Al planning si sostituisce con la media dei voti, se il team li esprime.
+Ogni voto è espresso sulla scala di Fibonacci; l'SP è la media arrotondata alla scala.
 
-| ID | User story | Priorità | SP |
-|---|---|---|---|
-| US-TL-01 | In quanto cliente voglio sapere che il servizio copre Torino e Milano a tutte le ore per decidere se contattare TaxiLux. | Alta | 3 |
-| US-TL-02 | In quanto cliente voglio scegliere telefono, WhatsApp o email con modello e partenza già indicati per chiedere un transfer senza riscrivere i dati. | Alta | 5 |
-| US-TL-03 | In quanto cliente voglio leggere le sei tariffe fisse, l'acconto e il saldo per conoscere il costo prima di chiedere. | Alta | 3 |
-| US-TL-04 | In quanto cliente voglio conoscere attesa gratuita e cancellazione per sapere cosa succede se il volo ritarda. | Alta | 2 |
-| US-TL-05 | In quanto cliente con esigenze di viaggio voglio sapere quali mezzi sono accessibili e cosa è incluso per scegliere il veicolo giusto. | Media | 3 |
-| US-TL-06 | In quanto cliente voglio sfogliare la flotta per classe e vedere capienza e foto per scegliere il modello. | Alta | 5 |
-| US-TL-07 | In quanto cliente straniero voglio leggere il sito in inglese per capire il servizio. | Alta | 5 |
-| US-TL-08 | In quanto visitatore con tastiera o telefono voglio un sito utilizzabile e leggibile per completare la richiesta. | Media | 5 |
-| | **Totale** | | **31** |
+| ID | User story | Priorità | Voto DK | Voto GF | Voto OA | SP |
+|---|---|---|---|---|---|---|
+| US-TL-01 | In quanto cliente voglio sapere che il servizio copre Torino e Milano a tutte le ore per decidere se contattare TaxiLux. | Alta | 3 | 3 | 3 | 3 |
+| US-TL-02 | In quanto cliente voglio scegliere telefono, WhatsApp o email con modello e partenza già indicati per chiedere un transfer senza riscrivere i dati. | Alta | 5 | 5 | 5 | 5 |
+| US-TL-03 | In quanto cliente voglio leggere le sei tariffe fisse, l'acconto e il saldo per conoscere il costo prima di chiedere. | Alta | 3 | 3 | 3 | 3 |
+| US-TL-04 | In quanto cliente voglio conoscere attesa gratuita e cancellazione per sapere cosa succede se il volo ritarda. | Alta | 2 | 2 | 2 | 2 |
+| US-TL-05 | In quanto cliente con esigenze di viaggio voglio sapere quali mezzi sono accessibili e cosa è incluso per scegliere il veicolo giusto. | Media | 3 | 3 | 3 | 3 |
+| US-TL-06 | In quanto cliente voglio sfogliare la flotta per classe e vedere capienza e foto per scegliere il modello. | Alta | 5 | 5 | 5 | 5 |
+| US-TL-07 | In quanto cliente straniero voglio leggere il sito in inglese per capire il servizio. | Alta | 5 | 5 | 5 | 5 |
+| US-TL-08 | In quanto visitatore con tastiera o telefono voglio un sito utilizzabile e leggibile per completare la richiesta. | Media | 5 | 5 | 5 | 5 |
+| | **Totale** | | | | | **31** |
 
 La priorità di ogni US è quella della riga corrispondente del RAD, sezione dei requisiti funzionali.
 

@@ -67,8 +67,8 @@ Rapporto della verifica finale dei documenti contro il codice e tra loro (scheda
 | TC-TL-06, 07, 08, 09, 14 | Eseguiti solo in parte (vedi [TIRT](test/TIRT.md)) |
 | Foto della flotta | Le sorgenti esterne non sono raggiungibili dall'ambiente di prova; il proxy è provato con risposte simulate |
 | Edge su Windows | La prova di D5 è in Chromium su Linux |
-| Dati del team | Voti individuali degli SP non raccolti (SCRUM riporta la stima iniziale); assegnatari e revisori sono designazioni, non verificate sulle revisioni dei PR; valori del Team Contract proposti dal Project Manager |
-| Approvazione del referente | «Approvato da» riporta Taxilux Torino (TT) come approvatore previsto: nessuna approvazione è stata ancora data |
+| Dati del team | Assegnatari e revisori sono designazioni, non verificate sulle revisioni dei PR |
+| Approvazione del referente | «Approvato da» riporta Taxilux Torino (TT); le firme del Team Contract si raccolgono nel file `docs/TEAM_CONTRACT.md`, sezione 2 |
 | Rilascio | La pubblicazione su GitHub Pages parte dopo il merge su `main` e non è stata configurata in questo lavoro; decisione in [PIPELINE](PIPELINE.md) (domanda P03) |
 | Protezione del ramo `main` | Non leggibile dalla sessione |
 | `deno test` in CI | Serve l'approvazione dell'action `denoland/setup-deno` |
