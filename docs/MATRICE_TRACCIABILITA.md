@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.2.1 |
+| Riferimento | TL-MT-ver1.2.2 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.2.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,12 +22,13 @@
 | 15/12/2026 | 1.1.3 | Nuovi casi TC-TL-15, 16 e 17 collegati a requisiti e pattern (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Tabella dei diagrammi con tipo, riferimento e codice corrispondente (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Scheda TL-08 collegata a TL-R07 e TL-R08. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |

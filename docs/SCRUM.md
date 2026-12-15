@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.3.4 |
+| Riferimento | TL-SCRUM-ver1.3.5 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.4 |
+| Versione | 1.3.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,12 +24,13 @@
 | 15/12/2026 | 1.3.2 | TL-08 completata (PR #38); aggiunta TL-CI2 (PR #39). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.3 | TL-06 in revisione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.4 | TL-06 completata; TL-07 in revisione. | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.5 | Ruoli secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
@@ -44,7 +45,7 @@
 
 ## 1. Obiettivo, ruoli e artefatti
 
-L'obiettivo di prodotto è un sito TaxiLux bilingue con un percorso di contatto comprensibile e condizioni verificabili. Il Product Owner (TT per i contenuti commerciali, DK per il prodotto) approva priorità, testi e rilascio. Lo Scrum Master (DK, GF) cura il processo. Gli Sviluppatori (DK, GF, OA) realizzano le schede. I Revisori (DK, GF) leggono le modifiche prima del merge. Una persona non rivede il proprio lavoro: dove l'autore è l'unico revisore disponibile il limite è dichiarato nella scheda.
+L'obiettivo di prodotto è un sito TaxiLux bilingue con un percorso di contatto comprensibile e condizioni verificabili. Il Product Owner (TT) approva priorità, testi e rilascio. Il Project Manager (DK) coordina il lavoro e autorizza i merge. Lo Scrum Master (DK, GF) cura il processo. Gli Sviluppatori (DK, GF, OA) realizzano le schede. Il Revisore (GF) legge le modifiche prima del merge. Una persona non rivede il proprio lavoro: dove l'autore è l'unico revisore disponibile il limite è dichiarato nella scheda.
 
 Il **Product Backlog** è la [mappa delle schede](MAPPA_CARD.md) più le user story della sezione 2. Lo **Sprint Backlog** è il sottoinsieme scelto al planning, con obiettivo e dipendenze. L'**incremento** è una modifica verificata e pronta per la review.
 

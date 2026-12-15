@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.1.3 |
+| Riferimento | TL-DEC-ver1.1.4 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.3 |
+| Versione | 1.1.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,12 +20,13 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Hosting: GitHub Pages pubblico da `main` (TL-07). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.4 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |

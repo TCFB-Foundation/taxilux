@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.2.0 |
+| Riferimento | TL-TIRT-ver1.2.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,12 +18,13 @@
 | 15/12/2026 | 1.0.0 | Prima esecuzione registrata (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Esecuzione 2 (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Esecuzione 3 sul sito pubblico (TL-07). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |

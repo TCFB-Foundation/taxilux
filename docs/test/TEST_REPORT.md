@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.4.0 |
+| Riferimento | TL-TR-ver1.4.1 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,12 +21,13 @@
 | 15/12/2026 | 1.2.0 | Aggiunta l'esecuzione del 15/12/2026 al commit eab9220 con rimando a TIR, TIRT e TSR (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.0 | Esecuzione TL-06: TC-TL-08, 09 e 13 eseguiti, TC-TL-14 in parte, regressione (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.4.0 | Collaudo pubblico: TC-TL-11 e TC-TL-02 (TL-07). | Denis7Kom (DK) |
+| 15/12/2026 | 1.4.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Denis7Kom | Project Manager, Scrum Master, Sviluppatore | DK | GitHub: Denis7Kom |
 | Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
