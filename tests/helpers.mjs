@@ -1,0 +1,29 @@
+// Utilità condivise dai test. Solo moduli della libreria standard (node:*),
+// così gli stessi file girano con `node --test` e con `deno test`.
+import { existsSync, readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+export const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+export const exists = file => existsSync(new URL(`../${file}`, import.meta.url));
+export const rootUrl = new URL('../', import.meta.url);
+
+export const pages = { it: 'index.html', en: 'en/index.html' };
+export const html = { it: read(pages.it), en: read(pages.en) };
+
+// fleet.js, booking.js e images.js sono script da browser: si caricano in un contesto isolato.
+export const fleet = JSON.parse(runInNewContext(`${read('fleet.js')}\nJSON.stringify(fleet)`));
+export const buildLink = runInNewContext(`${read('booking.js')}\nbookingLinks.build`);
+export const mountFleetImage = runInNewContext(`${read('images.js')}\nmountFleetImage`);
+
+const stripTags = text => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Schede tariffa di una pagina: [{ place, amount }] nell'ordine del documento. */
+export function readFares(page) {
+  return [...page.matchAll(/<article class="tariff">\s*<h3>([\s\S]*?)<\/h3>\s*<p>(€\d+)<\/p>/g)]
+    .map(([, place, amount]) => ({ place: stripTags(place), amount }));
+}
+
+export const attributeValues = (page, attribute) =>
+  [...page.matchAll(new RegExp(`\\b${attribute}="([^"]*)"`, 'g'))].map(match => match[1]);
+
+export const decodeEntities = value => value.replaceAll('&amp;', '&');
