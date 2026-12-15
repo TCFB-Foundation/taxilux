@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.2.1 |
+| Riferimento | TL-TSR-ver1.2.2 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.2.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.1.0 | Esecuzione 2: TC-TL-08, 09, 13 superati (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Esecuzione 3: TC-TL-11 superato sul sito pubblico (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.2 | Esecuzione 4 e accettazione (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -80,8 +81,9 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 1 | 0 | 10 | 5 | 2 |
 | 2 (stato aggiornato) | 0 | 13 | 3 | 1 |
 | 3 (stato aggiornato) | 0 | 14 | 3 | 0 |
+| 4 (stato aggiornato) | 0 | 16 | 1 | 0 |
 
-Dopo l'esecuzione 3 tutti i 17 casi sono eseguiti: 14 PASS, 3 PARZIALE (TC-TL-06, 07, 14), che restano in attesa della valutazione del referente. Nessun incidente.
+Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
 
 ## 5. Limiti
 
