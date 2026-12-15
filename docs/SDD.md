@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.2.0 |
+| Riferimento | TL-SDD-ver1.2.1 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.1 | Dichiarata l'assenza del diagramma ER (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -126,11 +127,11 @@ Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggett
 
 #### 3.2.1 Diagramma dei sottosistemi
 
-Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment).
+Vedi [DD-TL-01](diagrams/DD-TL-01.md).
 
 #### 3.2.2 Diagramma architetturale
 
-Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment). Lo schema non ha uno strato Service o DAO: nel codice non esistono.
+Vedi [DD-TL-01](diagrams/DD-TL-01.md). Lo schema non ha uno strato Service o DAO: nel codice non esistono.
 
 ### 3.3 Mappatura hardware/software
 
@@ -145,7 +146,7 @@ Il browser del cliente esegue il codice e carica le risorse dall'host statico. L
 
 #### 3.3.1 Deployment Diagram
 
-Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment).
+Vedi [DD-TL-01](diagrams/DD-TL-01.md).
 
 ### 3.4 Controllo degli accessi e sicurezza
 
@@ -185,6 +186,8 @@ Il flusso è guidato dagli eventi del visitatore.
 | Errore di sintassi | `node --check` e `npm test` falliscono in CI prima del pacchetto. |
 
 ## 4. Gestione dei dati persistenti
+
+Il diagramma ER non è presente: il sito non ha database e i dati sono file versionati.
 
 Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del visitatore: niente cookie, database o riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
 

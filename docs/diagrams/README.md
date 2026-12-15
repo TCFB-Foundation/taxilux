@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DGM-ver1.1.1 |
+| Riferimento | TL-DGM-ver1.2.0 |
 | Documento | Diagrammi |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Un file per diagramma con ID, versione e autori; indice (TL-D4). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,209 +31,39 @@
 
 ## Sommario
 
-- [AD-TL-01 · Activity diagram del sistema corrente](#ad-tl-01--activity-diagram-del-sistema-corrente)
-- [AD-TL-02 · Activity diagram del sistema proposto](#ad-tl-02--activity-diagram-del-sistema-proposto)
-- [UCD-TL-01 · Attori e casi d'uso](#ucd-tl-01--attori-e-casi-duso)
-- [CD-TL-01 · Modello a oggetti e class diagram concettuale](#cd-tl-01--modello-a-oggetti-e-class-diagram-concettuale)
-- [SCD-TL-01 · Stato della richiesta](#scd-tl-01--stato-della-richiesta)
-- [SD-TL-01 · Lingua e navigazione](#sd-tl-01--lingua-e-navigazione)
-- [SD-TL-02 · Facade e Adapter per il contatto](#sd-tl-02--facade-e-adapter-per-il-contatto)
-- [SD-TL-03 · Proxy foto e sorgente di riserva](#sd-tl-03--proxy-foto-e-sorgente-di-riserva)
-- [DD-TL-01 · Sottosistemi, architettura e deployment](#dd-tl-01--sottosistemi-architettura-e-deployment)
-- [UI-TL-01 · Percorso e wireframe](#ui-tl-01--percorso-e-wireframe)
+- [Indice](#indice)
+- [Convenzioni](#convenzioni)
+- [Diagramma ER](#diagramma-er)
 
-I diagrammi rappresentano il sistema proposto salvo indicazione. Le attività di conferma e pagamento sono dell'operatore, esterne al software del sito. Le etichette richiamano i casi d'uso del [RAD](../RAD.md).
+## Indice
 
-## AD-TL-01 · Activity diagram del sistema corrente
+| ID | Titolo | Tipo | In riferimento a | Codice |
+|---|---|---|---|---|
+| [AD-TL-01](AD-TL-01.md) | Activity diagram del sistema corrente | Activity diagram | RAD 2.1 | `index.html`, `site.js`, `booking.js` |
+| [AD-TL-02](AD-TL-02.md) | Activity diagram del sistema proposto | Activity diagram | RAD 3.1 · UC-TL-01…04 | `index.html`, `en/index.html`, `site.js`, `booking.js` |
+| [UCD-TL-01](UCD-TL-01.md) | Attori e casi d'uso | Use case diagram | RAD 3.4.2 · UC-TL-01…04 | — |
+| [CD-TL-01](CD-TL-01.md) | Modello a oggetti e class diagram | Class diagram | RAD 3.4.3 | `fleet.js`, `site.js`, `booking.js`, `images.js` |
+| [SCD-TL-01](SCD-TL-01.md) | Stato della richiesta | Statechart diagram | RAD 3.4.4 · UC-TL-01 | — |
+| [SCD-TL-02](SCD-TL-02.md) | Stato della foto di una scheda | Statechart diagram | RAD 3.4.4 · UC-TL-02 | `images.js` |
+| [SD-TL-01](SD-TL-01.md) | Lingua e navigazione | Sequence diagram | UC-TL-03 · RAD 3.4.4 | `index.html`, `en/index.html` |
+| [SD-TL-02](SD-TL-02.md) | Facade e Adapter per il contatto | Sequence diagram | UC-TL-01 · RAD 3.4.4 | `booking.js`, `site.js` |
+| [SD-TL-03](SD-TL-03.md) | Proxy foto e sorgente di riserva | Sequence diagram | UC-TL-02 · RAD 3.4.4 | `images.js`, `site.js` |
+| [SD-TL-04](SD-TL-04.md) | Filtro per classe | Sequence diagram | UC-TL-02 · RAD 3.4.4 | `site.js` |
+| [SD-TL-05](SD-TL-05.md) | Tariffa aeroportuale e richiesta | Sequence diagram | UC-TL-04 · RAD 3.4.4 | `index.html`, `en/index.html`, `booking.js`, `site.js` |
+| [SS-TL-01](SS-TL-01.md) | Sottosistemi | Diagramma dei sottosistemi | SDD 3.2.1 | `index.html`, `style.css`, `fleet.js`, `site.js`, `booking.js`, `images.js` |
+| [AR-TL-01](AR-TL-01.md) | Architettura a livelli | Diagramma architetturale | SDD 3.2.2 | tutti i file del sito |
+| [DD-TL-01](DD-TL-01.md) | Deployment | Deployment diagram | SDD 3.3.1 | — |
+| [NP-TL-01](NP-TL-01.md) | Percorso di navigazione | Navigazione | RAD 3.4.5 | `index.html`, `en/index.html` |
+| [PD-TL-01](PD-TL-01.md) | Facade · BookingFacade | Diagramma del pattern | DPD 2.1 · UC-TL-01 | `booking.js` |
+| [PD-TL-02](PD-TL-02.md) | Adapter · canali di contatto | Diagramma del pattern | DPD 2.3 · UC-TL-01 | `booking.js` |
+| [PD-TL-03](PD-TL-03.md) | Proxy virtuale · foto | Diagramma del pattern | DPD 2.2 · UC-TL-02 | `images.js` |
 
-```mermaid
-flowchart TD
-  Open[Visitatore apre la pagina italiana] --> View[Consulta flotta e tariffe]
-  View --> Pick{Come contattare TaxiLux?}
-  Pick -->|Scheda| Email[Apri email con il modello]
-  Pick -->|Contatti| Channel[Apri telefono, WhatsApp o email]
-  Email --> Human[Il cliente contatta l'operatore]
-  Channel --> Human
-  Human --> Confirm[L'operatore gestisce la richiesta]
-```
+## Convenzioni
 
-## AD-TL-02 · Activity diagram del sistema proposto
+Ogni diagramma ha un file proprio con ID, versione, data e autori. Gli ID seguono lo schema AD, UCD, CD, SCD, SD, SS, AR, DD, NP, PD con suffisso `-TL-nn`. I diagrammi rappresentano il sistema proposto, salvo AD-TL-01 che descrive il sistema corrente. Le attività di conferma e pagamento sono dell'operatore ed esterne al software del sito. Gli use case sono quelli del [RAD](../RAD.md). Ogni sequence diagram ha come prima colonna l'attore e riporta in quale caso d'uso rientra.
 
-```mermaid
-flowchart TD
-  Open[Apri sito] --> Lang[Scegli IT o EN]
-  Lang --> Need{Cosa serve al cliente?}
-  Need -->|Veicolo| Fleet[Filtra e individua un modello]
-  Need -->|Prezzo| Fare[Leggi tariffa e condizioni]
-  Need -->|Contatto| Contact[Scegli un canale]
-  Fleet --> Contact
-  Fare --> Contact
-  Contact --> App[Il sito apre il canale scelto]
-  App --> Choices{Il cliente invia la richiesta?}
-  Choices -->|No| Contact
-  Choices -->|Sì| Agent[L'operatore verifica disponibilità e costi]
-  Agent --> Outcome{Il mezzo è disponibile?}
-  Outcome -->|Sì| Confirm[Conferma e acconto]
-  Outcome -->|No| Alternative[Il cliente valuta un'alternativa]
-```
+I diagrammi sono scritti in Mermaid e si vedono direttamente su GitHub.
 
-## UCD-TL-01 · Attori e casi d'uso
+## Diagramma ER
 
-```mermaid
-flowchart LR
-  Visitor((Visitatore))
-  Operator((Operatore TaxiLux))
-  Ext((Canali esterni))
-  subgraph Site[Sito TaxiLux]
-    UC01([UC-TL-01 Avviare una richiesta di contatto])
-    UC02([UC-TL-02 Consultare la flotta])
-    UC03([UC-TL-03 Cambiare lingua])
-    UC04([UC-TL-04 Consultare la tariffa aeroportuale])
-  end
-  Visitor --- UC01 & UC02 & UC03 & UC04
-  UC01 --- Ext
-  Ext --- Operator
-```
-
-## CD-TL-01 · Modello a oggetti e class diagram concettuale
-
-```mermaid
-classDiagram
-  class FleetVehicle {
-    name
-    category
-    photoSource
-    passengerCapacity
-  }
-  class RouteFare {
-    origin
-    destination
-    amountCents
-  }
-  class BookingRequest {
-    locale
-    vehiclePreference
-    route
-    passengers
-  }
-  class BookingFacade
-  class ChannelAdapter {
-    <<interface>>
-    +buildLink()
-  }
-  class ImagePort {
-    <<interface>>
-    +mount()
-  }
-  class FleetImageProxy
-  BookingRequest --> "0..1" FleetVehicle
-  BookingRequest --> "0..1" RouteFare
-  BookingFacade --> BookingRequest
-  BookingFacade --> ChannelAdapter
-  FleetImageProxy ..|> ImagePort
-```
-
-## SCD-TL-01 · Stato della richiesta
-
-```mermaid
-stateDiagram-v2
-  [*] --> InConsultazione
-  InConsultazione --> CanaleAperto: scelta del cliente
-  CanaleAperto --> InConsultazione: chiusura senza invio
-  CanaleAperto --> Ricevuta: invio esterno
-  Ricevuta --> Confermata: conferma operatore
-  Ricevuta --> Alternativa: disponibilità da rivedere
-  Alternativa --> Confermata: accordo con operatore
-  Confermata --> Annullata: cancellazione concordata
-  Confermata --> Completata: viaggio completato
-```
-
-Il sito osserva al massimo l'azione che apre il canale. Gli stati successivi sono operativi e non vengono registrati né mostrati come avvenuti dal sito.
-
-## SD-TL-01 · Lingua e navigazione
-
-```mermaid
-sequenceDiagram
-  actor U as Visitatore
-  participant B as Browser
-  participant H as Host statico
-  U->>B: Seleziona English
-  B->>H: GET en/index.html
-  H-->>B: HTML EN e riferimenti relativi
-  B-->>U: Contenuti e controlli EN
-```
-
-## SD-TL-02 · Facade e Adapter per il contatto
-
-```mermaid
-sequenceDiagram
-  actor U as Visitatore
-  participant B as Boundary
-  participant F as BookingFacade
-  participant A as ChannelAdapter
-  participant X as Applicazione esterna
-  U->>B: Sceglie modello e canale
-  B->>F: Dati disponibili e lingua
-  F->>A: Destinatario e testo normalizzati
-  A-->>F: URL codificato
-  F-->>B: Collegamento
-  B->>X: Apre il canale
-  Note over U,X: Il cliente invia direttamente nel canale
-```
-
-## SD-TL-03 · Proxy foto e sorgente di riserva
-
-```mermaid
-sequenceDiagram
-  participant C as CardBoundary
-  participant P as FleetImageProxy
-  participant B as BrowserImage
-  C->>P: Monta visual della scheda
-  P->>B: Richiede la sorgente primaria
-  alt primaria disponibile
-    B-->>P: Immagine caricata
-  else primaria non disponibile
-    B-->>P: Errore
-    P->>B: Richiede al massimo la riserva disponibile
-    alt riserva non disponibile
-      B-->>P: Errore
-      P-->>C: Resta il contenitore senza fotografia
-    end
-  end
-```
-
-## DD-TL-01 · Sottosistemi, architettura e deployment
-
-```mermaid
-flowchart LR
-  subgraph H[Host HTTPS]
-    Pages[HTML IT e EN]
-    Assets[CSS, JavaScript, marchio e asset locali]
-  end
-  subgraph B[Browser]
-    UI[Presentazione e catalogo]
-    Booking[Facade e Adapter]
-    Images[Proxy immagini]
-  end
-  IM[Provider immagini autorizzati]
-  Phone[Telefono, WhatsApp o email]
-  Ops[Operatore]
-  Pages --> UI
-  Assets --> UI
-  UI --> Booking --> Phone --> Ops
-  UI --> Images --> IM
-```
-
-## UI-TL-01 · Percorso e wireframe
-
-```mermaid
-flowchart TB
-  Header[Logo Torino · navigazione · IT/EN] --> Hero[Area servita · 24/7 · azione principale]
-  Hero --> Services[Servizi e luoghi]
-  Services --> Fleet[Filtri · schede · richiesta con modello]
-  Fleet --> Fares[Tariffe · acconto · attesa]
-  Fares --> Needs[Accessibilità · comfort · condizioni]
-  Needs --> Contact[Telefono · WhatsApp · email]
-```
-
-Il wireframe descrive la sequenza e il contenuto, non l'aspetto definitivo. Su mobile il layout resta a colonna singola per le sezioni testuali e le azioni.
+Non è presente. Il sito non ha un database né dati persistenti oltre ai file versionati: i dati sono descritti nel [SDD, sezione 4](../SDD.md#4-gestione-dei-dati-persistenti).
