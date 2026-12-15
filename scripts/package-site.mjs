@@ -8,6 +8,9 @@ const destination = resolve(process.argv[2]);
 const files = [
   'index.html', 'en/index.html', 'style.css', 'fleet.js', 'site.js', 'booking.js', 'images.js',
   'favicon.svg', 'logo-torino-dark.svg', 'logo-torino-light.svg', 'assets/hero-s-class.jpg',
+  'assets/fonts/barlow-latin-400-normal.woff2', 'assets/fonts/barlow-latin-500-normal.woff2', 'assets/fonts/barlow-latin-600-normal.woff2',
+  'assets/fonts/barlow-condensed-latin-600-normal.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2',
+  'assets/fonts/OFL-Barlow.txt', 'assets/fonts/OFL-Barlow-Condensed.txt',
   'assets/drivers/driver-1.jpg', 'assets/drivers/driver-2.jpg', 'assets/drivers/driver-3.jpg', 'assets/drivers/driver-4.jpg',
 ];
 let total = 0;
