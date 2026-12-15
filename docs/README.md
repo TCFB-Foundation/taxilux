@@ -7,7 +7,8 @@
 | [SDD](SDD.md) | Architettura e responsabilità dei file |
 | [DESIGN](DESIGN.md) | Direzione visiva, comportamento e fonti UX |
 | [TP](test/TP.md) | Piano di test e criteri di rilascio |
-| [TCS](test/TCS.md) | Casi di test con esiti attesi |
+| [TCS](test/TCS.md) | Casi di test con test frame, flusso di eventi e oracolo |
+| [TIR](test/TIR.md), [TIRT](test/TIRT.md), [TSR](test/TSR.md) | Ambiente e incidenti, log degli esiti, sintesi dell'esecuzione |
 | [MAPPA_CARD](MAPPA_CARD.md) | Ordine di lavoro e prima scheda per approvazione |
 | [DECISIONI](DECISIONI.md) | Decisioni, dati mancanti e pubblicazione |
 | [DPD](DPD.md) | Design pattern con contratti, partecipanti e conseguenze |

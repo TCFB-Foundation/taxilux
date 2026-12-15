@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.1.1 |
+| Riferimento | TL-TR-ver1.2.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Aggiunta l'esecuzione del 15/12/2026 al commit eab9220 con rimando a TIR, TIRT e TSR (TL-D5). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -35,6 +36,7 @@
 - [3. Scostamenti e azioni](#3-scostamenti-e-azioni)
 - [4. Regressione dell'incremento IT/EN](#4-regressione-dellincremento-iten)
 - [5. Audit del pacchetto di anteprima](#5-audit-del-pacchetto-di-anteprima)
+- [6. Esecuzione del 15/12/2026](#6-esecuzione-del-15122026)
 
 | Attributo | Valore |
 |---|---|
@@ -94,3 +96,17 @@ Pacchetto del commit `f13e877`, Edge su Windows, HTTP locale sotto `/taxilux/`, 
 | Caricamento | Candidato LCP in laboratorio IT 184–888 ms ed EN 40–88 ms. Somma degli spostamenti di layout osservati senza input pari a 0 nella finestra del test. | Singolo ambiente, cache riutilizzata tra IT ed EN, foto non sempre presenti. Il valore più basso può essere il testo invece della foto. Nessuna misura INP o dato di campo. |
 | Media | In un'esecuzione sono state decodificate tutte le 29 foto del catalogo, in un'altra 13 entro 8 secondi e 16 ancora in attesa. Anche il caricamento della hero dipendeva dal momento. | L'esito non è stabile con sorgenti esterne. |
 | Accesso pubblico | Gli URL IT ed EN in produzione restituiscono HTTP 200. `booking.js` e `images.js` restituiscono 404 sulla versione pubblica osservata. | I risultati dell'incremento restano quelli del pacchetto locale. |
+
+## 6. Esecuzione del 15/12/2026
+
+Le sezioni 1–5 sono la storia delle verifiche precedenti e restano invariate. Questa sezione registra l'esecuzione dopo TL-D4.
+
+| Voce | Valore |
+|---|---|
+| Commit | `eab9220` |
+| Test automatici | `npm test`: 51 su 51; `deno test --allow-read tests/`: 51 su 51; `npm run check`: superato |
+| Test di sistema | Chromium 158 headless su Linux, pacchetto servito da `/taxilux/`, 390 × 844 px salvo dove indicato |
+| Esito dei 17 casi | 10 PASS, 5 PARZIALE, 2 NOT RUN (TC-TL-11 e TC-TL-13), nessun incidente |
+| Dettaglio | [TIRT](TIRT.md) (esiti per caso), [TIR](TIR.md) (ambiente), [TSR](TSR.md) (sintesi e limiti) |
+
+Differenze rispetto alla baseline: non è Edge su Windows; le foto esterne sono simulate perché l'ambiente non le raggiunge; gli script di sistema non sono nel repository.
