@@ -6,7 +6,7 @@
 | Documento | Design pattern Facade |
 | Progetto | TaxiLux Torino |
 | Versione | 1.1.0 |
-| Data | 2026-12-15 |
+| Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Den |
 | Approvato da | [DA COMPLETARE] |
@@ -15,8 +15,8 @@
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
-| [DA COMPLETARE] | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
-| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
 
 ## Team members
 
