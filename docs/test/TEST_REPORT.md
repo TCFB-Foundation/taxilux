@@ -34,3 +34,27 @@ Registrare le evidenze della baseline, mantenendo distinti i casi del [TCS](TCS.
 ## 3. Scostamenti e azioni
 
 Il controllo locale costituisce evidenza per le funzioni indicate, non per l'accettazione dell'intero prodotto. I test da eseguire sono assegnati per fase nella [mappa](../MAPPA_CARD.md). In ogni futura esecuzione registrare commit, versione del browser, URL, input, esito ed eventuali difetti.
+
+## 4. Regressione dell'incremento IT/EN
+
+Commit verificato: `52694c4` (TL-05), anteprima da file locale in Edge su Windows. I controlli Node su pagine e collegamenti, Adapter delle richieste e fallback delle immagini sono passati. Nessun messaggio è stato inviato.
+
+| Area | Evidenza | Limite |
+|---|---|---|
+| Lingue e flotta | 29 schede, filtri, 26 capienze indicative, due mezzi marcati accessibili. Verificati collegamenti IT/EN e modello nell'email preparata. | I tre allestimenti senza capienza restano da confermare in esercizio. |
+| Tariffe e contatti | Sei tariffe equivalenti, telefono e WhatsApp corretti, saldo dopo acconto su €100 pari a €34,52/€34.52. Attesa e cancellazione presenti in IT/EN. | Nessun test con l'operatore. |
+| Layout e accessibilità | IT/EN senza overflow a 320, 390, 768 e 1440 px. In EN verificati focus visibile con Tab nei collegamenti della testata e riduzione delle transizioni delle immagini. | Contrasto, lettore di schermo e ordine completo di focus non collaudati. |
+| Immagini | Test Node con sorgenti simulate per percorso normale, errore anticipato, riserva e fallimento. | Caricamento reale e peso di tutti gli asset non misurati. |
+| Prestazioni e rilascio | NOT RUN per metriche Core Web Vitals e collaudo del nuovo incremento su un URL pubblico. | Serve un'anteprima distribuita e una misurazione rappresentativa. |
+
+## 5. Audit del pacchetto di anteprima
+
+Pacchetto del commit `f13e877`, Edge su Windows, HTTP locale sotto `/taxilux/`, viewport 390 × 844. Per ripetere l'audit, estrarre l'artefatto CI ed eseguire `node scripts/audit-preview.cjs <directory-del-pacchetto>` con Node 24 ed Edge. Impostare `EDGE_PATH` se Edge è installato altrove.
+
+| Controllo | Evidenza | Limite |
+|---|---|---|
+| Tastiera | 56 controlli raggiunti in ordine DOM per lingua, tutti con focus visibile di almeno 2 px nell'ambiente provato. | Nessun test assistivo con lettore di schermo. |
+| Contrasto | Sei coppie campionate (menu, servizi, capienza, prezzo, termini, pulsante telefonico). Rapporti da 8,89:1 a 16,88:1 nelle due pagine. | Campione di elementi su sfondo uniforme, non audit WCAG dell'intero sito né misura sullo sfondo fotografico. |
+| Caricamento | Candidato LCP in laboratorio IT 184–888 ms ed EN 40–88 ms. Somma degli spostamenti di layout osservati senza input pari a 0 nella finestra del test. | Singolo ambiente, cache riutilizzata tra IT ed EN, foto non sempre presenti. Il valore più basso può essere il testo invece della foto. Nessuna misura INP o dato di campo. |
+| Media | In un'esecuzione sono state decodificate tutte le 29 foto del catalogo, in un'altra 13 entro 8 secondi e 16 ancora in attesa. Anche il caricamento della hero dipendeva dal momento. | L'esito non è stabile con sorgenti esterne. |
+| Accesso pubblico | Gli URL IT ed EN in produzione restituiscono HTTP 200. `booking.js` e `images.js` restituiscono 404 sulla versione pubblica osservata. | I risultati dell'incremento restano quelli del pacchetto locale. |

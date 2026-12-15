@@ -15,22 +15,6 @@ const heroCredit = document.querySelector("#hero-credit");
 const english = document.documentElement.lang === "en";
 const locale = english ? "en" : "it";
 
-function setPhoto(image, sources, credit) {
-  let index = 0;
-  const next = () => {
-    if (index >= sources.length) {
-      image.hidden = true;
-      image.removeEventListener("error", next);
-      return;
-    }
-    const source = sources[index++];
-    if (credit) credit.href = source.page;
-    image.src = source.image;
-  };
-  image.addEventListener("error", next);
-  next();
-}
-
 function createCar(car) {
   const article = template.content.firstElementChild.cloneNode(true);
   article.dataset.class = car.category;
@@ -53,7 +37,7 @@ function createCar(car) {
   const link = article.querySelector(".car-link");
   link.href = bookingLinks.build("email", { locale, model: car.name });
   link.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via email");
-  setPhoto(image, car.alternate ? [car, car.alternate] : [car]);
+  mountFleetImage(image, car, car.alternate);
   return article;
 }
 
@@ -83,7 +67,7 @@ for (const link of document.querySelectorAll(".classbar a")) {
   link.addEventListener("click", () => selectClass(link.dataset.class));
 }
 selectClass("all");
-setPhoto(hero, [heroReference], heroCredit);
+mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
   const existing = link.getAttribute("href");
