@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-REL-ver1.1.1 |
+| Riferimento | TL-REL-ver1.2.0 |
 | Documento | Preparazione e verifica del rilascio |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Sito pubblico: host, indirizzo, pubblicazione automatica e collaudo (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -32,6 +33,7 @@
 
 - [Pacchetto di anteprima](#pacchetto-di-anteprima)
 - [Prerequisiti e collaudo](#prerequisiti-e-collaudo)
+- [Sito pubblico](#sito-pubblico)
 - [Ripristino](#ripristino)
 
 ## Pacchetto di anteprima
@@ -45,6 +47,15 @@ Con Node 24, eseguire `node scripts/package-site.mjs <directory-nuova>`. Il coma
 ## Prerequisiti e collaudo
 
 Prima di pubblicare l'incremento, verificare disponibilità e idoneità dell'host per il servizio TaxiLux. Riesaminare identità del fornitore e contenuti sui conducenti, secondo il [registro decisioni](DECISIONI.md). In anteprima eseguire il [TP](test/TP.md), incluse foto e prestazioni. Per il collaudo pubblico aprire l'URL HTTPS senza autenticazione, provare cambio lingua, link e media. Non inviare richieste reali come test. Registrare revisione, URL, orario e risultati nel [Test Report](test/TEST_REPORT.md).
+
+## Sito pubblico
+
+| Voce | Valore |
+|---|---|
+| Host | GitHub Pages, servito dal ramo `main` del repository pubblico `TCFB-Foundation/taxilux` |
+| Indirizzo | https://tcfb-foundation.github.io/taxilux/ (IT) e https://tcfb-foundation.github.io/taxilux/en/ (EN); nessun dominio proprio |
+| Pubblicazione | Automatica a ogni merge su `main`, decisa dal Project Manager il 15/12/2026 (PIPELINE, P03). Per questo un PR entra in `main` solo con CI verde e revisione |
+| Collaudo | Dopo ogni pubblicazione: TC-TL-02, TC-TL-11 e TC-TL-14 sull'indirizzo pubblico, esito nel [Test Report](test/TEST_REPORT.md) |
 
 ## Ripristino
 

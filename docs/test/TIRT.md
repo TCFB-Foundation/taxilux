@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.1.0 |
+| Riferimento | TL-TIRT-ver1.2.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima esecuzione registrata (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Esecuzione 2 (TL-06). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Esecuzione 3 sul sito pubblico (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -32,7 +33,8 @@
 - [1. Come leggere il log](#1-come-leggere-il-log)
 - [2. Esecuzione 1 · 15/12/2026 · commit `eab9220`](#2-esecuzione-1--15122026--commit-eab9220)
 - [3. Esecuzione 2 · 15/12/2026 · commit bdd39a0](#3-esecuzione-2--15122026--commit-bdd39a0)
-- [4. Riepilogo](#4-riepilogo)
+- [4. Esecuzione 3 · 15/12/2026 · sito pubblico](#4-esecuzione-3--15122026--sito-pubblico)
+- [5. Riepilogo](#5-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -76,11 +78,19 @@ Solo i casi rieseguiti nella scheda TL-06. Ambiente nel [TIR](TIR.md), misure ne
 | TC-TL-13 | — | Claude | 15/12/2026 | PASS | Laboratorio: LCP 1 904 ms, CLS 0, interazione 32–40 ms. Nessun dato di campo. |
 | TC-TL-14 | — | Claude | 15/12/2026 | PARZIALE | Nessuno script esterno, modulo, iframe o analytics. Revisione del referente in TL-07. |
 
-## 4. Riepilogo
+## 4. Esecuzione 3 · 15/12/2026 · sito pubblico
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-02 | — | Claude | 15/12/2026 | PASS | Cambio lingua sul sito pubblico. |
+| TC-TL-11 | — | Claude | 15/12/2026 | PASS | Pagine e risorse 200 su HTTPS, foto del catalogo caricate, canali corretti. Dettaglio nel Test Report, sezione 8. |
+
+## 5. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
 | 1 | 10 | 5 | 2 | 0 |
 | 2 (stato aggiornato dei 17 casi) | 13 | 3 | 1 | 0 |
+| 3 (stato aggiornato dei 17 casi) | 14 | 3 | 0 | 0 |
 
-**Esecuzione accettata:** no. Resta TC-TL-11 (URL pubblico) e i casi parziali TC-TL-06, 07 e 14, che richiedono il referente; entrambi rientrano nella scheda TL-07.
+**Esecuzione accettata:** no. Tutti i casi sono stati eseguiti; restano parziali TC-TL-06, 07 e 14, che richiedono la valutazione del referente (TT).

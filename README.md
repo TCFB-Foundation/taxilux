@@ -2,6 +2,8 @@
 
 La [documentazione di progetto](docs/README.md) raccoglie requisiti, architettura, design, test e schede di lavoro.
 
+Sito pubblico: https://tcfb-foundation.github.io/taxilux/
+
 Sito statico per presentare la flotta di TaxiLux e avviare richieste di transfer via telefono, WhatsApp ed email. L'operatore conferma la disponibilità e la prenotazione.
 
 Apri `index.html` in un browser. Le fotografie vengono caricate dalle fonti indicate in `fleet.js`. Per cambiare la flotta, modifica `fleet.js`. I recapiti sono in `index.html`, in `en/index.html` e in `booking.js`, che prepara i collegamenti di richiesta.

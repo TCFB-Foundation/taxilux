@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-PL-ver1.0.1 |
+| Riferimento | TL-PL-ver1.0.2 |
 | Documento | Audit di repository e pipeline |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.1 |
+| Versione | 1.0.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: audit con etichette Esiste, Da predisporre, Proposta, Da verificare (TL-D6). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | `deno test` nella CI (P02 decisa). (TL-CI2). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.2 | Pubblicazione su GitHub Pages verificata, P03 decisa (TL-07). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -73,7 +74,7 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 | `deno test` nella CI | Esiste | Action `denoland/setup-deno@v2`, Deno v2.x, approvata dal Project Manager il 15/12/2026 (TL-CI2) |
 | Lint e controllo dei tipi | Non applicabile | Nessuno strumento configurato; il sito è JavaScript statico senza dipendenze |
 | pgTAP | Non applicabile | Nessun database |
-| Pubblicazione su GitHub Pages | Da verificare | La pubblicazione parte dopo il merge su `main`; non è stata configurata in questa serie di lavori e la decisione sul rilascio è in [RELEASE](RELEASE.md) |
+| Pubblicazione su GitHub Pages | Esiste | Workflow «pages build and deployment» di GitHub dopo ogni merge su `main`; indirizzo https://tcfb-foundation.github.io/taxilux/; ultima pubblicazione verificata il 15/12/2026 |
 
 ## 4. Flusso di una scheda
 
@@ -91,13 +92,13 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 |---|---|---|
 | P01 | Convenzione dei nomi dei rami: `feat/tl-01-…` (AGENTS) o altra? | DK |
 | P02 | Aggiungere `denoland/setup-deno` alla CI? Decisa: sì, il 15/12/2026 | DK |
-| P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? | DK, TT |
+| P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? Decisa: sì, GitHub Pages da `main`, il 15/12/2026 | DK |
 | P04 | Chi è revisore di ogni scheda? | Team |
 
 ## 6. Rischi
 
 | Rischio | Effetto | Mitigazione |
 |---|---|---|
-| Pubblicazione automatica prima dell'approvazione | Contenuti non approvati online | Decidere P03 e fissare la regola in [RELEASE](RELEASE.md) |
+| Pubblicazione automatica a ogni merge | Contenuti non rivisti dal referente vanno online | Merge solo con CI verde e revisione; collaudo pubblico dopo ogni pubblicazione ([RELEASE](RELEASE.md)) |
 | Test di sistema non nel repository | Prove non ripetibili con un comando | Decidere se introdurre Playwright (dipendenza da confermare) |
 | Revisore unico = autore | Controllo incrociato debole | Assegnare i revisori (P04) |
