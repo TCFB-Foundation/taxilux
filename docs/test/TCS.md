@@ -13,3 +13,24 @@
 | T09 | TL-R01/R02 | Aprire l’URL pubblico senza sessione GitHub dopo il rilascio. | HTTPS, entrambe le lingue, risorse e canali di contatto funzionano. |
 
 I casi definiscono esiti attesi. Gli esiti reali saranno registrati per commit.
+
+## Procedure dettagliate
+
+| ID stabile | Precondizioni e input | Procedura | Esito atteso |
+|---|---|---|---|
+| TC-TL-01 | Anteprima IT ed EN, viewport 390 px. | Aprire entrambe le Home e leggere hero, servizi, tariffe e contatti. | Torino e Milano, 24/7, servizi, condizioni e contatti equivalenti in entrambe le lingue. |
+| TC-TL-02 | Sito in sottocartella, avvio in IT. | Aprire EN dal menu, tornare in IT e aprire direttamente la pagina EN. | Link relativi funzionanti, `lang` coerente, nessun asset mancante. |
+| TC-TL-03 | Contatti TaxiLux noti. | Ispezionare telefono, WhatsApp, email. Aprire il canale solo in test manuale senza inviare. | Numero +393509234138, WhatsApp 393509234138, email taxilux@gmail.com. Nessun messaggio automatico. |
+| TC-TL-04 | Tutte le classi e la scheda Sprinter disponibili. | Selezionare Van e aprire la richiesta del mezzo. Poi tornare a Tutti. | Si vedono 6 van e poi 29 modelli. Il messaggio contiene Mercedes-Benz Sprinter nella lingua scelta. |
+| TC-TL-05 | Pagina tariffe aperta. | Leggere importi, acconto e saldo per la corsa da €100. Controllare pedaggi e parcheggi. | 100, 277, 335, 335, 352 e 481 euro sui percorsi corretti. Su €100 l'acconto incluso è €65,48, il saldo €34,52. Gli extra da concordare sono espliciti. |
+| TC-TL-06 | Scenario con arrivo del volo alle 14:30. | Leggere condizioni per attesa alle 16:29 e oltre le 16:30 e cancellazione. | Attesa gratuita entro due ore dall'arrivo effettivo. Poi il conducente lascia l'aeroporto. Cancellazione gratuita fino a un'ora prima del viaggio. |
+| TC-TL-07 | Schede con fonte tecnica e due mezzi accessibili. | Cercare Crafter e Sprinter e confrontare capacità di riferimento, fonte e avviso. | I due modelli sono identificati. Si sottrae il conducente se incluso nel dato di partenza. La capacità effettiva incerta viene confermata dall'operatore. |
+| TC-TL-08 | Tastiera e preferenza di movimento ridotto. | Raggiungere navigazione, filtro, contatti e cambio lingua con Tab. Attivare preferenza ridotta e ricaricare. | Ordine sensato, focus visibile, tasti utilizzabili e moto decorativo disattivato. |
+| TC-TL-09 | Viewport 320, 390, 768 e 1440 px. | Aprire ogni lingua, scorrere e raggiungere le azioni. | Nessun overflow orizzontale indesiderato, testo e controlli leggibili. |
+| TC-TL-10 | Intercettazione immagini limitata all'ambiente di test. | Provare primaria valida, primaria fallita con riserva e fallimento di entrambe. | Riserva provata al massimo una volta, nessun loop, spazio della scheda e richiesta preservati. |
+| TC-TL-11 | Hosting di rilascio e browser senza login. | Aprire URL HTTPS, passare a EN e verificare asset e i tre canali. | Entrambe le pagine accessibili da sessione anonima; collegamenti e media funzionano o mostrano il fallback previsto. |
+| TC-TL-12 | Modello con accento e dati sintetici con `&`, apostrofo e nuova riga. | Costruire e decodificare link email e WhatsApp IT/EN. | Destinatario e protocollo fissi. I dati sono preservati dopo decodifica e non diventano nuovi parametri. |
+| TC-TL-13 | Build archiviata e ambiente di misura dichiarato. | Misurare LCP, CLS e reattività; annotare dispositivo, rete e build. | Report con dati di laboratorio distinti dai dati di campo e scostamenti dai target espliciti. |
+| TC-TL-14 | Contenuto IT/EN disponibile al referente. | Verificare identità, pagamento offline, servizi, profili e assenza di analytics. | Testi aderenti al RAD, nessuna affermazione di personale reale da dati di esempio e nessun caricamento di analytics. |
+
+I casi T01–T09 dell'inventario iniziale restano come gruppi storici. Le nuove issue e la matrice citano gli ID operativi `TC-TL-xx`.

@@ -10,5 +10,11 @@
 | [TCS](test/TCS.md) | Casi di test con esiti attesi |
 | [MAPPA_CARD](MAPPA_CARD.md) | Ordine di lavoro e prima scheda per approvazione |
 | [DECISIONI](DECISIONI.md) | Decisioni, dati mancanti e pubblicazione |
+| [DPD](DPD.md) | Design pattern con contratti, partecipanti e conseguenze |
+| [Facade](patterns/FACADE.md), [Proxy](patterns/PROXY.md), [Adapter](patterns/ADAPTER.md) | Specifiche distinte dei pattern |
+| [Diagrammi](diagrams/README.md) | Activity, use case, class, statechart, sequenze, deployment e percorso UI |
+| [Test Report](test/TEST_REPORT.md) | Esiti della baseline e verifiche rimaste |
+| [SCRUM](SCRUM.md) | Obiettivi, responsabilità e piano sprint |
+| [Matrice](MATRICE_TRACCIABILITA.md) | Tracciabilità tra requisiti, architettura, test e schede |
 
 Il sito esistente è la base del progetto. I documenti distinguono i requisiti concordati dalle proposte tecniche e dagli esiti di test ancora da verificare.
