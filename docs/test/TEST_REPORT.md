@@ -34,3 +34,15 @@ Registrare le evidenze della baseline, mantenendo distinti i casi del [TCS](TCS.
 ## 3. Scostamenti e azioni
 
 Il controllo locale costituisce evidenza per le funzioni indicate, non per l'accettazione dell'intero prodotto. I test da eseguire sono assegnati per fase nella [mappa](../MAPPA_CARD.md). In ogni futura esecuzione registrare commit, versione del browser, URL, input, esito ed eventuali difetti.
+
+## 4. Regressione dell'incremento IT/EN
+
+Commit verificato: `52694c4` (TL-05), anteprima da file locale in Edge su Windows. I controlli Node su pagine e collegamenti, Adapter delle richieste e fallback delle immagini sono passati. Nessun messaggio è stato inviato.
+
+| Area | Evidenza | Limite |
+|---|---|---|
+| Lingue e flotta | 29 schede, filtri, 26 capienze indicative, due mezzi marcati accessibili. Verificati collegamenti IT/EN e modello nell'email preparata. | I tre allestimenti senza capienza restano da confermare in esercizio. |
+| Tariffe e contatti | Sei tariffe equivalenti, telefono e WhatsApp corretti, saldo dopo acconto su €100 pari a €34,52/€34.52. Attesa e cancellazione presenti in IT/EN. | Nessun test con l'operatore. |
+| Layout e accessibilità | IT/EN senza overflow a 320, 390, 768 e 1440 px. In EN verificati focus visibile con Tab nei collegamenti della testata e riduzione delle transizioni delle immagini. | Contrasto, lettore di schermo e ordine completo di focus non collaudati. |
+| Immagini | Test Node con sorgenti simulate per percorso normale, errore anticipato, riserva e fallimento. | Caricamento reale e peso di tutti gli asset non misurati. |
+| Prestazioni e rilascio | NOT RUN per metriche Core Web Vitals e collaudo del nuovo incremento su un URL pubblico. | Serve un'anteprima distribuita e una misurazione rappresentativa. |

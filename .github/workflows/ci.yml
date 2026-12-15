@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -29,3 +28,5 @@ jobs:
       - run: node --check fleet.js
       - run: node --check site.js
       - run: node scripts/check-site.mjs
+      - run: node scripts/check-booking.mjs
+      - run: node scripts/check-images.mjs
