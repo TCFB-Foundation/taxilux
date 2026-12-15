@@ -87,3 +87,20 @@ test('layout stabile: immagini con dimensioni, schede del catalogo con rapporto 
   assert.match(css, /\.car-photo\s*\{[^}]*aspect-ratio:\s*[\d.]+/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 });
+
+test('autisti: quattro foto separate, ritagliate sul volto e adattate al cerchio', () => {
+  const css = read('style.css');
+  assert.match(css, /\.driver-avatar\s*\{[^}]*background-size:\s*cover/);
+  assert.match(css, /\.driver-avatar\s*\{[^}]*background-position:\s*center/);
+  const files = ['one', 'two', 'three', 'four'].map((name, index) => {
+    const rule = css.match(new RegExp(`\\.driver-${name}\\s*\\{[^}]*url\\("([^"]+)"\\)`));
+    assert.ok(rule, `regola .driver-${name} senza immagine`);
+    assert.equal(rule[1], `assets/drivers/driver-${index + 1}.jpg`);
+    assert.ok(exists(rule[1]), `${rule[1]} mancante`);
+    return rule[1];
+  });
+  assert.equal(new Set(files).size, 4);
+  for (const language of ['it', 'en']) {
+    for (const name of ['one', 'two', 'three', 'four']) assert.match(html[language], new RegExp(`driver-avatar driver-${name}" role="img" aria-label="[^"]+"`));
+  }
+});

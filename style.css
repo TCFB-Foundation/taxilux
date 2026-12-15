@@ -97,11 +97,11 @@ h2 span { color: var(--yellow); }
 .cancellation { margin: 24px 0 0; color: var(--yellow); font-weight: 750; }
 .drivers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .driver { padding: 25px 16px; border: 1px solid var(--line); background: #191918; text-align: center; }
-.driver-avatar { width: min(160px, 100%); aspect-ratio: 1; margin: auto; border-radius: 50%; background-image: url("drivers.png"); background-size: 200% 200%; background-repeat: no-repeat; }
-.driver-one { background-position: left top; }
-.driver-two { background-position: right top; }
-.driver-three { background-position: left bottom; }
-.driver-four { background-position: right bottom; }
+.driver-avatar { width: min(160px, 100%); aspect-ratio: 1; margin: auto; border-radius: 50%; background-color: #262624; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.driver-one { background-image: url("assets/drivers/driver-1.jpg"); }
+.driver-two { background-image: url("assets/drivers/driver-2.jpg"); }
+.driver-three { background-image: url("assets/drivers/driver-3.jpg"); }
+.driver-four { background-image: url("assets/drivers/driver-4.jpg"); }
 .driver h3 { margin: 16px 0 2px; font-size: 1.1rem; }
 .driver p { margin: 0; color: var(--muted); font-size: .9rem; }
 .contact { border-top: 1px solid var(--line); background: #1c1b18; }
