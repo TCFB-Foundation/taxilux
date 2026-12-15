@@ -9,13 +9,13 @@
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
-| Approvato da | [DA COMPLETARE] |
+| Approvato da | Taxilux Torino (TT) |
 
 ## Revision History
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
-| 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Piano di verifica della baseline e delle iterazioni successive). | [DA COMPLETARE] |
+| 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Piano di verifica della baseline e delle iterazioni successive). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Approccio per livelli reali (unità, integrazione, sistema), category partition di §11 e nuovi casi TC-TL-15…17 (TL-D5). | Denis7Kom (DK) |
@@ -25,7 +25,7 @@
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
 | Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
-| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 

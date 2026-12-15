@@ -2,30 +2,31 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.2.1 |
+| Riferimento | TL-RAD-ver1.2.2 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.2.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
-| Approvato da | [DA COMPLETARE] |
+| Approvato da | Taxilux Torino (TT) |
 
 ## Revision History
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
-| 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Specifica di progetto; Requisiti, scenari, modello statico e dinamico). | [DA COMPLETARE] |
+| 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Specifica di progetto; Requisiti, scenari, modello statico e dinamico). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Link ai file dei diagrammi, tolta la dicitura di proposta su priorità e difficoltà (TL-D4). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.2 | Frequenza stimata dei casi d'uso completata (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
 | Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
-| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
@@ -159,7 +160,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Entry condition | Il visitatore ha aperto la pagina IT o EN. |
 | Exit condition (successo) | L'app di contatto si apre con destinatario e testo corretti. La conferma resta all'operatore. |
 | Exit condition (insuccesso) | Nessuna app si apre. Numero scritto, email e altri canali restano visibili. |
-| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Priorità · Frequenza | Alta · Alta (ogni richiesta di transfer) |
 | Generalization of | — |
 | Rimandi | TL-R02, TL-R07, TL-MU-01, TL-MU-06, SD-TL-02 |
 
@@ -196,7 +197,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Entry condition | La pagina è aperta e JavaScript è attivo. |
 | Exit condition (successo) | Il visitatore vede i modelli della classe scelta e il relativo conteggio. |
 | Exit condition (insuccesso) | Senza JavaScript compare "Attiva JavaScript per consultare i modelli della flotta." |
-| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Priorità · Frequenza | Alta · Alta (ogni visita) |
 | Rimandi | TL-R05, TL-R06, TL-MU-03, SD-TL-03 |
 
 *Flusso principale*
@@ -225,7 +226,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Entry condition | La pagina IT o EN è aperta. |
 | Exit condition (successo) | La pagina nell'altra lingua mostra le stesse sezioni, le stesse tariffe e gli stessi canali. |
 | Exit condition (insuccesso) | — |
-| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Priorità · Frequenza | Alta · Media (visitatori stranieri) |
 | Rimandi | TL-R07, TL-MU-07, SD-TL-01 |
 
 *Flusso principale*
@@ -248,7 +249,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Entry condition | La pagina è aperta. |
 | Exit condition (successo) | Il visitatore conosce prezzo, acconto e saldo e può avviare la richiesta. |
 | Exit condition (insuccesso) | Per una destinazione senza tariffa pubblicata il sito non indica prezzo: serve una quotazione dell'operatore. |
-| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Priorità · Frequenza | Alta · Alta (ogni richiesta con tariffa) |
 | Rimandi | TL-R01, TL-R03, TL-R04, TL-MU-04, TL-MU-05 |
 
 *Flusso principale*

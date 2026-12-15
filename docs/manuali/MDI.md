@@ -2,27 +2,28 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MDI-ver1.0.0 |
+| Riferimento | TL-MDI-ver1.0.1 |
 | Documento | Manuale di installazione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.0.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
-| Approvato da | [DA COMPLETARE] |
+| Approvato da | Taxilux Torino (TT) |
 
 ## Revision History
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: prerequisiti, controlli, avvio locale (TL-D7). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.1 | Hosting GitHub Pages indicato (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
 | Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
-| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
@@ -43,7 +44,7 @@ Sito statico bilingue per TaxiLux Torino: pagine HTML, un CSS e quattro file Jav
 
 ### 1.2 Scopo del documento
 
-Descrive come ottenere il progetto, eseguire i controlli e servire il sito in locale. I dati di hosting non sono ancora decisi e restano `[DA COMPLETARE]`.
+Descrive come ottenere il progetto, eseguire i controlli e servire il sito in locale. Per l'hosting il progetto usa GitHub Pages dal ramo `main`; un dominio proprio non è definito.
 
 ## 2. Prerequisiti
 
@@ -88,7 +89,7 @@ Le pagine sono su `http://localhost:8000/` e `http://localhost:8000/en/`. Le fot
 
 ## 4. Pubblicazione
 
-L'host, l'indirizzo e le credenziali sono `[DA COMPLETARE]`. La decisione e il collaudo sono in [RELEASE](../RELEASE.md) e [PIPELINE](../PIPELINE.md). Non inserire credenziali nel repository.
+L'host è GitHub Pages, servito dal ramo `main`. Un dominio proprio non è definito; le credenziali non servono e non vanno inserite nel repository. La decisione e il collaudo sono in [RELEASE](../RELEASE.md) e [PIPELINE](../PIPELINE.md). Non inserire credenziali nel repository.
 
 ## 5. Test del progetto
 

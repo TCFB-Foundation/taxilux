@@ -29,7 +29,7 @@ Il sito esistente è la base del progetto. I documenti distinguono i requisiti c
 
 ## Convenzioni dei documenti
 
-Ogni documento inizia con tabella di riferimento (`TL-<SIGLA>-verX.Y.Z`), Revision History, Team members e Sommario. I dati non ancora noti sono marcati `[DA COMPLETARE]`.
+Ogni documento inizia con tabella di riferimento (`TL-<SIGLA>-verX.Y.Z`), Revision History, Team members e Sommario. I dati non noti non si inventano: si chiedono al referente prima di scrivere il documento.
 
 | Elemento | Schema ID |
 |---|---|
