@@ -4,6 +4,8 @@
 
 Il job Site quality crea un artefatto `taxilux-preview` dopo i controlli. Include le due pagine, il catalogo, script, CSS e asset selezionati. I documenti interni e le configurazioni GitHub restano fuori dal pacchetto. Il workflow prepara un'anteprima scaricabile e non modifica il sito attivo.
 
+La foto di apertura è inclusa come `assets/hero-s-class.jpg` e caricata dall'host del sito in entrambe le lingue. La fotografia e il credito restano quelli della pagina originale, registrati in `fleet.js`. Le immagini del catalogo mantengono le proprie sorgenti e riserve.
+
 Con Node 24, eseguire `node scripts/package-site.mjs <directory-nuova>`. Il comando rifiuta una directory già esistente e controlla che gli asset previsti siano presenti. Servire la directory via HTTP in locale o in un ambiente di anteprima autorizzato. Aprire `/` e `/en/` sotto lo stesso percorso di progetto.
 
 ## Prerequisiti e collaudo
