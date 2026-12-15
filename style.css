@@ -50,6 +50,9 @@ h1 em { font-style: normal; color: var(--yellow); }
 .classbar-inner > :last-child { border-right: 1px solid #21180035; }
 .classbar a:hover { background: #16130b; color: var(--yellow); }
 .fleet { padding-block: clamp(68px, 8vw, 126px); }
+.services { padding-top: clamp(68px, 8vw, 126px); }
+.hero-secondary { display: inline-flex; min-height: 44px; align-items: center; margin-inline-start: 16px; text-decoration: underline; text-underline-offset: .25em; }
+.hero-secondary:hover { color: var(--yellow); }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
 h2 { font-size: clamp(3rem, 6.8vw, 7rem); }
 h2 span { color: var(--yellow); }
@@ -106,7 +109,8 @@ h2 span { color: var(--yellow); }
   .top { min-height: 65px; gap: 13px; }
   .wordmark img { width: 135px; }
   .top-cta { display: none; }
-  .top nav { gap: 12px; font-size: .78rem; }
+  .top nav { gap: 4px 12px; font-size: .78rem; flex-wrap: wrap; justify-content: flex-end; }
+  .top nav a { display: flex; align-items: center; min-height: 32px; }
   .hero { min-height: 590px; align-items: end; }
   .hero-visual { inset: 0 0 25%; }
   .hero-visual img { object-position: 40% center; }
