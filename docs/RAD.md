@@ -2,13 +2,13 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.1.0 |
+| Riferimento | TL-RAD-ver1.2.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
-| Presentato da | Den |
+| Presentato da | Denis7Kom (DK) |
 | Approvato da | [DA COMPLETARE] |
 
 ## Revision History
@@ -16,21 +16,35 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Specifica di progetto; Requisiti, scenari, modello statico e dinamico). | [DA COMPLETARE] |
-| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
-| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
 ## Sommario
 
 - [1. Introduzione](#1-introduzione)
+  - [1.1 Obiettivo del sistema](#11-obiettivo-del-sistema)
+  - [1.2 Confini del sistema](#12-confini-del-sistema)
+  - [1.3 Obiettivi e criteri di successo](#13-obiettivi-e-criteri-di-successo)
+  - [1.4 Definizioni, acronimi, abbreviazioni](#14-definizioni-acronimi-abbreviazioni)
+  - [1.5 Riferimenti](#15-riferimenti)
+  - [1.6 Panoramica](#16-panoramica)
 - [2. Sistema corrente](#2-sistema-corrente)
+  - [2.1 Activity diagram](#21-activity-diagram)
 - [3. Sistema proposto](#3-sistema-proposto)
-- [4. Glossario e tracciabilità](#4-glossario-e-tracciabilità)
+  - [3.1 Activity diagram](#31-activity-diagram)
+  - [3.2 Requisiti funzionali](#32-requisiti-funzionali)
+  - [3.3 Requisiti non funzionali](#33-requisiti-non-funzionali)
+  - [3.4 Modelli del sistema](#34-modelli-del-sistema)
+- [4. Glossario](#4-glossario)
 
 ## 1. Introduzione
 
@@ -38,63 +52,257 @@
 
 Permettere a chi cerca un taxi o un transfer di capire dove opera TaxiLux, stimare il costo quando esiste una tariffa pubblicata, scegliere un mezzo appropriato e contattare l'operatore da mobile o desktop.
 
-### 1.2 Confini, attori e criteri di successo
+### 1.2 Confini del sistema
 
-Il sito fornisce informazioni e compone collegamenti. Il **visitatore** sceglie lingua, percorso, mezzo e canale. L'**operatore** verifica posti effettivi, disponibilità e costi e conferma la richiesta fuori dal sito. Le app di **telefono, email e WhatsApp** gestiscono la comunicazione. Il sito non gestisce identità, incassi, stato della prenotazione o tracciamento. Il progetto riesce quando i quattro casi d'uso sono verificabili nelle due lingue, le tariffe sono coerenti e il contatto è utilizzabile anche in caso di foto assente.
+Il sito fornisce informazioni e compone collegamenti. Il **visitatore** sceglie lingua, percorso, mezzo e canale. L'**operatore** verifica posti effettivi, disponibilità e costi e conferma la richiesta fuori dal sito. Le app di **telefono, email e WhatsApp** gestiscono la comunicazione. Il sito non gestisce identità, incassi, stato della prenotazione o tracciamento.
 
-### 1.3 Definizioni, riferimenti e panoramica
+Fuori dai confini: account, pagamento online, prenotazione automatica, tracciamento di marketing, database e server applicativo.
 
-**Acconto** è la parte del prezzo versata alla prenotazione. **Capienza** è il numero di passeggeri oltre al conducente. **Richiesta** è il contatto avviato dal cliente. **Conferma** è l'accordo comunicato dall'operatore. Il processo di sviluppo si legge in [SOW](SOW.md), [SDD](SDD.md) e [SCRUM](SCRUM.md).
+### 1.3 Obiettivi e criteri di successo
+
+Il progetto riesce quando:
+
+- i quattro casi d'uso (UC-TL-01…04) sono verificabili nelle due lingue;
+- le sei tariffe pubblicate coincidono con l'elenco di TL-R03 in entrambe le pagine;
+- il contatto è utilizzabile anche quando una foto non si carica;
+- i casi di test TC-TL-01…14 del [TCS](test/TCS.md) hanno esito registrato nel [Test Report](test/TEST_REPORT.md).
+
+### 1.4 Definizioni, acronimi, abbreviazioni
+
+**Acconto** è la parte del prezzo versata alla prenotazione. **Capienza** è il numero di passeggeri oltre al conducente. **Richiesta** è il contatto avviato dal cliente. **Conferma** è l'accordo comunicato dall'operatore. Le altre voci sono nel [Glossario](#4-glossario).
+
+| Sigla | Significato |
+|---|---|
+| RAD, SDD, DPD | Documento dei requisiti, di progetto, dei design pattern |
+| TP, TCS | Piano di test, specifica dei casi di test |
+| UC, SC | Caso d'uso, scenario |
+| RF, RNF | Requisito funzionale, non funzionale (qui TL-R e TL-NF) |
+| MU | Mockup (schermata) |
+| IT/EN | Italiano, inglese |
+
+### 1.5 Riferimenti
+
+[SOW](SOW.md), [SDD](SDD.md), [DPD](DPD.md), [TP](test/TP.md), [TCS](test/TCS.md), [SCRUM](SCRUM.md), [Matrice di tracciabilità](MATRICE_TRACCIABILITA.md), [Diagrammi](diagrams/README.md), [Registro decisioni](DECISIONI.md), [Flotta](FLOTTA.md).
+
+### 1.6 Panoramica
+
+La sezione 2 descrive il sito esistente. La sezione 3 riporta requisiti, scenari, casi d'uso, modello a oggetti, modello dinamico e interfaccia. La sezione 4 è il glossario.
 
 ## 2. Sistema corrente
 
-Il sito in italiano presenta 29 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Non è stato osservato un flusso inglese completo né un inventario di capienze verificate per i singoli mezzi. Il processo corrente è illustrato in [AD-TL-01](diagrams/README.md).
+Il sito in italiano presenta 29 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 26 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
+
+### 2.1 Activity diagram
+
+Il processo corrente è illustrato in [AD-TL-01](diagrams/README.md#ad-tl-01--activity-diagram-del-sistema-corrente).
 
 ## 3. Sistema proposto
 
-### 3.1 Flusso operativo
+### 3.1 Activity diagram
 
-Dal primo schermo si può scegliere se contattare l'operatore o confrontare i servizi, le tariffe e i modelli. Il contatto si apre con una scelta esplicita dell'utente; la conferma arriva dall'operatore. Il flusso, comprese indisponibilità e cambio di canale, è descritto in [AD-TL-02](diagrams/README.md).
+Dal primo schermo si può scegliere se contattare l'operatore o confrontare i servizi, le tariffe e i modelli. Il contatto si apre con una scelta esplicita dell'utente; la conferma arriva dall'operatore. Il flusso, comprese indisponibilità e cambio di canale, è descritto in [AD-TL-02](diagrams/README.md#ad-tl-02--activity-diagram-del-sistema-proposto).
 
-### 3.2 Requisiti funzionali e regole del servizio
+### 3.2 Requisiti funzionali
 
-| ID | Requisito |
-|---|---|
-| TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. |
-| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. |
-| TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. |
-| TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. |
-| TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. |
-| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). |
-| TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. |
-| TL-R08 | Navigazione da tastiera, contrasto adeguato, rispetto della preferenza di movimento ridotto e flussi utilizzabili da telefono. Nessun sistema di analytics nella prima versione. |
+**Attori.** Il **Visitatore** consulta il sito e avvia una richiesta. L'**Operatore** (esterno al sito) conferma disponibilità, costi e prenotazione. Le **App di contatto** (telefono, WhatsApp, email) trasportano la richiesta.
+
+Priorità e difficoltà sono una proposta di lavoro, da confermare dal referente. Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
+
+| ID | Descrizione | Priorità | Difficoltà |
+|---|---|---|---|
+| TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. | Alta | Facile |
+| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. | Alta | Media |
+| TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. | Alta | Facile |
+| TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
+| TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
+| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). | Alta | Media |
+| TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
+| TL-R08 | Navigazione da tastiera, contrasto adeguato, rispetto della preferenza di movimento ridotto e flussi utilizzabili da telefono. Nessun sistema di analytics nella prima versione. | Media | Media |
 
 ### 3.3 Requisiti non funzionali
 
-| ID | Qualità | Criterio osservabile |
-|---|---|---|
-| TL-NF01 | Usabilità e accessibilità | Test da tastiera, focus riconoscibile e azione primaria raggiungibile. Verifiche WCAG 2.2 AA previste da TP. Evitare moto decorativo se richiesto dal sistema. |
-| TL-NF02 | Affidabilità | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
-| TL-NF03 | Prestazioni | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
-| TL-NF04 | Supportabilità e packaging | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
-| TL-NF05 | Dati e pubblicazione | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
+I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazione e Vincoli legali non hanno requisiti propri: i vincoli sull'host e sulle fonti sono in [DECISIONI](DECISIONI.md).
 
-### 3.4 Modelli del sistema e casi d’uso
-
-- **UC-TL-01 · Richiesta.** Il visitatore legge servizio e condizioni, sceglie un modello o descrive il viaggio, apre il canale di contatto e invia la richiesta. L’operatore conferma disponibilità, costi e prenotazione.
-- **UC-TL-02 · Catalogo.** Il visitatore filtra una classe, controlla il modello e indica il numero di passeggeri. Se la capienza non è confermata, il sito rimanda alla conferma dell’operatore.
-- **UC-TL-03 · Lingua.** Il visitatore cambia lingua e ritrova il contenuto e il canale di contatto equivalenti.
-- **UC-TL-04 · Trasferimento aeroportuale.** Il visitatore legge prezzo, acconto e attesa, specifica volo e necessità, quindi contatta l’operatore.
-
-| Scenario | Attore, trigger e precondizione | Flusso normale | Alternative e postcondizione |
+| ID | Categoria | Descrizione | Criterio osservabile |
 |---|---|---|---|
-| SC-TL-01 · Auto subito | Visitatore a Torino, apre la Home e cerca un taxi. | Legge operatività e tempo di arrivo; sceglie di chiamare; l'operatore verifica e risponde. | Se la chiamata non parte, vede numero scritto, email e WhatsApp. Il solo clic non conferma il viaggio. |
-| SC-TL-02 · Viaggio con esigenze | Passeggero cerca un veicolo accessibile e comunica numero di persone e necessità. | Filtra il catalogo, vede Crafter e Sprinter, indica il mezzo e aspetta la conferma. | Se il veicolo disponibile ha una configurazione differente, l'operatore indica l'alternativa. Nessuna capienza stimata è promessa al cliente. |
-| SC-TL-03 · Cliente internazionale | Visitatore atterra sulla pagina italiana e seleziona English. | Legge le stesse condizioni nella propria lingua e apre un messaggio inglese. | Se entra direttamente in EN, può tornare in IT. I dati e i prezzi sono equivalenti in entrambe le versioni. |
-| SC-TL-04 · Volo in ritardo | Passeggero sceglie la tariffa aeroporto–Torino e fornisce l'orario. | Legge €100, acconto incluso e attesa calcolata dall'arrivo effettivo. L'operatore conferma volo e punto d'incontro. | Se supera due ore dopo l'arrivo il conducente lascia l'aeroporto. Per destinazioni senza tariffa si richiede quotazione. |
+| TL-NF01 | Usabilità e accessibilità | Il sito è utilizzabile da tastiera e rispetta la preferenza di movimento ridotto. | Test da tastiera, focus riconoscibile e azione primaria raggiungibile. Verifiche WCAG 2.2 AA previste da TP. Evitare moto decorativo se richiesto dal sistema. |
+| TL-NF02 | Affidabilità | Il guasto di una risorsa esterna non blocca il sito. | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
+| TL-NF03 | Prestazioni | Il layout è stabile e i media hanno un budget. | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
+| TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
+| TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
 
-**Oggetti:** `FleetVehicle` identifica il modello e conserva le fonti della foto; `RouteFare` collega origine, destinazione e prezzo; `BookingRequest` raccoglie i dettagli del contatto; `ChannelAdapter` traduce il messaggio. Le interazioni, gli stati e la navigazione sono definiti in [UCD, CD, SCD, SD e wireframe](diagrams/README.md).
+### 3.4 Modelli del sistema
 
-## 4. Glossario e tracciabilità
+#### 3.4.1 Scenari
 
-**IT/EN** sono le lingue di contenuto. **WhatsApp** è un'app esterna. **Operatività 24/7** è la disponibilità del servizio dichiarata dal referente. **Prezzo minimo** e **acconto** hanno lo stesso importo concordato, ma ruoli diversi. La [matrice](MATRICE_TRACCIABILITA.md) collega requisiti, casi, componenti, test e schede.
+| Scenario | Partecipanti | Flusso (Attore → Sistema) | Alternative e postcondizione |
+|---|---|---|---|
+| SC-TL-01 · Auto subito | Visitatore a Torino. | Il Visitatore apre la Home e cerca un taxi. Il sistema mostra operatività 24/7 e tempo di arrivo di 30 minuti. Il Visitatore sceglie di chiamare. Il sistema apre il collegamento telefonico. L'Operatore verifica e risponde. | Se la chiamata non parte, vede numero scritto, email e WhatsApp. Il solo clic non conferma il viaggio. |
+| SC-TL-02 · Viaggio con esigenze | Passeggero con esigenze particolari, Operatore. | Il Passeggero cerca un veicolo accessibile e comunica numero di persone e necessità. Filtra il catalogo. Il sistema mostra Crafter e Sprinter come accessibili. Il Passeggero indica il mezzo e aspetta la conferma. | Se il veicolo disponibile ha una configurazione differente, l'operatore indica l'alternativa. Nessuna capienza stimata è promessa al cliente. |
+| SC-TL-03 · Cliente internazionale | Visitatore straniero. | Il Visitatore atterra sulla pagina italiana e seleziona English. Il sistema mostra le stesse condizioni in inglese. Il Visitatore apre un messaggio in inglese. | Se entra direttamente in EN, può tornare in IT. I dati e i prezzi sono equivalenti in entrambe le versioni. |
+| SC-TL-04 · Volo in ritardo | Passeggero in arrivo, Operatore. | Il Passeggero sceglie la tariffa aeroporto–Torino e fornisce l'orario. Il sistema mostra €100, acconto incluso e attesa calcolata dall'arrivo effettivo. L'Operatore conferma volo e punto d'incontro. | Se supera due ore dopo l'arrivo il conducente lascia l'aeroporto. Per destinazioni senza tariffa si richiede quotazione. |
+
+#### 3.4.2 Casi d'uso
+
+Il diagramma [UCD-TL-01](diagrams/README.md#ucd-tl-01--attori-e-casi-duso) mostra attori e casi d'uso. I testi dei messaggi riportati tra virgolette sono quelli delle pagine.
+
+**UC-TL-01 · Avviare una richiesta di contatto**
+
+| Campo | Valore |
+|---|---|
+| Identificativo | UC-TL-01 |
+| Data · Versione · Autore | 15/12/2026 · 1.0 · Denis7Kom (DK) |
+| Descrizione | Il visitatore apre telefono, WhatsApp o email verso TaxiLux con un messaggio già composto. |
+| Attore principale | Visitatore |
+| Attori secondari | Operatore, App di contatto |
+| Entry condition | Il visitatore ha aperto la pagina IT o EN. |
+| Exit condition (successo) | L'app di contatto si apre con destinatario e testo corretti. La conferma resta all'operatore. |
+| Exit condition (insuccesso) | Nessuna app si apre. Numero scritto, email e altri canali restano visibili. |
+| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Generalization of | — |
+| Rimandi | TL-R02, TL-R07, TL-MU-01, TL-MU-06, SD-TL-02 |
+
+*Flusso principale*
+
+1. Il Visitatore legge servizio e condizioni e sceglie un canale: **Chiama** (intestazione), il numero, **WhatsApp** o l'indirizzo email nella sezione Contatti.
+2. Il Sistema ha già associato a ciascun collegamento destinatario e testo nella lingua della pagina (telefono, WhatsApp, email) tramite BookingFacade e ChannelAdapter.
+3. Il Visitatore attiva il collegamento.
+4. Il Sistema consegna il collegamento al browser, che apre l'app corrispondente. Il sito non invia nulla.
+5. Il Visitatore completa i campi del messaggio (data e orario, partenza, destinazione, numero di passeggeri, modello preferito, esigenze particolari) e lo invia dall'app.
+6. L'Operatore conferma disponibilità, costi e prenotazione fuori dal sito.
+
+*Flussi alternativi*
+
+- **1.a1 · Richiesta con modello.** Il Visitatore attiva il collegamento di una scheda della flotta. Il Sistema apre l'email con oggetto "Richiesta transfer TaxiLux — `<modello>`" (EN: "TaxiLux transfer request — `<model>`") e il modello nel campo "Modello preferito".
+- **1.a2 · Richiesta dalle tariffe.** Il Visitatore attiva **Richiedi un transfer** nella sezione Tariffe. Il Sistema apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
+- **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo. Il Sistema porta alla sezione Contatti.
+
+*Errori*
+
+- **4.a1 · App non disponibile.** Se il dispositivo non ha l'app, il Visitatore usa il numero scritto, l'email o un altro canale. Il sito non segnala invii.
+
+*Note.* Un canale sconosciuto non produce alcun collegamento. Il messaggio non include dati del visitatore.
+
+**UC-TL-02 · Consultare la flotta**
+
+| Campo | Valore |
+|---|---|
+| Identificativo | UC-TL-02 |
+| Data · Versione · Autore | 15/12/2026 · 1.0 · Denis7Kom (DK) |
+| Descrizione | Il visitatore filtra per classe, controlla modello, capienza indicativa e accessibilità e può richiedere un modello. |
+| Attore principale | Visitatore |
+| Attori secondari | Operatore |
+| Entry condition | La pagina è aperta e JavaScript è attivo. |
+| Exit condition (successo) | Il visitatore vede i modelli della classe scelta e il relativo conteggio. |
+| Exit condition (insuccesso) | Senza JavaScript compare "Attiva JavaScript per consultare i modelli della flotta." |
+| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Rimandi | TL-R05, TL-R06, TL-MU-03, SD-TL-03 |
+
+*Flusso principale*
+
+1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (Signature, Business, SUV, Van) dalla barra sotto il primo schermo.
+2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **Signature**, **Business**, **SUV**, **Van** e il conteggio "29 modelli".
+3. Il Visitatore sceglie un pulsante.
+4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi e aggiorna il conteggio ("1 modello" o "`<n>` modelli").
+5. Il Visitatore legge classe, nome e capienza della scheda: "Capienza indicativa: `<n>` passeggeri" oppure "Capienza da confermare con l’operatore". Per Crafter e Sprinter compare anche "Veicolo accessibile in sedia a rotelle".
+6. Se vuole richiedere il modello, prosegue con UC-TL-01 (1.a1).
+
+*Flussi alternativi*
+
+- **3.a1 · Foto non caricata.** Il Sistema prova una sorgente di riserva una sola volta. Se anche questa fallisce, nasconde la foto e lascia nome, capienza e collegamento utilizzabili.
+
+*Note.* La capienza è un riferimento di scheda tecnica (passeggeri = posti − 1), non una garanzia sul veicolo assegnato. I tre modelli senza dato sono Ford Econoline, Volkswagen Crafter e Mercedes-Benz Sprinter.
+
+**UC-TL-03 · Cambiare lingua**
+
+| Campo | Valore |
+|---|---|
+| Identificativo | UC-TL-03 |
+| Data · Versione · Autore | 15/12/2026 · 1.0 · Denis7Kom (DK) |
+| Descrizione | Il visitatore passa da italiano a inglese o viceversa e ritrova contenuti e canali equivalenti. |
+| Attore principale | Visitatore |
+| Entry condition | La pagina IT o EN è aperta. |
+| Exit condition (successo) | La pagina nell'altra lingua mostra le stesse sezioni, le stesse tariffe e gli stessi canali. |
+| Exit condition (insuccesso) | — |
+| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Rimandi | TL-R07, TL-MU-07, SD-TL-01 |
+
+*Flusso principale*
+
+1. Il Visitatore attiva **EN** (pagina italiana) o **IT** (pagina inglese) nella navigazione.
+2. Il Sistema apre la pagina iniziale nell'altra lingua, con testi, messaggi di contatto e filtri nella lingua scelta.
+3. Il Visitatore legge le stesse sezioni (servizi, flotta, tariffe, esigenze, autisti, contatti).
+
+*Note.* Le ancore delle sezioni sono localizzate (es. `#tariffe` e `#fares`). Il cambio lingua porta all'inizio della pagina.
+
+**UC-TL-04 · Consultare la tariffa aeroportuale**
+
+| Campo | Valore |
+|---|---|
+| Identificativo | UC-TL-04 |
+| Data · Versione · Autore | 15/12/2026 · 1.0 · Denis7Kom (DK) |
+| Descrizione | Il visitatore legge prezzo, acconto, attesa e condizioni di un transfer dall'aeroporto di Torino e contatta l'operatore. |
+| Attore principale | Visitatore |
+| Attori secondari | Operatore |
+| Entry condition | La pagina è aperta. |
+| Exit condition (successo) | Il visitatore conosce prezzo, acconto e saldo e può avviare la richiesta. |
+| Exit condition (insuccesso) | Per una destinazione senza tariffa pubblicata il sito non indica prezzo: serve una quotazione dell'operatore. |
+| Priorità · Frequenza | Alta · [DA COMPLETARE] |
+| Rimandi | TL-R01, TL-R03, TL-R04, TL-MU-04, TL-MU-05 |
+
+*Flusso principale*
+
+1. Il Visitatore apre **Le tariffe** dalla navigazione.
+2. Il Sistema mostra le sei tariffe (Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier La Salle-les-Alpes €481), l'importo minimo €65,48, l'acconto €65,48 detratto dal totale e, per €100, il saldo di €34,52.
+3. Il Visitatore legge pedaggi, spese e metodi di pagamento.
+4. Il Visitatore legge in **Ogni esigenza** attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi inclusi.
+5. Il Visitatore attiva **Richiedi un transfer** e prosegue con UC-TL-01 (1.a2).
+
+*Flussi alternativi*
+
+- **2.a1 · Destinazione non in elenco.** Il Visitatore contatta l'operatore per una quotazione su accordo.
+
+*Note.* Gli importi sono arrotondati all'euro. L'attesa oltre le due ore non ha supplemento pubblicato: il conducente lascia l'aeroporto.
+
+#### 3.4.3 Modello a oggetti
+
+| Oggetto | Tipo | Responsabilità | Nel codice |
+|---|---|---|---|
+| PaginaBoundary | Boundary | Mostra sezioni, navigazione e cambio lingua. | `index.html`, `en/index.html`, `style.css` |
+| SchedaVeicoloBoundary | Boundary | Mostra classe, nome, capienza, foto e collegamento di una scheda. | `<template id="car-card">` e `createCar` in `site.js` |
+| FiltroClasseBoundary | Boundary | Mostra i pulsanti di classe e il conteggio. | `#filters`, `#count`, `selectClass` in `site.js` |
+| BookingFacade | Control | Compone il collegamento per canale e lingua. | `bookingLinks.build` in `booking.js` |
+| ChannelAdapter | Control | Traduce una richiesta neutrale in `tel:`, `wa.me` o `mailto:`. | `adapters` in `booking.js` |
+| FotoProxy | Control | Monta una foto con una sola riserva e un esito finale nascosto. | `mountFleetImage` in `images.js` |
+| FleetVehicle | Entity | Nome, categoria, foto, pagina fonte, posti di riferimento, accessibilità. | elementi di `fleet` in `fleet.js` |
+| RouteFare | Entity | Origine, destinazione e prezzo pubblicato. | solo nel testo HTML delle due pagine |
+| BookingRequest | Entity | Lingua, modello e luogo di partenza usati per comporre il messaggio. | argomenti di `bookingLinks.build` |
+
+Le relazioni sono nel [class diagram CD-TL-01](diagrams/README.md#cd-tl-01--modello-a-oggetti-e-class-diagram-concettuale).
+
+#### 3.4.4 Modello dinamico
+
+- Stato della richiesta: [SCD-TL-01](diagrams/README.md#scd-tl-01--stato-della-richiesta).
+- Lingua e navigazione: [SD-TL-01](diagrams/README.md#sd-tl-01--lingua-e-navigazione).
+- Facade e Adapter per il contatto: [SD-TL-02](diagrams/README.md#sd-tl-02--facade-e-adapter-per-il-contatto).
+- Proxy foto e sorgente di riserva: [SD-TL-03](diagrams/README.md#sd-tl-03--proxy-foto-e-sorgente-di-riserva).
+
+#### 3.4.5 Interfaccia utente
+
+**Percorso di navigazione.** Il percorso è in [UI-TL-01](diagrams/README.md#ui-tl-01--percorso-e-wireframe). In sintesi: Home (primo schermo) → Servizi → Flotta (filtri, schede) → Tariffe → Ogni esigenza → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua.
+
+**Mockup.** Le immagini sono catture della pagina esistente a 390 × 844 px. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva.
+
+| ID | Immagine | Descrizione | Versione |
+|---|---|---|---|
+| TL-MU-01 | ![TL-MU-01](img/TL-MU-01.png) | Visitatore: primo schermo IT con area servita, 24/7, tempo di arrivo e azioni **Richiedi un transfer** e **Scopri la flotta**. | 1.0 |
+| TL-MU-02 | ![TL-MU-02](img/TL-MU-02.png) | Visitatore: sezione Servizi con taxi in città, transfer aeroportuali, lunghe percorrenze, gruppi e VIP. | 1.0 |
+| TL-MU-03 | ![TL-MU-03](img/TL-MU-03.png) | Visitatore: flotta con filtri di classe, conteggio e scheda con capienza indicativa. | 1.0 |
+| TL-MU-04 | ![TL-MU-04](img/TL-MU-04.png) | Visitatore: sezione Tariffe con acconto e saldo. | 1.0 |
+| TL-MU-05 | ![TL-MU-05](img/TL-MU-05.png) | Visitatore: sezione Ogni esigenza con servizi inclusi, attesa e cancellazione. | 1.0 |
+| TL-MU-06 | ![TL-MU-06](img/TL-MU-06.png) | Visitatore: sezione Contatti con telefono, WhatsApp ed email. | 1.0 |
+| TL-MU-07 | ![TL-MU-07](img/TL-MU-07.png) | Visitatore: primo schermo EN, equivalente di TL-MU-01. | 1.0 |
+
+## 4. Glossario
+
+**IT/EN** sono le lingue di contenuto. **WhatsApp** è un'app esterna. **Operatività 24/7** è la disponibilità del servizio dichiarata dal referente. **Prezzo minimo** e **acconto** hanno lo stesso importo concordato, ma ruoli diversi. **Facade** è il punto unico che compone le richieste. **Adapter** traduce la richiesta nel formato di un canale. **Proxy** mette in carico le foto con una riserva. **Mockup (MU)** è la cattura di una schermata. La [matrice](MATRICE_TRACCIABILITA.md) collega requisiti, casi, componenti, test e schede.

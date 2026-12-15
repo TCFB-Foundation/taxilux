@@ -2,13 +2,13 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DGM-ver1.1.0 |
+| Riferimento | TL-DGM-ver1.1.1 |
 | Documento | Diagrammi |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.1.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
-| Presentato da | Den |
+| Presentato da | Denis7Kom (DK) |
 | Approvato da | [DA COMPLETARE] |
 
 ## Revision History
@@ -16,14 +16,17 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
-| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
-| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
 ## Sommario
 
@@ -81,10 +84,10 @@ flowchart LR
   Operator((Operatore TaxiLux))
   Ext((Canali esterni))
   subgraph Site[Sito TaxiLux]
-    UC01([UC-TL-01 Avvia una richiesta])
-    UC02([UC-TL-02 Consulta la flotta])
-    UC03([UC-TL-03 Cambia lingua])
-    UC04([UC-TL-04 Consulta tariffa aeroportuale])
+    UC01([UC-TL-01 Avviare una richiesta di contatto])
+    UC02([UC-TL-02 Consultare la flotta])
+    UC03([UC-TL-03 Cambiare lingua])
+    UC04([UC-TL-04 Consultare la tariffa aeroportuale])
   end
   Visitor --- UC01 & UC02 & UC03 & UC04
   UC01 --- Ext

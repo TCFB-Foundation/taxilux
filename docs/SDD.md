@@ -2,13 +2,13 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.1.0 |
+| Riferimento | TL-SDD-ver1.2.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
-| Presentato da | Den |
+| Presentato da | Denis7Kom (DK) |
 | Approvato da | [DA COMPLETARE] |
 
 ## Revision History
@@ -16,71 +16,196 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
-| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
-| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
-| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
 ## Sommario
 
 - [1. Introduzione](#1-introduzione)
-- [2. Architettura corrente](#2-architettura-corrente)
-- [3. Architettura proposta](#3-architettura-proposta)
+  - [1.1 Obiettivo del sistema](#11-obiettivo-del-sistema)
+  - [1.2 Design Goals](#12-design-goals)
+  - [1.3 Trade-off](#13-trade-off)
+  - [1.4 Definizioni, acronimi, abbreviazioni](#14-definizioni-acronimi-abbreviazioni)
+  - [1.5 Riferimenti](#15-riferimenti)
+  - [1.6 Panoramica](#16-panoramica)
+- [2. Architettura software corrente](#2-architettura-software-corrente)
+- [3. Architettura software proposta](#3-architettura-software-proposta)
+  - [3.1 Panoramica e tecnologie](#31-panoramica-e-tecnologie)
+  - [3.2 Decomposizione in sottosistemi](#32-decomposizione-in-sottosistemi)
+  - [3.3 Mappatura hardware/software](#33-mappatura-hardwaresoftware)
+  - [3.4 Controllo degli accessi e sicurezza](#34-controllo-degli-accessi-e-sicurezza)
+  - [3.5 Flusso di controllo globale](#35-flusso-di-controllo-globale)
+  - [3.6 Condizioni eccezionali](#36-condizioni-eccezionali)
 - [4. Gestione dei dati persistenti](#4-gestione-dei-dati-persistenti)
-- [5. Errori, packaging e riferimenti](#5-errori-packaging-e-riferimenti)
+- [5. Glossario](#5-glossario)
 
 ## 1. Introduzione
 
-Il disegno traduce il [RAD](RAD.md) in una struttura implementabile senza aggiungere una piattaforma di prenotazione. Obiettivi: indipendenza del catalogo dalla rete, coerenza IT/EN, carico iniziale contenuto e manutenzione senza compilazione obbligatoria.
+### 1.1 Obiettivo del sistema
 
-| Scelta | Beneficio | Costo e mitigazione |
+Il disegno traduce il [RAD](RAD.md) in una struttura implementabile senza aggiungere una piattaforma di prenotazione. Il sito è statico: HTML, CSS e JavaScript serviti da un host, senza server applicativo né database.
+
+### 1.2 Design Goals
+
+| Priorità | ID | Descrizione | Categoria | Requisito di origine |
+|---|---|---|---|---|
+| Alta | DG-TL-01 | I dati del catalogo viaggiano con il sito e non dipendono da un servizio esterno. | Supportabilità | TL-NF04, TL-R06 |
+| Alta | DG-TL-02 | Le due pagine IT/EN espongono gli stessi contenuti e le stesse tariffe. | Affidabilità | TL-R07, TL-R03 |
+| Alta | DG-TL-03 | Il guasto di una foto o di un'app esterna non impedisce di leggere e contattare. | Affidabilità | TL-NF02 |
+| Alta | DG-TL-04 | Nessun segreto, dato personale o dato di pagamento entra nel sito. | Dati e pubblicazione | TL-NF05 |
+| Media | DG-TL-05 | Il layout è stabile da 320 px e il carico iniziale è contenuto. | Prestazioni | TL-NF03 |
+| Media | DG-TL-06 | Il sito è usabile da tastiera e rispetta il movimento ridotto. | Usabilità | TL-NF01, TL-R08 |
+| Media | DG-TL-07 | La manutenzione non richiede compilazione e il sito funziona da una sottocartella. | Supportabilità | TL-NF04 |
+
+### 1.3 Trade-off
+
+| Trade-off | Descrizione | Design goal |
 |---|---|---|
-| Due URL HTML statici | Contenuto leggibile senza JS e lingua identificabile dal browser. | Possibile disallineamento. Dati del catalogo condivisi e test di parità dei contenuti. |
-| Canali esterni | L'operatore usa strumenti già scelti. | L'app può mancare sul dispositivo. Rendere raggiungibili sempre gli altri canali. |
-| Foto locali o con fallback | Primo schermo più prevedibile e catalogo fruibile. | Gestione delle autorizzazioni e del peso. Tracciare le fonti e fissare dimensioni. |
+| Due URL HTML statici | Il contenuto è leggibile senza JS e la lingua è identificabile dal browser. Costo: possibile disallineamento, mitigato dai dati del catalogo condivisi (`fleet.js`) e dai test di parità IT/EN. | DG-TL-02, DG-TL-07 |
+| Canali esterni | L'operatore usa strumenti già scelti. Costo: l'app può mancare sul dispositivo, quindi gli altri canali restano sempre raggiungibili. | DG-TL-03 |
+| Foto esterne con riserva | Il catalogo mostra foto delle fonti indicate. Costo: peso e disponibilità non controllati, mitigati da dimensioni riservate e da una sola riserva per modello. Eccezione: la foto del primo schermo è locale (`assets/hero-s-class.jpg`). | DG-TL-03, DG-TL-05 |
+| Prezzi nell'HTML | Le sei tariffe sono testo nelle due pagine, senza un modello dati. Costo: modifica manuale in due file, mitigata dal test che confronta le cifre con l'elenco del RAD. | DG-TL-02 |
 
-Glossario: **DOM** modello dei nodi HTML nel browser, **HTTPS** trasporto protetto, **Facade/Proxy/Adapter** contratti nel [DPD](DPD.md).
+### 1.4 Definizioni, acronimi, abbreviazioni
 
-## 2. Architettura corrente
+**DOM** è il modello dei nodi HTML nel browser. **HTTPS** è il trasporto protetto. **Facade**, **Proxy** e **Adapter** sono i contratti descritti nel [DPD](DPD.md). **COTS** sono componenti commerciali già pronti (browser, host statico, app di contatto). **Three tier** è la divisione in interfaccia, applicazione e persistenza; qui solo il primo strato è realizzato.
 
-La pagina principale contiene contenuti italiani, appoggia i controlli in `site.js`, carica i dati da `fleet.js` e condivide gli stili in `style.css`. Il flusso di conferma non appartiene al browser.
+### 1.5 Riferimenti
 
-## 3. Architettura proposta
+[RAD](RAD.md), [DPD](DPD.md), [DESIGN](DESIGN.md), [TP](test/TP.md), [TCS](test/TCS.md), [Matrice](MATRICE_TRACCIABILITA.md), [Diagrammi](diagrams/README.md), [DECISIONI](DECISIONI.md), [RELEASE](RELEASE.md).
 
-La base esistente usa HTML, CSS e JavaScript statici. La prima iterazione mantiene questo stack e gli URL relativi per funzionare anche da una sottocartella dell’host.
+### 1.6 Panoramica
 
-| File | Responsabilità proposta |
+La sezione 2 descrive l'architettura del sito esistente. La sezione 3 descrive sottosistemi, deployment, controllo degli accessi, flusso di controllo e condizioni eccezionali. La sezione 4 descrive i dati. La sezione 5 è il glossario.
+
+## 2. Architettura software corrente
+
+Ogni pagina contiene i contenuti statici (`index.html` in italiano, `en/index.html` in inglese) e carica, nell'ordine e con `defer`, `fleet.js` (dati), `booking.js` (collegamenti di contatto), `images.js` (montaggio delle foto) e `site.js` (interfaccia). Gli stili sono in `style.css`. Il flusso di conferma non appartiene al browser.
+
+## 3. Architettura software proposta
+
+### 3.1 Panoramica e tecnologie
+
+Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codice JavaScript eseguito nel browser e lo strato di persistenza non esiste (i dati sono file versionati).
+
+| Tecnologia | Uso | Motivo |
+|---|---|---|
+| HTML, CSS, JavaScript senza framework | Pagine, stili, comportamento | Mantiene il sito leggibile senza compilazione (DG-TL-07). |
+| Percorsi relativi | Risorse e link tra le due pagine | Il sito funziona da una sottocartella dell'host (DG-TL-07). |
+| Node.js (script e test) | `scripts/*.mjs`, `npm test` con `node:test` | Controlli in locale e in CI senza dipendenze. Non è eseguito dal visitatore. |
+| GitHub Actions | CI: sintassi, controlli, test, pacchetto di anteprima | Il problema di sintassi fallisce prima del rilascio. |
+
+### 3.2 Decomposizione in sottosistemi
+
+| Sottosistema | Fornisce | File | Casi d'uso |
+|---|---|---|---|
+| Presentazione | Home, servizi, condizioni, contatti, cambio lingua, stili e movimento ridotto. | `index.html`, `en/index.html`, `style.css` | UC-TL-03, UC-TL-04 |
+| Catalogo | Categoria, modello, capacità di riferimento, filtri e conteggio. | `fleet.js`, `site.js` | UC-TL-02 |
+| Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
+| Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
+| Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
+
+Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.
+
+| Oggetto del RAD | Sottosistema |
 |---|---|
-| `index.html`, `en/index.html` | Pagine con contenuti leggibili senza JavaScript, navigazione per lingua, servizi e condizioni. |
-| `style.css` | Stili condivisi, griglie, focus e regole per movimento ridotto. |
-| `fleet.js` | Dati dei 29 modelli, fonti visive e in seguito capienze documentate. |
-| `site.js` | Filtri, etichette delle schede, collegamenti di richiesta, immagini di riserva. |
+| PaginaBoundary | Presentazione |
+| SchedaVeicoloBoundary, FiltroClasseBoundary, FleetVehicle | Catalogo |
+| BookingFacade, ChannelAdapter, BookingRequest | Richiesta |
+| FotoProxy | Foto |
+| RouteFare | Presentazione (testo nelle pagine) |
 
-La lingua della pagina governa le etichette e il messaggio preparato. La prenotazione resta esterna al sito. Le informazioni inserite in eventuali controlli locali servono a comporre la richiesta e non vengono salvate in un database. Nessun segreto o dato di pagamento entra nel repository.
+#### 3.2.1 Diagramma dei sottosistemi
 
-### 3.1 Decomposizione e confini
+Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment).
 
-| Sottosistema | Fornisce | Dipendenze |
+#### 3.2.2 Diagramma architetturale
+
+Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment). Lo schema non ha uno strato Service o DAO: nel codice non esistono.
+
+### 3.3 Mappatura hardware/software
+
+Il browser del cliente esegue il codice e carica le risorse dall'host statico. Le foto dei modelli sono caricate dalle sorgenti indicate in `fleet.js`. I canali terzi (app di telefono, WhatsApp, email) operano solo quando il visitatore attiva un collegamento. Il sito non dispone di servizi server né di un database. L'host di produzione e il piano sono in [DECISIONI](DECISIONI.md).
+
+| COTS | Ruolo |
+|---|---|
+| Browser (desktop, mobile) | Esegue HTML, CSS e JavaScript. |
+| Host statico | Serve i file via HTTPS. |
+| Sorgenti delle foto | Servono le immagini del catalogo. |
+| App telefono, WhatsApp, email | Ricevono il collegamento e trasmettono la richiesta all'operatore. |
+
+#### 3.3.1 Deployment Diagram
+
+Vedi [DD-TL-01](diagrams/README.md#dd-tl-01--sottosistemi-architettura-e-deployment).
+
+### 3.4 Controllo degli accessi e sicurezza
+
+| Attore | Oggetto | Accesso |
 |---|---|---|
-| Presentazione | Home, servizi, condizioni, contatti e cambio lingua. | HTML IT/EN e CSS. |
-| Catalogo | Categoria, modello, capacità di riferimento, riserve visuali. | Dati flotta e proxy immagine. |
-| Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale. | Facade e Adapter del DPD. |
-| Asset e distribuzione | Logo e media, URL relativi, anteprima e disponibilità HTTPS. | Host statico e fonti autorizzate. |
+| Visitatore (anonimo) | Pagine, catalogo, collegamenti di contatto | Lettura. Nessun login. |
+| Operatore | Conferma e prenotazione | Fuori dal sito: canali di contatto. |
+| Mantenitore | Repository e rilascio | Modifiche tramite issue, ramo e PR con CI; il rilascio pubblico richiede approvazione. |
 
-### 3.2 Mappatura hardware/software e deployment
+Regole:
 
-Il browser del cliente esegue il codice e carica le risorse dall'host statico. I canali terzi operano solo quando richiesti dal visitatore. Il sito non dispone di servizi server né di un database. Il [diagramma DD-TL-01](diagrams/README.md) distingue host, browser, fonti media e operatore.
+- Nessun dato del visitatore è inserito dal sito né memorizzato nel browser: il messaggio è composto con testo fisso e, al massimo, il nome del modello o la partenza "Aeroporto di Torino".
+- I valori che entrano nei collegamenti sono codificati con `encodeURIComponent`; un canale sconosciuto non produce collegamento.
+- Telefono ed email sono costanti in `booking.js`. Nessun segreto, chiave o dato di pagamento è nel repository ([SECURITY](../SECURITY.md)).
+- Le pagine dichiarano `noindex` finché la pubblicazione non è approvata.
+- I controlli lato client non sono una misura di sicurezza: non esiste un server su cui duplicarli perché il sito non accetta dati.
+
+### 3.5 Flusso di controllo globale
+
+Il flusso è guidato dagli eventi del visitatore.
+
+1. **Avvio.** Il browser carica la pagina e, con `defer`, i quattro script nell'ordine `fleet.js`, `booking.js`, `images.js`, `site.js`.
+2. **Inizializzazione.** `site.js` costruisce le schede dal modello `fleet`, crea i pulsanti di classe, imposta il conteggio, monta la foto del primo schermo e riscrive i collegamenti di contatto con la lingua della pagina.
+3. **Esecuzione.** Un clic su un filtro o su un collegamento della barra delle classi aggiorna la visibilità delle schede e il conteggio. Un clic su un collegamento di contatto apre l'app esterna.
+4. **Arresto.** Nessun processo da fermare: chiudere la pagina termina il codice.
+
+### 3.6 Condizioni eccezionali
+
+| Condizione | Comportamento |
+|---|---|
+| Foto del catalogo non caricata | `images.js` prova la sorgente alternativa una sola volta, poi nasconde la foto. Nome, capienza e collegamento restano. |
+| Foto del primo schermo non caricata | La foto è nascosta insieme al credito; il testo resta leggibile. |
+| JavaScript disattivato | Compare "Attiva JavaScript per consultare i modelli della flotta." Servizi, tariffe, esigenze e contatti restano leggibili. |
+| App di contatto assente | I numeri e l'email sono scritti nella pagina; gli altri canali restano utilizzabili. |
+| Canale sconosciuto | `bookingLinks.build` restituisce `null`. |
+| Lingua sconosciuta | Il messaggio usa l'italiano. |
+| Errore di sintassi | `node --check` e `npm test` falliscono in CI prima del pacchetto. |
 
 ## 4. Gestione dei dati persistenti
 
-Versionare esclusivamente dati editoriali e fonti. I prezzi usano centesimi interi nel modello, con formattazione per lingua. Una configurazione flotta con capienza incerta è distinta da un valore documentato. Non memorizzare nel browser riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
+Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del visitatore: niente cookie, database o riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
 
-## 5. Errori, packaging e riferimenti
+**FleetVehicle** (`fleet.js`, array `fleet`, 29 elementi). `*` indica un attributo facoltativo.
 
-I guasti di una foto non incidono su tariffe e link. Un problema di sintassi deve fallire la verifica prima del rilascio. Entrambi gli URL devono funzionare da percorso di progetto. Vedi [test](test/TP.md), [traceability](MATRICE_TRACCIABILITA.md) e [design](DESIGN.md).
+| Attributo | Tipo |
+|---|---|
+| name | String |
+| category | String: `signature`, `business`, `suv`, `van` |
+| image | URL |
+| page | URL (pagina della fonte) |
+| referenceSeats* | Integer (posti inclusa guida; assente per 3 modelli) |
+| wheelchairAvailable* | Boolean (solo Crafter e Sprinter) |
+| alternate* | Oggetto `{image, page}` (4 modelli) |
 
-Usare asset autorizzati con dimensioni previste nel layout. Per la prossima iterazione valutare un’immagine principale servita insieme al sito, con fallback leggibile e risorse del catalogo caricate quando servono. La scelta dell’host di produzione è registrata in [DECISIONI](DECISIONI.md).
+**heroReference** (`fleet.js`): `page` e `image` (URL) della fonte della foto del primo schermo.
+
+**Messaggi di contatto** (`booking.js`): costanti `phone` (cifre), `email` e testi `it` e `en` con oggetto, saluto e sei campi.
+
+**RouteFare**: non è un dato strutturato. Le sei tariffe sono testo nelle due pagine, con importi arrotondati all'euro come nel RAD (TL-R03). Il test confronta le cifre di entrambe le pagine con l'elenco del RAD.
+
+## 5. Glossario
+
+**Boundary** è il punto di contatto con l'utente. **Control** coordina un'operazione. **Entity** è un dato del dominio. **Fallback** è la risorsa di riserva usata quando la prima non è disponibile. **Pacchetto di anteprima** è l'insieme dei file pubblicabili prodotto dalla CI. **Rilascio** è la pubblicazione al pubblico, che richiede approvazione.
