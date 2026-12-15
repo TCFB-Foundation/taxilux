@@ -12,25 +12,8 @@ const grid = document.querySelector("#cars");
 const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
 const heroCredit = document.querySelector("#hero-credit");
-const email = "taxilux@gmail.com";
 const english = document.documentElement.lang === "en";
-
-function requestLink(model) {
-  if (english) {
-    const subject = encodeURIComponent("TaxiLux transfer request — " + model);
-    const body = encodeURIComponent(
-      "Hello, I would like to request a transfer.\n\nPreferred vehicle: " + model +
-      "\nDate and time:\nPickup:\nDestination:\nNumber of passengers:\n\nThank you."
-    );
-    return "mailto:" + email + "?subject=" + subject + "&body=" + body;
-  }
-  const subject = encodeURIComponent("Richiesta transfer TaxiLux — " + model);
-  const body = encodeURIComponent(
-    "Buongiorno, vorrei richiedere un transfer.\n\nModello preferito: " + model +
-    "\nData e orario:\nPartenza:\nDestinazione:\nNumero di passeggeri:\n\nGrazie."
-  );
-  return "mailto:" + email + "?subject=" + subject + "&body=" + body;
-}
+const locale = english ? "en" : "it";
 
 function setPhoto(image, sources, credit) {
   let index = 0;
@@ -55,8 +38,20 @@ function createCar(car) {
   image.alt = car.name + (english ? " in black" : " in nero");
   article.querySelector(".car-class").textContent = classes[car.category];
   article.querySelector("h3").textContent = car.name;
+  const capacity = document.createElement("p");
+  capacity.className = "car-capacity";
+  capacity.textContent = car.referenceSeats
+    ? (english ? "Reference capacity: " : "Capienza indicativa: ") + (car.referenceSeats - 1) + (english ? " passengers" : " passeggeri")
+    : (english ? "Capacity confirmed by the operator" : "Capienza da confermare con l’operatore");
+  article.querySelector(".car-info > div").append(capacity);
+  if (car.wheelchairAvailable) {
+    const accessible = document.createElement("p");
+    accessible.className = "car-capacity";
+    accessible.textContent = english ? "Wheelchair-accessible vehicle available" : "Veicolo accessibile in sedia a rotelle";
+    capacity.after(accessible);
+  }
   const link = article.querySelector(".car-link");
-  link.href = requestLink(car.name);
+  link.href = bookingLinks.build("email", { locale, model: car.name });
   link.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via email");
   setPhoto(image, car.alternate ? [car, car.alternate] : [car]);
   return article;
@@ -89,3 +84,10 @@ for (const link of document.querySelectorAll(".classbar a")) {
 }
 selectClass("all");
 setPhoto(hero, [heroReference], heroCredit);
+
+for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
+  const existing = link.getAttribute("href");
+  const channel = existing.startsWith("tel:") ? "phone" : existing.startsWith("mailto:") ? "email" : "whatsapp";
+  const pickup = link.classList.contains("tariffs-action") ? (english ? "Turin Airport" : "Aeroporto di Torino") : "";
+  link.href = bookingLinks.build(channel, { locale, pickup });
+}
