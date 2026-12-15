@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-PL-ver1.0.0 |
+| Riferimento | TL-PL-ver1.0.1 |
 | Documento | Audit di repository e pipeline |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.0.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -16,6 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: audit con etichette Esiste, Da predisporre, Proposta, Da verificare (TL-D6). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.1 | `deno test` nella CI (P02 decisa). (TL-CI2). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -69,7 +70,7 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 | Test automatici (`npm test`, 51 test) | Esiste | Passo `npm test` nella CI |
 | Pacchetto di anteprima come artefatto (7 giorni) | Esiste | `scripts/package-site.mjs` e `upload-artifact` |
 | Analisi CodeQL (javascript-typescript, actions) | Esiste | Check «Analyze» nei PR; configurazione predefinita di GitHub |
-| `deno test` nella CI | Proposta | Richiede l'action di terze parti `denoland/setup-deno`: serve conferma |
+| `deno test` nella CI | Esiste | Action `denoland/setup-deno@v2`, Deno v2.x, approvata dal Project Manager il 15/12/2026 (TL-CI2) |
 | Lint e controllo dei tipi | Non applicabile | Nessuno strumento configurato; il sito è JavaScript statico senza dipendenze |
 | pgTAP | Non applicabile | Nessun database |
 | Pubblicazione su GitHub Pages | Da verificare | La pubblicazione parte dopo il merge su `main`; non è stata configurata in questa serie di lavori e la decisione sul rilascio è in [RELEASE](RELEASE.md) |
@@ -89,7 +90,7 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 | ID | Domanda | Chi decide |
 |---|---|---|
 | P01 | Convenzione dei nomi dei rami: `feat/tl-01-…` (AGENTS) o altra? | DK |
-| P02 | Aggiungere `denoland/setup-deno` alla CI? | DK |
+| P02 | Aggiungere `denoland/setup-deno` alla CI? Decisa: sì, il 15/12/2026 | DK |
 | P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? | DK, TT |
 | P04 | Chi è revisore di ogni scheda? | Team |
 
