@@ -4,7 +4,7 @@ La [documentazione di progetto](docs/README.md) raccoglie requisiti, architettur
 
 Sito statico per presentare la flotta di TaxiLux e avviare richieste di transfer via telefono, WhatsApp ed email. L'operatore conferma la disponibilità e la prenotazione.
 
-Apri `index.html` in un browser. Le fotografie vengono caricate dalle fonti indicate in `fleet.js`. Per cambiare la flotta, modifica `fleet.js`. I recapiti sono in `index.html` e l’indirizzo per le richieste da una scheda è anche in `site.js`.
+Apri `index.html` in un browser. Le fotografie vengono caricate dalle fonti indicate in `fleet.js`. Per cambiare la flotta, modifica `fleet.js`. I recapiti sono in `index.html`, in `en/index.html` e in `booking.js`, che prepara i collegamenti di richiesta.
 
 Eseguire con Node.js 24:
 

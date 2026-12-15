@@ -2,31 +2,32 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.1.3 |
+| Riferimento | TL-MT-ver1.2.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.3 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
-| Approvato da | [DA COMPLETARE] |
+| Approvato da | Taxilux Torino (TT) |
 
 ## Revision History
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
-| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Nuovi casi TC-TL-15, 16 e 17 collegati a requisiti e pattern (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Tabella dei diagrammi con tipo, riferimento e codice corrispondente (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
 | Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
-| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
@@ -34,6 +35,7 @@
 
 - [Come leggere la matrice](#come-leggere-la-matrice)
 - [Requisiti](#requisiti)
+- [Diagrammi](#diagrammi)
 - [Pattern](#pattern)
 
 ## Come leggere la matrice
@@ -57,6 +59,27 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13 | TL-05, TL-06 |
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
+
+## Diagrammi
+
+| Diagramma | Tipo | Riferimento | Codice corrispondente |
+|---|---|---|---|
+| [AD-TL-01](diagrams/AD-TL-01.md) | Activity, sistema corrente | RAD 2.1 | `index.html`, `site.js`, `booking.js` |
+| [AD-TL-02](diagrams/AD-TL-02.md) | Activity, sistema proposto | RAD 3.1, UC-TL-01…04 | `index.html`, `en/index.html`, `site.js`, `booking.js` |
+| [UCD-TL-01](diagrams/UCD-TL-01.md) | Use case | RAD 3.4.2, UC-TL-01…04 | — |
+| [CD-TL-01](diagrams/CD-TL-01.md) | Class | RAD 3.4.3 | `fleet.js`, `site.js`, `booking.js`, `images.js` |
+| [SCD-TL-01](diagrams/SCD-TL-01.md) | Statechart, richiesta | UC-TL-01 | — |
+| [SCD-TL-02](diagrams/SCD-TL-02.md) | Statechart, foto | UC-TL-02 | `images.js` |
+| [SD-TL-01](diagrams/SD-TL-01.md) | Sequence, lingua | UC-TL-03 | `index.html`, `en/index.html` |
+| [SD-TL-02](diagrams/SD-TL-02.md) | Sequence, Facade e Adapter | UC-TL-01 | `booking.js`, `site.js` |
+| [SD-TL-03](diagrams/SD-TL-03.md) | Sequence, Proxy foto | UC-TL-02 | `images.js`, `site.js` |
+| [SD-TL-04](diagrams/SD-TL-04.md) | Sequence, filtro | UC-TL-02 | `site.js` |
+| [SD-TL-05](diagrams/SD-TL-05.md) | Sequence, tariffa e richiesta | UC-TL-04 | `index.html`, `en/index.html`, `booking.js`, `site.js` |
+| [SS-TL-01](diagrams/SS-TL-01.md) | Sottosistemi | SDD 3.2.1 | tutti i file del sito |
+| [AR-TL-01](diagrams/AR-TL-01.md) | Architettura | SDD 3.2.2 | tutti i file del sito |
+| [DD-TL-01](diagrams/DD-TL-01.md) | Deployment | SDD 3.3.1 | — |
+| [NP-TL-01](diagrams/NP-TL-01.md) | Navigazione | RAD 3.4.5 | `index.html`, `en/index.html` |
+| [PD-TL-01](diagrams/PD-TL-01.md), [02](diagrams/PD-TL-02.md), [03](diagrams/PD-TL-03.md) | Pattern Facade, Adapter, Proxy | DPD 2.1…2.3 | `booking.js`, `images.js` |
 
 ## Pattern
 

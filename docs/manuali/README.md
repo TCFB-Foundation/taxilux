@@ -2,27 +2,28 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MSTG-ver1.0.0 |
+| Riferimento | TL-MSTG-ver1.0.1 |
 | Documento | Struttura dei manuali |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.0.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
-| Approvato da | [DA COMPLETARE] |
+| Approvato da | Taxilux Torino (TT) |
 
 ## Revision History
 
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: indice, modello e regole (TL-D7). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.1 | Regola sui dati non noti (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
 | Nome | Ruolo nel progetto | Acronimo | Contatto |
 |---|---|---|---|
 | Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
-| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| Taxilux Torino | Product Owner | TT | taxilux@gmail.com |
 | GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
 | OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
 
@@ -50,7 +51,7 @@ Ogni funzione ha un titolo numerato e una tabella a due colonne: a sinistra i pa
 - I verbi sono all'imperativo. I nomi di pulsanti e sezioni sono in **grassetto**, come nella pagina.
 - I numeri (importi, conteggi, limiti) si copiano dalla pagina o dal codice, non si arrotondano.
 - Ogni passo è eseguito sul sito reale prima di essere scritto. Dove l'ambiente non lo permette, il passo non si scrive.
-- I dati ignoti restano `[DA COMPLETARE]`.
+- I dati non noti non si inventano: si chiedono al referente.
 - Nessun screenshot dei manuali è inventato: le immagini sono i mockup del [RAD](../RAD.md).
 
 ## 4. Glossario condiviso
