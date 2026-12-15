@@ -1,8 +1,34 @@
 # Design Patterns Document · TaxiLux
 
-| Revisione | Stato | Modifica |
-|---|---|---|
-| 1.0 | Progetto | Contratti, partecipanti, diagrammi e criteri di verifica |
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DPD-ver1.1.0 |
+| Documento | Design Patterns Document |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Revisione precedente 1.0 (Progetto; Contratti, partecipanti, diagrammi e criteri di verifica). | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Design patterns](#2-design-patterns)
 
 ## 1. Introduzione
 

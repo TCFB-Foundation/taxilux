@@ -1,5 +1,35 @@
 # Mappa delle schede
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-MAP-ver1.1.0 |
+| Documento | Mappa delle schede (Product Backlog) |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [TL-01 · Prima versione visuale e bilingue](#tl-01--prima-versione-visuale-e-bilingue)
+- [Dipendenze e verifiche delle altre schede](#dipendenze-e-verifiche-delle-altre-schede)
+
 | Scheda | Requisiti | Consegna |
 |---|---|---|
 | TL-01 | TL-R01/R07/R08, TL-NF01/04 | Home, servizi, navigazione IT/EN |

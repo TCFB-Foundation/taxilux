@@ -1,8 +1,36 @@
 # SCRUM · Piano operativo TaxiLux
 
-| Revisione | Stato |
+| Campo | Valore |
 |---|---|
-| 1.0 | Piano iniziale, nessuna assegnazione implicita |
+| Riferimento | TL-SCRUM-ver1.1.0 |
+| Documento | Piano operativo SCRUM |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Revisione precedente 1.0 (Piano iniziale, nessuna assegnazione implicita). | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Obiettivo, ruoli e artefatti](#1-obiettivo-ruoli-e-artefatti)
+- [2. Piano degli sprint](#2-piano-degli-sprint)
+- [3. Eventi e aggiornamento](#3-eventi-e-aggiornamento)
+- [4. Ingresso e uscita di una scheda](#4-ingresso-e-uscita-di-una-scheda)
 
 ## 1. Obiettivo, ruoli e artefatti
 

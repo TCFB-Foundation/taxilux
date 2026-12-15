@@ -1,5 +1,34 @@
 # Registro delle decisioni
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DEC-ver1.1.0 |
+| Documento | Registro delle decisioni |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 | Voce | Stato |
 |---|---|
 | Identità e contatti | TaxiLux, Torino, marchio Torino, 24/7. Telefono e WhatsApp +39 350 923 41 38, email taxilux@gmail.com. Ragione sociale completa e Partita IVA non ancora fornite. |

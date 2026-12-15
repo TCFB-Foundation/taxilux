@@ -1,8 +1,43 @@
 # TP · Piano di test
 
-| Revisione | Stato |
+| Campo | Valore |
 |---|---|
-| 1.0 | Piano di verifica della baseline e delle iterazioni successive |
+| Riferimento | TL-TP-ver1.1.0 |
+| Documento | Test Plan |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Revisione precedente 1.0 (Piano di verifica della baseline e delle iterazioni successive). | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Relazioni con altri documenti](#2-relazioni-con-altri-documenti)
+- [3. Panoramica e ambito](#3-panoramica-e-ambito)
+- [4. Features e classi di equivalenza](#4-features-e-classi-di-equivalenza)
+- [5. Criteri pass/fail](#5-criteri-passfail)
+- [6. Approccio](#6-approccio)
+- [7. Sospensione e ripristino](#7-sospensione-e-ripristino)
+- [8. Deliverable](#8-deliverable)
+- [9. Materiale e ambiente](#9-materiale-e-ambiente)
+- [10. Responsabilità e criteri di uscita](#10-responsabilità-e-criteri-di-uscita)
+- [11. Test cases](#11-test-cases)
 
 ## 1. Introduzione
 

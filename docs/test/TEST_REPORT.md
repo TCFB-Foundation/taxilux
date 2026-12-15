@@ -1,5 +1,38 @@
 # Test Report · TaxiLux
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-TR-ver1.1.0 |
+| Documento | Test Report |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Scopo e perimetro](#1-scopo-e-perimetro)
+- [2. Risultati](#2-risultati)
+- [3. Scostamenti e azioni](#3-scostamenti-e-azioni)
+- [4. Regressione dell'incremento IT/EN](#4-regressione-dellincremento-iten)
+- [5. Audit del pacchetto di anteprima](#5-audit-del-pacchetto-di-anteprima)
+
 | Attributo | Valore |
 |---|---|
 | Revisione | 1.0, verifica della baseline |

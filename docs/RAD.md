@@ -1,8 +1,36 @@
 # RAD · Requisiti e casi d’uso
 
-| Revisione | Stato | Scopo |
-|---|---|---|
-| 1.0 | Specifica di progetto | Requisiti, scenari, modello statico e dinamico |
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-RAD-ver1.1.0 |
+| Documento | Requirements Analysis Document |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Revisione precedente 1.0 (Specifica di progetto; Requisiti, scenari, modello statico e dinamico). | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Sistema corrente](#2-sistema-corrente)
+- [3. Sistema proposto](#3-sistema-proposto)
+- [4. Glossario e tracciabilità](#4-glossario-e-tracciabilità)
 
 ## 1. Introduzione
 
@@ -53,10 +81,10 @@ Dal primo schermo si può scegliere se contattare l'operatore o confrontare i se
 
 ### 3.4 Modelli del sistema e casi d’uso
 
-- **TL-UC01 · Richiesta.** Il visitatore legge servizio e condizioni, sceglie un modello o descrive il viaggio, apre il canale di contatto e invia la richiesta. L’operatore conferma disponibilità, costi e prenotazione.
-- **TL-UC02 · Catalogo.** Il visitatore filtra una classe, controlla il modello e indica il numero di passeggeri. Se la capienza non è confermata, il sito rimanda alla conferma dell’operatore.
-- **TL-UC03 · Lingua.** Il visitatore cambia lingua e ritrova il contenuto e il canale di contatto equivalenti.
-- **TL-UC04 · Trasferimento aeroportuale.** Il visitatore legge prezzo, acconto e attesa, specifica volo e necessità, quindi contatta l’operatore.
+- **UC-TL-01 · Richiesta.** Il visitatore legge servizio e condizioni, sceglie un modello o descrive il viaggio, apre il canale di contatto e invia la richiesta. L’operatore conferma disponibilità, costi e prenotazione.
+- **UC-TL-02 · Catalogo.** Il visitatore filtra una classe, controlla il modello e indica il numero di passeggeri. Se la capienza non è confermata, il sito rimanda alla conferma dell’operatore.
+- **UC-TL-03 · Lingua.** Il visitatore cambia lingua e ritrova il contenuto e il canale di contatto equivalenti.
+- **UC-TL-04 · Trasferimento aeroportuale.** Il visitatore legge prezzo, acconto e attesa, specifica volo e necessità, quindi contatta l’operatore.
 
 | Scenario | Attore, trigger e precondizione | Flusso normale | Alternative e postcondizione |
 |---|---|---|---|

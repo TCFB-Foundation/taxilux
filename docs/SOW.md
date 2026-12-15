@@ -1,8 +1,36 @@
 # SOW · TaxiLux Torino
 
-| Revisione | Stato |
+| Campo | Valore |
 |---|---|
-| 1.0 | Perimetro concordato e consegna per iterazioni |
+| Riferimento | TL-SOW-ver1.1.0 |
+| Documento | Statement of Work |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 2026-12-15 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| [DA COMPLETARE] | 1.0.0 | Revisione precedente 1.0 (Perimetro concordato e consegna per iterazioni). | [DA COMPLETARE] |
+| 2026-12-15 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Obiettivi e destinatari](#1-obiettivi-e-destinatari)
+- [2. Attività e risultati attesi](#2-attività-e-risultati-attesi)
+- [3. Responsabilità e dipendenze](#3-responsabilità-e-dipendenze)
+- [4. Accettazione e gestione delle modifiche](#4-accettazione-e-gestione-delle-modifiche)
 
 ## 1. Obiettivi e destinatari
 
