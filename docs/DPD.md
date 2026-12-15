@@ -18,7 +18,7 @@ TaxiLux permette di esplorare il catalogo e avviare una richiesta esterna. Il pu
 
 ### 1.3 Riferimenti
 
-[RAD](RAD.md), [SDD](SDD.md), [diagrammi](diagrams/README.md), [TCS](test/TCS.md), [matrice](MATRICE_TRACCIABILITA.md). Struttura di riferimento: [DPD FantaD](https://docs.google.com/document/d/1F29xSPYGKV0UFo3asFWa1scpG3dR5tOcJ0-V4vk0UPE/edit).
+[RAD](RAD.md), [SDD](SDD.md), [diagrammi](diagrams/README.md), [TCS](test/TCS.md), [matrice](MATRICE_TRACCIABILITA.md).
 
 ## 2. Design patterns
 
