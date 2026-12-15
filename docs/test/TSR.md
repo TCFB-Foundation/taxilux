@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.0.0 |
+| Riferimento | TL-TSR-ver1.1.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -16,6 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima sintesi: esecuzione 1 al commit eab9220 (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.0 | Esecuzione 2: TC-TL-08, 09, 13 superati (TL-06). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -64,23 +65,24 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 
 | Sottosistema | Test case | Esiti |
 |---|---|---|
-| Presentazione | TC-TL-01, 02, 08, 09 | 2 PASS, 2 PARZIALE |
+| Presentazione | TC-TL-01, 02, 08, 09 | 4 PASS (08 e 09 nell'esecuzione 2) |
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
 | Richiesta | TC-TL-03, 12, 15, 16, 17 | 5 PASS |
 | Foto | TC-TL-10 | 1 PASS |
 | Tariffe e condizioni | TC-TL-05, 06 | 1 PASS, 1 PARZIALE |
-| Contenuti | TC-TL-14 | 1 PARZIALE |
-| Rilascio e prestazioni | TC-TL-11, 13 | 2 NOT RUN |
+| Contenuti | TC-TL-14 | 1 PARZIALE (parte automatica superata nell'esecuzione 2) |
+| Rilascio e prestazioni | TC-TL-11, 13 | 13 PASS (esecuzione 2), 11 NOT RUN |
 
 | Esecuzione | Fallimenti | Successi | Parziali | Non eseguiti |
 |---|---|---|---|---|
 | 1 | 0 | 10 | 5 | 2 |
+| 2 (stato aggiornato) | 0 | 13 | 3 | 1 |
 
-L'esecuzione non è accettata: mancano due casi e cinque sono parziali. Nessun incidente da correggere, quindi nessuna regressione necessaria.
+Dopo l'esecuzione 2 manca TC-TL-11 e restano parziali TC-TL-06, 07 e 14, legati al referente e al rilascio (TL-07). Nessun incidente da correggere. La regressione di contatti, tariffe e catalogo è superata.
 
 ## 5. Limiti
 
 - Le foto esterne non sono raggiungibili dall'ambiente: TC-TL-10 usa risposte simulate e non prova i siti reali.
 - Lo script di sistema non è nel repository: la prova non è ripetibile con un solo comando.
-- Nessun lettore di schermo, nessun telefono reale, nessuna misura di prestazioni, nessun URL pubblico.
-- L'ordine di focus e la leggibilità non sono stati valutati da una persona.
+- Nessun lettore di schermo, nessun telefono reale, nessun URL pubblico.
+- Le prestazioni sono misure di laboratorio con rete e CPU simulate; non ci sono dati di campo.

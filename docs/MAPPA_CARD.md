@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.3.0 |
+| Riferimento | TL-MAP-ver1.3.1 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.3.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Stato delle schede letto da GitHub; TL-01 non più «pronta per revisione» (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.0 | Nuova scheda TL-08 (foto degli autisti). | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.1 | TL-06 in revisione. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -42,7 +43,7 @@
 | TL-03 | TL-R03/R04/R05/R07, TL-NF05 | Tariffe, condizioni, azienda, assistenza | Completata (#3) |
 | TL-04 | TL-R05/R06 | Fonti di capienza e accessibilità della flotta | Completata (#4) |
 | TL-05 | TL-R06/R08, TL-NF02/03 | Proxy delle immagini, fallback e peso degli asset | Completata (#5) |
-| TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report | Aperta (#6) |
+| TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report | In revisione (#6) |
 | TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica | Aperta (#7) |
 | TL-08 | TL-R07/R08, TL-NF03 | Foto degli autisti in file separati, senza bordi bianchi, centrate sul volto | In revisione (#36) |
 
