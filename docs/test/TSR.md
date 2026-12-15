@@ -1,0 +1,86 @@
+# TSR · Test Summary Report
+
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-TSR-ver1.0.0 |
+| Documento | Test Summary Report |
+| Progetto | TaxiLux Torino |
+| Versione | 1.0.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Denis7Kom (DK) |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Prima sintesi: esecuzione 1 al commit eab9220 (TL-D5). | Denis7Kom (DK) |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Relazioni con altri documenti](#2-relazioni-con-altri-documenti)
+- [3. Testing unitario e di integrazione](#3-testing-unitario-e-di-integrazione)
+- [4. Testing di sistema](#4-testing-di-sistema)
+- [5. Limiti](#5-limiti)
+
+## 1. Introduzione
+
+Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è stato eseguito, con commit, ambiente e limiti.
+
+## 2. Relazioni con altri documenti
+
+[TP](TP.md) (approccio), [TCS](TCS.md) (casi), [TIR](TIR.md) (ambiente e incidenti), [TIRT](TIRT.md) (log).
+
+## 3. Testing unitario e di integrazione
+
+Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
+
+| File | Cosa verifica | Casi |
+|---|---|---|
+| `tests/fares.test.mjs` | Sei tariffe, acconto e saldo, condizioni, riga TL-R03 del RAD | TC-TL-05, TC-TL-06 |
+| `tests/contacts.test.mjs` | Telefono, WhatsApp, email, nessun modulo né script esterno | TC-TL-03, TC-TL-14 |
+| `tests/booking.test.mjs` | Canali, lingue, modello, caratteri speciali, iniezione | TC-TL-03, 04, 12, 15, 16 |
+| `tests/fleet.test.mjs` | 29 modelli, classi, capienze, accessibilità, FLOTTA | TC-TL-04, TC-TL-07 |
+| `tests/images.test.mjs` | Foto primaria, riserva, fallimenti | TC-TL-10 |
+| `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout | TC-TL-01, TC-TL-02, TC-TL-09 |
+| `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
+
+Struttura dei test: importazioni, inizializzazione (contesto `node:vm` o lettura delle pagine), esecuzione, nessuna pulizia. Non ci sono mock di persistenza perché il sito non ha un database. pgTAP non è applicabile.
+
+## 4. Testing di sistema
+
+Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servita da `/taxilux/`, al commit `eab9220`.
+
+| Sottosistema | Test case | Esiti |
+|---|---|---|
+| Presentazione | TC-TL-01, 02, 08, 09 | 2 PASS, 2 PARZIALE |
+| Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
+| Richiesta | TC-TL-03, 12, 15, 16, 17 | 5 PASS |
+| Foto | TC-TL-10 | 1 PASS |
+| Tariffe e condizioni | TC-TL-05, 06 | 1 PASS, 1 PARZIALE |
+| Contenuti | TC-TL-14 | 1 PARZIALE |
+| Rilascio e prestazioni | TC-TL-11, 13 | 2 NOT RUN |
+
+| Esecuzione | Fallimenti | Successi | Parziali | Non eseguiti |
+|---|---|---|---|---|
+| 1 | 0 | 10 | 5 | 2 |
+
+L'esecuzione non è accettata: mancano due casi e cinque sono parziali. Nessun incidente da correggere, quindi nessuna regressione necessaria.
+
+## 5. Limiti
+
+- Le foto esterne non sono raggiungibili dall'ambiente: TC-TL-10 usa risposte simulate e non prova i siti reali.
+- Lo script di sistema non è nel repository: la prova non è ripetibile con un solo comando.
+- Nessun lettore di schermo, nessun telefono reale, nessuna misura di prestazioni, nessun URL pubblico.
+- L'ordine di focus e la leggibilità non sono stati valutati da una persona.

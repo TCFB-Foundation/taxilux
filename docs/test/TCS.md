@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.1.1 |
+| Riferimento | TL-TCS-ver1.2.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Ogni caso con test frame, pre-condizione, flusso di eventi e oracolo; nuovi TC-TL-15…17; corrispondenza con T01–T09 (TL-D5). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,39 +31,387 @@
 
 ## Sommario
 
-- [Procedure dettagliate](#procedure-dettagliate)
+- [1. Test case di sistema](#1-test-case-di-sistema)
+- [2. Corrispondenza con i casi storici](#2-corrispondenza-con-i-casi-storici)
 
-| ID | Requisito | Azione | Risultato atteso |
+## 1. Test case di sistema
+
+Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e oracolo. Gli esiti attesi derivano dal [RAD](../RAD.md) e non dal codice. I dati sono sintetici. Gli esiti eseguiti sono nel [TIRT](TIRT.md) e nel [TSR](TSR.md). I frame sono definiti nel [TP](TP.md), sezione 11.
+
+### Sommario dei casi
+
+| ID | Funzione | Requisiti | Caso d'uso |
 |---|---|---|---|
-| T01 | TL-R01/R07 | Aprire la Home IT e la Home EN a 390 px. | Area servita, servizio 24/7, servizi, contatti e condizioni sono leggibili nella lingua scelta. |
-| T02 | TL-R07 | Passare da IT a EN e tornare a IT. | Funzionano i due URL e corrispondono lingua del documento, navigazione e testi principali. |
-| T03 | TL-R02 | Aprire telefono, WhatsApp ed email e avviare l’email da una scheda. | I destinatari sono quelli di TaxiLux e il modello scelto compare nella richiesta, senza invio automatico. |
-| T04 | TL-R06 | Filtrare tutte le categorie e tornare al catalogo completo. | Modelli e contatori corrispondono. Il totale iniziale è 29. |
-| T05 | TL-R03/R04 | Confrontare le sei tariffe e leggere attesa, acconto e cancellazione. | Le cifre coincidono con l'elenco fisso del RAD (TL-R03). Su Torino €100, l’acconto è compreso e il saldo è €34,52. Dopo due ore di attesa non compare una tariffa extra. |
-| T06 | TL-R05/R06 | Cercare un veicolo accessibile e verificare una capienza. | Crafter e Sprinter sono indicati. Un dato non verificato per il mezzo viene rimandato all’operatore. Il conducente non è contato come passeggero. |
-| T07 | TL-R08 | Navigare con Tab e attivare movimento ridotto. | Focus visibile, ordine coerente, controlli raggiungibili e moto decorativo disattivato. |
-| T08 | TL-R08 | Provare larghezze 320, 390, 768 e 1440 px e simulare una foto mancante. | Nessuno scorrimento orizzontale indesiderato. Contenuto e richiesta restano accessibili. |
-| T09 | TL-R01/R02 | Aprire l’URL pubblico senza sessione GitHub dopo il rilascio. | HTTPS, entrambe le lingue, risorse e canali di contatto funzionano. |
+| TC-TL-01 | Aprire la Home IT ed EN | TL-R01, TL-R07 | UC-TL-03 |
+| TC-TL-02 | Cambiare lingua da una sottocartella | TL-R07, TL-NF04 | UC-TL-03 |
+| TC-TL-03 | Collegamenti di contatto | TL-R02 | UC-TL-01 |
+| TC-TL-04 | Filtro di classe e richiesta con modello | TL-R02, TL-R06 | UC-TL-02, UC-TL-01 |
+| TC-TL-05 | Tariffe, acconto e saldo | TL-R03 | UC-TL-04 |
+| TC-TL-06 | Attesa e cancellazione | TL-R04 | UC-TL-04 |
+| TC-TL-07 | Veicoli accessibili e capienza | TL-R05, TL-R06 | UC-TL-02 |
+| TC-TL-08 | Tastiera e movimento ridotto | TL-R08, TL-NF01 | UC-TL-03 |
+| TC-TL-09 | Larghezze di schermo | TL-R08, TL-NF03 | UC-TL-02 |
+| TC-TL-10 | Foto non disponibili | TL-R06, TL-NF02 | UC-TL-02 |
+| TC-TL-11 | Accesso pubblico | TL-NF04, TL-NF05 | UC-TL-03 |
+| TC-TL-12 | Caratteri speciali nei messaggi | TL-R02, TL-R07 | UC-TL-01 |
+| TC-TL-13 | Misure di prestazione | TL-NF03 | tutti |
+| TC-TL-14 | Contenuti, pagamento e assenza di analytics | TL-R07, TL-NF05 | UC-TL-01 |
+| TC-TL-15 | Canale sconosciuto | TL-R02, TL-NF02 | UC-TL-01 |
+| TC-TL-16 | Lingua sconosciuta | TL-R07 | UC-TL-01 |
+| TC-TL-17 | Richiesta dalla tariffa | TL-R02, TL-R03 | UC-TL-04 |
 
-I casi definiscono esiti attesi. Gli esiti reali saranno registrati per commit.
+### 1.1 Presentazione e lingua
 
-## Procedure dettagliate
+### TC-TL-01 · Aprire la Home IT ed EN
 
-| ID stabile | Precondizioni e input | Procedura | Esito atteso |
-|---|---|---|---|
-| TC-TL-01 | Anteprima IT ed EN, viewport 390 px. | Aprire entrambe le Home e leggere hero, servizi, tariffe e contatti. | Torino e Milano, 24/7, servizi, condizioni e contatti equivalenti in entrambe le lingue. |
-| TC-TL-02 | Sito in sottocartella, avvio in IT. | Aprire EN dal menu, tornare in IT e aprire direttamente la pagina EN. | Link relativi funzionanti, `lang` coerente, nessun asset mancante. |
-| TC-TL-03 | Contatti TaxiLux noti. | Ispezionare telefono, WhatsApp, email. Aprire il canale solo in test manuale senza inviare. | Numero +393509234138, WhatsApp 393509234138, email taxilux@gmail.com. Nessun messaggio automatico. |
-| TC-TL-04 | Tutte le classi e la scheda Sprinter disponibili. | Selezionare Van e aprire la richiesta del mezzo. Poi tornare a Tutti. | Si vedono 6 van e poi 29 modelli. Il messaggio contiene Mercedes-Benz Sprinter nella lingua scelta. |
-| TC-TL-05 | Pagina tariffe aperta. | Leggere importi, acconto e saldo per la corsa da €100. Controllare pedaggi e parcheggi. | Gli importi coincidono con l'elenco fisso del RAD (TL-R03), non soltanto tra IT ed EN: Torino 100, Sauze d'Oulx 277, Sestriere 335, Breuil-Cervinia 335, Montgenèvre 352, Serre Chevalier 481 euro. Su €100 l'acconto incluso è €65,48, il saldo €34,52. Gli extra da concordare sono espliciti. |
-| TC-TL-06 | Scenario con arrivo del volo alle 14:30. | Leggere condizioni per attesa alle 16:29 e oltre le 16:30 e cancellazione. | Attesa gratuita entro due ore dall'arrivo effettivo. Poi il conducente lascia l'aeroporto. Cancellazione gratuita fino a un'ora prima del viaggio. |
-| TC-TL-07 | Schede con fonte tecnica e due mezzi accessibili. | Cercare Crafter e Sprinter e confrontare capacità di riferimento, fonte e avviso. | I due modelli sono identificati. Si sottrae il conducente se incluso nel dato di partenza. La capacità effettiva incerta viene confermata dall'operatore. |
-| TC-TL-08 | Tastiera e preferenza di movimento ridotto. | Raggiungere navigazione, filtro, contatti e cambio lingua con Tab. Attivare preferenza ridotta e ricaricare. | Ordine sensato, focus visibile, tasti utilizzabili e moto decorativo disattivato. |
-| TC-TL-09 | Viewport 320, 390, 768 e 1440 px. | Aprire ogni lingua, scorrere e raggiungere le azioni. | Nessun overflow orizzontale indesiderato, testo e controlli leggibili. |
-| TC-TL-10 | Intercettazione immagini limitata all'ambiente di test. | Provare primaria valida, primaria fallita con riserva e fallimento di entrambe. | Riserva provata al massimo una volta, nessun loop, spazio della scheda e richiesta preservati. |
-| TC-TL-11 | Hosting di rilascio e browser senza login. | Aprire URL HTTPS, passare a EN e verificare asset e i tre canali. | Entrambe le pagine accessibili da sessione anonima; collegamenti e media funzionano o mostrano il fallback previsto. |
-| TC-TL-12 | Modello con accento e dati sintetici con `&`, apostrofo e nuova riga. | Costruire e decodificare link email e WhatsApp IT/EN. | Destinatario e protocollo fissi. I dati sono preservati dopo decodifica e non diventano nuovi parametri. |
-| TC-TL-13 | Build archiviata e ambiente di misura dichiarato. | Misurare LCP, CLS e reattività; annotare dispositivo, rete e build. | Report con dati di laboratorio distinti dai dati di campo e scostamenti dai target espliciti. |
-| TC-TL-14 | Contenuto IT/EN disponibile al referente. | Verificare identità, pagamento offline, servizi, profili e assenza di analytics. | Testi aderenti al RAD, nessuna affermazione di personale reale da dati di esempio e nessun caricamento di analytics. |
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-01 |
+| Test frame | — |
 
-I casi T01–T09 dell'inventario iniziale restano come gruppi storici. Le nuove issue e la matrice citano gli ID operativi `TC-TL-xx`.
+**Pre-condizione.** Pacchetto di anteprima servito via HTTP. Nessuna sessione.
+
+**Flusso di eventi**
+
+1. Aprire la Home italiana a 390 px.
+2. Leggere la zona servita, la disponibilità e le sezioni.
+3. Aprire la Home inglese a 390 px e ripetere la lettura.
+
+| Input | Valore |
+|---|---|
+| Viewport | 390 × 844 px |
+| URL | `/` e `/en/` sotto lo stesso percorso |
+
+**Oracolo.** In entrambe le lingue compaiono Torino e Milano, la disponibilità 24/7 con arrivo in 30 minuti, i servizi, la flotta, le tariffe, le condizioni e i contatti, con le stesse sezioni.
+
+### TC-TL-02 · Cambiare lingua da una sottocartella
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-02 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito da un percorso di progetto (non dalla radice), ad esempio `/taxilux/`.
+
+**Flusso di eventi**
+
+1. Aprire la pagina italiana.
+2. Attivare **EN** nella navigazione.
+3. Attivare **IT** nella pagina inglese.
+4. Aprire direttamente `/taxilux/en/`.
+
+| Input | Valore |
+|---|---|
+| Percorso | `/taxilux/` |
+
+**Oracolo.** Le due pagine si aprono, l'attributo `lang` è `en` o `it` in coerenza con la pagina e nessuna risorsa locale restituisce errore.
+
+### 1.2 Contatto
+
+### TC-TL-03 · Collegamenti di contatto
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-03 |
+| Test frame | CNL1 LNG1 MOD1 PRT1 · CNL2 LNG1 MOD1 PRT1 · CNL3 LNG1 MOD1 PRT1 |
+
+**Pre-condizione.** Home italiana aperta, JavaScript attivo. I contatti di TaxiLux sono noti.
+
+**Flusso di eventi**
+
+1. Ispezionare i collegamenti di telefono, WhatsApp ed email senza attivarli.
+2. Verificare destinatario e protocollo.
+
+| Input | Valore |
+|---|---|
+| Telefono atteso | `tel:+393509234138` |
+| WhatsApp atteso | `https://wa.me/393509234138?text=…` |
+| Email attesa | `mailto:taxilux@gmail.com?subject=…&body=…` |
+
+**Oracolo.** I tre collegamenti hanno i destinatari di TaxiLux. Nessun messaggio è inviato dalla pagina.
+
+### TC-TL-04 · Filtro di classe e richiesta con modello
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-04 |
+| Test frame | CNL3 LNG1 MOD2 PRT1 · FLT5, FLT1, FLT2, FLT3, FLT4 |
+
+**Pre-condizione.** Home italiana aperta, JavaScript attivo, catalogo completo.
+
+**Flusso di eventi**
+
+1. Scegliere **Van**.
+2. Leggere il conteggio e aprire il collegamento della scheda Mercedes-Benz Sprinter (senza inviare).
+3. Scegliere **Tutti**, poi **Signature**, **Business** e **SUV**.
+
+| Input | Valore |
+|---|---|
+| Classe | Van, Tutti, Signature, Business, SUV |
+
+**Oracolo.** I conteggi sono 6, 29, 5, 8 e 10 con testo «6 modelli», «29 modelli», … L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
+
+### TC-TL-12 · Caratteri speciali nei messaggi
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-12 |
+| Test frame | CNL2 LNG2 MOD4 PRT1 · CNL3 LNG1 MOD4 PRT1 · CNL3 LNG1 MOD3 PRT1 |
+
+**Pre-condizione.** Dati sintetici.
+
+**Flusso di eventi**
+
+1. Costruire il collegamento WhatsApp inglese con un modello contenente accento, `&`, apostrofo e riga multipla.
+2. Costruire il collegamento email italiano con lo stesso modello e con un modello con spazi esterni.
+3. Decodificare i collegamenti.
+
+| Input | Valore |
+|---|---|
+| Modello | `Citroën & Fils d'Or⏎Test` (dato sintetico) |
+| Modello con spazi | `  Mercedes-Benz Sprinter  ` |
+
+**Oracolo.** Destinatario e protocollo restano fissi. I dati sono preservati dopo la decodifica, gli spazi esterni sono tolti e nessun carattere diventa un nuovo parametro.
+
+### TC-TL-15 · Canale sconosciuto
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-15 |
+| Test frame | CNL4 |
+
+**Pre-condizione.** Contesto di prova con `booking.js`.
+
+**Flusso di eventi**
+
+1. Chiamare `bookingLinks.build` con un canale non previsto, ad esempio `sms`.
+
+| Input | Valore |
+|---|---|
+| Canale | `sms` |
+
+**Oracolo.** La funzione restituisce `null` e non produce alcun collegamento.
+
+### TC-TL-16 · Lingua sconosciuta
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-16 |
+| Test frame | CNL3 LNG3 MOD1 PRT1 |
+
+**Pre-condizione.** Contesto di prova con `booking.js`.
+
+**Flusso di eventi**
+
+1. Chiamare `bookingLinks.build("email", { locale: "fr" })`.
+
+| Input | Valore |
+|---|---|
+| Lingua | `fr` |
+
+**Oracolo.** Oggetto e corpo sono in italiano.
+
+### TC-TL-17 · Richiesta dalla tariffa
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-17 |
+| Test frame | CNL3 LNG1 MOD1 PRT2 · CNL3 LNG2 MOD1 PRT2 |
+
+**Pre-condizione.** Home aperta, JavaScript attivo.
+
+**Flusso di eventi**
+
+1. Ispezionare il collegamento **Richiedi un transfer** nella sezione Tariffe, nelle due lingue.
+
+| Input | Valore |
+|---|---|
+| Lingue | it, en |
+
+**Oracolo.** L'email ha «Partenza: Aeroporto di Torino» (EN: «Pickup: Turin Airport») già compilata; destinatario TaxiLux.
+
+### 1.3 Tariffe e condizioni
+
+### TC-TL-05 · Tariffe, acconto e saldo
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-05 |
+| Test frame | — |
+
+**Pre-condizione.** Pagine IT ed EN aperte.
+
+**Flusso di eventi**
+
+1. Leggere le sei tariffe.
+2. Leggere importo minimo, acconto e saldo sulla corsa da €100.
+3. Leggere pedaggi, parcheggi e spese del conducente.
+
+| Input | Valore |
+|---|---|
+| Elenco di riferimento (RAD TL-R03) | Torino 100, Sauze d’Oulx 277, Sestriere 335, Breuil-Cervinia 335, Montgenèvre 352, Serre Chevalier 481 euro |
+
+**Oracolo.** Gli importi coincidono con l'elenco fisso del RAD in entrambe le lingue, non soltanto tra IT ed EN. L'importo minimo e l'acconto sono €65,48 (EN: €65.48) e il saldo su €100 è €34,52 (EN: €34.52). Gli extra da concordare sono espliciti.
+
+### TC-TL-06 · Attesa e cancellazione
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-06 |
+| Test frame | — |
+
+**Pre-condizione.** Scenario: arrivo del volo alle 14:30.
+
+**Flusso di eventi**
+
+1. Leggere la condizione di attesa all'aeroporto.
+2. Valutare l'attesa alle 16:29 e dopo le 16:30.
+3. Leggere la condizione di cancellazione.
+
+| Input | Valore |
+|---|---|
+| Arrivo effettivo | 14:30 |
+
+**Oracolo.** Attesa gratuita entro due ore dall'arrivo effettivo. Dopo, il conducente lascia l'aeroporto e non compare una tariffa extra. Cancellazione gratuita fino a un'ora prima del viaggio.
+
+### TC-TL-07 · Veicoli accessibili e capienza
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-07 |
+| Test frame | — |
+
+**Pre-condizione.** Catalogo aperto, JavaScript attivo.
+
+**Flusso di eventi**
+
+1. Cercare Volkswagen Crafter e Mercedes-Benz Sprinter.
+2. Leggere capienza e avviso di accessibilità.
+3. Confrontare con [FLOTTA](../FLOTTA.md) e con la fonte indicata.
+
+**Oracolo.** Solo Crafter e Sprinter sono indicati come accessibili. La capienza senza dato di riferimento è rimandata all'operatore. Dove il dato esiste il conducente non è contato come passeggero.
+
+### 1.4 Interfaccia e prestazioni
+
+### TC-TL-08 · Tastiera e movimento ridotto
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-08 |
+| Test frame | — |
+
+**Pre-condizione.** Pagine IT ed EN aperte. Preferenza di movimento ridotto attivabile.
+
+**Flusso di eventi**
+
+1. Premere Tab fino a raggiungere navigazione, cambio lingua, filtri e contatti.
+2. Verificare il focus a ogni passo.
+3. Attivare la preferenza di movimento ridotto e ricaricare.
+
+**Oracolo.** Ordine coerente con la lettura, focus visibile (almeno 2 px), controlli raggiungibili e utilizzabili, transizioni decorative disattivate.
+
+### TC-TL-09 · Larghezze di schermo
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-09 |
+| Test frame | — |
+
+**Pre-condizione.** Pagine IT ed EN.
+
+**Flusso di eventi**
+
+1. Aprire ogni pagina a 320, 390, 768 e 1440 px.
+2. Scorrere e raggiungere le azioni.
+
+| Input | Valore |
+|---|---|
+| Larghezze | 320, 390, 768, 1440 px |
+
+**Oracolo.** Nessuno scorrimento orizzontale indesiderato; testo e controlli leggibili.
+
+### TC-TL-10 · Foto non disponibili
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-10 |
+| Test frame | FOT1 · FOT2 · FOT3 · FOT4 · FOT5 |
+
+**Pre-condizione.** Ambiente di prova con intercettazione delle immagini. Catalogo scorso fino in fondo.
+
+**Flusso di eventi**
+
+1. Rispondere a tutte le immagini con successo.
+2. Far fallire le primarie e rispondere con successo alle riserve.
+3. Far fallire tutte le sorgenti.
+4. Provare una foto già fallita prima dell'esecuzione dello script.
+
+**Oracolo.** Ogni sorgente è richiesta al massimo una volta e non c'è alcun ciclo. Le schede senza foto restano con nome, capienza e collegamento utilizzabili. Le schede con riserva la mostrano quando la primaria fallisce.
+
+### TC-TL-13 · Misure di prestazione
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-13 |
+| Test frame | — |
+
+**Pre-condizione.** Build archiviata e ambiente di misura dichiarato.
+
+**Flusso di eventi**
+
+1. Misurare LCP, CLS e reattività in laboratorio.
+2. Annotare dispositivo, rete e build.
+
+**Oracolo.** Report con dati di laboratorio distinti dai dati di campo e scostamenti dai target (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1) espliciti.
+
+### 1.5 Pubblicazione e contenuti
+
+### TC-TL-11 · Accesso pubblico
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-11 |
+| Test frame | — |
+
+**Pre-condizione.** Hosting di rilascio scelto e approvato. Browser senza login.
+
+**Flusso di eventi**
+
+1. Aprire l'URL HTTPS.
+2. Passare a EN.
+3. Verificare asset e i tre canali.
+
+**Oracolo.** Entrambe le pagine sono accessibili da sessione anonima; collegamenti e media funzionano o mostrano il fallback previsto.
+
+### TC-TL-14 · Contenuti, pagamento e assenza di analytics
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-14 |
+| Test frame | — |
+
+**Pre-condizione.** Contenuto IT/EN disponibile al referente.
+
+**Flusso di eventi**
+
+1. Verificare identità e metodi di pagamento.
+2. Verificare servizi e testo sugli autisti.
+3. Verificare l'assenza di script esterni, moduli e analytics.
+
+**Oracolo.** Testi aderenti al RAD; nessuna affermazione di personale reale basata su dati di esempio; nessun caricamento di analytics.
+
+## 2. Corrispondenza con i casi storici
+
+I casi T01–T09 dell'inventario iniziale sono sostituiti dagli ID `TC-TL-nn`.
+
+| Storico | Nuovo |
+|---|---|
+| T01 | TC-TL-01 |
+| T02 | TC-TL-02 |
+| T03 | TC-TL-03 |
+| T04 | TC-TL-04 |
+| T05 | TC-TL-05 |
+| T06 | TC-TL-07 |
+| T07 | TC-TL-08 |
+| T08 | TC-TL-09, TC-TL-10 |
+| T09 | TC-TL-11 |

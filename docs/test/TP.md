@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.1.1 |
+| Riferimento | TL-TP-ver1.2.0 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Revisione precedente 1.0 (Piano di verifica della baseline e delle iterazioni successive). | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Approccio per livelli reali (unità, integrazione, sistema), category partition di §11 e nuovi casi TC-TL-15…17 (TL-D5). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -74,11 +75,29 @@ Il [RAD](../RAD.md) definisce l'atteso, il [SDD](../SDD.md) divide i componenti,
 
 ## 6. Approccio
 
-Eseguire i [casi TCS](TCS.md) in anteprima su browser desktop e mobile. Coprire entrambe le lingue, navigazione con tastiera, larghezze 320, 390, 768 e 1440 px, movimento ridotto e indisponibilità di una fotografia. Registrare commit, ambiente, esito e difetti.
+I test sono progettati dal sistema verso le unità e si eseguono in ordine inverso: prima le unità, poi l'integrazione, infine il sistema.
 
-Per la prima scheda eseguire i casi della mappa. Per test unitari usare la conversione dei tre Adapter, la scelta della lingua nella Facade e i tentativi del Proxy. Per integrazione verificare il percorso filtro → modello → contatto e la corrispondenza tra le due pagine. Per sistema e pilot eseguire la navigazione da desktop e mobile con una persona che prova a trovare un taxi, la tariffa e il mezzo accessibile. Per accettazione far rivedere contenuti e condizioni al referente. Per installazione verificare URL HTTPS e risorse senza sessione sul sito pubblicato.
+### 6.1 Test di sistema
 
-Verificare il contrasto, il focus e i nomi accessibili secondo WCAG 2.2 AA come obiettivo, con controlli manuali oltre alle verifiche automatiche. Misurare il caricamento prima del rilascio e marcare i dati di campo come non disponibili finché non osservati.
+| Tipo | Come | Stato |
+|---|---|---|
+| Funzionale | Casi del [TCS](TCS.md) in un browser (Chromium headless) su una copia del pacchetto di anteprima servita da una sottocartella. Entrambe le lingue, larghezze 320, 390, 768 e 1440 px, tastiera, movimento ridotto, foto non disponibili. | Eseguito in parte: vedi [TSR](TSR.md) |
+| Prestazioni | Misura di laboratorio prima del rilascio (TC-TL-13). I dati di campo restano non disponibili finché non osservati. | Non eseguito |
+| Pilot | Una persona prova a trovare un taxi, la tariffa e il mezzo accessibile da desktop e mobile. | Non eseguito |
+| Accettazione | Il referente rivede contenuti e condizioni (TC-TL-14). | Non eseguito |
+| Installazione | URL HTTPS e risorse senza sessione sul sito pubblicato (TC-TL-11). | Non eseguito |
+
+Il contrasto, il focus e i nomi accessibili si verificano secondo WCAG 2.2 AA come obiettivo, con controlli manuali oltre a quelli automatici.
+
+### 6.2 Test di integrazione
+
+`tests/pages.test.mjs` e `tests/release.test.mjs` verificano insieme pagine, script e pacchetto: parità IT/EN, ancore, percorsi relativi, ordine e `defer` degli script, risorse locali incluse nel pacchetto. `scripts/check-site.mjs`, `scripts/check-booking.mjs` e `scripts/check-images.mjs` sono controlli di CI sullo stesso percorso filtro → modello → contatto.
+
+### 6.3 Test di unità
+
+I test usano `node:test` e `node:assert/strict`, senza dipendenze, e si eseguono con `npm test` (Node) o `deno test --allow-read tests/`. Struttura di ogni file: importazioni da `tests/helpers.mjs`, inizializzazione (i file `fleet.js`, `booking.js` e `images.js` sono eseguiti in un contesto isolato con `node:vm`; la pagina è letta come testo), esecuzione delle asserzioni, nessuna pulizia perché non c'è stato condiviso. Il Proxy delle foto è provato con un nodo immagine simulato. Il contenuto dei file è in [TSR](TSR.md).
+
+pgTAP non è applicabile: il sito non ha un database. Non si scrivono test per ciò che non esiste.
 
 ## 7. Sospensione e ripristino
 
@@ -86,7 +105,7 @@ Sospendere la verifica di rilascio se esiste un prezzo errato, un canale con des
 
 ## 8. Deliverable
 
-TCS, Test Report per commit, matrice e issue di regressione ove necessarie. Conservare output sintetici e schermate prive di dati personali. Il report identifica cosa è stato realmente eseguito.
+TCS, [TIR](TIR.md), [TIRT](TIRT.md), [TSR](TSR.md), [Test Report](TEST_REPORT.md), matrice e issue di regressione ove necessarie. Conservare output sintetici e schermate prive di dati personali. Il report identifica cosa è stato realmente eseguito.
 
 ## 9. Materiale e ambiente
 
@@ -98,4 +117,57 @@ Chi implementa esegue i controlli locali. Il referente verifica le affermazioni 
 
 ## 11. Test cases
 
-Il dettaglio operativo è nel [TCS](TCS.md). La [matrice](../MATRICE_TRACCIABILITA.md) permette di vedere quali requisiti e schede copre ciascuna procedura.
+Il metodo è la category partition. Per ogni funzione con input si elencano i parametri, le categorie e le scelte. Tag: `[error]` scelta non valida, `[property X]` scelta che abilita altre, `[single]` scelta provata una sola volta. Ogni test case successivo rende valide tutte le scelte precedenti e rompe la successiva; l'ultimo è il caso di successo. Le funzioni senza input hanno frame «—». Il dettaglio operativo dei casi è nel [TCS](TCS.md); [la matrice](../MATRICE_TRACCIABILITA.md) mostra quali requisiti e schede copre ciascuno.
+
+### 11.1 Richiesta di contatto · `bookingLinks.build(canale, { locale, model, pickup })`
+
+| Parametro | Categoria | Scelte |
+|---|---|---|
+| Canale | Valore | CNL1 telefono `[property CNL_OK]` · CNL2 WhatsApp `[property CNL_OK]` · CNL3 email `[property CNL_OK]` · CNL4 canale sconosciuto `[error]` |
+| Lingua | Valore | LNG1 `it` `[property LNG_OK]` · LNG2 `en` `[property LNG_OK]` · LNG3 lingua sconosciuta (si usa l'italiano) `[single]` |
+| Modello | Contenuto | MOD1 vuoto `[property MOD_OK]` · MOD2 nome noto, es. Mercedes-Benz Sprinter `[property MOD_OK]` · MOD3 con spazi esterni `[single]` · MOD4 con accento, `&`, apostrofo e riga multipla `[property MOD_OK]` |
+| Partenza | Contenuto | PRT1 vuota `[property PRT_OK]` · PRT2 «Aeroporto di Torino» / «Turin Airport» `[property PRT_OK]` |
+
+| Test case | Test frame | Esito |
+|---|---|---|
+| TC-TL-15 | CNL4 | null, nessun collegamento |
+| TC-TL-03 | CNL1 LNG1 MOD1 PRT1 · CNL2 LNG1 MOD1 PRT1 · CNL3 LNG1 MOD1 PRT1 | tre collegamenti con destinatario TaxiLux |
+| TC-TL-16 | CNL3 LNG3 MOD1 PRT1 | messaggio in italiano |
+| TC-TL-04 | CNL3 LNG1 MOD2 PRT1 | oggetto e corpo con il modello |
+| TC-TL-17 | CNL3 LNG1 MOD1 PRT2 · CNL3 LNG2 MOD1 PRT2 | partenza compilata nelle due lingue |
+| TC-TL-12 | CNL2 LNG2 MOD4 PRT1 · CNL3 LNG1 MOD4 PRT1 · CNL3 LNG1 MOD3 PRT1 | caratteri preservati dopo decodifica, nessun parametro in più |
+
+### 11.2 Filtro per classe · `selectClass(categoria)`
+
+| Parametro | Categoria | Scelte |
+|---|---|---|
+| Classe | Valore | FLT1 Tutti (29) · FLT2 Signature (5) · FLT3 Business (8) · FLT4 SUV (10) · FLT5 Van (6) |
+
+| Test case | Test frame | Esito |
+|---|---|---|
+| TC-TL-04 | FLT5, poi FLT1 · FLT2 · FLT3 · FLT4 | conteggi 6, 29, 5, 8, 10 e testo «n modelli» |
+
+### 11.3 Foto di una scheda · `mountFleetImage(immagine, primaria, riserva, credito)`
+
+| Parametro | Categoria | Scelte |
+|---|---|---|
+| Esito della foto | Sorgenti | FOT1 primaria valida `[property FOT_OK]` · FOT2 primaria fallita e riserva valida `[property FOT_OK]` · FOT3 primaria e riserva fallite `[error]` · FOT4 primaria fallita senza riserva `[error]` · FOT5 foto già fallita prima dello script `[single]` |
+
+| Test case | Test frame | Esito |
+|---|---|---|
+| TC-TL-10 | FOT1 · FOT2 · FOT3 · FOT4 · FOT5 | una sola riserva, nessun ciclo, scheda e collegamento utilizzabili |
+
+### 11.4 Funzioni senza input
+
+| Test case | Funzione | Test frame |
+|---|---|---|
+| TC-TL-01 | Aprire la Home IT ed EN | — |
+| TC-TL-02 | Cambiare lingua | — |
+| TC-TL-05 | Consultare tariffe | — |
+| TC-TL-06 | Condizioni di attesa e cancellazione | — |
+| TC-TL-07 | Veicoli accessibili e capienza | — |
+| TC-TL-08 | Navigazione da tastiera e movimento ridotto | — |
+| TC-TL-09 | Larghezze di schermo | — |
+| TC-TL-11 | Accesso pubblico | — |
+| TC-TL-13 | Misure di prestazione | — |
+| TC-TL-14 | Contenuti, pagamento e assenza di analytics | — |

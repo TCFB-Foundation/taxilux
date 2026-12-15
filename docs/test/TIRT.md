@@ -1,0 +1,69 @@
+# TIRT · Log dei risultati dei test
+
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-TIRT-ver1.0.0 |
+| Documento | Test Incident Report Tracker (log) |
+| Progetto | TaxiLux Torino |
+| Versione | 1.0.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Denis7Kom (DK) |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Prima esecuzione registrata (TL-D5). | Denis7Kom (DK) |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
+
+## Sommario
+
+- [1. Come leggere il log](#1-come-leggere-il-log)
+- [2. Esecuzione 1 · 15/12/2026 · commit `eab9220`](#2-esecuzione-1--15122026--commit-eab9220)
+- [3. Riepilogo](#3-riepilogo)
+
+## 1. Come leggere il log
+
+Una riga per test case per esecuzione. **PASS** esito atteso osservato. **PARZIALE** verificata solo una parte dell'oracolo. **NOT RUN** non eseguito. Per l'ambiente e il commit vedi [TIR](TIR.md).
+
+Tester: Claude (agente AI), sessione richiesta da Denis7Kom (DK).
+
+## 2. Esecuzione 1 · 15/12/2026 · commit `eab9220`
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-01 | — | Claude | 15/12/2026 | PASS | IT ed EN a 390 px: Torino e Milano, 24/7, sezioni servizi, flotta, tariffe, contatti presenti. Parità strutturale dai test automatici. |
+| TC-TL-02 | — | Claude | 15/12/2026 | PASS | Sotto `/taxilux/`: EN → `lang="en"`, IT → `lang="it"`, apertura diretta di `/en/`; nessuna risorsa locale con errore. |
+| TC-TL-03 | — | Claude | 15/12/2026 | PASS | Collegamenti `tel:+393509234138`, `wa.me/393509234138`, `mailto:taxilux@gmail.com` ispezionati. Le app non sono state aperte. |
+| TC-TL-04 | — | Claude | 15/12/2026 | PASS | Conteggi Van 6, Tutti 29, Signature 5, Business 8, SUV 10 in IT ed EN; email della scheda Sprinter con il modello (verificata in IT; l'inglese è coperto da `tests/booking.test.mjs`). |
+| TC-TL-05 | — | Claude | 15/12/2026 | PASS | Sei importi 100, 277, 335, 335, 352, 481 uguali all'elenco del RAD in IT ed EN; €65,48/€65.48 e saldo €34,52/€34.52; pedaggi presenti. |
+| TC-TL-06 | — | Claude | 15/12/2026 | PARZIALE | Presenti attesa di due ore, cancellazione di un'ora e assenza di tariffa extra nel testo; lo scenario 14:30 non è stato valutato da una persona. |
+| TC-TL-07 | — | Claude | 15/12/2026 | PARZIALE | Solo Sprinter e Crafter con «Veicolo accessibile in sedia a rotelle», tre modelli con «Capienza da confermare con l’operatore». Le fonti tecniche non sono state aperte (rete non raggiungibile). |
+| TC-TL-08 | — | Claude | 15/12/2026 | PARZIALE | 69 elementi raggiunti con Tab in IT e in EN, tutti con contorno pieno di almeno 2 px; navigazione, lingua, filtri e contatti raggiunti; con movimento ridotto nessuna transizione attiva. L'ordine di lettura segue il DOM, non valutato da una persona; nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 15/12/2026 | PARZIALE | Nessun overflow orizzontale a 320, 390, 768 e 1440 px in IT ed EN. La leggibilità non è stata misurata. |
+| TC-TL-10 | — | Claude | 15/12/2026 | PASS | Con risposte simulate: 29 foto caricate se tutto va bene; con primarie fallite 4 riserve caricate e 25 schede senza foto; con tutto fallito 29 foto nascoste. Ogni URL richiesto una sola volta, collegamenti presenti. Il caso FOT5 è coperto da `tests/images.test.mjs`. |
+| TC-TL-11 | — | — | — | NOT RUN | Nessun URL di produzione verificato. |
+| TC-TL-12 | — | Claude | 15/12/2026 | PASS | `tests/booking.test.mjs` (51 test del progetto passati): accenti, `&`, apostrofi, righe multiple, tentativi di iniezione. |
+| TC-TL-13 | — | — | — | NOT RUN | Nessuna misura di prestazioni. |
+| TC-TL-14 | — | Claude | 15/12/2026 | PARZIALE | Nessuno script esterno, modulo o iframe; `noindex` presente. Revisione dei testi con il referente non eseguita. |
+| TC-TL-15 | — | Claude | 15/12/2026 | PASS | `tests/booking.test.mjs`: canale sconosciuto → `null`. |
+| TC-TL-16 | — | Claude | 15/12/2026 | PASS | `tests/booking.test.mjs`: lingua `fr` → italiano. |
+| TC-TL-17 | — | Claude | 15/12/2026 | PASS | `.tariffs-action` con «Partenza: Aeroporto di Torino» e «Pickup: Turin Airport». |
+
+## 3. Riepilogo
+
+| Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
+|---|---|---|---|---|
+| 1 | 10 | 5 | 2 | 0 |
+
+**Esecuzione accettata:** no. Restano TC-TL-11 e TC-TL-13 da eseguire, i casi parziali da completare e l'accettazione del referente.
