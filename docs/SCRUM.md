@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.3.2 |
+| Riferimento | TL-SCRUM-ver1.3.3 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.2 |
+| Versione | 1.3.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,7 +21,8 @@
 | 15/12/2026 | 1.2.0 | User story con Story Points, foglio di sprint, Definition of Done e eventi (TL-D6). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.0 | Assegnatari, revisori, date degli sprint e voti degli SP (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.1 | Scheda TL-08 nel foglio di sprint. | Denis7Kom (DK) |
-| 15/12/2026 | 1.3.2 | TL-06 in revisione. | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.2 | TL-08 completata (PR #38); aggiunta TL-CI2 (PR #39). | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.3 | TL-06 in revisione. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -93,8 +94,9 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-05 | Foto e fallback (#5) | Sito | Media | DK | GF | Completata |
 | TL-06 | Accessibilità, prestazioni, regressioni (#6) | Test | Alta | DK | GF | In revisione |
 | TL-07 | Hosting e collaudo del rilascio (#7) | Rilascio | Alta | DK | GF | Aperta |
-| TL-08 | Foto degli autisti (#36) | Sito | Media | DK | GF | In revisione |
+| TL-08 | Foto degli autisti (#36) | Sito | Media | DK | GF | Completata |
 | TL-CI | CI e regole di contribuzione (#8) | Repo e pipeline | Media | DK | GF | Completata |
+| TL-CI2 | deno test nella CI (#37) | Repo e pipeline | Media | DK | GF | Completata |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
