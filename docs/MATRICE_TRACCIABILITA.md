@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.2.0 |
+| Riferimento | TL-MT-ver1.2.1 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Nuovi casi TC-TL-15, 16 e 17 collegati a requisiti e pattern (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Tabella dei diagrammi con tipo, riferimento e codice corrispondente (TL-D8). | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.1 | Scheda TL-08 collegata a TL-R07 e TL-R08. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -52,8 +53,8 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-R04 | SC-TL-04, UC-TL-04 | Condizioni aeroporto e cancellazione | 06 | TL-03 |
 | TL-R05 | SC-TL-02, UC-TL-02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
 | TL-R06 | SC-TL-02, UC-TL-02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |
-| TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda | 01, 02, 12, 14, 16 | TL-01, TL-02, TL-03 |
-| TL-R08 | Tutti | CSS, viste, navigazione | 08, 09, 10, 13, 14 | TL-01, TL-05, TL-06 |
+| TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda, autisti | 01, 02, 12, 14, 16 | TL-01, TL-02, TL-03, TL-08 |
+| TL-R08 | Tutti | CSS, viste, navigazione | 08, 09, 10, 13, 14 | TL-01, TL-05, TL-06, TL-08 |
 | TL-NF01 | SC-TL-03, UC-TL-03 | Focus e preferenze di moto | 08, 09 | TL-01, TL-06 |
 | TL-NF02 | SC-TL-01, SC-TL-02, UC-TL-01, UC-TL-02 | Fallback foto e canali | 03, 10, 12, 15 | TL-02, TL-05 |
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13 | TL-05, TL-06 |
