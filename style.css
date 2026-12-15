@@ -82,6 +82,12 @@ h2 span { color: var(--yellow); }
 .tariff small { display: block; margin-top: 5px; font-size: .75rem; color: var(--muted); font-weight: 400; }
 .tariff p { margin: 0; color: var(--yellow); font-size: 1.5rem; font-weight: 800; white-space: nowrap; }
 .tariffs-action { margin-top: 22px; }
+.fare-details { margin-top: 20px; border-block-start: 1px solid var(--line); }
+.fare-details details { border-block-end: 1px solid var(--line); }
+.fare-details summary { padding: 14px 0; cursor: pointer; font-weight: 700; }
+.fare-details summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.fare-details p { max-width: 62ch; margin: 0 0 16px; color: var(--muted); }
+.about-copy { max-width: 68ch; margin: 0 0 24px; color: var(--muted); }
 .travel-needs { padding-block: 0 clamp(68px, 8vw, 126px); }
 .needs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .need { padding: 22px; border: 1px solid var(--line); background: #191918; }
