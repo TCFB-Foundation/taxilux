@@ -1,0 +1,31 @@
+name: Segnalazione di difetto
+description: Qualcosa non funziona come descritto nel RAD o nel TCS
+title: "Bug: "
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa stavi facendo
+    validations:
+      required: true
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Dispositivo, browser e lingua della pagina
+    validations:
+      required: true
+  - type: textarea
+    id: successo
+    attributes:
+      label: Cosa è successo e cosa ti aspettavi
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Passi per riprodurlo
+  - type: textarea
+    id: evidenza
+    attributes:
+      label: Errore o schermata
+      description: Non inserire dati personali, credenziali o documenti di viaggio.

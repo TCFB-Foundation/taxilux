@@ -1,0 +1,23 @@
+name: Scheda di lavoro
+description: Un'attività con requisito, perimetro e verifica
+title: "TL-: "
+body:
+  - type: textarea
+    id: obiettivo
+    attributes:
+      label: Obiettivo e accettazione
+      description: User story e criterio atteso. Requisito del RAD (TL-Rnn).
+    validations:
+      required: true
+  - type: textarea
+    id: perimetro
+    attributes:
+      label: Perimetro e verifica
+      description: File da toccare, file da NON toccare, casi TCS (TC-TL-nn) e comandi di verifica.
+    validations:
+      required: true
+  - type: textarea
+    id: riferimenti
+    attributes:
+      label: Riferimenti e dipendenze
+      description: Documenti usati come specifica, schede da cui dipende.

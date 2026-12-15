@@ -1,0 +1,53 @@
+# README · tests
+
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-RT2-ver1.0.0 |
+| Documento | README · tests |
+| Progetto | TaxiLux Torino |
+| Versione | 1.0.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Denis7Kom (DK) |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Prima versione (TL-D6). | Denis7Kom (DK) |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
+
+## Sommario
+
+- [1. Contenuto](#1-contenuto)
+- [2. Comandi](#2-comandi)
+
+## 1. Contenuto
+
+Test con `node:test`, senza dipendenze. Il helper `helpers.mjs` carica gli script del sito in un contesto isolato.
+
+| File | Area |
+|---|---|
+| `booking.test.mjs` | Collegamenti di contatto |
+| `contacts.test.mjs` | Contatti e assenza di tracker |
+| `fares.test.mjs` | Tariffe, acconto, condizioni |
+| `fleet.test.mjs` | Catalogo, classi, capienze |
+| `images.test.mjs` | Foto e fallback |
+| `pages.test.mjs` | Pagine IT/EN |
+| `release.test.mjs` | Pacchetto e CI |
+
+## 2. Comandi
+
+```
+npm test
+deno test --allow-read tests/
+```

@@ -15,7 +15,10 @@
 | [Facade](patterns/FACADE.md), [Proxy](patterns/PROXY.md), [Adapter](patterns/ADAPTER.md) | Specifiche distinte dei pattern |
 | [Diagrammi](diagrams/README.md) | Activity, use case, class, statechart, sequenze, deployment e percorso UI |
 | [Test Report](test/TEST_REPORT.md) | Esiti della baseline e verifiche rimaste |
-| [SCRUM](SCRUM.md) | Obiettivi, responsabilità e piano sprint |
+| [SCRUM](SCRUM.md) | User story con Story Points, piano e foglio di sprint, Definition of Done |
+| [Team Contract](TEAM_CONTRACT.md) | Regole del team e punti ancora da concordare |
+| [Riunioni](meetings/README.md) | Modelli di agenda e verbale |
+| [PIPELINE](PIPELINE.md) | Audit di repository e CI con etichette di stato |
 | [Matrice](MATRICE_TRACCIABILITA.md) | Tracciabilità tra requisiti, architettura, test e schede |
 | [Flotta](FLOTTA.md) | Posti di riferimento e fonti per modello |
 | [Rilascio](RELEASE.md) | Pacchetto di anteprima, collaudo e ripristino |

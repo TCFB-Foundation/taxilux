@@ -1,0 +1,102 @@
+# PIPELINE · Audit di repository e CI
+
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-PL-ver1.0.0 |
+| Documento | Audit di repository e pipeline |
+| Progetto | TaxiLux Torino |
+| Versione | 1.0.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Denis7Kom (DK) |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Prima versione: audit con etichette Esiste, Da predisporre, Proposta, Da verificare (TL-D6). | Denis7Kom (DK) |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Denis7Kom | Project Manager, Product Owner, Scrum Master, Sviluppatore, Revisore | DK | GitHub: Denis7Kom |
+| Taxilux Torino | Product Owner | TT | [DA COMPLETARE] |
+| GodFobos | Scrum Master, Sviluppatore, Revisore | GF | GitHub: GodFobos |
+| OnImInI-Aizen | Sviluppatore | OA | GitHub: OnImInI-Aizen |
+
+## Sommario
+
+- [1. Scopo e metodo](#1-scopo-e-metodo)
+- [2. Repository](#2-repository)
+- [3. Pipeline](#3-pipeline)
+- [4. Flusso di una scheda](#4-flusso-di-una-scheda)
+- [5. Domande aperte](#5-domande-aperte)
+- [6. Rischi](#6-rischi)
+
+## 1. Scopo e metodo
+
+Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **Esiste** (verificato nel repository o via API), **Da predisporre** (manca e serve), **Proposta** (idea non ancora approvata), **Da verificare** (non controllabile da qui).
+
+| Dato | Valore |
+|---|---|
+| Data della verifica | 15/12/2026 |
+| Commit verificato | `9755205` (main dopo TL-D5) |
+| Repository | `TCFB-Foundation/taxilux` |
+
+## 2. Repository
+
+| Voce | Stato | Evidenza |
+|---|---|---|
+| README, CONTRIBUTING, AGENTS, SECURITY, CODE_OF_CONDUCT | Esiste | File nella radice |
+| Template del PR | Esiste | `.github/pull_request_template.md` |
+| Template delle issue (scheda, difetto) | Esiste | `.github/ISSUE_TEMPLATE/` (TL-D6) |
+| Modelli di agenda e verbale | Esiste | `docs/meetings/` (TL-D6) |
+| README nelle sottocartelle `docs/`, `tests/`, `scripts/`, `.github/` | Esiste | TL-D6 |
+| Versione del runtime pinned (`.nvmrc`) | Da predisporre | Il `package.json` indica `node >=22` e la CI usa Node 24 |
+| Dependabot o aggiornamento delle action | Da predisporre | Nessun file di configurazione |
+| CODEOWNERS | Da predisporre | Nessun file |
+| Protezione del ramo `main` | Da verificare | Le impostazioni non sono leggibili da questa sessione |
+
+## 3. Pipeline
+
+| Passo | Stato | Evidenza |
+|---|---|---|
+| CI su push a `main` e su ogni PR | Esiste | `.github/workflows/ci.yml` |
+| Controlli sintattici di `fleet.js` e `site.js` | Esiste | Passi `node --check` |
+| Controlli di pagina, richieste e foto | Esiste | `scripts/check-site.mjs`, `check-booking.mjs`, `check-images.mjs` |
+| Test automatici (`npm test`, 51 test) | Esiste | Passo `npm test` nella CI |
+| Pacchetto di anteprima come artefatto (7 giorni) | Esiste | `scripts/package-site.mjs` e `upload-artifact` |
+| Analisi CodeQL (javascript-typescript, actions) | Esiste | Check «Analyze» nei PR; configurazione predefinita di GitHub |
+| `deno test` nella CI | Proposta | Richiede l'action di terze parti `denoland/setup-deno`: serve conferma |
+| Lint e controllo dei tipi | Non applicabile | Nessuno strumento configurato; il sito è JavaScript statico senza dipendenze |
+| pgTAP | Non applicabile | Nessun database |
+| Pubblicazione su GitHub Pages | Da verificare | La pubblicazione parte dopo il merge su `main`; non è stata configurata in questa serie di lavori e la decisione sul rilascio è in [RELEASE](RELEASE.md) |
+
+## 4. Flusso di una scheda
+
+1. Issue dal modello «Scheda di lavoro» con requisito, perimetro e casi TCS.
+2. Ramo da `main` aggiornato, un ramo per issue.
+3. Piano dei file e delle funzioni. Il codice inizia dopo «approvato, procedi».
+4. Implementazione e verifiche locali (`npm run check`, `npm test`).
+5. PR dal template, con `Closes #N` o `Refs #N`, solo verifiche eseguite spuntate.
+6. CI verde e revisione di un'altra persona.
+7. Merge a cura del Project Manager.
+
+## 5. Domande aperte
+
+| ID | Domanda | Chi decide |
+|---|---|---|
+| P01 | Convenzione dei nomi dei rami: `feat/tl-01-…` (AGENTS) o altra? | DK |
+| P02 | Aggiungere `denoland/setup-deno` alla CI? | DK |
+| P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? | DK, TT |
+| P04 | Chi è revisore di ogni scheda? | Team |
+
+## 6. Rischi
+
+| Rischio | Effetto | Mitigazione |
+|---|---|---|
+| Pubblicazione automatica prima dell'approvazione | Contenuti non approvati online | Decidere P03 e fissare la regola in [RELEASE](RELEASE.md) |
+| Test di sistema non nel repository | Prove non ripetibili con un comando | Decidere se introdurre Playwright (dipendenza da confermare) |
+| Revisore unico = autore | Controllo incrociato debole | Assegnare i revisori (P04) |
