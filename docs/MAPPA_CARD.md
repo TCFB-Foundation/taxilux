@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.1.1 |
+| Riferimento | TL-MAP-ver1.2.0 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.1 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
+| 15/12/2026 | 1.2.0 | Stato delle schede letto da GitHub; TL-01 non più «pronta per revisione» (TL-D8). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -33,15 +34,15 @@
 - [TL-01 · Prima versione visuale e bilingue](#tl-01--prima-versione-visuale-e-bilingue)
 - [Dipendenze e verifiche delle altre schede](#dipendenze-e-verifiche-delle-altre-schede)
 
-| Scheda | Requisiti | Consegna |
-|---|---|---|
-| TL-01 | TL-R01/R07/R08, TL-NF01/04 | Home, servizi, navigazione IT/EN |
-| TL-02 | TL-R02/R07, TL-NF02 | Facade e Adapter per motore di richiesta |
-| TL-03 | TL-R03/R04/R05/R07, TL-NF05 | Tariffe, condizioni, azienda, assistenza |
-| TL-04 | TL-R05/R06 | Fonti di capienza e accessibilità della flotta |
-| TL-05 | TL-R06/R08, TL-NF02/03 | Proxy delle immagini, fallback e peso degli asset |
-| TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report |
-| TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica |
+| Scheda | Requisiti | Consegna | Stato su GitHub (15/12/2026) |
+|---|---|---|---|
+| TL-01 | TL-R01/R07/R08, TL-NF01/04 | Home, servizi, navigazione IT/EN | Completata (#1) |
+| TL-02 | TL-R02/R07, TL-NF02 | Facade e Adapter per motore di richiesta | Completata (#2) |
+| TL-03 | TL-R03/R04/R05/R07, TL-NF05 | Tariffe, condizioni, azienda, assistenza | Completata (#3) |
+| TL-04 | TL-R05/R06 | Fonti di capienza e accessibilità della flotta | Completata (#4) |
+| TL-05 | TL-R06/R08, TL-NF02/03 | Proxy delle immagini, fallback e peso degli asset | Completata (#5) |
+| TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report | Aperta (#6) |
+| TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica | Aperta (#7) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
@@ -49,7 +50,7 @@
 
 **Verifica prevista.** TC-TL-01/02/08/09 secondo [TCS](test/TCS.md), documentando le due lingue e larghezze testate. Verificare che il selettore lingua funzioni sotto un percorso di progetto.
 
-**Approccio FantaD.** La scheda è pronta per revisione. Dopo «approvato, procedi» si apre la modifica di implementazione, si eseguono i casi associati e si registra l’esito nella revisione GitHub.
+**Approccio FantaD.** La scheda è stata implementata dopo «approvato, procedi»: casi associati eseguiti ed esiti registrati nel [TIRT](test/TIRT.md) e nella revisione GitHub.
 
 ## Dipendenze e verifiche delle altre schede
 

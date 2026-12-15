@@ -88,7 +88,7 @@ Le pagine sono su `http://localhost:8000/` e `http://localhost:8000/en/`. Le fot
 
 ## 4. Pubblicazione
 
-L'host, l'indirizzo e le credenziali sono `[DA COMPLETARE]`. La decisione e il collaudo sono in [RELEASE](../RELEASE.md). Non inserire credenziali nel repository.
+L'host, l'indirizzo e le credenziali sono `[DA COMPLETARE]`. La decisione e il collaudo sono in [RELEASE](../RELEASE.md) e [PIPELINE](../PIPELINE.md). Non inserire credenziali nel repository.
 
 ## 5. Test del progetto
 

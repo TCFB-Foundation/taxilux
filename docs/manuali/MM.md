@@ -40,7 +40,7 @@ Il sito è statico: nessun database, nessun pannello. Chi lo mantiene modifica i
 
 ### 1.2 Regola generale
 
-Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](../../CONTRIBUTING.md)). Prezzi, condizioni e contatti si cambiano in entrambe le lingue e nei documenti. I comandi di verifica sono `npm run check` e `npm test`.
+Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](../../CONTRIBUTING.md) e [PIPELINE](../PIPELINE.md)). Prezzi, condizioni e contatti si cambiano in entrambe le lingue e nei documenti. I comandi di verifica sono `npm run check` e `npm test`.
 
 ## 2. Funzioni
 
