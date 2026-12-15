@@ -20,3 +20,15 @@
 | [Rilascio](RELEASE.md) | Pacchetto di anteprima, collaudo e ripristino |
 
 Il sito esistente è la base del progetto. I documenti distinguono i requisiti concordati dalle proposte tecniche e dagli esiti di test ancora da verificare.
+
+## Convenzioni dei documenti
+
+Ogni documento inizia con tabella di riferimento (`TL-<SIGLA>-verX.Y.Z`), Revision History, Team members e Sommario. I dati non ancora noti sono marcati `[DA COMPLETARE]`.
+
+| Elemento | Schema ID |
+|---|---|
+| Requisiti | TL-R01…, TL-NF01… |
+| Caso d'uso, scenario | UC-TL-nn, SC-TL-nn |
+| Diagrammi | UCD-TL-nn, CD-TL-nn, SD-TL-nn, SCD-TL-nn, AD-TL-nn, DD-TL-nn |
+| Test case, incidente | TC-TL-nn, TI-TL-nn |
+| Scheda di lavoro | TL-01… (distinta dai numeri GitHub) |

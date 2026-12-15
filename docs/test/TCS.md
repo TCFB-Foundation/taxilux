@@ -1,5 +1,34 @@
 # TCS · Specifica dei casi di test
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-TCS-ver1.1.0 |
+| Documento | Test Case Specification |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [Procedure dettagliate](#procedure-dettagliate)
+
 | ID | Requisito | Azione | Risultato atteso |
 |---|---|---|---|
 | T01 | TL-R01/R07 | Aprire la Home IT e la Home EN a 390 px. | Area servita, servizio 24/7, servizi, contatti e condizioni sono leggibili nella lingua scelta. |

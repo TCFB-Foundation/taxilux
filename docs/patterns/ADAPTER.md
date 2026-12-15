@@ -1,5 +1,34 @@
 # Adapter · Telefono, WhatsApp ed email
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DPD-ADP-ver1.1.0 |
+| Documento | Design pattern Adapter |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 **Problema.** Una richiesta contiene dati neutrali al canale. Telefono, WhatsApp ed email utilizzano sintassi e informazioni differenti. Concatenare direttamente i valori al link può spezzare il destinatario o i parametri, ad esempio in presenza di caratteri accentati, `&`, apostrofi o righe multiple.
 
 | Adapter | Ingresso | Risultato |

@@ -1,22 +1,51 @@
 # Matrice di tracciabilità · TaxiLux
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-MT-ver1.1.0 |
+| Documento | Matrice di tracciabilità |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 Leggere la matrice da sinistra a destra per individuare come un requisito sarà implementato e verificato. Leggerla al contrario per risalire al motivo di un test o di una scheda. L'associazione indica copertura progettata, non copertura eseguita; quest'ultima è nel [Test Report](test/TEST_REPORT.md).
 
 | Requisito | Scenario o caso d'uso | Componente o documento | Casi TC-TL | Scheda |
 |---|---|---|---|---|
-| TL-R01 | SC-01/04, UC04 | Hero, servizi e condizioni | 01, 06, 14 | TL-01, TL-03 |
-| TL-R02 | SC-01/02, UC01 | BookingFacade, ChannelAdapter, contatti | 03, 04, 12 | TL-02 |
-| TL-R03 | SC-04, UC04 | Tariffe, acconto, extra e pagamenti | 05, 14 | TL-03 |
-| TL-R04 | SC-04, UC04 | Condizioni aeroporto e cancellazione | 06 | TL-03 |
-| TL-R05 | SC-02, UC02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
-| TL-R06 | SC-02, UC02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |
-| TL-R07 | SC-03, UC03 | HTML bilingue, messaggi, azienda | 01, 02, 12, 14 | TL-01, TL-02, TL-03 |
+| TL-R01 | SC-TL-01, SC-TL-04, UC-TL-04 | Hero, servizi e condizioni | 01, 06, 14 | TL-01, TL-03 |
+| TL-R02 | SC-TL-01, SC-TL-02, UC-TL-01 | BookingFacade, ChannelAdapter, contatti | 03, 04, 12 | TL-02 |
+| TL-R03 | SC-TL-04, UC-TL-04 | Tariffe, acconto, extra e pagamenti | 05, 14 | TL-03 |
+| TL-R04 | SC-TL-04, UC-TL-04 | Condizioni aeroporto e cancellazione | 06 | TL-03 |
+| TL-R05 | SC-TL-02, UC-TL-02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
+| TL-R06 | SC-TL-02, UC-TL-02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |
+| TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda | 01, 02, 12, 14 | TL-01, TL-02, TL-03 |
 | TL-R08 | Tutti | CSS, viste, navigazione | 08, 09, 10, 13, 14 | TL-01, TL-05, TL-06 |
-| TL-NF01 | SC-03, UC03 | Focus e preferenze di moto | 08, 09 | TL-01, TL-06 |
-| TL-NF02 | SC-01/02, UC01/02 | Fallback foto e canali | 03, 10, 12 | TL-02, TL-05 |
+| TL-NF01 | SC-TL-03, UC-TL-03 | Focus e preferenze di moto | 08, 09 | TL-01, TL-06 |
+| TL-NF02 | SC-TL-01, SC-TL-02, UC-TL-01, UC-TL-02 | Fallback foto e canali | 03, 10, 12 | TL-02, TL-05 |
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13 | TL-05, TL-06 |
-| TL-NF04 | SC-03, UC03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
-| TL-NF05 | SC-01/04, UC01/04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
+| TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
+| TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
 
 | Pattern | Diagramma | Evidenza prevista | Scheda |
 |---|---|---|---|

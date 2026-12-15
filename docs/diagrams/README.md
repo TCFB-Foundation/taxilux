@@ -1,5 +1,43 @@
 # Diagrammi · TaxiLux
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DGM-ver1.1.0 |
+| Documento | Diagrammi |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [AD-TL-01 · Activity diagram del sistema corrente](#ad-tl-01--activity-diagram-del-sistema-corrente)
+- [AD-TL-02 · Activity diagram del sistema proposto](#ad-tl-02--activity-diagram-del-sistema-proposto)
+- [UCD-TL-01 · Attori e casi d'uso](#ucd-tl-01--attori-e-casi-duso)
+- [CD-TL-01 · Modello a oggetti e class diagram concettuale](#cd-tl-01--modello-a-oggetti-e-class-diagram-concettuale)
+- [SCD-TL-01 · Stato della richiesta](#scd-tl-01--stato-della-richiesta)
+- [SD-TL-01 · Lingua e navigazione](#sd-tl-01--lingua-e-navigazione)
+- [SD-TL-02 · Facade e Adapter per il contatto](#sd-tl-02--facade-e-adapter-per-il-contatto)
+- [SD-TL-03 · Proxy foto e sorgente di riserva](#sd-tl-03--proxy-foto-e-sorgente-di-riserva)
+- [DD-TL-01 · Sottosistemi, architettura e deployment](#dd-tl-01--sottosistemi-architettura-e-deployment)
+- [UI-TL-01 · Percorso e wireframe](#ui-tl-01--percorso-e-wireframe)
+
 I diagrammi rappresentano il sistema proposto salvo indicazione. Le attività di conferma e pagamento sono dell'operatore, esterne al software del sito. Le etichette richiamano i casi d'uso del [RAD](../RAD.md).
 
 ## AD-TL-01 · Activity diagram del sistema corrente
@@ -43,10 +81,10 @@ flowchart LR
   Operator((Operatore TaxiLux))
   Ext((Canali esterni))
   subgraph Site[Sito TaxiLux]
-    UC01([UC01 Avvia una richiesta])
-    UC02([UC02 Consulta la flotta])
-    UC03([UC03 Cambia lingua])
-    UC04([UC04 Consulta tariffa aeroportuale])
+    UC01([UC-TL-01 Avvia una richiesta])
+    UC02([UC-TL-02 Consulta la flotta])
+    UC03([UC-TL-03 Cambia lingua])
+    UC04([UC-TL-04 Consulta tariffa aeroportuale])
   end
   Visitor --- UC01 & UC02 & UC03 & UC04
   UC01 --- Ext

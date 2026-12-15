@@ -1,5 +1,38 @@
 # SDD · Architettura
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-SDD-ver1.1.0 |
+| Documento | System Design Document |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+- [1. Introduzione](#1-introduzione)
+- [2. Architettura corrente](#2-architettura-corrente)
+- [3. Architettura proposta](#3-architettura-proposta)
+- [4. Gestione dei dati persistenti](#4-gestione-dei-dati-persistenti)
+- [5. Errori, packaging e riferimenti](#5-errori-packaging-e-riferimenti)
+
 ## 1. Introduzione
 
 Il disegno traduce il [RAD](RAD.md) in una struttura implementabile senza aggiungere una piattaforma di prenotazione. Obiettivi: indipendenza del catalogo dalla rete, coerenza IT/EN, carico iniziale contenuto e manutenzione senza compilazione obbligatoria.

@@ -1,5 +1,34 @@
 # Design · TaxiLux Torino
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DSN-ver1.1.0 |
+| Documento | Direzione di design |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando è disponibile e come contattarlo. Inquadrare una fotografia dell’auto con spazio scuro per il testo. Conservare il simbolo Torino, usare oro come accento e bianco caldo per i testi. La gerarchia e la fotografia danno carattere, mentre tariffe e condizioni restano facili da leggere.
 
 **Percorso proposto:** città e richiesta → servizi → flotta filtrabile → prezzi e condizioni → contatti e informazioni sull’azienda. Usare etichette esplicite, termini familiari e una scelta primaria visibile, con telefono ed email facilmente raggiungibili. Lavorare sulla fiducia attraverso prezzi leggibili, condizioni alla fonte e contatti chiari. [Euristiche di Nielsen Norman Group](https://www.nngroup.com/articles/ten-usability-heuristics/) · [Fiducia e credibilità](https://www.nngroup.com/reports/ecommerce-ux-trust-and-credibility/)

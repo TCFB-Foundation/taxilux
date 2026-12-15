@@ -1,5 +1,34 @@
 # Facade · Richiesta di viaggio
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-DPD-FAC-ver1.1.0 |
+| Documento | Design pattern Facade |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 **Problema.** Le schede, le tariffe e i contatti partono da dati diversi. Se ogni sezione formatta da sola testo, destinatario e condizioni, la scelta della lingua e del veicolo può andare persa. Il codice di presentazione finisce per conoscere le peculiarità di ogni canale.
 
 **Soluzione.** La boundary passa alla Facade un oggetto richiesta e il canale. La Facade normalizza gli spazi e preserva i campi sconosciuti come mancanti, valida lingua e canale, completa solo i dati stabiliti dal contesto e chiama l'Adapter. Restituisce una destinazione pronta da aprire o un motivo gestibile dalla boundary. Non invia niente e non calcola disponibilità o prezzo.

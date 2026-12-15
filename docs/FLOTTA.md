@@ -1,5 +1,34 @@
 # Capienza di riferimento · TaxiLux
 
+| Campo | Valore |
+|---|---|
+| Riferimento | TL-FLT-ver1.1.0 |
+| Documento | Capienza di riferimento della flotta |
+| Progetto | TaxiLux Torino |
+| Versione | 1.1.0 |
+| Data | 15/12/2026 |
+| Destinatario | Referente TaxiLux |
+| Presentato da | Den |
+| Approvato da | [DA COMPLETARE] |
+
+## Revision History
+
+| Data | Versione | Descrizione | Autori |
+|---|---|---|---|
+| 15/12/2026 | 1.0.0 | Versione precedente senza intestazione. | [DA COMPLETARE] |
+| 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Den |
+
+## Team members
+
+| Nome | Ruolo nel progetto | Acronimo | Contatto |
+|---|---|---|---|
+| Den | [DA COMPLETARE] | Den | GitHub: Denis7Kom |
+| [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] | [DA COMPLETARE] |
+
+## Sommario
+
+
+
 Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equivale ai posti della configurazione documentata meno un posto per il conducente. Se sono state trovate più configurazioni pertinenti, si usa la più piccola verificata. Per i tre allestimenti non identificabili dall'elenco, il sito rimanda all'operatore.
 
 | Modello | Posti inclusa guida | Passeggeri | Fonte |
