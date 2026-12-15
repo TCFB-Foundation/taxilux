@@ -10,7 +10,7 @@ Il disegno traduce il [RAD](RAD.md) in una struttura implementabile senza aggiun
 | Canali esterni | L'operatore usa strumenti già scelti. | L'app può mancare sul dispositivo. Rendere raggiungibili sempre gli altri canali. |
 | Foto locali o con fallback | Primo schermo più prevedibile e catalogo fruibile. | Gestione delle autorizzazioni e del peso. Tracciare le fonti e fissare dimensioni. |
 
-Glossario: **DOM** modello dei nodi HTML nel browser, **HTTPS** trasporto protetto, **Facade/Proxy/Adapter** contratti nel [DPD](DPD.md). Struttura di riferimento: copia locale FantaD `SDD (6).docx`.
+Glossario: **DOM** modello dei nodi HTML nel browser, **HTTPS** trasporto protetto, **Facade/Proxy/Adapter** contratti nel [DPD](DPD.md).
 
 ## 2. Architettura corrente
 

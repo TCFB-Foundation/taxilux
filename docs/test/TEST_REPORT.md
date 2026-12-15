@@ -20,7 +20,7 @@ Registrare le evidenze della baseline, mantenendo distinti i casi del [TCS](TCS.
 | TC-TL-02 | NOT RUN | Cambio lingua e percorso EN non verificati. |
 | TC-TL-03 | PASS per link | Verificati telefono, destinatario WhatsApp e testo, destinazione email delle 29 schede. Nessun invio. |
 | TC-TL-04 | PASS per vista IT | Contatore 29 e gruppi 5, 8, 10 e 6; tre modelli Van verificati nell'email preparata. |
-| TC-TL-05 | PARZIALE | Sei coppie percorso/importo corrispondenti; nessuna asserzione per il saldo e per tutte le voci extra. |
+| TC-TL-05 | PARZIALE | Sei coppie percorso/importo corrispondenti; nessuna asserzione per il saldo e per tutte le voci extra. Il riferimento del confronto non è registrato. `scripts/check-site.mjs` confronta IT con EN, non con un elenco fisso: il confronto con gli importi del RAD (TL-R03) va eseguito e registrato a parte. |
 | TC-TL-06 | NOT RUN | Politica di attesa non verificata con procedura TCS completa. |
 | TC-TL-07 | NOT RUN | Capienza e configurazioni non confermate per singoli mezzi. |
 | TC-TL-08 | NOT RUN | Nessun test completo da tastiera o con preferenza di movimento ridotto. |

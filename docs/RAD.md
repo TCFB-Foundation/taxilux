@@ -16,7 +16,7 @@ Il sito fornisce informazioni e compone collegamenti. Il **visitatore** sceglie 
 
 ### 1.3 Definizioni, riferimenti e panoramica
 
-**Acconto** è la parte del prezzo versata alla prenotazione. **Capienza** è il numero di passeggeri oltre al conducente. **Richiesta** è il contatto avviato dal cliente. **Conferma** è l'accordo comunicato dall'operatore. Il processo di sviluppo si legge in [SOW](SOW.md), [SDD](SDD.md) e [SCRUM](SCRUM.md). Struttura di riferimento: [RAD FantaD](https://docs.google.com/document/d/1jYHFnGMJG5ELyYtDkTOpFcChv2D8Wfl-Gn_lSusDnDE/edit).
+**Acconto** è la parte del prezzo versata alla prenotazione. **Capienza** è il numero di passeggeri oltre al conducente. **Richiesta** è il contatto avviato dal cliente. **Conferma** è l'accordo comunicato dall'operatore. Il processo di sviluppo si legge in [SOW](SOW.md), [SDD](SDD.md) e [SCRUM](SCRUM.md).
 
 ## 2. Sistema corrente
 
@@ -34,7 +34,7 @@ Dal primo schermo si può scegliere se contattare l'operatore o confrontare i se
 |---|---|
 | TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. |
 | TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. |
-| TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. |
+| TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. |
 | TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). |
