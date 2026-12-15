@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.0.0 |
+| Riferimento | TL-TIRT-ver1.1.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -16,6 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima esecuzione registrata (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.1.0 | Esecuzione 2 (TL-06). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -30,7 +31,8 @@
 
 - [1. Come leggere il log](#1-come-leggere-il-log)
 - [2. Esecuzione 1 · 15/12/2026 · commit `eab9220`](#2-esecuzione-1--15122026--commit-eab9220)
-- [3. Riepilogo](#3-riepilogo)
+- [3. Esecuzione 2 · 15/12/2026 · commit bdd39a0](#3-esecuzione-2--15122026--commit-bdd39a0)
+- [4. Riepilogo](#4-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -60,10 +62,25 @@ Tester: Claude (agente AI), sessione richiesta da Denis7Kom (DK).
 | TC-TL-16 | — | Claude | 15/12/2026 | PASS | `tests/booking.test.mjs`: lingua `fr` → italiano. |
 | TC-TL-17 | — | Claude | 15/12/2026 | PASS | `.tariffs-action` con «Partenza: Aeroporto di Torino» e «Pickup: Turin Airport». |
 
-## 3. Riepilogo
+## 3. Esecuzione 2 · 15/12/2026 · commit `bdd39a0`
+
+Solo i casi rieseguiti nella scheda TL-06. Ambiente nel [TIR](TIR.md), misure nel [Test Report](TEST_REPORT.md), sezione 7.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-03 | — | Claude | 15/12/2026 | PASS | Regressione dei contatti in IT ed EN. |
+| TC-TL-04 | — | Claude | 15/12/2026 | PASS | 29 schede; **Invio** su «Van» mostra 6 schede. |
+| TC-TL-05 | — | Claude | 15/12/2026 | PASS | Sei importi invariati in IT ed EN. |
+| TC-TL-08 | — | Claude | 15/12/2026 | PASS | 57 fermate in ordine DOM, contorno ≥ 2 px ovunque, movimento ridotto senza transizioni. Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 15/12/2026 | PASS | Nessun overflow alle quattro larghezze; contrasto minimo 8,70:1; bersagli conformi per spaziatura. |
+| TC-TL-13 | — | Claude | 15/12/2026 | PASS | Laboratorio: LCP 1 904 ms, CLS 0, interazione 32–40 ms. Nessun dato di campo. |
+| TC-TL-14 | — | Claude | 15/12/2026 | PARZIALE | Nessuno script esterno, modulo, iframe o analytics. Revisione del referente in TL-07. |
+
+## 4. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
 | 1 | 10 | 5 | 2 | 0 |
+| 2 (stato aggiornato dei 17 casi) | 13 | 3 | 1 | 0 |
 
-**Esecuzione accettata:** no. Restano TC-TL-11 e TC-TL-13 da eseguire, i casi parziali da completare e l'accettazione del referente.
+**Esecuzione accettata:** no. Resta TC-TL-11 (URL pubblico) e i casi parziali TC-TL-06, 07 e 14, che richiedono il referente; entrambi rientrano nella scheda TL-07.

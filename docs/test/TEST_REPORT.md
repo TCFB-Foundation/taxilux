@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.2.0 |
+| Riferimento | TL-TR-ver1.3.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.1.0 | Intestazione, Revision History, team e Sommario secondo lo standard di documento (TL-D2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Aggiunta l'esecuzione del 15/12/2026 al commit eab9220 con rimando a TIR, TIRT e TSR (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.3.0 | Esecuzione TL-06: TC-TL-08, 09 e 13 eseguiti, TC-TL-14 in parte, regressione (TL-06). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -37,6 +38,7 @@
 - [4. Regressione dell'incremento IT/EN](#4-regressione-dellincremento-iten)
 - [5. Audit del pacchetto di anteprima](#5-audit-del-pacchetto-di-anteprima)
 - [6. Esecuzione del 15/12/2026](#6-esecuzione-del-15122026)
+- [7. Esecuzione TL-06: accessibilità, prestazioni e regressione](#7-esecuzione-tl-06-accessibilità-prestazioni-e-regressione)
 
 | Attributo | Valore |
 |---|---|
@@ -110,3 +112,27 @@ Le sezioni 1–5 sono la storia delle verifiche precedenti e restano invariate. 
 | Dettaglio | [TIRT](TIRT.md) (esiti per caso), [TIR](TIR.md) (ambiente), [TSR](TSR.md) (sintesi e limiti) |
 
 Differenze rispetto alla baseline: non è Edge su Windows; le foto esterne sono simulate perché l'ambiente non le raggiunge; gli script di sistema non sono nel repository.
+
+## 7. Esecuzione TL-06: accessibilità, prestazioni e regressione
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 2 · 15/12/2026 · scheda TL-06 (#6) |
+| Commit | `bdd39a0` (main dopo TL-08 e TL-CI2) |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 15 file, servito via HTTP da `/taxilux/` |
+| Foto della flotta | Richieste verso host esterni bloccate dall'ambiente; la foto di apertura e le foto degli autisti sono locali |
+| Prestazioni | Profilo mobile 390 × 844, DPR 2; rete limitata a 1,6 Mbit/s in discesa, 750 kbit/s in salita, 150 ms di latenza; CPU rallentata 4×; cache disattivata; tre ripetizioni per lingua |
+
+| Caso | Esito | Misura |
+|---|---|---|
+| TC-TL-08 | PASS | 57 fermate di Tab per lingua a 1440 px, in ordine crescente nel DOM; tutte con contorno pieno di almeno 2 px; raggiunti navigazione, cambio lingua, filtri, 29 schede, telefono, WhatsApp ed email. **Invio** su «Van» mostra 6 schede. Con movimento ridotto 0 elementi con transizioni o animazioni attive. |
+| TC-TL-09 | PASS | Nessuno scorrimento orizzontale a 320, 390, 768 e 1440 px in IT ed EN. Contrasto del testo calcolato su 221–223 elementi per vista: minimo 8,70:1, nessun valore sotto 4,5:1 (3:1 per testo grande). Bersagli sotto 24 × 24 px (cambio lingua, voci del menu da 768 px) conformi per spaziatura (WCAG 2.2, 2.5.8). Lettura a 320 px controllata sulle catture. |
+| TC-TL-13 | PASS | Mediana di 3 prove per lingua, dati di laboratorio: FCP 624 ms, LCP 1 904 ms (elemento `IMG#hero-photo`), CLS 0. Interazione con il filtro «Van» (tocco): 32 ms senza rallentamento CPU, 40 ms con CPU 4×. Target: LCP ≤ 2,5 s, CLS ≤ 0,1, INP ≤ 200 ms. Dati di campo: non disponibili, il sito non raccoglie metriche. |
+| TC-TL-14 | PARZIALE | 0 script esterni, 0 moduli, 0 iframe, `noindex` presente in IT ed EN. Tutti i 31 host esterni richiesti sono fonti delle foto di `fleet.js`: nessun analytics. La revisione dei testi con il referente resta nella scheda TL-07 (#7). |
+| Regressione | PASS | Contatti `tel:+393509234138`, `wa.me/393509234138`, `mailto:taxilux@gmail.com`; tariffe €100, €277, €335, €335, €352, €481; 29 schede in IT ed EN. `npm test` 52/52 e `deno test` 52/52. |
+
+Osservazioni senza esito negativo: il testo della barra delle classi è a 9,92 px e l'etichetta in alto a 11,2 px. Non viola un criterio WCAG AA, ma è il testo più piccolo del sito. Una misura dell'interazione presa durante il caricamento rallentato e lo scorrimento ha dato fino a 448 ms: comprende il lavoro di caricamento e non è attribuibile al filtro, che isolato vale 32–40 ms.
+
+Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di schermo; foto della flotta non caricate; lo script di prova è esterno al repository (richiede Playwright, dipendenza non approvata).
+

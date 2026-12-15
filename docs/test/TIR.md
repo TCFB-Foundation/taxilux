@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.0.0 |
+| Riferimento | TL-TIR-ver1.0.1 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.0 |
+| Versione | 1.0.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -16,6 +16,7 @@
 | Data | Versione | Descrizione | Autori |
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: ambiente dell'esecuzione 1 e registro degli incidenti (TL-D5). | Denis7Kom (DK) |
+| 15/12/2026 | 1.0.1 | Ambiente dell'esecuzione 2 (TL-06). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -58,10 +59,21 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Foto del catalogo | Le sorgenti esterne non sono raggiungibili dall'ambiente: le prove sulle foto usano risposte simulate |
 | Script di sistema | Script di prova esterno al repository, non committato |
 
+### 4.1 Esecuzione 2
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 2 · 15/12/2026 · scheda TL-06 (#6) |
+| Commit | `bdd39a0` (main dopo TL-08 e TL-CI2) |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 15 file, servito via HTTP da `/taxilux/` |
+| Foto della flotta | Richieste verso host esterni bloccate dall'ambiente; la foto di apertura e le foto degli autisti sono locali |
+| Prestazioni | Profilo mobile 390 × 844, DPR 2; rete limitata a 1,6 Mbit/s in discesa, 750 kbit/s in salita, 150 ms di latenza; CPU rallentata 4×; cache disattivata; tre ripetizioni per lingua |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nell'esecuzione 1: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1 e 2: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.
