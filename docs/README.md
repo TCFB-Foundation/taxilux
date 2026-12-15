@@ -16,5 +16,6 @@
 | [Test Report](test/TEST_REPORT.md) | Esiti della baseline e verifiche rimaste |
 | [SCRUM](SCRUM.md) | Obiettivi, responsabilità e piano sprint |
 | [Matrice](MATRICE_TRACCIABILITA.md) | Tracciabilità tra requisiti, architettura, test e schede |
+| [Flotta](FLOTTA.md) | Posti di riferimento e fonti per modello |
 
 Il sito esistente è la base del progetto. I documenti distinguono i requisiti concordati dalle proposte tecniche e dagli esiti di test ancora da verificare.

@@ -38,6 +38,18 @@ function createCar(car) {
   image.alt = car.name + (english ? " in black" : " in nero");
   article.querySelector(".car-class").textContent = classes[car.category];
   article.querySelector("h3").textContent = car.name;
+  const capacity = document.createElement("p");
+  capacity.className = "car-capacity";
+  capacity.textContent = car.referenceSeats
+    ? (english ? "Reference capacity: " : "Capienza indicativa: ") + (car.referenceSeats - 1) + (english ? " passengers" : " passeggeri")
+    : (english ? "Capacity confirmed by the operator" : "Capienza da confermare con l’operatore");
+  article.querySelector(".car-info > div").append(capacity);
+  if (car.wheelchairAvailable) {
+    const accessible = document.createElement("p");
+    accessible.className = "car-capacity";
+    accessible.textContent = english ? "Wheelchair-accessible vehicle available" : "Veicolo accessibile in sedia a rotelle";
+    capacity.after(accessible);
+  }
   const link = article.querySelector(".car-link");
   link.href = bookingLinks.build("email", { locale, model: car.name });
   link.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via email");

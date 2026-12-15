@@ -72,6 +72,7 @@ h2 span { color: var(--yellow); }
 .car-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; }
 .car-class { text-transform: uppercase; margin: 0; font-size: .65rem; letter-spacing: .16em; color: var(--yellow); font-weight: 700; }
 .car h3 { margin: 5px 0 0; font-size: clamp(1.02rem, 1.55vw, 1.35rem); line-height: 1.2; letter-spacing: -.03em; }
+.car-capacity { margin: 6px 0 0; color: var(--muted); font-size: .78rem; }
 .car-link { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border: 1px solid var(--line); color: var(--yellow); transition: background .22s, color .22s; }
 .car-link:hover { color: var(--ink); background: var(--yellow); }
 .photo-note { margin-top: 22px; }
