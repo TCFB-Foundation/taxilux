@@ -81,7 +81,7 @@ test('Rapier 2D 0.21.0 locale con licenza Apache 2.0; bagagliaio decorativo in I
   assert.match(read('vendor/rapier/README.md'), /0\.21\.0/);
   for (const [language, engine, shake, reset] of [['it', 'vendor/rapier/rapier2d-compat.mjs', 'Scuoti', 'Ricomincia'], ['en', '../vendor/rapier/rapier2d-compat.mjs', 'Shake', 'Start again']]) {
     const page = html[language];
-    assert.match(page, new RegExp(`<canvas class="trunk-canvas" aria-hidden="true" data-engine="${engine.replace(/[.]/g, '\\.')}"></canvas>`));
+    assert.match(page, new RegExp(`<canvas class="trunk-canvas" aria-hidden="true" data-engine="${engine.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"></canvas>`));
     assert.match(page, new RegExp(`<button type="button" class="button button-dark trunk-shake">${shake}</button>`));
     assert.match(page, new RegExp(`<button type="button" class="button button-dark-outline trunk-reset">${reset}</button>`));
     assert.doesNotMatch(page, /<script[^>]*rapier/, `${language}: Rapier non è tra gli script iniziali`);
