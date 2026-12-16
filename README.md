@@ -27,4 +27,4 @@ Per contribuire, leggere [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e 
 
 Copyright © 2026 TCFB Foundation. Il codice del progetto è distribuito secondo la [GNU Affero General Public License v3.0](LICENSE).
 
-Fotografie e altri materiali di terzi sono soggetti ai diritti e alle autorizzazioni dei rispettivi titolari. La licenza del codice non concede diritti su marchi o materiali di terzi.
+Fotografie e altri materiali di terzi sono soggetti ai diritti e alle autorizzazioni dei rispettivi titolari. GSAP in `vendor/gsap/` è di GreenSock e resta soggetto alla sua licenza Standard «no charge» ([dettagli](vendor/gsap/README.md)); i caratteri Barlow in `assets/fonts/` sono distribuiti con la SIL Open Font License 1.1. La licenza del codice non concede diritti su marchi o materiali di terzi.
