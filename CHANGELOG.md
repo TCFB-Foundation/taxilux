@@ -25,6 +25,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Gli autisti arrivano come un timbro, i servizi cadono e rimbalzano, gli inclusi si accendono uno dopo l'altro (TL-26).
 - Controllo di nessun testo sovrapposto a sette larghezze; corretto «dal 2011» a 320 px e lo scorrimento laterale causato dal timbro degli autisti (TL-27).
 - Test: escaping completo dei selettori CSS in `design.test.mjs`, come per l'alert CodeQL #2 (TL-28).
+- Il cartello IT/EN fa scorrere il riquadro bianco verso la lingua scelta; la pagina cambia con una dissolvenza nei browser che la supportano (TL-30).
 
 ### Documenti e test
 

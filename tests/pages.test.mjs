@@ -191,3 +191,14 @@ test('nuove sezioni (TL-19): solo cifre già nel RAD, IT/EN in parità, schema d
     assert.equal((page.match(/<div class="fare-details faq-list">[\s\S]*?<\/div>/)?.[0].match(/<details>/g) ?? []).length, 8, `${language}: otto domande`);
   }
 });
+
+test('TL-30: cambio di lingua fluido, immediato con «Animazioni» spento', () => {
+  const css = read('style.css');
+  const site = read('site.js');
+  assert.match(css, /\.js \.plate-lang::before \{[^}]*transition: transform \.32s/);
+  assert.match(css, /@view-transition \{ navigation: auto; \}/);
+  assert.match(css, /:root\[data-motion="reduce"\]::view-transition-old\(root\), :root\[data-motion="reduce"\]::view-transition-new\(root\) \{ animation: none; \}/);
+  assert.match(site, /const LANG_SWITCH_MS = 320;/);
+  assert.match(site, /if \(document\.documentElement\.dataset\.motion === "reduce"\) return;/);
+  assert.match(site, /event\.metaKey \|\| event\.ctrlKey/);
+});

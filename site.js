@@ -32,6 +32,21 @@ document.querySelector(".trunk-reset")?.addEventListener("click", () => trunk.re
 // Luce del cursore (TL-18).
 const cursorGlow = setupCursorGlow(document.querySelector(".cursor-glow"), { reduced: document.documentElement.dataset.motion === "reduce" });
 
+// TL-30: il cartello della lingua fa scorrere il riquadro bianco e poi apre l'altra pagina.
+const LANG_SWITCH_MS = 320;
+const langPlate = document.querySelector(".plate-lang");
+langPlate?.querySelector("a[hreflang]")?.addEventListener("click", event => {
+  if (document.documentElement.dataset.motion === "reduce") return;
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const link = event.currentTarget;
+  langPlate.style.setProperty("--to", link === langPlate.lastElementChild ? "100%" : "0%");
+  langPlate.classList.add("is-switching");
+  setTimeout(() => { location.href = link.href; }, LANG_SWITCH_MS);
+});
+// Tornando indietro la pagina può uscire dalla cache del browser con il cartello ancora a metà.
+addEventListener("pageshow", event => { if (event.persisted) langPlate?.classList.remove("is-switching"); });
+
 const motionToggle = document.querySelector("#motion-toggle");
 if (motionToggle) {
   const page = document.documentElement;

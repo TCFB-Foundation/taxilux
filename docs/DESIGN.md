@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.1 |
+| Riferimento | TL-DSN-ver1.17.2 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.1 |
+| Versione | 1.17.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.16.0 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.0 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.1 | Nessun testo sovrapposto (TL-27). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.2 | Cambio di lingua fluido (TL-30). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -117,6 +118,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+**Cambio di lingua fluido (TL-30).** Con JavaScript il fondo bianco del cartello IT/EN è un cursore: al clic scorre verso l'altra lingua in 0,32 s e poi si apre l'altra pagina; `@view-transition` fa la dissolvenza tra le due pagine dove il browser la supporta (gli altri cambiano pagina come prima). Con «Animazioni» spento il cambio è immediato; Ctrl/Cmd-clic apre la scheda nuova senza animazione. Senza JavaScript resta il cartello statico.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 
