@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.0 |
+| Riferimento | TL-DSN-ver1.17.1 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.0 |
+| Versione | 1.17.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.15.0 | Schede «targa» e classi (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.0 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.1 | Nessun testo sovrapposto (TL-27). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -116,6 +117,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+**Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem.
 
 **Ingressi di sezione (TL-26).** Una volta, quando la sezione entra nello schermo. Autisti: ogni scheda arriva come un timbro, da 1,35 volte e inclinata di 6°, e si posa con un rimbalzo (back.out, 0,45 s, una ogni 0,22 s). Servizi: le schede cadono da 140 px più in alto e rimbalzano sul fondo (bounce.out, 0,9 s, una ogni 0,14 s). Inclusi: partono attenuate (opacità 0,35) e si accendono nell'ordine di lettura, una ogni 0,18 s; la scheda appena raggiunta diventa bianca per 0,45 s, come sotto un cursore che passa. Ogni ingresso finisce entro 2 s; con l'interruttore spento non c'è.
 

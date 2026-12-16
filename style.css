@@ -245,7 +245,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 /* In numeri (TL-19): cifre già pubblicate nel RAD, nessuna nuova. TL-20 le fa contare. */
 .figures { padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--asfalto-chiaro); }
 .figures-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; }
-.figure dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-family: var(--font-insegna); font-weight: 700; line-height: .9; }
+.figure dt { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 6px; font-family: var(--font-insegna); font-weight: 700; line-height: .9; white-space: nowrap; }
 .figure-value { color: var(--giallo-segnale); font-size: clamp(3.2rem, 6vw, 5.6rem); font-variant-numeric: tabular-nums; }
 .figure-pre, .figure-unit { color: var(--bianco); font-size: clamp(1.3rem, 2vw, 1.8rem); }
 .figure dd { max-width: 24ch; margin: 12px 0 0; color: var(--grigio-cartello); }
@@ -476,6 +476,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .need { padding: 18px; }
 }
 @media (max-width: 400px) {
+  /* TL-27: «dal 2011» resta su una riga anche a 320 px. */
+  .figure-value { font-size: 2.7rem; }
   .top nav { gap: 0 12px; }
   .ticket { grid-template-columns: minmax(0, 1fr); }
   .ticket-stub { grid-auto-flow: column; gap: 10px; align-items: baseline; justify-content: start; border-left: 0; border-top: 3px dotted var(--asfalto); border-radius: 0 0 var(--raggio-medio) var(--raggio-medio); }
