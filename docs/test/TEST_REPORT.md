@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.8.1 |
+| Riferimento | TL-TR-ver1.9.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.1 |
+| Versione | 1.9.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.7.1 | Esecuzione TL-15 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Sezione 12: esecuzione TL-16…TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.1 | Esecuzione TL-16…TL-18 accettata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.0 | Sezione 13: esecuzione TL-19…TL-22. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -54,6 +55,7 @@
 - [10. Esecuzione TL-14: animazioni in risposta](#10-esecuzione-tl-14-animazioni-in-risposta)
 - [11. Esecuzione TL-15: pulsante «Riduci movimento»](#11-esecuzione-tl-15-pulsante-riduci-movimento)
 - [12. Esecuzione TL-16…TL-18: levetta, nastro e luce](#12-esecuzione-tl-16tl-18-levetta-nastro-e-luce)
+- [13. Esecuzione TL-19…TL-22: pagina più lunga, scorrimento, GPU e fisica](#13-esecuzione-tl-19tl-22-pagina-più-lunga-scorrimento-gpu-e-fisica)
 
 | Attributo | Valore |
 |---|---|
@@ -235,3 +237,24 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Dal clic su una fermata a due fotogrammi dopo | 231–316 ms | 220–269 ms | Con il nastro in movimento; misura con lo strumento, non un INP. |
 | Velocità del nastro | — | 39–40 px/s | Un aggiornamento di `scrollLeft` per fotogramma; fermo fuori schermo e con la scheda del browser nascosta. |
 | Pacchetto | 577 434 byte | 590 551 byte | +13 kB di HTML, CSS e JavaScript; nessuna dipendenza nuova. |
+
+## 13. Esecuzione TL-19…TL-22: pagina più lunga, scorrimento, GPU e fisica
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `bd8542d` (ramo `feat/tl-22-fisica-rapier`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.6 |
+| Test automatici | 106 test con `npm test` e `deno test`, 106 passati |
+| Esito | Casi rieseguiti tutti PASS, nuovi TC-TL-25…28 PASS; stato dei 28 casi 27 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §10); accettazione del Project Manager in attesa |
+
+| Misura | Esecuzione 8 | Esecuzione 9 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 652–684 ms | 700–724 ms | Circa 40 ms in più: due script in più all'avvio (ScrollTrigger 44 683 byte, `sky.js`) e il primo fotogramma del cielo. Sotto gli 800 ms del caso. |
+| CLS di laboratorio | 0,014 / 0,055 | 0,014 / 0,055 | IT / EN. La sezione fissata nasce sotto la prima schermata. |
+| Pagina a 1440 px | 5 428 px | 9 803 px | IT, con lo spazio della sezione fissata. |
+| Pacchetto | 590 551 byte | 4 105 090 byte | 3 409 863 byte sono Rapier, scaricato solo vicino al bagagliaio (circa 1,29 MB con gzip). |
+| Rapier pronto | — | 515 ms | Rete locale; su rete mobile sarà più lento, ma non blocca la pagina. |
+| Oggetti fermi | — | 2,75 s | Sotto i 5 s di WCAG 2.2.2. |
+| Cielo WGSL e GLSL | — | 0,37/255 di differenza media | Stesso fotogramma; massimo 41/255 (0,16). |
+
+**Limiti.** Nessuna GPU reale, nessun Safari, nessun telefono vero, nessun lettore di schermo. La cattura headless della tela WebGPU è bianca: i pixel sono stati verificati leggendoli dalla GPU.
