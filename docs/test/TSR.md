@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.8.0 |
+| Riferimento | TL-TSR-ver1.8.1 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.0 |
+| Versione | 1.8.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.6.1 | Esecuzione 8 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Esecuzione 9. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Esecuzione 10. | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -131,6 +132,6 @@ Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-
 - Nessun lettore di schermo, nessun telefono reale.
 - Le prestazioni sono misure di laboratorio con rete e CPU simulate; non ci sono dati di campo.
 
-Dopo l'esecuzione 9 (pagina più lunga, racconto a scorrimento, cielo su GPU e bagagliaio con la fisica TL-19…TL-22, 28 casi): 27 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Accettazione del Project Manager in attesa.
+Dopo l'esecuzione 9 (pagina più lunga, racconto a scorrimento, cielo su GPU e bagagliaio con la fisica TL-19…TL-22, 28 casi): 27 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 Dopo l'esecuzione 10 (cartelli, classi di servizio, «Prima di partire», ingressi di sezione e testi senza sovrapposizioni TL-23…TL-27, 31 casi): 29 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per una misura LCP a 808 ms su 18). Nessun incidente. Accettazione del Project Manager in attesa.

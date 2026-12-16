@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.18 |
+| Riferimento | TL-MAP-ver1.4.19 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.18 |
+| Versione | 1.4.19 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -44,6 +44,7 @@
 | 16/12/2026 | 1.4.16 | Scheda TL-25. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.17 | Scheda TL-26. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.18 | Scheda TL-27. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -79,10 +80,10 @@
 | TL-16 | TL-R08, TL-NF01 | Interruttore «Animazioni» al posto del pulsante | Completata (#69) |
 | TL-17 | TL-R06, TL-NF06 | Nastro della flotta, barra nascosta, frecce | Completata (#70) |
 | TL-18 | TL-R08 | Luce del cursore, esecuzione 8 | Completata (#71) |
-| TL-19 | TL-R01, R03, R04, R05, R07 | Nuove sezioni dai fatti del RAD | In revisione (#76) |
-| TL-20 | TL-NF06 | Racconto a scorrimento con GSAP ScrollTrigger | In revisione (#77) |
-| TL-21 | TL-NF06 | Cielo della prima schermata su GPU | In revisione (#78) |
-| TL-22 | TL-R05, TL-NF06 | Bagagliaio con Rapier, esecuzione 9 | In revisione (#79) |
+| TL-19 | TL-R01, R03, R04, R05, R07 | Nuove sezioni dai fatti del RAD | Completata (#76) |
+| TL-20 | TL-NF06 | Racconto a scorrimento con GSAP ScrollTrigger | Completata (#77) |
+| TL-21 | TL-NF06 | Cielo della prima schermata su GPU | Completata (#78) |
+| TL-22 | TL-R05, TL-NF06 | Bagagliaio con Rapier, esecuzione 9 | Completata (#79) |
 | TL-23 | TL-R07, TL-R08 | Cartelli lingua e animazioni nella testata | In revisione (#85) |
 | TL-24 | TL-R06, TL-NF06 | Classi VIP, schede «targa», capienza per classe | In revisione (#86) |
 | TL-25 | TL-R03, TL-NF05 | Prima di partire interattivo | In revisione (#87) |

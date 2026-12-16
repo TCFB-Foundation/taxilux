@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.18 |
+| Riferimento | TL-SCRUM-ver1.4.19 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.18 |
+| Versione | 1.4.19 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -45,6 +45,7 @@
 | 16/12/2026 | 1.4.16 | Scheda TL-25. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.17 | Scheda TL-26. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.18 | Scheda TL-27. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -129,10 +130,10 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-16 | Interruttore «Animazioni» (#69) | Sito | Bassa | DK | GF | Completata |
 | TL-17 | Nastro della flotta (#70) | Sito | Media | DK | GF | Completata |
 | TL-18 | Luce del cursore (#71) | Sito | Bassa | DK | GF | Completata |
-| TL-19 | Nuove sezioni dai fatti del RAD (#76) | Sito | Media | DK | GF | In revisione |
-| TL-20 | Racconto a scorrimento (#77) | Sito | Media | DK | GF | In revisione |
-| TL-21 | Cielo su GPU (#78) | Sito | Alta | DK | GF | In revisione |
-| TL-22 | Bagagliaio con Rapier (#79) | Sito | Alta | DK | GF | In revisione |
+| TL-19 | Nuove sezioni dai fatti del RAD (#76) | Sito | Media | DK | GF | Completata |
+| TL-20 | Racconto a scorrimento (#77) | Sito | Media | DK | GF | Completata |
+| TL-21 | Cielo su GPU (#78) | Sito | Alta | DK | GF | Completata |
+| TL-22 | Bagagliaio con Rapier (#79) | Sito | Alta | DK | GF | Completata |
 | TL-23 | Cartelli della testata (#85) | Sito | Bassa | DK | GF | In revisione |
 | TL-24 | Classi VIP e schede «targa» (#86) | Sito | Alta | DK | GF | In revisione |
 | TL-25 | Prima di partire interattivo (#87) | Sito | Media | DK | GF | In revisione |
