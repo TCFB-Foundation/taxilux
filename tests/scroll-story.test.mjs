@@ -86,3 +86,10 @@ test('TL-32: i tratti disegnati non vengono arrotondati al pixel (altrimenti sal
   assert.equal(draws.length, 4);
   for (const draw of draws) assert.match(draw, /autoRound: false/);
 });
+
+test('TL-33: nessuna barra di scorrimento orizzontale della pagina', () => {
+  const css = read('style.css');
+  assert.match(css, /html \{ scroll-behavior: smooth; overflow-x: hidden; \}/);
+  assert.match(css, /@supports not \(overflow: clip\) \{ \.drivers \{ overflow: hidden; \} \}/);
+  assert.doesNotMatch(css, /body \{[^}]*overflow-x/, 'body resta senza overflow: la finestra resta l\'unico contenitore che scorre');
+});

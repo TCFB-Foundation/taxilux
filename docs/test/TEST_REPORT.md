@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.10.2 |
+| Riferimento | TL-TR-ver1.11.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.2 |
+| Versione | 1.11.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.10.0 | Esecuzione 10. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.1 | Esecuzione TL-19…TL-22 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.2 | Esecuzione TL-23…TL-27 accettata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.11.0 | Esecuzione 11. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -282,3 +283,22 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Pacchetto | 4 105 090 byte | 4 123 411 byte | |
 
 **Limiti.** Nessuna GPU reale, nessun Safari, nessun telefono vero, nessun lettore di schermo. Il controllo delle sovrapposizioni guarda i testi visibili in stato finale (animazioni spente) e le linee SVG lunghe; non le scritte dentro le foto.
+
+## 15. Esecuzione TL-30…TL-33: lingua, «Chiama», percorso delle città, scorrimento orizzontale
+
+| Voce | Valore |
+|---|---|
+| Data | 16/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.8 |
+| Test automatici | 114 test con `npm test` e `deno test`, 114 passati |
+| Esito | Stato dei 35 casi 33 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §12); accettazione del Project Manager in attesa |
+
+| Misura | Esecuzione 10 | Esecuzione 11 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 724–808 ms (stessa sessione) | 764–836 ms | 36 misure; mediana circa 756 → 793 ms. Il confronto commit per commit attribuisce circa 10 ms a TL-30 e il resto, nel rumore della macchina, a TL-31 e TL-32. |
+| Testata a 320 px | 112 px | 116 px | «Chiama» ora visibile anche sul telefono. |
+| Linee delle mappe | da 1 a 0 in un fotogramma | graduali | `autoRound: false` (TL-32). |
+| Scorrimento laterale | 0 px | 0 px | Anche con barre classiche e con un elemento largo 3000 px. |
+| Pacchetto | 4 123 411 byte | 4 131 175 byte | |
+
+**Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo. La barra orizzontale vista dal PM non è stata riprodotta.

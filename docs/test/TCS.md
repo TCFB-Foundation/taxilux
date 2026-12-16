@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.19.0 |
+| Riferimento | TL-TCS-ver1.20.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.19.0 |
+| Versione | 1.20.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -39,6 +39,7 @@
 | 16/12/2026 | 1.17.0 | Nuovo TC-TL-32 (TL-30). | Denis7Kom (DK) |
 | 16/12/2026 | 1.18.0 | Nuovo TC-TL-33 (TL-31). | Denis7Kom (DK) |
 | 16/12/2026 | 1.19.0 | Nuovo TC-TL-34 (TL-32). | Denis7Kom (DK) |
+| 16/12/2026 | 1.20.0 | Nuovo TC-TL-35 (TL-33). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -96,6 +97,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-32 | Cambio di lingua fluido | TL-R07, TL-NF06 | — |
 | TC-TL-33 | «Chiama» in evidenza e animato | TL-R02, TL-NF06 | — |
 | TC-TL-34 | Percorso delle città fluido | TL-NF06 | — |
+| TC-TL-35 | Nessuna barra di scorrimento orizzontale | TL-NF01 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -591,6 +593,22 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Spegnere «Animazioni»; aprire la pagina senza JavaScript.
 
 **Oracolo.** 1: valori intermedi tra 1 e 0 (nessun salto unico), fermate e scritte che si accendono dopo la linea che le raggiunge, tutto completo entro 3 s. 2: valori intermedi tra 1 e 0. 3: schema completo e fermo in entrambi i casi. Nessun errore in console.
+
+### TC-TL-35 · Nessuna barra di scorrimento orizzontale
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-35 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; Chromium con barre di scorrimento classiche (15 px); IT a 390, 1280 e 1440 px, «Animazioni» acceso e spento.
+
+**Flusso di eventi**
+
+1. Scorrere tutta la pagina a passi di 450 px e leggere a ogni passo `scrollWidth − clientWidth`.
+2. Inserire un elemento largo 3000 px e provare lo scorrimento orizzontale con la rotella.
+
+**Oracolo.** 1: 0 a ogni passo e a ogni larghezza. 2: la finestra non scorre di lato (`scrollX` resta 0) e non compare la barra orizzontale.
 
 ### 1.3 Tariffe e condizioni
 
