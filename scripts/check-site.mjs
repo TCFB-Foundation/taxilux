@@ -45,7 +45,9 @@ assert.equal(new Set(fleet.map(vehicle => vehicle.name)).size, fleet.length, 'du
 for (const vehicle of fleet) {
   assert.ok(vehicle.name.trim(), 'empty vehicle name');
   assert.ok(['first', 'business', 'comfort', 'lounge', 'special'].includes(vehicle.category), vehicle.name);
-  assert.equal(new URL(vehicle.image).protocol, 'https:', vehicle.name);
+  // TL-39: foto su https oppure file locale in assets/fleet/ (foto fornite dal PM).
+  if (vehicle.image.startsWith('assets/fleet/')) assert.ok(existsSync(resolve(root, vehicle.image)), `${vehicle.name}: missing ${vehicle.image}`);
+  else assert.equal(new URL(vehicle.image).protocol, 'https:', vehicle.name);
 }
 
 for (const file of ['README.md', ...readdirSync(resolve(root, 'docs'), { recursive: true })
