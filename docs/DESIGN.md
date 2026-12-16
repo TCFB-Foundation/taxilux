@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.4.0 |
+| Riferimento | TL-DSN-ver1.5.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.2.0 | Token, caratteri e focus del redesign v2 (TL-09). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Direzione scelta (variante A) e impaginazione della home (TL-10). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Movimento: disegno unico delle linee con GSAP e risposta al filtro (TL-12). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | Animazioni in risposta alle azioni (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -91,7 +92,18 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 
 ## Movimento
 
-**Movimento (TL-12):** un solo momento orchestrato. All'apertura, su schermi da 900 px in su, le tre linee della mappa si disegnano una volta con GSAP 3.15.1 (solo nucleo, copia locale in `vendor/gsap/`), circa 2,1 s in totale, poi restano ferme: nessun movimento continuo (WCAG 2.2.2). L'unica altra animazione risponde a un'azione: quando si filtra la flotta, le schede visibili compaiono in 0,24 s. Con «riduci movimento», senza JavaScript o sul tabellone del telefono la pagina è statica e completa; se GSAP non si carica, una regola CSS di riserva mostra le linee dopo 3,5 s. Il modulo `motion.js` espone `setupMotion(root, { gsap, reducedMotion, mapVisible })` → `{ animated, duration, reveal(), stop() }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+**Movimento (TL-12, TL-14):** un solo momento parte da solo. All'apertura, su schermi da 900 px in su, le tre linee della mappa si disegnano una volta con GSAP 3.15.1 (solo nucleo, copia locale in `vendor/gsap/`) e ogni fermata si accende, con il suo prezzo, quando la linea la raggiunge: circa 2,5 s, poi tutto resta fermo (WCAG 2.2.2). Il resto risponde a un'azione e dura al massimo 1,2 s:
+
+| Azione | Risposta | Ispirazione |
+|---|---|---|
+| Puntatore o focus su una fermata | La sua linea resta accesa, le altre si attenuano (CSS, 0,2 s) | — |
+| Scelta della meta | Un taxi va dall'aeroporto alla fermata lasciando un tratto bianco (0,6–1,2 s); sul telefono scende lungo il tabellone. Nel pannello un tabellone a palette scrive meta e prezzo | Airbnb su 60fps.design; React Bits «Split Flap Text» |
+| Passo Invio | Il biglietto «Da / A / Classe» entra e riceve il timbro «Prezzo fisso» | Stati di successo su 60fps.design |
+| Clic su WhatsApp, Email o Chiama | La matrice si strappa lungo la perforazione; una riga conferma che il messaggio va completato e inviato dal visitatore | React Bits «Tear Ticket» |
+| Filtro della flotta | Le schede visibili compaiono in 0,24 s | — |
+| Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
+
+Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con «riduci movimento», senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
 ## Prestazioni
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.3.1 |
+| Riferimento | TL-TSR-ver1.4.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.1 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.2.2 | Esecuzione 4 e accettazione (TL-07). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Esecuzione 5 sul redesign v2 e nuovi file di test (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.1 | Esecuzione 5 accettata; TC-TL-14 PASS. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Esecuzione 6 (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -50,6 +51,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 ## 3. Testing unitario e di integrazione
 
+**Esecuzione 6 (16/12/2026, commit `af6ef8e`):** 83 test, 83 passati, con `npm test` e con `deno test`.
+
 **Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
 
 Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
@@ -65,7 +68,7 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
 | `tests/design.test.mjs` | Token, contrasti, caratteri locali, focus | TC-TL-08, TC-TL-09 |
 | `tests/request-flow.test.mjs` | Passi della richiesta e messaggio con meta e prezzo | TC-TL-12, TC-TL-18 |
-| `tests/motion.test.mjs` | Movimento con GSAP finto, adattatore nullo, riserva CSS, integrità di GSAP | TC-TL-20 |
+| `tests/motion.test.mjs` | Movimento con GSAP finto: apertura, linea evidenziata, taxi, tabellone, biglietto, aereo; adattatore nullo, riserva CSS, integrità di GSAP | TC-TL-20, TC-TL-21 |
 
 Struttura dei test: importazioni, inizializzazione (contesto `node:vm` o lettura delle pagine), esecuzione, nessuna pulizia. Non ci sono mock di persistenza perché il sito non ha un database. pgTAP non è applicabile.
 
@@ -75,7 +78,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 
 | Sottosistema | Test case | Esiti |
 |---|---|---|
-| Presentazione | TC-TL-01, 02, 08, 09, 19, 20 | 6 PASS (esecuzione 5) |
+| Presentazione | TC-TL-01, 02, 08, 09, 19, 20, 21 | 7 PASS (08, 09, 19, 20, 21 nell'esecuzione 6) |
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
 | Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
@@ -90,10 +93,13 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 3 (stato aggiornato) | 0 | 14 | 3 | 0 |
 | 4 (stato aggiornato) | 0 | 16 | 1 | 0 |
 | 5 (stato aggiornato, 20 casi) | 0 | 19 | 1 | 0 |
+| 6 (stato aggiornato, 21 casi) | 0 | 20 | 1 | 0 |
 
 Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
 
 Dopo l'esecuzione 5 (redesign v2, 20 casi): 19 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). Testi del redesign approvati da Denis7Kom (DK). Esecuzione accettata dal Project Manager il 16/12/2026. Nessun incidente.
+
+Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Accettazione del Project Manager da registrare.
 
 ## 5. Limiti
 

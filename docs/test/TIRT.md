@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.4.1 |
+| Riferimento | TL-TIRT-ver1.5.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.1 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.3.0 | Esecuzione 4: revisione dei testi (TL-07). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Esecuzione 5 sul redesign v2 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.1 | TC-TL-14 PASS dopo l'approvazione dei testi; esecuzione 5 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | Esecuzione 6: animazioni TL-14. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -40,7 +41,8 @@
 - [4. Esecuzione 3 · 15/12/2026 · sito pubblico](#4-esecuzione-3--15122026--sito-pubblico)
 - [5. Esecuzione 4 · 15/12/2026 · revisione dei testi](#5-esecuzione-4--15122026--revisione-dei-testi)
 - [6. Esecuzione 5 · 16/12/2026 · redesign v2](#6-esecuzione-5--16122026--redesign-v2)
-- [7. Riepilogo](#7-riepilogo)
+- [7. Esecuzione 6 · 16/12/2026 · animazioni TL-14](#7-esecuzione-6--16122026--animazioni-tl-14)
+- [8. Riepilogo](#8-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -127,7 +129,22 @@ Casi rieseguiti dopo TL-09…TL-12 (scheda TL-13), al commit `914407e`, sul pacc
 | TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD a tutte le larghezze; tabellone sotto 900 px, schema con nota «Schema non in scala» da 900 px; nessuna sovrapposizione tra nomi e prezzi; senza JavaScript sei tariffe e linee complete, pannello nascosto. |
 | TC-TL-20 | — | Claude | 16/12/2026 | PASS | GSAP bloccato: linee nascoste a 0,3 s e complete a 3,9 s. «Riduci movimento»: complete subito. 390 px: nessuna classe `motion`. Successo: nascoste a 0,2 s, complete a 2,6 s e ancora ferme a 4,6 s; nessun errore in console. `tests/motion.test.mjs` superato. |
 
-## 7. Riepilogo
+## 7. Esecuzione 6 · 16/12/2026 · animazioni TL-14
+
+Casi toccati dalla scheda TL-14 e regressione, al commit `af6ef8e` (ramo `feat/tl-14-animazioni-interattive`), sul pacchetto di anteprima servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 5. Ambiente nel [TIR](TIR.md) §4.3, misure nel [Test Report](TEST_REPORT.md) §10.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi Van 6, Tutti 29, Signature 5, Business 8, SUV 10; email della Sprinter con il modello. Opacità 1 delle schede dopo 0,7 s dal filtro (TC-TL-20). |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | Con «riduci movimento»: 59 fermate di tabulazione nell'ordine del DOM, contorno ≥ 2 px su tutte, nessuna transizione attiva, linee e fermate complete subito. Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN; a 320 px il biglietto si dispone in colonna e il tabellone a palette va su due righe senza tagliare le lettere. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | Laboratorio come nell'esecuzione 5: LCP 616–648 ms (IT) e 612–620 ms (EN), elemento `H1#heading`; CLS 0,015 (IT) e 0,061 (EN). Dal clic su una fermata a due fotogrammi dopo: 171–263 ms con lo strumento (prima 157–167 ms): il lavoro in più è taxi e tabellone. Non è un INP; nessun dato di campo. |
+| TC-TL-18 | — | Claude | 16/12/2026 | PASS | IT ed EN, solo tastiera: Sestriere → Signature a fuoco → SUV → WhatsApp a fuoco; testo con «Sestriere — €335», partenza e classe invariato; destinatari TaxiLux. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD a tutte le larghezze, nessuna sovrapposizione tra nomi e prezzi; senza JavaScript tariffe, linee e fermate visibili, taxi e aereo nascosti. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | GSAP bloccato: linee e fermate nascoste a 0,3 s, complete a 3,9 s. «Riduci movimento»: complete subito. 390 px: nessuna classe `motion`. Successo: a 0,4 s fermate spente, a 3,0 s tutte accese e linee complete; poi ferme. Nessun errore in console. |
+| TC-TL-21 | — | Claude | 16/12/2026 | PASS | IT ed EN a 1440 px: su Breuil-Cervinia linee 1 / 0,28 / 0,28; taxi visibile a 0,25 s e nascosto alla fine, tratto fino a Sestriere; tabellone «SESTRIERE€335»; biglietto «Da / A / Classe» («From / To / Class») con timbro; Email → matrice con opacità 0 e riga di stato nella lingua; aereo visibile dopo cinque clic. 390 px: taxi del tabellone sulla riga di Montgenèvre. «Riduci movimento»: tratto e tabellone subito finali, matrice nascosta, nessun aereo. `tests/motion.test.mjs` superato. |
+
+## 8. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -136,7 +153,10 @@ Casi rieseguiti dopo TL-09…TL-12 (scheda TL-13), al commit `914407e`, sul pacc
 | 3 (stato aggiornato dei 17 casi) | 14 | 3 | 0 | 0 |
 | 4 (stato aggiornato dei 17 casi) | 16 | 1 | 0 | 0 |
 | 5 (stato aggiornato dei 20 casi) | 19 | 1 | 0 | 0 |
+| 6 (stato aggiornato dei 21 casi) | 20 | 1 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
 **Esecuzione 5 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 20 casi: 19 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4, fonti tecniche dei mezzi non riaperte).
+
+**Esecuzione 6:** stato dei 21 casi = 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4). Accettazione del Project Manager da registrare.

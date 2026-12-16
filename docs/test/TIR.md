@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.1.0 |
+| Riferimento | TL-TIR-ver1.2.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.0.1 | Ambiente dell'esecuzione 2 (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.1.0 | Ambiente dell'esecuzione 5 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.2.0 | Ambiente dell'esecuzione 6 (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -85,10 +86,21 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Prestazioni | Come nell'esecuzione 2: 390 × 844, DPR 2, 1,6 Mbit/s / 750 kbit/s, 150 ms, CPU ×4, cache disattivata, tre ripetizioni per lingua |
 | Script di sistema | Script di prova esterno al repository, non committato |
 
+### 4.3 Esecuzione 6
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 6 · 16/12/2026 · scheda TL-14 (#63) |
+| Commit | `af6ef8e` (ramo `feat/tl-14-animazioni-interattive`) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 83 test, 83 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; 320, 390, 900, 1024, 1280 e 1440 px; «riduci movimento», senza JavaScript, GSAP bloccato |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (573 825 byte), servito via HTTP da `/taxilux/` |
+| Prestazioni | Come nell'esecuzione 5 |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nelle esecuzioni 1, 2 e 5: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1, 2, 5 e 6: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.

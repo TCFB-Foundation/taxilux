@@ -10,6 +10,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Nuova home: mappa delle linee con le tariffe e tabellone su telefono, «Come si prenota», cartello «Inclusi», flotta a binario, «Prima di partire», cartello contatti (TL-10).
 - Richiesta in tre passi (Meta → Auto → Invio) dalla mappa, con meta e prezzo già nel messaggio; nessun invio automatico (TL-11).
 - Disegno unico delle linee della mappa con GSAP 3.15.1 locale e risposta breve al filtro della flotta; statico con «riduci movimento» (TL-12).
+- Animazioni in risposta alle azioni: fermate che si accendono con la linea, linea evidenziata, taxi verso la meta, tabellone a palette, biglietto con timbro e matrice da strappare, aereo nascosto; la griglia delle fermate non copre più «Aeroporto di Torino» (TL-14).
 
 ### Documenti e test
 

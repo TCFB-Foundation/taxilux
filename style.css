@@ -82,13 +82,24 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   /* Mappa: coordinate in percentuale della viewBox 820 × 560 dello schema. */
   .route { width: 100%; max-width: 820px; aspect-ratio: 820 / 560; margin-block: 8px 40px; }
   .route-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .route-lines path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .route-lines :is(.line-branch, .line-main) { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity .2s cubic-bezier(0.25, 1, 0.5, 1); }
   .line-branch { stroke: var(--bianco); stroke-width: 8; }
   .line-main { stroke: var(--giallo-segnale); stroke-width: 12; }
   .route-hub { fill: var(--notte); stroke: var(--giallo-segnale); stroke-width: 9; }
   /* TL-12: con la classe .motion (script in testa) le linee partono nascoste e GSAP le disegna una volta.
      Se GSAP non arriva, l'animazione di riserva le mostra comunque dopo 3,5 s. */
-  .motion .route-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: linee-riserva 0s 3.5s forwards; }
+  .motion .route-lines :is(.line-branch, .line-main) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: linee-riserva 0s 3.5s forwards; }
+  /* TL-14: le fermate si accendono quando la linea le raggiunge; stessa riserva di 3,5 s. */
+  .motion .route .tariff { opacity: 0; animation: fermate-riserva 0s 3.5s forwards; }
+  /* La griglia delle fermate copre la mappa: i clic fuori dalle fermate passano (anche su «Aeroporto di Torino»). */
+  .route .tariff-grid { pointer-events: none; }
+  .route .tariff { pointer-events: auto; }
+  .route[data-hl] .route-lines :is(.line-branch, .line-main):not(.is-hl) { opacity: .28; }
+  .ride-trail { fill: none; stroke: var(--bianco); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 2; }
+  .ride-taxi rect { fill: var(--giallo-segnale); stroke: var(--notte); stroke-width: 3; }
+  .ride-taxi path { fill: none; stroke: var(--notte); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .plane path { fill: var(--bianco); }
+  .board-taxi { display: none; }
   .route-hub { transform-box: fill-box; }
   .route-origin { position: absolute; left: calc(78.05% + 34px); top: 39.29%; display: block; min-height: 0; padding: 0; white-space: nowrap; translate: 0 -30px; }
   .route-origin::before, .route-origin::after, .tariff::after { display: none; }
@@ -142,6 +153,29 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .request-classes button:hover, .request-nav button:hover { border-color: var(--giallo-segnale); }
 .request-classes button[aria-pressed="true"] { background: var(--bianco); border-color: var(--bianco); color: var(--notte); }
 .request-nav button { border-color: transparent; padding-inline: 4px; color: var(--grigio-cartello); text-decoration: underline; text-underline-offset: .2em; }
+
+/* TL-14: elementi del movimento in risposta alle azioni */
+.ride-taxi, .plane { opacity: 0; pointer-events: none; }
+.board-taxi { position: absolute; z-index: 3; left: 10px; top: 0; width: 24px; height: 16px; margin-top: -8px; border-radius: 5px; background: var(--giallo-segnale); border: 3px solid var(--notte); opacity: 0; pointer-events: none; }
+.route-origin { user-select: none; }
+.flap-board { display: grid; gap: 6px; }
+.flap-board:empty { display: none; }
+.flap-row { display: flex; flex-wrap: wrap; gap: 3px; perspective: 400px; }
+.flap { position: relative; display: inline-grid; place-items: center; width: 1.2em; height: 1.55em; border-radius: 4px; background: var(--notte); color: var(--bianco); font: 700 clamp(0.95rem, 4vw, 1.75rem)/1 var(--font-insegna); }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0f1115cc; }
+.flap-space { background: transparent; }
+.flap-space::after { content: none; }
+.flap-price .flap { color: var(--giallo-segnale); }
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-radius: var(--raggio-medio); background: var(--bianco); color: var(--notte); }
+.ticket-body { display: grid; gap: 6px; padding: 16px 18px; }
+.request-panel .ticket-body p { margin: 0; display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 8px; align-items: baseline; color: var(--notte); overflow-wrap: normal; }
+.ticket-body span { color: #555b65; font-size: .85rem; }
+.ticket-body b { font: 600 1.2rem/1.15 var(--font-insegna); }
+.ticket-stub { position: relative; display: grid; place-content: center; justify-items: center; min-width: 112px; padding: 16px 14px; border-left: 3px dotted var(--asfalto); border-radius: 0 var(--raggio-medio) var(--raggio-medio) 0; background: var(--giallo-segnale); }
+.ticket-stub b { font: 700 2rem/1 var(--font-insegna); }
+.ticket-stub span { font-size: .8rem; font-weight: 600; }
+.stamp { position: absolute; top: -12px; right: -10px; padding: 3px 8px; border: 2px solid #b3261e; border-radius: 4px; color: #b3261e; background: #f4f4f1e6; font: 700 .8rem/1 var(--font-insegna); font-style: normal; text-transform: uppercase; transform: rotate(-8deg); }
+.request-panel .ticket-note { min-height: 1.5em; color: var(--verde-libero); font-weight: 600; }
 
 /* Come si prenota: tre passi reali, collegati da un tratto di linea */
 .steps { padding-block: 0 clamp(64px, 8vw, 112px); }
@@ -241,10 +275,21 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .fleet-photo { aspect-ratio: 16 / 9; }
   .hero-actions .button { flex: 1 1 100%; }
   .steps-list { grid-template-columns: 1fr; }
+  .flap-row { gap: 2px; }
+  .request-panel .ticket-body p { grid-template-columns: 3.6em minmax(0, 1fr); }
+  .ticket-body { padding: 14px; }
+  .ticket-body b { font-size: 1.05rem; }
+  .ticket-stub { min-width: 92px; padding: 14px 10px; }
+  .ticket-stub b { font-size: 1.7rem; }
   .included .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need { padding: 18px; }
 }
+@media (max-width: 400px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket-stub { grid-auto-flow: column; gap: 10px; align-items: baseline; justify-content: start; border-left: 0; border-top: 3px dotted var(--asfalto); border-radius: 0 0 var(--raggio-medio) var(--raggio-medio); }
+}
 @keyframes linee-riserva { to { stroke-dashoffset: 0; } }
+@keyframes fermate-riserva { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
