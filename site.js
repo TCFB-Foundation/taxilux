@@ -235,3 +235,40 @@ if (request) {
   request.querySelector(".request-reset").addEventListener("click", () => dispatch({ type: "reset" }));
   request.addEventListener("keydown", event => { if (event.key === "Escape") dispatch({ type: "reset" }); });
 }
+
+// «Prima di partire» (TL-25): la meta scelta divide il prezzo in acconto e saldo, apre e chiude le condizioni
+// da concordare e segna il modo di pagamento. Senza JavaScript resta visibile tutto, con Torino come esempio.
+const planner = document.querySelector(".planner");
+if (planner) {
+  const money = cents => "€" + (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2).replace(".", english ? "." : ","));
+  const field = name => planner.querySelector(`[data-split="${name}"]`);
+  const request = document.querySelector(".planner-request");
+  const requestLabel = english ? "Request a transfer to " : "Richiedi un transfer per ";
+  function showFare() {
+    const chosen = planner.querySelector('input[name="planner-destination"]:checked');
+    if (!chosen) return;
+    const split = splitFare(Number(chosen.dataset.cents));
+    field("deposit").textContent = money(split.deposit);
+    field("balance").textContent = money(split.balance);
+    field("total").textContent = money(split.total);
+    planner.querySelector(".split-deposit").style.setProperty("--share", (split.deposit / split.total * 100).toFixed(2) + "%");
+    if (request) {
+      request.textContent = requestLabel + chosen.value;
+      request.href = bookingLinks.build("email", { locale, pickup: english ? "Turin Airport" : "Aeroporto di Torino", destination: chosen.value, price: money(split.total) });
+    }
+  }
+  planner.addEventListener("change", event => { if (event.target.name === "planner-destination") showFare(); });
+  for (const toggle of planner.querySelectorAll(".toggle")) {
+    const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    toggle.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    });
+  }
+  const pays = [...planner.querySelectorAll(".pay")];
+  for (const pay of pays) pay.addEventListener("click", () => { for (const other of pays) other.setAttribute("aria-pressed", String(other === pay)); });
+  showFare();
+}

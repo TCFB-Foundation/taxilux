@@ -177,13 +177,33 @@
       <noscript><p>Attiva JavaScript per consultare i modelli della flotta.</p></noscript>
     </section>
     <section class="wrap conditions" aria-labelledby="conditions-heading">
-      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2></div>
-      <div class="fare-details">
-        <details open><summary>Acconto e saldo</summary><p>Il prezzo minimo è €65,48. L’acconto di €65,48 si versa alla prenotazione e viene detratto dal totale. Per un transfer da €100 restano €34,52 da saldare dopo il viaggio.</p></details>
-        <details><summary>Pedaggi e spese del viaggio</summary><p>Pedaggi e parcheggi non sono inclusi nelle tariffe indicate e si concordano con l’operatore. Per viaggi di più giorni, anche le eventuali spese del conducente si concordano individualmente.</p></details>
-        <details><summary>Metodi di pagamento</summary><p>Carta, Apple Pay e Google Pay in auto, oppure bonifico. Il pagamento su fattura è disponibile per aziende e privati.</p></details>
+      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2><p>Scegli la meta: vedi subito quanto paghi alla prenotazione e quanto dopo il viaggio.</p></div>
+      <div class="planner">
+        <div class="planner-fare">
+          <fieldset class="planner-destinations"><legend>Meta dall’aeroporto di Torino</legend><div class="chips"><label class="chip"><input type="radio" name="planner-destination" value="Torino" data-cents="10000" checked><span>Torino</span><b>€100</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sauze d’Oulx" data-cents="27700"><span>Sauze d’Oulx</span><b>€277</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sestriere" data-cents="33500"><span>Sestriere</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Breuil-Cervinia" data-cents="33500"><span>Breuil-Cervinia</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Montgenèvre" data-cents="35200"><span>Montgenèvre</span><b>€352</b></label><label class="chip"><input type="radio" name="planner-destination" value="Serre Chevalier" data-cents="48100"><span>Serre Chevalier</span><b>€481</b></label></div></fieldset>
+          <div class="split" aria-live="polite">
+            <div class="split-bar" aria-hidden="true"><span class="split-deposit" style="--share: 65.48%"></span><span class="split-balance"></span></div>
+            <dl class="split-legend">
+              <div class="split-item deposit"><dt>Alla prenotazione</dt><dd data-split="deposit">€65,48</dd></div>
+              <div class="split-item balance"><dt>Dopo il viaggio</dt><dd data-split="balance">€34,52</dd></div>
+              <div class="split-item total"><dt>Prezzo fisso</dt><dd data-split="total">€100</dd></div>
+            </dl>
+          </div>
+          <p class="planner-note">Prezzo per veicolo e per viaggio, entro la capienza. Il prezzo minimo è €65,48 e l’acconto viene detratto dal totale.</p>
+        </div>
+        <div class="planner-extra">
+          <h3>Da concordare a parte</h3>
+          <div class="toggles">
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-tolls"><span>Pedaggi e parcheggi</span></button>
+            <p id="planner-tolls" class="toggle-panel">Non sono inclusi nelle tariffe indicate e si concordano con l’operatore.</p>
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-days"><span>Viaggio di più giorni</span></button>
+            <p id="planner-days" class="toggle-panel">Le eventuali spese del conducente si concordano individualmente.</p>
+          </div>
+          <h3>Come pagare</h3>
+          <div class="pays" role="group" aria-label="Come pagare"><button type="button" class="pay" aria-pressed="false"><strong>In auto</strong><span>Carta, Apple Pay o Google Pay.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Bonifico</strong><span>Bonifico bancario.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Fattura</strong><span>Per aziende e privati.</span></button></div>
+        </div>
       </div>
-      <a class="button button-outline tariffs-action" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20dall%27aeroporto%20di%20Torino&amp;body=Buongiorno%2C%20vorrei%20richiedere%20un%20transfer.%0A%0ADestinazione%3A%0AData%20e%20orario%3A%0ANumero%20di%20passeggeri%3A%0AModello%20preferito%3A%0A%0AGrazie.">Richiedi un transfer</a>
+      <a class="button button-yellow tariffs-action planner-request" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20dall%27aeroporto%20di%20Torino&amp;body=Buongiorno%2C%20vorrei%20richiedere%20un%20transfer.%0A%0ADestinazione%3A%0AData%20e%20orario%3A%0ANumero%20di%20passeggeri%3A%0AModello%20preferito%3A%0A%0AGrazie.">Richiedi un transfer per Torino</a>
     </section>
     <section class="wrap drivers" aria-labelledby="drivers-heading">
       <div class="section-head">

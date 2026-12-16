@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.8 |
+| Riferimento | TL-TP-ver1.5.9 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.8 |
+| Versione | 1.5.9 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.5.6 | TC-TL-27 (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.7 | TC-TL-28 (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.8 | Classi del PM (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.9 | TC-TL-29 (TL-25). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -224,6 +225,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-26 | Racconto a scorrimento | — |
 | TC-TL-27 | Cielo su GPU | — |
 | TC-TL-28 | Bagagliaio con la fisica | — |
+| TC-TL-29 | Prima di partire interattivo | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |
 | TC-TL-13 | Misure di prestazione | — |

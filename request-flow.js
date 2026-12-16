@@ -34,3 +34,11 @@ const requestFlow = (() => {
 
   return Object.freeze({ steps, classes, initial, next });
 })();
+
+// «Prima di partire» (TL-25): divide un prezzo fisso in acconto alla prenotazione e saldo dopo il viaggio.
+// Lavora in centesimi per non perdere arrotondamenti. Acconto €65,48 e prezzo minimo €65,48 (RAD TL-R03).
+const DEPOSIT_CENTS = 6548;
+function splitFare(totalCents, depositCents = DEPOSIT_CENTS) {
+  const total = Math.max(Math.round(totalCents), depositCents);
+  return Object.freeze({ total, deposit: depositCents, balance: total - depositCents });
+}

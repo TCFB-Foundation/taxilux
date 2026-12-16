@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.13.2 |
+| Riferimento | TL-TCS-ver1.14.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.2 |
+| Versione | 1.14.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.13.0 | Nuovo TC-TL-28 (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.1 | TC-TL-22 con i cartelli (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.2 | TC-TL-04 e TC-TL-23 con le classi del PM e 70 px/s (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.14.0 | Nuovo TC-TL-29 (TL-25). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -84,6 +85,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-26 | Racconto a scorrimento | TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
 | TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
+| TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
 
 ### 1.1 Presentazione e lingua
 
@@ -473,6 +475,25 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 6. Ripetere 2 come iPhone 13 e nella pagina EN.
 
 **Oracolo.** 1: nessuna richiesta. 2: una richiesta; pronto in meno di 1 s su rete locale; fermo entro 5 s. 3: l'oggetto segue il mouse e vola. 4: gli oggetti si muovono di nuovo. 5: spento: riquadro nascosto, mondo liberato; acceso: di nuovo in movimento. 6: funziona, `touch-action: pan-y`, nessuno scorrimento orizzontale. Nessun errore in console.
+
+### TC-TL-29 · Prima di partire interattivo
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-29 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN a 1440, 768 e 390 px.
+
+**Flusso di eventi**
+
+1. Leggere acconto, saldo, prezzo, barra e pulsante all'apertura.
+2. Scegliere Serre Chevalier; poi Montgenèvre con la freccia sinistra.
+3. Aprire «Pedaggi e parcheggi».
+4. Scegliere «Fattura».
+5. Aprire la pagina senza JavaScript.
+
+**Oracolo.** 1: €65,48 / €34,52 / €100 (EN €65.48 / €34.52), barra al 65,48 %, «Richiedi un transfer per Torino». 2: Serre Chevalier €65,48 / €415,52 / €481, barra 13,61 %, email con «Serre Chevalier» nell'oggetto; Montgenèvre €286,52 / €352. 3: pannello aperto, l'altro chiuso. 4: solo «Fattura» premuta. 5: cifre di Torino, pannelli visibili, pulsante con l'email generica. Nessuno scorrimento orizzontale, nessun errore.
 
 ### 1.3 Tariffe e condizioni
 

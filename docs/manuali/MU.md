@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.4.0 |
+| Riferimento | TL-MU-ver1.4.1 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.3.2 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.3 | Cartelli lingua e animazioni (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Classi di servizio e schede (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.1 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -83,8 +84,8 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 |---|---|
 | 1. Le tariffe sono nel primo schermo: sul telefono in un tabellone con la linea gialla, su schermi larghi in uno schema delle linee (non in scala). Dal menu, **Tariffe** (Fares) riporta qui. | ![TL-MU-04](../img/TL-MU-04.png) · ![TL-MU-09](../img/TL-MU-09.png) |
 | 2. Leggi le sei tariffe fisse dall'aeroporto di Torino: Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono per veicolo e per viaggio, entro la capienza. | Requisito TL-R03 |
-| 3. In **Prima di partire** (Before you travel) apri **Acconto e saldo**: importo minimo e acconto €65,48; su un transfer da €100 il saldo è €34,52. | Requisito TL-R03 |
-| 4. Apri **Pedaggi e spese del viaggio** e **Metodi di pagamento**. | Requisito TL-NF05 |
+| 3. In **Prima di partire** (Before you travel) scegli la meta: la barra e le cifre mostrano l'acconto (€65,48, alla prenotazione) e il saldo dopo il viaggio; per Torino, €100, il saldo è €34,52. | Requisito TL-R03 |
+| 4. Apri **Pedaggi e parcheggi** e **Viaggio di più giorni** per sapere cosa si concorda a parte; in **Come pagare** scegli in auto, bonifico o fattura. Il pulsante giallo apre l'email con la meta scelta. | Requisito TL-NF05 |
 | 5. Nel cartello giallo **Inclusi, senza supplemento** leggi attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi senza supplemento. | ![TL-MU-05](../img/TL-MU-05.png) · Requisito TL-R04 |
 
 ### 2.5. Chiedere un transfer
