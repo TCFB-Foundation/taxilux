@@ -38,7 +38,8 @@
         </div>
         <div class="route" role="group" aria-labelledby="route-heading">
           <h2 id="route-heading" class="visually-hidden">Le tariffe</h2>
-          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" pathLength="1" d="M640 220 L540 120 L240 120"/><path class="line-branch" pathLength="1" d="M640 220 L640 340 L740 440"/><path class="line-main" pathLength="1" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/></svg>
+          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" pathLength="1" d="M640 220 L540 120 L240 120"/><path class="line-branch" pathLength="1" d="M640 220 L640 340 L740 440"/><path class="line-main" pathLength="1" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/><path class="ride-trail" pathLength="1" d=""/><g class="ride-taxi"><rect x="-15" y="-10" width="30" height="20" rx="6"/><path d="M-5 -5 L4 0 L-5 5"/></g><g class="plane"><path d="M-14 0 L10 -2 L16 0 L10 2 Z"/><path d="M-2 -1 L-8 -12 L-4 -12 L5 -1 Z"/><path d="M-2 1 L-8 12 L-4 12 L5 1 Z"/><path d="M-13 0 L-16 -6 L-13 -6 L-9 -1 Z"/></g></svg>
+          <span class="board-taxi" aria-hidden="true"></span>
           <p class="route-origin"><strong>Aeroporto di Torino</strong> <span>Partenza · prezzi fissi</span></p>
           <div class="tariff-grid">
             <article class="tariff"><h3>Torino</h3><p>€100</p></article>
@@ -53,6 +54,7 @@
         <section class="request" id="request" aria-labelledby="request-heading" hidden>
           <h2 id="request-heading" tabindex="-1">La tua richiesta</h2>
           <ol class="request-steps"><li data-step="meta">Meta</li><li data-step="auto">Auto</li><li data-step="invio">Invio</li></ol>
+          <div class="flap-board" aria-hidden="true"></div>
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo resta lo stesso per qualsiasi modello entro la sua capienza.</p>
@@ -60,7 +62,9 @@
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>Il messaggio contiene già meta, prezzo e classe. Aggiungi data, orario e passeggeri, poi invialo tu: non parte nulla in automatico.</p>
+            <div class="ticket" aria-hidden="true"><div class="ticket-body"><p><span>Da</span><b>Aeroporto di Torino</b></p><p><span>A</span><b data-ticket="destination"></b></p><p><span>Classe</span><b data-ticket="class"></b></p></div><div class="ticket-stub"><b data-ticket="price"></b><span>per veicolo</span><i class="stamp">Prezzo fisso</i></div></div>
             <div class="request-send"><a class="button button-yellow" data-channel="whatsapp">WhatsApp</a><a class="button button-outline" data-channel="email">Email</a><a class="button button-outline" data-channel="phone">Chiama</a></div>
+            <p class="ticket-note" id="ticket-note" role="status"></p>
           </div>
           <div class="request-nav"><button type="button" class="request-back">Indietro</button><button type="button" class="request-reset">Annulla</button></div>
         </section>

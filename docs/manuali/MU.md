@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.1.0 |
+| Riferimento | TL-MU-ver1.2.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Prima versione: sette funzioni, passi eseguiti sul sito reale (TL-D7). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.1.0 | Redesign v2: mappa e tabellone, richiesta in tre passi, movimento, nuovi mockup (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.2.0 | Animazioni in risposta alle azioni (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -106,7 +107,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 |---|---|
 | 1. Premi **Tab** per spostarti tra menu, mete della mappa, filtri, schede e contatti. Il contorno attorno all'elemento mostra dove sei. Dopo la scelta di una meta il cursore passa da solo al passo successivo; Esc chiude la richiesta. | TC-TL-08, TC-TL-18 |
 | 2. Premi **Invio** per attivare un collegamento o un filtro. | Requisito TL-R08 |
-| 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta in circa due secondi, poi restano ferme. Se il sistema chiede meno animazioni, la mappa compare subito completa. | TL-NF01, TL-NF06 |
+| 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta e le fermate si accendono al passaggio della linea, in circa due secondi e mezzo; poi tutto resta fermo. Le altre animazioni partono solo quando agisci: il taxi verso la meta, il tabellone con meta e prezzo, il biglietto con il timbro. Se il sistema chiede meno animazioni, vedi subito lo stato finale. | TL-NF01, TL-NF06 |
 
 ## 3. Glossario
 

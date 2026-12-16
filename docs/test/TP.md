@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.3.0 |
+| Riferimento | TL-TP-ver1.4.0 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.2.1 | La CI esegue anche `deno test`. (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Redesign v2: features richiesta e movimento, categorie DST, §11.4 passi della richiesta, §11.5 movimento, TC-TL-19 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Categoria AZM e TC-TL-21 per le animazioni in risposta (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -177,7 +178,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 |---|---|---|
 | TC-TL-18 | STP1 AZN2 · STP1 AZN3 · STP1 AZN6 · STP1 AZN9 · STP2 AZN5 · STP1 AZN1 · STP2 AZN4 · STP3 AZN7 · STP2 AZN7 · STP3 AZN1 · STP3 AZN8 | errori: stesso stato; poi Meta → Auto → Invio, ritorno indietro, nuova meta e annullamento |
 
-### 11.5 Movimento · `setupMotion(radice, { gsap, reducedMotion, mapVisible })`
+### 11.5 Movimento · `setupMotion(radice, { gsap, reducedMotion, mapVisible, mapMode })`
 
 | Parametro | Categoria | Scelte |
 |---|---|---|
@@ -187,7 +188,15 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 
 | Test case | Test frame | Esito |
 |---|---|---|
-| TC-TL-20 | MOV2 · PRF2 · MAP2 · MOV1 PRF1 MAP1 | statico in tre casi (con riserva CSS se GSAP manca); un solo disegno ≤ 3 s nel caso di successo |
+| TC-TL-20 | MOV2 · PRF2 · MAP2 · MOV1 PRF1 MAP1 | statico in tre casi (con riserva CSS se GSAP manca); un solo momento ≤ 3 s nel caso di successo, fermate accese con la linea |
+
+| Parametro | Categoria | Scelte |
+|---|---|---|
+| Azione | Origine | AZM1 puntatore o focus su una fermata · AZM2 scelta della meta · AZM3 passo Invio · AZM4 clic su un canale · AZM5 cinque clic sull'aeroporto |
+
+| Test case | Test frame | Esito |
+|---|---|---|
+| TC-TL-21 | PRF2 AZM2 · PRF2 AZM4 · PRF2 AZM5 · MAP2 AZM2 · MOV1 PRF1 MAP1 AZM1 · AZM2 · AZM3 · AZM4 · AZM5 | stato finale immediato senza movimento; con movimento ogni risposta ≤ 1,2 s, matrice strappata una volta, aereo solo sulla mappa |
 
 ### 11.6 Funzioni senza input
 

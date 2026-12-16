@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.3.0 |
+| Riferimento | TL-RAD-ver1.4.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.2.2 | Frequenza stimata dei casi d'uso completata (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Redesign v2: TL-NF06 movimento, richiesta in tre passi (UC-TL-01 1.a4), UC-TL-04 e percorso aggiornati, mockup TL-MU-01…10 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | TL-NF06: fermate accese con la linea e animazioni in risposta ≤ 1,2 s (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -133,7 +134,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF02 | Affidabilità | Il guasto di una risorsa esterna non blocca il sito. | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
 | TL-NF03 | Prestazioni | Il layout è stabile e i media hanno un budget. | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
-| TL-NF06 | Movimento | Il movimento non parte da solo per più di 5 secondi e non si ripete. | Un solo momento all’apertura: il disegno delle linee della mappa, ≤ 3 s, una volta. Così non serve un comando di pausa (WCAG 2.2.2). Le altre animazioni rispondono a un’azione e durano meno di 0,3 s. Con «riduci movimento», senza JavaScript o senza la libreria la pagina è statica e completa. |
+| TL-NF06 | Movimento | Il movimento non parte da solo per più di 5 secondi e non si ripete. | Un solo momento all’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Così non serve un comando di pausa (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con «riduci movimento», senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
 
 ### 3.4 Modelli del sistema

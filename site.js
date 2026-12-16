@@ -17,6 +17,7 @@ const motion = setupMotion(document.querySelector(".hero"), {
   gsap: window.gsap,
   reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
   mapVisible: document.documentElement.classList.contains("motion"),
+  mapMode: () => matchMedia("(min-width: 900px)").matches,
 });
 const locale = english ? "en" : "it";
 
@@ -87,6 +88,10 @@ if (request) {
   const classButtons = [...request.querySelectorAll(".request-classes button")];
   const sendLinks = [...request.querySelectorAll(".request-send a")];
   const pickup = english ? "Turin Airport" : "Aeroporto di Torino";
+  const board = request.querySelector(".flap-board");
+  const ticket = request.querySelector(".ticket");
+  const ticketNote = request.querySelector("#ticket-note");
+  const ticketField = name => ticket?.querySelector(`[data-ticket="${name}"]`);
   const classLabel = value => value === "any" ? "" : (english ? classes[value] + " class" : "Classe " + classes[value]);
   let state = requestFlow.initial;
 
@@ -100,6 +105,12 @@ if (request) {
     button.setAttribute("aria-label", (english ? "Choose " : "Scegli ") + name + ", " + price);
     button.addEventListener("click", () => dispatch({ type: "chooseDestination", destination: name, price }));
     stop.append(button);
+    // TL-14: la linea della fermata resta accesa al passaggio del puntatore o del focus.
+    const index = stops.indexOf(stop);
+    stop.addEventListener("pointerenter", () => motion.highlight(index));
+    stop.addEventListener("pointerleave", () => motion.highlight(null));
+    stop.addEventListener("focusin", () => motion.highlight(index));
+    stop.addEventListener("focusout", () => motion.highlight(null));
     return button;
   });
 
@@ -127,6 +138,20 @@ if (request) {
         locale, pickup, destination: state.destination, price: state.price, model: state.vehicleClass ? classLabel(state.vehicleClass) : "",
       });
     }
+    // TL-14: movimento in risposta alla scelta (taxi, tabellone, biglietto). Il testo resta nel riepilogo.
+    const chosenIndex = stopButtons.findIndex(b => b.getAttribute("aria-pressed") === "true");
+    if (state.destination !== previous.destination || (previous.step === "meta" && state.step === "auto")) {
+      motion.ride(chosenIndex < 0 ? null : chosenIndex);
+      if (chosenIndex >= 0) motion.flap(board, [state.destination, state.price]);
+    }
+    if (state.step === "meta") motion.ride(null);
+    if (state.step === "invio" && previous.step !== "invio" && ticket) {
+      ticketField("destination").textContent = state.destination;
+      ticketField("price").textContent = state.price;
+      ticketField("class").textContent = chosenClass;
+      ticketNote.textContent = "";
+      motion.ticket(ticket);
+    }
     // Il focus segue il passo, così tastiera e lettori di schermo restano nel punto giusto.
     if (state.step === "auto" && previous.step !== "auto") (classButtons.find(b => b.dataset.class === state.vehicleClass) ?? classButtons[0]).focus();
     if (state.step === "invio") sendLinks[0].focus();
@@ -140,6 +165,22 @@ if (request) {
     state = requestFlow.next(state, action);
     if (state !== previous) render(previous);
   }
+
+  for (const link of sendLinks) {
+    link.addEventListener("click", () => {
+      motion.tear(ticket);
+      ticketNote.textContent = english
+        ? `Request prepared in ${link.textContent.trim()}: complete it and send it yourself.`
+        : `Richiesta preparata in ${link.textContent.trim()}: completala e inviala tu.`;
+    });
+  }
+  // TL-14: cinque clic sull'aeroporto entro due secondi fanno decollare un aereo.
+  let hubClicks = [];
+  document.querySelector(".route-origin")?.addEventListener("click", () => {
+    const now = performance.now();
+    hubClicks = [...hubClicks.filter(time => now - time < 2000), now];
+    if (hubClicks.length >= 5) { hubClicks = []; motion.takeOff(); }
+  });
 
   for (const button of classButtons) button.addEventListener("click", () => dispatch({ type: "chooseClass", vehicleClass: button.dataset.class }));
   request.querySelector(".request-back").addEventListener("click", () => dispatch({ type: "back" }));

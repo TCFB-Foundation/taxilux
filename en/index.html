@@ -38,7 +38,8 @@
         </div>
         <div class="route" role="group" aria-labelledby="route-heading">
           <h2 id="route-heading" class="visually-hidden">Fares</h2>
-          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" pathLength="1" d="M640 220 L540 120 L240 120"/><path class="line-branch" pathLength="1" d="M640 220 L640 340 L740 440"/><path class="line-main" pathLength="1" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/></svg>
+          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" pathLength="1" d="M640 220 L540 120 L240 120"/><path class="line-branch" pathLength="1" d="M640 220 L640 340 L740 440"/><path class="line-main" pathLength="1" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/><path class="ride-trail" pathLength="1" d=""/><g class="ride-taxi"><rect x="-15" y="-10" width="30" height="20" rx="6"/><path d="M-5 -5 L4 0 L-5 5"/></g><g class="plane"><path d="M-14 0 L10 -2 L16 0 L10 2 Z"/><path d="M-2 -1 L-8 -12 L-4 -12 L5 -1 Z"/><path d="M-2 1 L-8 12 L-4 12 L5 1 Z"/><path d="M-13 0 L-16 -6 L-13 -6 L-9 -1 Z"/></g></svg>
+          <span class="board-taxi" aria-hidden="true"></span>
           <p class="route-origin"><strong>Turin Airport</strong> <span>Departure · fixed fares</span></p>
           <div class="tariff-grid">
             <article class="tariff"><h3>Turin</h3><p>€100</p></article>
@@ -53,6 +54,7 @@
         <section class="request" id="request" aria-labelledby="request-heading" hidden>
           <h2 id="request-heading" tabindex="-1">Your request</h2>
           <ol class="request-steps"><li data-step="meta">Destination</li><li data-step="auto">Vehicle</li><li data-step="invio">Send</li></ol>
+          <div class="flap-board" aria-hidden="true"></div>
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Choose the vehicle class. The fare stays the same for any model within its passenger capacity.</p>
@@ -60,7 +62,9 @@
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>The message already includes destination, fare and class. Add date, time and passengers, then send it yourself: nothing is sent automatically.</p>
+            <div class="ticket" aria-hidden="true"><div class="ticket-body"><p><span>From</span><b>Turin Airport</b></p><p><span>To</span><b data-ticket="destination"></b></p><p><span>Class</span><b data-ticket="class"></b></p></div><div class="ticket-stub"><b data-ticket="price"></b><span>per vehicle</span><i class="stamp">Fixed fare</i></div></div>
             <div class="request-send"><a class="button button-yellow" data-channel="whatsapp">WhatsApp</a><a class="button button-outline" data-channel="email">Email</a><a class="button button-outline" data-channel="phone">Call</a></div>
+            <p class="ticket-note" id="ticket-note" role="status"></p>
           </div>
           <div class="request-nav"><button type="button" class="request-back">Back</button><button type="button" class="request-reset">Cancel</button></div>
         </section>

@@ -139,3 +139,16 @@ test('richiesta in tre passi (TL-11): pannello nascosto senza JavaScript, passi 
     assert.doesNotMatch(panel, /\bhref=/, `${language}: i collegamenti si compongono solo dopo la scelta`);
   }
 });
+
+test('animazioni in risposta (TL-14): taxi, aereo, tabellone e biglietto decorativi e uguali in IT ed EN', () => {
+  for (const language of ['it', 'en']) {
+    const page = html[language];
+    assert.match(page, /<path class="ride-trail" pathLength="1" d=""\/><g class="ride-taxi">/);
+    assert.match(page, /<g class="plane">/);
+    assert.match(page, /<span class="board-taxi" aria-hidden="true"><\/span>/);
+    assert.match(page, /<div class="flap-board" aria-hidden="true"><\/div>/);
+    const ticket = page.match(/<div class="ticket" aria-hidden="true">[\s\S]*?<\/i><\/div><\/div>/)?.[0] ?? '';
+    assert.deepEqual([...ticket.matchAll(/data-ticket="([a-z]+)"/g)].map(m => m[1]), ['destination', 'class', 'price']);
+    assert.match(page, /<p class="ticket-note" id="ticket-note" role="status"><\/p>/);
+  }
+});

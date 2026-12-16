@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.4.0 |
+| Riferimento | TL-TCS-ver1.5.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Nuovo TC-TL-18 per la richiesta in tre passi; TC-TL-17 aggiornato alla nuova sezione (TL-11). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Nuovi TC-TL-19 e TC-TL-20; frame di TC-TL-18 secondo TP §11 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | TC-TL-20 aggiornato e nuovo TC-TL-21 (TL-14). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -65,6 +66,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-18 | Richiesta in tre passi dalla mappa | TL-R02, TL-R03, TL-R08 | UC-TL-01, UC-TL-04 |
 | TC-TL-19 | Mappa delle tariffe e tabellone | TL-R03, TL-R08, TL-NF03 | UC-TL-04 |
 | TC-TL-20 | Movimento della mappa | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
+| TC-TL-21 | Animazioni in risposta alle azioni | TL-R08, TL-NF01, TL-NF06 | UC-TL-01, UC-TL-03 |
 
 ### 1.1 Presentazione e lingua
 
@@ -293,9 +295,29 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 1. Con GSAP bloccato (MOV2): leggere `stroke-dashoffset` delle linee a 0,3 s e dopo 3,5 s.
 2. Con «riduci movimento» (PRF2): leggere le linee subito.
 3. A 390 px (MAP2): verificare che non ci sia la classe `motion` e che il tabellone sia statico.
-4. Nel caso di successo: leggere le linee a 0,2 s e a 2,6 s; filtrare la flotta per «Van».
+4. Nel caso di successo: leggere linee e opacità delle fermate a 0,2 s e a 2,6 s; filtrare la flotta per «Van».
 
-**Oracolo.** MOV2: linee nascoste all'inizio e complete entro 3,9 s. PRF2 e MAP2: nessuna animazione, contenuto completo. Successo: linee disegnate una sola volta entro 3 s, poi ferme; dopo il filtro le schede visibili hanno opacità 1. Nessun errore in console.
+**Oracolo.** MOV2: linee e fermate nascoste all'inizio e complete entro 3,9 s. PRF2 e MAP2: nessuna animazione, contenuto completo. Successo: linee e fermate complete una sola volta entro 3 s, poi ferme; dopo il filtro le schede visibili hanno opacità 1. Nessun errore in console.
+
+### TC-TL-21 · Animazioni in risposta alle azioni
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-21 |
+| Test frame | Vedi TP §11.5, categoria AZM |
+
+**Pre-condizione.** Home IT ed EN aperte a 1440 px; poi a 390 px; poi con «riduci movimento».
+
+**Flusso di eventi**
+
+1. Passare il puntatore su Breuil-Cervinia: leggere l'opacità delle tre linee.
+2. Scegliere Sestriere: leggere opacità del taxi e `stroke-dasharray` del tratto a 0,25 s e dopo 1,5 s; leggere il tabellone.
+3. Scegliere SUV: leggere il biglietto.
+4. Attivare Email (senza aprire l'app): leggere matrice e riga di stato.
+5. Cinque clic su «Aeroporto di Torino» entro 2 s: leggere l'opacità dell'aereo.
+6. A 390 px scegliere Montgenèvre: leggere il taxi del tabellone. Con «riduci movimento» ripetere 2, 4 e 5.
+
+**Oracolo.** Linea di Breuil-Cervinia piena, le altre a 0,28. Taxi visibile durante il viaggio e nascosto alla fine; tratto fino a Sestriere. Tabellone «SESTRIERE €335». Biglietto con meta, classe e prezzo e timbro «Prezzo fisso» («Fixed fare»). Matrice strappata, riga «Richiesta preparata in Email: completala e inviala tu.» («Request prepared in Email: complete it and send it yourself.»). Aereo visibile. A 390 px taxi sulla riga scelta. Con «riduci movimento»: tratto e tabellone subito finali, matrice nascosta senza animazione, nessun aereo. Testo del messaggio WhatsApp invariato (TC-TL-18). Nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 
