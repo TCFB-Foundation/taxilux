@@ -147,7 +147,8 @@ marquee = setupMarquee(grid, {
     copy.dataset.bay = card.dataset.bay;
     return copy;
   },
-  bays: true,
+  // TL-41: il nastro scorre senza soste e si ferma solo al passaggio del mouse, al tocco o con il fuoco
+  // (prima, dal TL-36, sostava 1,4 s a ogni stallo). La modalità `bays` resta in motion.js ma non si usa.
 });
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference);
 

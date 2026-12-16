@@ -233,7 +233,7 @@ test('TL-36/TL-40: la flotta è una rimessa con stalli numerati, filtri senza co
   assert.doesNotMatch(css, /garage-exit|filter-count|#count/);
   const site = read('site.js');
   assert.match(site, /card\.dataset\.bay = `P\$\{String\(position \+ 1\)\.padStart\(2, "0"\)\}`/);
-  assert.match(site, /bays: true,/);
+  assert.doesNotMatch(site, /bays: true/, 'TL-41: nastro continuo, senza soste agli stalli');
   assert.match(site, /button\.textContent = label;/);
   assert.doesNotMatch(site, /filter-count|fleet\.length|modelli"|"models"/);
 });
@@ -248,4 +248,11 @@ test('TL-40: due foto che si alternano in dissolvenza, 3 s ciascuna, ferme con �
   assert.match(site, /if \(car\.second\) \{/);
   assert.match(site, /mountFleetImage\(second, local\(car\.second\)\);/);
   assert.match(site, /image\.alt = car\.name;/);
+});
+
+test('TL-41: prezzo di Montgenèvre staccato dalla linea verso Serre Chevalier', () => {
+  const css = read('style.css');
+  assert.match(css, /\.tariff:nth-child\(5\) \{ --x: 19\.51%; --y: 60\.71%; \}/);
+  assert.match(css, /\.tariff:nth-child\(5\) p \{ translate: 16px 0; \}/);
+  assert.equal(read('index.html').match(/data-route="[a-z]+"/g)[4], 'data-route="montgenevre"', 'la quinta fermata è Montgenèvre');
 });

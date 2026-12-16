@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.13.0 |
+| Riferimento | TL-TIRT-ver1.14.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.14.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.12.1 | Esecuzioni 11–13 accettate dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.2 | TC-TL-35: conferma del PM sul dispositivo reale (TL-38). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Esecuzione 14: TC-TL-39 e regressione della flotta (TL-40). | Denis7Kom (DK) |
+| 16/12/2026 | 1.14.0 | Esecuzione 14 accettata, progetto concluso per il PM; esecuzione 15 (TL-41). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -308,7 +309,17 @@ Caso nuovo di TL-40 e regressione della flotta, sul ramo `feat/tl-40-foto-common
 | TC-TL-38 | — | Claude | 16/12/2026 | PASS | Filtri «Tutti … Special One» senza numeri; in fondo la fascia zebrata, nessun collegamento; 0 scorrimento orizzontale a 1440 e 390 px, IT ed EN. |
 | TC-TL-39 | — | Claude | 16/12/2026 | PASS | I 22 file Commons a 1280 px si caricano nel browser del PM (tutti larghi 1280 px). Nel sandbox, con Commons sostituito da due immagini di prova: opacità della seconda foto di Li Auto L7 ogni 0,5 s 1 → 0 → 1 con circa 3 s per foto; con «Animazioni» spento opacità 0 e nessuna animazione; testo alternativo senza «nero»; nessun errore. Limite: la dissolvenza con le foto vere non è stata cronometrata. |
 
-## 16. Riepilogo
+## 16. Esecuzione 15 · 16/12/2026 · Montgenèvre e nastro continuo TL-41
+
+Casi toccati da TL-41, sul ramo `fix/tl-41-mappa-nastro`. Gli altri casi conservano l'esito dell'esecuzione 14.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | `scrollLeft` ogni 0,5 s 49, 84, 119 … 365 (circa 70 px/s, nessuna sosta); mouse sopra: 402, 402, 402, 402; dopo l'uscita riparte (458). |
+| TC-TL-38 | — | Claude | 16/12/2026 | PASS | Nastro continuo; filtri senza numeri; fascia zebrata in fondo; nessun errore. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Distanza tra il prezzo di Montgenèvre e la linea verticale: EN 18/19/18 px, IT 29/30/29 px a 1440/1024/900 px (prima EN 2 px a 1440). |
+
+## 17. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -326,10 +337,13 @@ Caso nuovo di TL-40 e regressione della flotta, sul ramo `feat/tl-40-foto-common
 | 12 (stato aggiornato dei 37 casi) | 35 | 2 | 0 | 0 |
 | 13 (stato aggiornato dei 38 casi) | 36 | 2 | 0 | 0 |
 | 14 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
+| 15 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
-**Esecuzione 14 accettata:** in attesa del Project Manager.
+**Esecuzione 14 accettata:** sì, dal Project Manager il 16/12/2026, che ha eseguito anche gli altri test e considera il progetto concluso.
+
+**Esecuzione 15 accettata:** in attesa del Project Manager (modifiche richieste nella stessa occasione: TL-41).
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
