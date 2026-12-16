@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.1 |
+| Riferimento | TL-TP-ver1.5.2 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.1 |
+| Versione | 1.5.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.4.0 | Categoria AZM e TC-TL-21 per le animazioni in risposta (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | PRF2 pulsante, PRF3 preferenza di sistema ignorata, TC-TL-22 (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | PRF2 con l'interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.2 | TC-TL-23 (TL-17). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -211,6 +212,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-07 | Veicoli accessibili e capienza | — |
 | TC-TL-08 | Navigazione da tastiera e interruttore «Animazioni» | — |
 | TC-TL-22 | Interruttore «Animazioni» | — |
+| TC-TL-23 | Nastro della flotta | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |
 | TC-TL-13 | Misure di prestazione | — |

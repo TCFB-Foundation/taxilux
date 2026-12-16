@@ -24,6 +24,9 @@ const motion = setupMotion(document.querySelector(".hero"), {
 });
 const locale = english ? "en" : "it";
 
+// Nastro della flotta (TL-17): creato dopo le schede, più sotto.
+let marquee = null;
+
 const motionToggle = document.querySelector("#motion-toggle");
 if (motionToggle) {
   const page = document.documentElement;
@@ -31,6 +34,7 @@ if (motionToggle) {
     motionToggle.setAttribute("aria-checked", String(!reduce));
     if (reduce) { page.dataset.motion = "reduce"; page.classList.remove("motion"); } else delete page.dataset.motion;
     motion.setReduced(reduce);
+    marquee?.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {
@@ -44,9 +48,10 @@ if (motionToggle) {
   });
 }
 
-function createCar(car) {
+function createCar(car, index) {
   const article = template.content.firstElementChild.cloneNode(true);
   article.dataset.class = car.category;
+  article.dataset.index = String(index);
   const image = article.querySelector("img");
   image.alt = car.name + (english ? " in black" : " in nero");
   article.querySelector(".car-class").textContent = classes[car.category];
@@ -75,13 +80,14 @@ function selectClass(category, { animate = true } = {}) {
     button.setAttribute("aria-pressed", String(button.dataset.class === category));
   }
   let visible = 0;
-  for (const card of grid.children) {
+  for (const card of grid.querySelectorAll(".car:not([data-copy])")) {
     card.hidden = category !== "all" && card.dataset.class !== category;
     if (!card.hidden) visible++;
   }
   const unit = english ? (visible === 1 ? "model" : "models") : (visible === 1 ? "modello" : "modelli");
   count.textContent = visible + " " + unit;
-  if (animate) motion.reveal([...grid.children].filter(card => !card.hidden));
+  marquee?.refresh();
+  if (animate) motion.reveal([...grid.children].filter(card => !card.hidden && !card.hasAttribute("data-copy")));
 }
 
 grid.append(...fleet.map(createCar));
@@ -94,6 +100,14 @@ for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti",
   filters.append(button);
 }
 selectClass("all", { animate: false });
+// Le copie dell'anello si creano come le schede vere, così anche le loro foto hanno le fonti di riserva.
+marquee = setupMarquee(grid, {
+  reduced: document.documentElement.dataset.motion === "reduce",
+  copy: card => createCar(fleet[Number(card.dataset.index)], Number(card.dataset.index)),
+});
+for (const arrow of document.querySelectorAll(".fleet-arrow")) {
+  arrow.addEventListener("click", () => marquee.step(Number(arrow.dataset.step)));
+}
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
