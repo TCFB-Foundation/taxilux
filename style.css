@@ -406,6 +406,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 
 /* Autisti */
 .about-copy { max-width: 68ch; margin: 0 0 28px; color: var(--grigio-cartello); }
+/* TL-27: il timbro parte al 135 % e quasi trasparente; senza taglio la pagina scorreva di lato. */
+.drivers { overflow-x: clip; }
 .drivers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .driver { padding: 24px 16px; border-radius: var(--raggio-medio); background: var(--asfalto); text-align: center; }
 .driver-avatar { width: min(160px, 100%); aspect-ratio: 1; margin: auto; border-radius: 50%; background-color: var(--asfalto-chiaro); background-size: cover; background-position: center; background-repeat: no-repeat; }
