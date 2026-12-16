@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.6.3 |
+| Riferimento | TL-RAD-ver1.7.1 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.3 |
+| Versione | 1.7.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,8 @@
 | 16/12/2026 | 1.6.1 | TL-NF06: racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.2 | TL-NF06: cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.3 | TL-NF06: bagagliaio con la fisica (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | TL-R06 e UC-TL-02: classi di servizio e capienza per classe (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.1 | TL-NF06: ingressi di sezione (TL-26). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -126,7 +128,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. | Alta | Facile |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
-| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). | Alta | Media |
+| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). Classi di servizio scelte dal PM il 16/12/2026: First Class (1–2 passeggeri), Business Class (1–3), Comfort Class (1–4), Lounge Class (da 2 al massimo del veicolo), Special One · Group & Access (6–12); Express Explorer ed Econoline 3–6. Ogni scheda mostra «Capienza: min–max passeggeri». | Alta | Media |
 | TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
 | TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata che spegne le animazioni e flussi utilizzabili da telefono. Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
 
@@ -140,7 +142,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF02 | Affidabilità | Il guasto di una risorsa esterna non blocca il sito. | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
 | TL-NF03 | Prestazioni | Il layout è stabile e i media hanno un budget. | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
-| TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
+| TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). Autisti, servizi e inclusi entrano una volta allo scorrimento (timbro, caduta con rimbalzo, accensione in sequenza), ciascuno in meno di 2 s (TL-26). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
 
 ### 3.4 Modelli del sistema
@@ -213,11 +215,11 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 
 *Flusso principale*
 
-1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (Signature, Business, SUV, Van) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **Signature**, **Business**, **SUV**, **Van** e il conteggio "29 modelli".
+1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
+2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** e il conteggio "29 modelli".
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi e aggiorna il conteggio ("1 modello" o "`<n>` modelli").
-5. Il Visitatore legge classe, nome e capienza della scheda: "Capienza indicativa: `<n>` passeggeri" oppure "Capienza da confermare con l’operatore". Per Crafter e Sprinter compare anche "Veicolo accessibile in sedia a rotelle".
+5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.
 6. Se vuole richiedere il modello, prosegue con UC-TL-01 (1.a1).
 
 *Flussi alternativi*

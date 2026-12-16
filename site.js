@@ -1,17 +1,12 @@
 "use strict";
 
-const classes = {
-  signature: "Signature",
-  business: "Business",
-  suv: "SUV",
-  van: "Van",
-};
+// Classi di servizio (TL-24): nomi e limiti di passeggeri in fleet.js.
+const classes = Object.fromEntries(vehicleClasses.map(item => [item.id, document.documentElement.lang === "en" ? item.en : item.it]));
 const filters = document.querySelector("#filters");
 const count = document.querySelector("#count");
 const grid = document.querySelector("#cars");
 const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
-const heroCredit = document.querySelector("#hero-credit");
 const english = document.documentElement.lang === "en";
 // TL-15: il movimento si spegne solo con il pulsante «Riduci movimento» (decisione del PM, 16/12/2026).
 // La scelta è già letta dallo script in testa, che imposta data-motion="reduce" sull'elemento html.
@@ -62,6 +57,7 @@ if (motionToggle) {
   });
 }
 
+// Scheda «targa» (TL-24, variante C del PM): classe, posti, nome, capienza su una riga, «Richiedi» e WhatsApp.
 function createCar(car, index) {
   const article = template.content.firstElementChild.cloneNode(true);
   article.dataset.class = car.category;
@@ -69,22 +65,23 @@ function createCar(car, index) {
   const image = article.querySelector("img");
   image.alt = car.name + (english ? " in black" : " in nero");
   article.querySelector(".car-class").textContent = classes[car.category];
+  const [min, max] = car.passengers;
+  const seats = article.querySelector(".car-seats");
+  seats.replaceChildren(...Array.from({ length: Math.min(max, 12) }, () => document.createElement("i")));
   article.querySelector("h3").textContent = car.name;
-  const capacity = document.createElement("p");
-  capacity.className = "car-capacity";
-  capacity.textContent = car.referenceSeats
-    ? (english ? "Reference capacity: " : "Capienza indicativa: ") + (car.referenceSeats - 1) + (english ? " passengers" : " passeggeri")
-    : (english ? "Capacity confirmed by the operator" : "Capienza da confermare con l’operatore");
-  article.querySelector(".car-info > div").append(capacity);
+  article.querySelector(".car-capacity-text").textContent = (english ? "Capacity: " : "Capienza: ") + min + "–" + max + (english ? " passengers" : " passeggeri");
   if (car.wheelchairAvailable) {
     const accessible = document.createElement("p");
-    accessible.className = "car-capacity";
-    accessible.textContent = english ? "Wheelchair-accessible vehicle available" : "Veicolo accessibile in sedia a rotelle";
-    capacity.after(accessible);
+    accessible.className = "car-access";
+    accessible.textContent = english ? "Wheelchair accessible" : "Accessibile in sedia a rotelle";
+    article.querySelector(".car-capacity").after(accessible);
   }
-  const link = article.querySelector(".car-link");
-  link.href = bookingLinks.build("email", { locale, model: car.name });
-  link.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via email");
+  const email = article.querySelector(".car-request");
+  email.href = bookingLinks.build("email", { locale, model: car.name });
+  email.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + (english ? " by email" : " via email"));
+  const whatsapp = article.querySelector(".car-whatsapp");
+  whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });
+  whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
   mountFleetImage(image, car, car.alternate);
   return article;
 }
@@ -122,7 +119,7 @@ marquee = setupMarquee(grid, {
 for (const arrow of document.querySelectorAll(".fleet-arrow")) {
   arrow.addEventListener("click", () => marquee.step(Number(arrow.dataset.step)));
 }
-mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
+mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
   const existing = link.getAttribute("href");
@@ -143,7 +140,7 @@ if (request) {
   const ticket = request.querySelector(".ticket");
   const ticketNote = request.querySelector("#ticket-note");
   const ticketField = name => ticket?.querySelector(`[data-ticket="${name}"]`);
-  const classLabel = value => value === "any" ? "" : (english ? classes[value] + " class" : "Classe " + classes[value]);
+  const classLabel = value => value === "any" ? "" : classes[value];
   let state = requestFlow.initial;
 
   const stopButtons = stops.map(stop => {
@@ -237,4 +234,41 @@ if (request) {
   request.querySelector(".request-back").addEventListener("click", () => dispatch({ type: "back" }));
   request.querySelector(".request-reset").addEventListener("click", () => dispatch({ type: "reset" }));
   request.addEventListener("keydown", event => { if (event.key === "Escape") dispatch({ type: "reset" }); });
+}
+
+// «Prima di partire» (TL-25): la meta scelta divide il prezzo in acconto e saldo, apre e chiude le condizioni
+// da concordare e segna il modo di pagamento. Senza JavaScript resta visibile tutto, con Torino come esempio.
+const planner = document.querySelector(".planner");
+if (planner) {
+  const money = cents => "€" + (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2).replace(".", english ? "." : ","));
+  const field = name => planner.querySelector(`[data-split="${name}"]`);
+  const request = document.querySelector(".planner-request");
+  const requestLabel = english ? "Request a transfer to " : "Richiedi un transfer per ";
+  function showFare() {
+    const chosen = planner.querySelector('input[name="planner-destination"]:checked');
+    if (!chosen) return;
+    const split = splitFare(Number(chosen.dataset.cents));
+    field("deposit").textContent = money(split.deposit);
+    field("balance").textContent = money(split.balance);
+    field("total").textContent = money(split.total);
+    planner.querySelector(".split-deposit").style.setProperty("--share", (split.deposit / split.total * 100).toFixed(2) + "%");
+    if (request) {
+      request.textContent = requestLabel + chosen.value;
+      request.href = bookingLinks.build("email", { locale, pickup: english ? "Turin Airport" : "Aeroporto di Torino", destination: chosen.value, price: money(split.total) });
+    }
+  }
+  planner.addEventListener("change", event => { if (event.target.name === "planner-destination") showFare(); });
+  for (const toggle of planner.querySelectorAll(".toggle")) {
+    const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    toggle.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    });
+  }
+  const pays = [...planner.querySelectorAll(".pay")];
+  for (const pay of pays) pay.addEventListener("click", () => { for (const other of pays) other.setAttribute("aria-pressed", String(other === pay)); });
+  showFare();
 }

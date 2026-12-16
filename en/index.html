@@ -28,7 +28,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top wrap">
     <a class="wordmark" href="#" aria-label="TaxiLux home"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a>
-    <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#fares">Fares</a><a href="#contact">Contact</a><a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a><button type="button" class="motion-switch" id="motion-toggle" role="switch" aria-checked="true"><span class="motion-switch-track" aria-hidden="true"><span class="motion-switch-knob"><svg viewBox="0 0 12 12" focusable="false"><path class="wave-on" d="M1 6c1.2-2.4 2.4-2.4 3.3 0s2.2 2.4 3.4 0 2.2-2.4 3.3 0"/><path class="wave-off" d="M1.5 6h9"/></svg></span></span><span class="motion-switch-label">Animations</span></button></nav>
+    <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#fares">Fares</a><a href="#contact">Contact</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a><span aria-current="true">EN</span></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animations</span></button></div>
     <a class="button button-outline top-cta" href="tel:+393509234138">Call</a>
   </header>
   <main id="main">
@@ -63,7 +63,7 @@
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Choose the vehicle class. The fare stays the same for any model within its passenger capacity.</p>
-            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="signature">Signature</button><button type="button" data-class="business">Business</button><button type="button" data-class="suv">SUV</button><button type="button" data-class="van">Van</button><button type="button" data-class="any">No preference</button></div>
+            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="first">First Class</button><button type="button" data-class="business">Business Class</button><button type="button" data-class="comfort">Comfort Class</button><button type="button" data-class="lounge">Lounge Class</button><button type="button" data-class="special">Special One</button><button type="button" data-class="any">No preference</button></div>
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>The message already includes destination, fare and class. Add date, time and passengers, then send it yourself: nothing is sent automatically.</p>
@@ -167,7 +167,7 @@
         <h2 id="fleet-heading">The fleet<span>.</span></h2>
         <p>Explore our saloons, SUVs and vans, and tell us your preferred model when requesting a transfer.</p>
       </div>
-      <figure class="fleet-photo"><img id="hero-photo" src="../assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a class="hero-credit" id="hero-credit" target="_blank" rel="noopener noreferrer">Mercedes-Benz S-Class <span aria-hidden="true">↗</span></a></figcaption></figure>
+      <figure class="fleet-photo"><img id="hero-photo" src="../assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <div class="filter-row">
         <div id="filters" class="filters" aria-label="Filter by class" role="group"></div>
         <p id="count" role="status"></p>
@@ -175,16 +175,35 @@
       </div>
       <div id="cars" class="cars"></div>
       <noscript><p>Enable JavaScript to browse the fleet.</p></noscript>
-      <p class="photo-note">Photos illustrate the models. TaxiLux will confirm the vehicle for your trip.</p>
     </section>
     <section class="wrap conditions" aria-labelledby="conditions-heading">
-      <div class="section-head"><h2 id="conditions-heading">Before you travel<span>.</span></h2></div>
-      <div class="fare-details">
-        <details open><summary>Deposit and balance</summary><p>The minimum fare is €65.48. The €65.48 deposit is paid at booking and deducted from the total. For a €100 transfer, the remaining €34.52 is due after the journey.</p></details>
-        <details><summary>Tolls and journey expenses</summary><p>Tolls and parking are excluded from the listed fares and agreed with the operator. Driver expenses for multi-day journeys are agreed individually.</p></details>
-        <details><summary>Payment methods</summary><p>Pay by card, Apple Pay or Google Pay in the vehicle, or by bank transfer. Payment by invoice is available to businesses and private customers.</p></details>
+      <div class="section-head"><h2 id="conditions-heading">Before you travel<span>.</span></h2><p>Choose a destination: see at once what you pay at booking and what after the journey.</p></div>
+      <div class="planner">
+        <div class="planner-fare">
+          <fieldset class="planner-destinations"><legend>Destination from Turin Airport</legend><div class="chips"><label class="chip"><input type="radio" name="planner-destination" value="Turin" data-cents="10000" checked><span>Turin</span><b>€100</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sauze d’Oulx" data-cents="27700"><span>Sauze d’Oulx</span><b>€277</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sestriere" data-cents="33500"><span>Sestriere</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Breuil-Cervinia" data-cents="33500"><span>Breuil-Cervinia</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Montgenèvre" data-cents="35200"><span>Montgenèvre</span><b>€352</b></label><label class="chip"><input type="radio" name="planner-destination" value="Serre Chevalier" data-cents="48100"><span>Serre Chevalier</span><b>€481</b></label></div></fieldset>
+          <div class="split" aria-live="polite">
+            <div class="split-bar" aria-hidden="true"><span class="split-deposit" style="--share: 65.48%"></span><span class="split-balance"></span></div>
+            <dl class="split-legend">
+              <div class="split-item deposit"><dt>At booking</dt><dd data-split="deposit">€65.48</dd></div>
+              <div class="split-item balance"><dt>After the journey</dt><dd data-split="balance">€34.52</dd></div>
+              <div class="split-item total"><dt>Fixed fare</dt><dd data-split="total">€100</dd></div>
+            </dl>
+          </div>
+          <p class="planner-note">Fare per vehicle and per journey, within capacity. The minimum fare is €65.48 and the deposit is deducted from the total.</p>
+        </div>
+        <div class="planner-extra">
+          <h3>Agreed separately</h3>
+          <div class="toggles">
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-tolls"><span>Tolls and parking</span></button>
+            <p id="planner-tolls" class="toggle-panel">They are not included in the listed fares and are agreed with the operator.</p>
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-days"><span>Multi-day journeys</span></button>
+            <p id="planner-days" class="toggle-panel">Any driver expenses are agreed individually.</p>
+          </div>
+          <h3>How to pay</h3>
+          <div class="pays" role="group" aria-label="How to pay"><button type="button" class="pay" aria-pressed="false"><strong>In the vehicle</strong><span>Card, Apple Pay or Google Pay.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Bank transfer</strong><span>Payment by bank transfer.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Invoice</strong><span>For businesses and private customers.</span></button></div>
+        </div>
       </div>
-      <a class="button button-outline tariffs-action" href="mailto:taxilux@gmail.com?subject=Turin%20Airport%20transfer%20request&amp;body=Hello%2C%20I%20would%20like%20to%20request%20a%20transfer.%0A%0ADestination%3A%0ADate%20and%20time%3A%0ANumber%20of%20passengers%3A%0APreferred%20vehicle%3A">Request a transfer</a>
+      <a class="button button-yellow tariffs-action planner-request" href="mailto:taxilux@gmail.com?subject=Turin%20Airport%20transfer%20request&amp;body=Hello%2C%20I%20would%20like%20to%20request%20a%20transfer.%0A%0ADestination%3A%0ADate%20and%20time%3A%0ANumber%20of%20passengers%3A%0APreferred%20vehicle%3A">Request a transfer to Turin</a>
     </section>
     <section class="wrap drivers" aria-labelledby="drivers-heading">
       <div class="section-head"><div><h2 id="drivers-heading">Our drivers<span>.</span></h2></div></div>
@@ -224,7 +243,12 @@
   <template id="car-card">
     <article class="car">
       <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-      <div class="car-info"><div><p class="car-class"></p><h3></h3></div><a class="car-link"><span aria-hidden="true">↗</span></a></div>
+      <div class="car-info">
+        <div class="car-head"><p class="car-class"></p><span class="car-seats" aria-hidden="true"></span></div>
+        <h3></h3>
+        <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span></p>
+        <div class="car-actions"><a class="car-request">Request</a><a class="car-whatsapp">WhatsApp</a></div>
+      </div>
     </article>
   </template>
 </body>

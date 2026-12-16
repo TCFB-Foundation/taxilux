@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.13.0 |
+| Riferimento | TL-DSN-ver1.17.1 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.17.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,11 @@
 | 16/12/2026 | 1.11.0 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Bagagliaio (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.14.0 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
+| 16/12/2026 | 1.15.0 | Schede «targa» e classi (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.16.0 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.0 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.1 | Nessun testo sovrapposto (TL-27). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -77,8 +82,8 @@ Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro dire
 | 2 | Come si prenota | Tre passi reali: meta e modello, richiesta, conferma con acconto. |
 | 3 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
 | 4 | Servizi | Quattro servizi. |
-| 5 | Flotta | Foto Classe S con credito, filtro per classe e binario orizzontale di schede. |
-| 6 | Prima di partire | Acconto e saldo, pedaggi, pagamenti, richiesta via email. |
+| 5 | Flotta | Foto Classe S senza credito, filtro per cinque classi e nastro di schede «targa». |
+| 6 | Prima di partire | Calcolo di acconto e saldo per meta, condizioni da concordare apribili, modi di pagamento da scegliere, richiesta via email con la meta. |
 | 7 | Autisti | Quattro profili. |
 | 8 | Contatti | Cartello giallo con bordo interno scuro; azioni scure, focus scuro. |
 
@@ -113,6 +118,16 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
+**Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
+
+**Ingressi di sezione (TL-26).** Una volta, quando la sezione entra nello schermo. Autisti: ogni scheda arriva come un timbro, da 1,35 volte e inclinata di 6°, e si posa con un rimbalzo (back.out, 0,45 s, una ogni 0,22 s). Servizi: le schede cadono da 140 px più in alto e rimbalzano sul fondo (bounce.out, 0,9 s, una ogni 0,14 s). Inclusi: partono attenuate (opacità 0,35) e si accendono nell'ordine di lettura, una ogni 0,18 s; la scheda appena raggiunta diventa bianca per 0,45 s, come sotto un cursore che passa. Ogni ingresso finisce entro 2 s; con l'interruttore spento non c'è.
+
+**Prima di partire (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
+
+**Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, email) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
+
+**Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
+
 **Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
 
 **Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo sale di 16 px e la sua fermata diventa gialla; il testo resta sempre a piena opacità, per il contrasto (WCAG 1.4.3). Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
@@ -121,7 +136,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Bagagliaio (TL-22).** In «Inclusi, senza supplemento», sotto i sei servizi: un vano con il bordo superiore tratteggiato (aperto) e gli angoli bassi arrotondati, tratto nero su giallo come i pittogrammi. Dentro cadono otto oggetti disegnati con lo stesso tratto (due valigie, seggiolino, due paia di sci, trasportino, bottiglia d'acqua, caricabatterie). Col mouse si prendono e si lanciano; sul telefono un tocco li fa saltare e lo scorrimento verticale resta libero (`touch-action: pan-y`). Accanto: titolo, avviso che è un gioco e i pulsanti «Scuoti» e «Ricomincia», usabili da tastiera.
 
-**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 40 px/s e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
+**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 70 px/s (40 px/s fino a TL-24) e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
 
 **Luce del cursore (TL-18).** Un cerchio di 520 px con gradiente radiale giallo segnale (10 % al centro, 5 % a metà, trasparente al bordo) segue il puntatore sopra tutta la pagina: illumina la strada notturna del sito senza coprire testi o comandi (`pointer-events: none`). Si sposta solo con `transform`, al massimo una volta per fotogramma; compare e sparisce in 0,3 s. Assente su telefoni e tablet (nessun puntatore preciso), con l'interruttore spento e senza JavaScript.
 

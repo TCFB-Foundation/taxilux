@@ -5,7 +5,7 @@
 // Un'azione non valida restituisce lo stesso oggetto stato, così chi chiama sa che non è cambiato niente.
 const requestFlow = (() => {
   const steps = Object.freeze(["meta", "auto", "invio"]);
-  const classes = Object.freeze(["signature", "business", "suv", "van", "any"]);
+  const classes = Object.freeze(["first", "business", "comfort", "lounge", "special", "any"]);
   const initial = Object.freeze({ step: "meta", destination: "", price: "", vehicleClass: "" });
 
   const freeze = state => Object.freeze({ ...state });
@@ -34,3 +34,11 @@ const requestFlow = (() => {
 
   return Object.freeze({ steps, classes, initial, next });
 })();
+
+// «Prima di partire» (TL-25): divide un prezzo fisso in acconto alla prenotazione e saldo dopo il viaggio.
+// Lavora in centesimi per non perdere arrotondamenti. Acconto €65,48 e prezzo minimo €65,48 (RAD TL-R03).
+const DEPOSIT_CENTS = 6548;
+function splitFare(totalCents, depositCents = DEPOSIT_CENTS) {
+  const total = Math.max(Math.round(totalCents), depositCents);
+  return Object.freeze({ total, deposit: depositCents, balance: total - depositCents });
+}

@@ -28,7 +28,7 @@
   <a class="skip" href="#main">Salta al contenuto</a>
   <header class="top wrap">
     <a class="wordmark" href="#" aria-label="TaxiLux, pagina iniziale"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a>
-    <nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#flotta">Flotta</a><a href="#tariffe">Tariffe</a><a href="#contatti">Contatti</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a><button type="button" class="motion-switch" id="motion-toggle" role="switch" aria-checked="true"><span class="motion-switch-track" aria-hidden="true"><span class="motion-switch-knob"><svg viewBox="0 0 12 12" focusable="false"><path class="wave-on" d="M1 6c1.2-2.4 2.4-2.4 3.3 0s2.2 2.4 3.4 0 2.2-2.4 3.3 0"/><path class="wave-off" d="M1.5 6h9"/></svg></span></span><span class="motion-switch-label">Animazioni</span></button></nav>
+    <nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#flotta">Flotta</a><a href="#tariffe">Tariffe</a><a href="#contatti">Contatti</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Lingua"><span aria-current="true">IT</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animazioni</span></button></div>
     <a class="button button-outline top-cta" href="tel:+393509234138">Chiama</a>
   </header>
   <main id="main">
@@ -63,7 +63,7 @@
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo resta lo stesso per qualsiasi modello entro la sua capienza.</p>
-            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="signature">Signature</button><button type="button" data-class="business">Business</button><button type="button" data-class="suv">SUV</button><button type="button" data-class="van">Van</button><button type="button" data-class="any">Indifferente</button></div>
+            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="first">First Class</button><button type="button" data-class="business">Business Class</button><button type="button" data-class="comfort">Comfort Class</button><button type="button" data-class="lounge">Lounge Class</button><button type="button" data-class="special">Special One</button><button type="button" data-class="any">Indifferente</button></div>
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>Il messaggio contiene già meta, prezzo e classe. Aggiungi data, orario e passeggeri, poi invialo tu: non parte nulla in automatico.</p>
@@ -167,7 +167,7 @@
         <h2 id="fleet-heading">La flotta<span>.</span></h2>
         <p>Berline, SUV e van. Esplora i modelli e indica la tua preferenza quando richiedi un transfer.</p>
       </div>
-      <figure class="fleet-photo"><img id="hero-photo" src="assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a class="hero-credit" id="hero-credit" target="_blank" rel="noopener noreferrer">Mercedes-Benz Classe S <span aria-hidden="true">↗</span></a></figcaption></figure>
+      <figure class="fleet-photo"><img id="hero-photo" src="assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <div class="filter-row">
         <div id="filters" class="filters" aria-label="Filtra per classe" role="group"></div>
         <p id="count" role="status"></p>
@@ -175,16 +175,35 @@
       </div>
       <div id="cars" class="cars"></div>
       <noscript><p>Attiva JavaScript per consultare i modelli della flotta.</p></noscript>
-      <p class="photo-note">Le foto illustrano i modelli. Il veicolo per il tuo transfer viene confermato da TaxiLux.</p>
     </section>
     <section class="wrap conditions" aria-labelledby="conditions-heading">
-      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2></div>
-      <div class="fare-details">
-        <details open><summary>Acconto e saldo</summary><p>Il prezzo minimo è €65,48. L’acconto di €65,48 si versa alla prenotazione e viene detratto dal totale. Per un transfer da €100 restano €34,52 da saldare dopo il viaggio.</p></details>
-        <details><summary>Pedaggi e spese del viaggio</summary><p>Pedaggi e parcheggi non sono inclusi nelle tariffe indicate e si concordano con l’operatore. Per viaggi di più giorni, anche le eventuali spese del conducente si concordano individualmente.</p></details>
-        <details><summary>Metodi di pagamento</summary><p>Carta, Apple Pay e Google Pay in auto, oppure bonifico. Il pagamento su fattura è disponibile per aziende e privati.</p></details>
+      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2><p>Scegli la meta: vedi subito quanto paghi alla prenotazione e quanto dopo il viaggio.</p></div>
+      <div class="planner">
+        <div class="planner-fare">
+          <fieldset class="planner-destinations"><legend>Meta dall’aeroporto di Torino</legend><div class="chips"><label class="chip"><input type="radio" name="planner-destination" value="Torino" data-cents="10000" checked><span>Torino</span><b>€100</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sauze d’Oulx" data-cents="27700"><span>Sauze d’Oulx</span><b>€277</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sestriere" data-cents="33500"><span>Sestriere</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Breuil-Cervinia" data-cents="33500"><span>Breuil-Cervinia</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Montgenèvre" data-cents="35200"><span>Montgenèvre</span><b>€352</b></label><label class="chip"><input type="radio" name="planner-destination" value="Serre Chevalier" data-cents="48100"><span>Serre Chevalier</span><b>€481</b></label></div></fieldset>
+          <div class="split" aria-live="polite">
+            <div class="split-bar" aria-hidden="true"><span class="split-deposit" style="--share: 65.48%"></span><span class="split-balance"></span></div>
+            <dl class="split-legend">
+              <div class="split-item deposit"><dt>Alla prenotazione</dt><dd data-split="deposit">€65,48</dd></div>
+              <div class="split-item balance"><dt>Dopo il viaggio</dt><dd data-split="balance">€34,52</dd></div>
+              <div class="split-item total"><dt>Prezzo fisso</dt><dd data-split="total">€100</dd></div>
+            </dl>
+          </div>
+          <p class="planner-note">Prezzo per veicolo e per viaggio, entro la capienza. Il prezzo minimo è €65,48 e l’acconto viene detratto dal totale.</p>
+        </div>
+        <div class="planner-extra">
+          <h3>Da concordare a parte</h3>
+          <div class="toggles">
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-tolls"><span>Pedaggi e parcheggi</span></button>
+            <p id="planner-tolls" class="toggle-panel">Non sono inclusi nelle tariffe indicate e si concordano con l’operatore.</p>
+            <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-days"><span>Viaggio di più giorni</span></button>
+            <p id="planner-days" class="toggle-panel">Le eventuali spese del conducente si concordano individualmente.</p>
+          </div>
+          <h3>Come pagare</h3>
+          <div class="pays" role="group" aria-label="Come pagare"><button type="button" class="pay" aria-pressed="false"><strong>In auto</strong><span>Carta, Apple Pay o Google Pay.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Bonifico</strong><span>Bonifico bancario.</span></button><button type="button" class="pay" aria-pressed="false"><strong>Fattura</strong><span>Per aziende e privati.</span></button></div>
+        </div>
       </div>
-      <a class="button button-outline tariffs-action" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20dall%27aeroporto%20di%20Torino&amp;body=Buongiorno%2C%20vorrei%20richiedere%20un%20transfer.%0A%0ADestinazione%3A%0AData%20e%20orario%3A%0ANumero%20di%20passeggeri%3A%0AModello%20preferito%3A%0A%0AGrazie.">Richiedi un transfer</a>
+      <a class="button button-yellow tariffs-action planner-request" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20dall%27aeroporto%20di%20Torino&amp;body=Buongiorno%2C%20vorrei%20richiedere%20un%20transfer.%0A%0ADestinazione%3A%0AData%20e%20orario%3A%0ANumero%20di%20passeggeri%3A%0AModello%20preferito%3A%0A%0AGrazie.">Richiedi un transfer per Torino</a>
     </section>
     <section class="wrap drivers" aria-labelledby="drivers-heading">
       <div class="section-head">
@@ -226,7 +245,12 @@
   <template id="car-card">
     <article class="car">
       <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-      <div class="car-info"><div><p class="car-class"></p><h3></h3></div><a class="car-link"><span aria-hidden="true">↗</span></a></div>
+      <div class="car-info">
+        <div class="car-head"><p class="car-class"></p><span class="car-seats" aria-hidden="true"></span></div>
+        <h3></h3>
+        <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span></p>
+        <div class="car-actions"><a class="car-request">Richiedi</a><a class="car-whatsapp">WhatsApp</a></div>
+      </div>
     </article>
   </template>
 </body>

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.0.2 |
+| Riferimento | TL-MM-ver1.0.3 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.2 |
+| Versione | 1.0.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Prima versione: cinque procedure eseguite su copia del repository (TL-D7). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | `deno test` eseguito dalla CI. (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.0.3 | Classi e passeggeri (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -68,7 +69,7 @@ Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](
 
 | Passi | Riferimento |
 |---|---|
-| 1. Apri `fleet.js` e aggiungi una riga nell'elenco `fleet`, nella classe giusta, con i campi `name`, `category` (`signature`, `business`, `suv` o `van`), `image`, `page` e `referenceSeats` (posti compreso il conducente). Opzionali: `alternate` con `image` e `page` per la foto di riserva, `wheelchairAvailable`. | `fleet.js` |
+| 1. Apri `fleet.js` e aggiungi una riga nell'elenco `fleet`, nella classe giusta, con i campi `name`, `category` (`first`, `business`, `comfort`, `lounge` o `special`, vedi `vehicleClasses`), `image`, `page`, `referenceSeats` (posti compreso il conducente) e `passengers` (`[min, max]` entro i limiti della classe). Opzionali: `alternate` con `image` e `page` per la foto di riserva, `wheelchairAvailable`. | `fleet.js` |
 | 2. Controlla la sintassi con `node --check fleet.js`. | Esito osservato: nessun errore |
 | 3. Esegui `npm test`. Dopo aver aggiunto un trentesimo modello, `node scripts/check-site.mjs` passa (30 veicoli) e `npm test` dà 3 test falliti: elenco dei 29 modelli, conteggio per classe, conteggio delle capienze. | Esito osservato |
 | 4. Aggiorna `tests/fleet.test.mjs` (elenco e numeri), [FLOTTA](../FLOTTA.md) con posti e fonte, e il [RAD](../RAD.md) se il catalogo cambia. Il conteggio mostrato nella pagina («n modelli») si calcola da solo in `site.js`. | Requisiti TL-R06 e TL-R05 |

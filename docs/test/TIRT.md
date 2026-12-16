@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.8.1 |
+| Riferimento | TL-TIRT-ver1.9.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.1 |
+| Versione | 1.9.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,7 +29,8 @@
 | 16/12/2026 | 1.7.0 | Esecuzione 8: TL-16, TL-17, TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | Esecuzione 8 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Esecuzione 9: TL-19…TL-22. | Denis7Kom (DK) |
-| 16/12/2026 | 1.8.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.0 | Esecuzione 10 (TL-23…TL-27). | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -205,7 +206,31 @@ Casi toccati dalle schede TL-19, TL-20, TL-21 e TL-22 e regressione, al commit `
 | TC-TL-27 | — | Claude | 16/12/2026 | PASS | `webgl2` senza opzioni, `webgpu` con WebGPU su SwiftShader; in movimento a 1440 px; fermo a 390 px e con la levetta spenta (catture identiche). WGSL e GLSL sullo stesso fotogramma 256 × 144: differenza media 0,37/255, massima 19/255, massimo 41/255 in entrambi. Limite: nessuna GPU reale; la cattura headless di una tela WebGPU è bianca anche per un semplice clear. |
 | TC-TL-28 | — | Claude | 16/12/2026 | PASS | Nessuna richiesta a Rapier all'apertura; una quando il bagagliaio è vicino; pronto in 515 ms su rete locale; fermo dopo 2,75 s; oggetto preso, trascinato e lanciato; «Scuoti» e «Ricomincia» lo rimettono in moto; levetta spenta: riquadro nascosto, riaccesa: di nuovo in moto; iPhone 13 ed EN funzionano, `touch-action: pan-y`, nessuno scorrimento orizzontale. |
 
-## 11. Riepilogo
+## 11. Esecuzione 10 · 16/12/2026 · cartelli, classi, «Prima di partire», ingressi e testi TL-23…TL-27
+
+Casi toccati dalle schede TL-23…TL-27 e regressione, al commit `5702b02` (ramo `feat/tl-27-testi-sovrapposti`, che contiene anche TL-23…TL-26), sul pacchetto di anteprima servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 9. Ambiente nel [TIR](TIR.md) §4.7, misure nel [Test Report](TEST_REPORT.md) §14.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-02 | — | Claude | 16/12/2026 | PASS | Il cartello di lingua porta da `/taxilux/` a `/taxilux/en/` e ritorno; `lang` corretto. |
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi Tutti 29, First 5, Business 6, Comfort 10, Lounge 6, Special One 2; email e WhatsApp della Sprinter con il modello; schede filtrate a opacità 1. |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 80 fermate di tabulazione nell'ordine del DOM (le nuove: le scelte e i pulsanti di «Prima di partire»); dopo «English» viene «Animazioni». Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN, con le animazioni accese e spente. Trovato e corretto nel corso dell'esecuzione: con le animazioni accese il timbro degli autisti faceva scorrere la pagina fino a 41 px. |
+| TC-TL-10 | — | Claude | 16/12/2026 | PASS | 29 schede, 29 collegamenti email e 29 WhatsApp; le foto non raggiungibili dall'ambiente di prova (20) sono nascoste senza rompere la scheda. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | 18 misure a 390 px: LCP 736–808 ms (IT) e 728–760 ms (EN), elemento `H1#heading`; CLS 0,014 / 0,055 invariato. Sotto i 2,5 s del caso. Non è un INP; nessun dato di campo. |
+| TC-TL-18 | — | Claude | 16/12/2026 | PASS | IT ed EN, solo tastiera, con le nuove classi: invariato. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD, nessuna sovrapposizione; senza JavaScript tariffe e linee visibili. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | Solo il nucleo GSAP bloccato: linee complete; preferenza di sistema ignorata; levetta spenta come nell'esecuzione 9. |
+| TC-TL-22 | — | Claude | 16/12/2026 | PASS | Cartelli fuori dal menu: testata alta 112 px a 320 px (153 prima); stato salvato e ripreso dopo il ricaricamento; IT ed EN. |
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | Nastro a 70 px/s; 29 copie nascoste; pausa con il puntatore e con il fuoco; Special One fermo con 2 modelli; frecce e levetta come prima. |
+| TC-TL-26 | — | Claude | 16/12/2026 | PASS | Come nell'esecuzione 9; le cifre finali restano 2011, 24/7, 30, 2, 1. |
+| TC-TL-27 | — | Claude | 16/12/2026 | PARZIALE | Punti 1–4 come nell'esecuzione 9 (differenza media WGSL/GLSL 0,37/255, massimo 41/255). Punto 5: 17 misure su 18 entro 800 ms, una a 808 ms (la prima, a freddo, IT). Mediana circa 748 ms, circa 30 ms sopra l'esecuzione 9. |
+| TC-TL-28 | — | Claude | 16/12/2026 | PASS | Rapier non scaricato all'apertura; pronto in 521 ms; fermo dopo 2,75 s; presa, lancio, «Scuoti», «Ricomincia», levetta, iPhone 13 ed EN come prima. |
+| TC-TL-29 | — | Claude | 16/12/2026 | PASS | Torino €65,48 + €34,52 = €100; Serre Chevalier €65,48 + €415,52 = €481; frecce da tastiera; email con meta e prezzo; IT ed EN. |
+| TC-TL-30 | — | Claude | 16/12/2026 | PASS | Autisti dal 135 % e trasparenti a 1, servizi da −140 px con rimbalzo, inclusi da 0,35 a 1 in ordine; levetta spenta: stato finale subito. |
+| TC-TL-31 | — | Claude | 16/12/2026 | PASS | 14 pagine (IT ed EN a 7 larghezze): 0 sovrapposizioni tra testi e tra testi e linee. Trovato e corretto: «dal 2011» / «since 2011» a 320 px. Controllo dello strumento: la scritta aggiunta su Milano Linate è segnalata due volte. |
+
+## 12. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -218,6 +243,7 @@ Casi toccati dalle schede TL-19, TL-20, TL-21 e TL-22 e regressione, al commit `
 | 7 (stato aggiornato dei 22 casi) | 21 | 1 | 0 | 0 |
 | 8 (stato aggiornato dei 24 casi) | 23 | 1 | 0 | 0 |
 | 9 (stato aggiornato dei 28 casi) | 27 | 1 | 0 | 0 |
+| 10 (stato aggiornato dei 31 casi) | 29 | 2 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.13.0 |
+| Riferimento | TL-TCS-ver1.16.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,11 @@
 | 16/12/2026 | 1.11.0 | Nuovo TC-TL-26 (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Nuovo TC-TL-27 (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Nuovo TC-TL-28 (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.1 | TC-TL-22 con i cartelli (TL-23). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.2 | TC-TL-04 e TC-TL-23 con le classi del PM e 70 px/s (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.14.0 | Nuovo TC-TL-29 (TL-25). | Denis7Kom (DK) |
+| 16/12/2026 | 1.15.0 | Nuovo TC-TL-30 (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.16.0 | Nuovo TC-TL-31 (TL-27). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -82,6 +87,9 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-26 | Racconto a scorrimento | TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
 | TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
+| TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
+| TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
+| TC-TL-31 | Nessun testo sovrapposto | TL-NF01, TL-R08 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -164,15 +172,15 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. Scegliere **Van**.
-2. Leggere il conteggio e aprire il collegamento della scheda Mercedes-Benz Sprinter (senza inviare).
-3. Scegliere **Tutti**, poi **Signature**, **Business** e **SUV**.
+1. Scegliere **Special One**.
+2. Leggere il conteggio e aprire i collegamenti «Richiedi» e «WhatsApp» della scheda Mercedes-Benz Sprinter (senza inviare).
+3. Scegliere **Tutti**, poi **First Class**, **Business Class**, **Comfort Class** e **Lounge Class**.
 
 | Input | Valore |
 |---|---|
-| Classe | Van, Tutti, Signature, Business, SUV |
+| Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** I conteggi sono 6, 29, 5, 8 e 10 con testo «6 modelli», «29 modelli», … L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
+**Oracolo.** I conteggi sono 2, 29, 5, 6, 10 e 6 con testo «2 modelli», «29 modelli», … Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -352,7 +360,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Premere di nuovo l'interruttore e scegliere Sestriere.
 6. Ripetere 2 con l'archivio del browser bloccato; aprire la pagina senza JavaScript e a 320, 390, 768, 1024 e 1440 px.
 
-**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore ultima voce del menu, `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), levetta gialla a destra. 2: `aria-checked="false"`, `data-motion="reduce"`, levetta grigia a sinistra con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, levetta gialla, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px; sotto 720 px solo la levetta, nome ancora presente per gli screen reader.
+**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore come cartello giallo dopo il menu e dopo il cartello «IT | EN», `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), onda gialla. 2: `aria-checked="false"`, `data-motion="reduce"`, cartello grigio con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, cartello giallo, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px, su due righe sotto (logo e cartelli sopra, menu sotto); sotto 720 px il cartello mostra solo l'onda, nome ancora presente per gli screen reader. Il cartello della lingua marca la lingua corrente con `aria-current` e collega l'altra.
 
 ### TC-TL-23 · Nastro della flotta
 
@@ -374,7 +382,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento; premere ›.
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 40 px/s; 29 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s; 29 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 
@@ -471,6 +479,61 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 6. Ripetere 2 come iPhone 13 e nella pagina EN.
 
 **Oracolo.** 1: nessuna richiesta. 2: una richiesta; pronto in meno di 1 s su rete locale; fermo entro 5 s. 3: l'oggetto segue il mouse e vola. 4: gli oggetti si muovono di nuovo. 5: spento: riquadro nascosto, mondo liberato; acceso: di nuovo in movimento. 6: funziona, `touch-action: pan-y`, nessuno scorrimento orizzontale. Nessun errore in console.
+
+### TC-TL-29 · Prima di partire interattivo
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-29 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN a 1440, 768 e 390 px.
+
+**Flusso di eventi**
+
+1. Leggere acconto, saldo, prezzo, barra e pulsante all'apertura.
+2. Scegliere Serre Chevalier; poi Montgenèvre con la freccia sinistra.
+3. Aprire «Pedaggi e parcheggi».
+4. Scegliere «Fattura».
+5. Aprire la pagina senza JavaScript.
+
+**Oracolo.** 1: €65,48 / €34,52 / €100 (EN €65.48 / €34.52), barra al 65,48 %, «Richiedi un transfer per Torino». 2: Serre Chevalier €65,48 / €415,52 / €481, barra 13,61 %, email con «Serre Chevalier» nell'oggetto; Montgenèvre €286,52 / €352. 3: pannello aperto, l'altro chiuso. 4: solo «Fattura» premuta. 5: cifre di Torino, pannelli visibili, pulsante con l'email generica. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-30 · Ingressi di sezione
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-30 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT a 1440 px, interruttore acceso.
+
+**Flusso di eventi**
+
+1. All'apertura leggere opacità e trasformazione delle schede di autisti, servizi e inclusi.
+2. Portare al centro «Inclusi»; leggere a 0,15; 0,45; 0,8 e 1,6 s.
+3. Portare al centro «Servizi»; leggere a 0,15; 0,5 e 1,6 s.
+4. Portare al centro gli autisti; leggere a 0,12; 0,4 e 1,6 s.
+5. Spegnere l'interruttore.
+
+**Oracolo.** 1: autisti a opacità 0, ingranditi e inclinati; servizi a opacità 0, 140 px più in alto; inclusi a 0,35. 2: si accendono in ordine, la scheda raggiunta è bianca un istante; tutte a 1 entro 1,6 s. 3: cadono una dopo l'altra; tutte a posto entro 1,6 s. 4: tutte a scala 1, rotazione 0, opacità 1 entro 1,6 s. 5: tutte a opacità 1, nessuna trasformazione. Nessun errore.
+
+### TC-TL-31 · Nessun testo sovrapposto
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-31 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; interruttore «Animazioni» spento (stati finali); IT ed EN a 320, 390, 768, 900, 1024, 1280 e 1440 px.
+
+**Flusso di eventi**
+
+1. Per ogni pagina e larghezza, raccogliere i rettangoli di ogni testo visibile (anche grigio, anche nelle tele SVG), esclusi i pannelli chiusi delle domande, le copie del nastro e il nastro stesso (che scorre).
+2. Confrontare ogni coppia di testi di elementi diversi (tolleranza 2 px) e ogni testo con le linee SVG larghe più di 200 px (spessore della linea compreso).
+3. Controllo dello strumento: aggiungere a 1440 px una scritta sopra il ramo di Milano Linate e ripetere.
+
+**Oracolo.** 1–2: nessuna sovrapposizione in nessuna pagina e larghezza. 3: lo strumento segnala la scritta aggiunta (contro «Milano Linate» e contro la linea).
 
 ### 1.3 Tariffe e condizioni
 

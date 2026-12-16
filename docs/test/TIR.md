@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.5.0 |
+| Riferimento | TL-TIR-ver1.6.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.3.0 | Ambiente dell'esecuzione 7 (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Ambiente dell'esecuzione 8. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Ambiente dell'esecuzione 9. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Esecuzione 10. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -132,6 +133,18 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; WebGL2 con SwiftShader; WebGPU con SwiftShader (`--enable-unsafe-webgpu`); 320, 390, 768, 900, 1024, 1100, 1280 e 1440 px; iPhone 13 emulato; levetta spenta, senza JavaScript, GSAP bloccato |
 | Pacchetto | Output di `node scripts/package-site.mjs`, 32 file (4 105 090 byte, di cui 3 409 863 di Rapier), servito via HTTP da `/taxilux/` |
 | Prestazioni | Come nell'esecuzione 5 |
+
+### 4.7 Esecuzione 10
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 10 · 16/12/2026 · schede TL-23 (#85), TL-24 (#86), TL-25 (#87), TL-26 (#88), TL-27 (#89) |
+| Commit | `5702b02` (ramo `feat/tl-27-testi-sovrapposti`) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 109 test, 109 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; WebGL2 e WebGPU con SwiftShader; 320, 390, 768, 900, 1024, 1280 e 1440 px; iPhone 13 emulato; levetta spenta, senza JavaScript, GSAP bloccato |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 32 file (4 123 411 byte), servito via HTTP da `/taxilux/` |
+| Strumento esterno | Controllo delle sovrapposizioni (TC-TL-31) con uno script Playwright fuori dal repository, come gli altri script di questa esecuzione |
+| Limite | Le foto dei modelli da siti esterni non sono raggiungibili dall'ambiente di prova (rete con elenco di siti consentiti) |
 
 ## 5. Test Incident Report
 

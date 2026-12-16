@@ -220,12 +220,12 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
   });
 }
 
-// Nastro della flotta (TL-17): le schede scorrono da sole come un nastro e ricominciano senza stacco.
+// Nastro della flotta (TL-17): le schede scorrono da sole come un nastro (70 px/s da TL-24) e ricominciano senza stacco.
 // Si ferma con il mouse sopra, con il fuoco su una scheda, al tocco (riparte 3 s dopo), fuori dallo schermo,
 // con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
 // fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
 // Le copie in coda servono solo all'anello: sono inert e aria-hidden.
-const MARQUEE = Object.freeze({ speed: 40, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
+const MARQUEE = Object.freeze({ speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
 
 function setupMarquee(track, {
   reduced: startReduced = false,
@@ -376,6 +376,12 @@ function setupCursorGlow(glow, {
 // Tutto parte da un'azione del visitatore (lo scorrimento). Senza GSAP, senza ScrollTrigger o con l'interruttore
 // «Animazioni» spento la pagina resta statica e completa: lo stato finale è quello dell'HTML.
 const STORY = Object.freeze({ pin: 1.6, count: 1.2, draw: 1.2, rise: 0.6, wide: "(min-width: 900px)" });
+// TL-26: tempi degli ingressi di autisti, servizi e inclusi (secondi). Ogni ingresso dura meno di 2 s.
+const SECTIONS = Object.freeze({
+  stamp: Object.freeze({ from: 1.35, duration: 0.45, stagger: 0.22 }),
+  drop: Object.freeze({ from: -140, duration: 0.9, stagger: 0.14 }),
+  light: Object.freeze({ dim: 0.35, step: 0.18, glow: 0.45 }),
+});
 
 function setupScrollStory(doc, {
   gsap = globalThis.gsap,
@@ -427,6 +433,35 @@ function setupScrollStory(doc, {
       }
       for (const heading of doc.querySelectorAll(".journey h2, .coverage h2, .faq h2")) {
         gsap.from(heading, { y: 24, opacity: 0, duration: STORY.rise, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 90%", once: true } });
+      }
+      // TL-26: tre ingressi, una volta ciascuno, quando la sezione entra nello schermo.
+      // Autisti: ogni scheda arriva come un timbro, grande e inclinata, e si posa con un piccolo rimbalzo.
+      const drivers = [...doc.querySelectorAll(".drivers .driver")];
+      if (drivers.length) {
+        gsap.fromTo(drivers, { scale: SECTIONS.stamp.from, rotation: -6, opacity: 0 }, {
+          scale: 1, rotation: 0, opacity: 1, duration: SECTIONS.stamp.duration, ease: "back.out(2.2)", stagger: SECTIONS.stamp.stagger,
+          scrollTrigger: { trigger: drivers[0].parentElement, start: "top 80%", once: true },
+        });
+      }
+      // Servizi: le schede cadono dall'alto e rimbalzano un poco sul fondo.
+      const services = [...doc.querySelectorAll(".services .need")];
+      if (services.length) {
+        gsap.fromTo(services, { y: SECTIONS.drop.from, opacity: 0 }, {
+          y: 0, opacity: 1, duration: SECTIONS.drop.duration, ease: "bounce.out", stagger: SECTIONS.drop.stagger,
+          scrollTrigger: { trigger: services[0].parentElement, start: "top 80%", once: true },
+        });
+      }
+      // Inclusi: si accendono una dopo l'altra, nell'ordine di lettura, come se un cursore ci passasse sopra.
+      const included = [...doc.querySelectorAll(".included .need")];
+      if (included.length) {
+        gsap.set(included, { opacity: SECTIONS.light.dim });
+        const sweep = gsap.timeline({ scrollTrigger: { trigger: included[0].parentElement, start: "top 75%", once: true } });
+        included.forEach((card, index) => {
+          const at = index * SECTIONS.light.step;
+          sweep.to(card, { opacity: 1, duration: 0.2, ease: "power2.out" }, at);
+          sweep.call(() => card.classList.add("is-lit"), [], at);
+          sweep.call(() => card.classList.remove("is-lit"), [], at + SECTIONS.light.glow);
+        });
       }
     });
   }

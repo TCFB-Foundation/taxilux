@@ -52,29 +52,34 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 .top nav { display: flex; gap: clamp(14px, 3vw, 40px); font-weight: 600; font-size: .95rem; }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .top nav a:hover, .footer a:hover { color: var(--giallo-segnale); }
-.top nav .motion-switch { margin-inline-start: clamp(6px, 1vw, 12px); }
+.top .plates { margin-inline-start: auto; }
 /* Testata su due righe quando non c'è spazio: logo e «Chiama» sopra, menu sotto (TL-15, TL-16). */
 @media (max-width: 960px) {
   .top { flex-wrap: wrap; row-gap: 0; padding-block: 10px; }
   .top nav { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: 0 clamp(14px, 3vw, 32px); }
 }
 
-/* Interruttore «Animazioni» nell'ultimo posto del menu (TL-16): piccolo, con lo stato leggibile dal cursore.
-   Lo stato visivo segue :root[data-motion], già impostato dalla testata prima del disegno: nessun lampo dallo stato acceso a quello spento. */
-.motion-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--grigio-cartello); font: 600 .8rem/1 var(--font-testo); cursor: pointer; }
+/* Lingua e animazioni come cartelli stradali (TL-23, variante C del PM): fuori dal menu, uno accanto all'altro.
+   «IT | EN» è un cartello bianco a due segmenti; «Animazioni» un cartello giallo con l'onda, grigio e piatto se spento.
+   Lo stato visivo segue :root[data-motion], già impostato dalla testata prima del disegno. */
+.plates { display: flex; align-items: center; gap: 10px; }
+.plate { display: inline-flex; align-items: stretch; min-height: 36px; border: 2px solid var(--bianco); border-radius: 6px; overflow: hidden; font: 700 .95rem/1 var(--font-insegna); letter-spacing: .04em; text-transform: uppercase; }
+.plate-lang > * { display: inline-flex; align-items: center; padding: 0 10px; }
+.plate-lang [aria-current="true"] { background: var(--bianco); color: var(--notte); }
+.plate-lang a:hover { background: var(--asfalto-chiaro); color: var(--bianco); }
+.motion-switch { gap: 6px; align-items: center; padding: 0 10px; border-color: var(--giallo-segnale); background: none; color: var(--giallo-segnale); cursor: pointer; }
 :root:not(.js) .motion-switch { display: none; }
-.motion-switch-track { position: relative; width: 34px; height: 20px; border-radius: 999px; background: var(--giallo-segnale); transition: background-color .25s ease; }
-.motion-switch-knob { position: absolute; top: 2px; left: 16px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--notte); transition: left .25s cubic-bezier(.65, 0, .35, 1); }
-.motion-switch svg { width: 10px; height: 10px; fill: none; stroke: var(--giallo-segnale); stroke-width: 1.6; stroke-linecap: round; overflow: visible; }
+.motion-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; overflow: visible; }
 .motion-switch .wave-on { animation: motion-wave 1.6s ease-in-out infinite alternate; }
 .motion-switch .wave-off { opacity: 0; }
-@keyframes motion-wave { to { transform: translateX(-1.5px); } }
-.motion-switch:hover { color: var(--bianco); }
-:root[data-motion="reduce"] .motion-switch-track { background: var(--bordo-controllo); }
-:root[data-motion="reduce"] .motion-switch-knob { left: 2px; background: var(--grigio-cartello); }
-:root[data-motion="reduce"] .motion-switch svg { stroke: var(--notte); }
+@keyframes motion-wave { to { transform: translateX(-2px); } }
+.motion-switch:hover { background: rgb(255 204 0 / .12); }
+:root[data-motion="reduce"] .motion-switch { border-color: var(--bordo-controllo); color: var(--grigio-cartello); }
 :root[data-motion="reduce"] .motion-switch .wave-on { opacity: 0; }
 :root[data-motion="reduce"] .motion-switch .wave-off { opacity: 1; }
+/* Le targhette sono alte 36 px; il bersaglio arriva a 44 px con il margine invisibile. */
+.plate-lang > *, .motion-switch { position: relative; }
+.plate-lang > a::after, .motion-switch::after { content: ""; position: absolute; inset: -4px 0; }
 
 /* Pulsanti */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: var(--raggio-piccolo); font-weight: 600; font-size: 1rem; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
@@ -240,7 +245,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 /* In numeri (TL-19): cifre già pubblicate nel RAD, nessuna nuova. TL-20 le fa contare. */
 .figures { padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--asfalto-chiaro); }
 .figures-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; }
-.figure dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-family: var(--font-insegna); font-weight: 700; line-height: .9; }
+.figure dt { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 6px; font-family: var(--font-insegna); font-weight: 700; line-height: .9; white-space: nowrap; }
 .figure-value { color: var(--giallo-segnale); font-size: clamp(3.2rem, 6vw, 5.6rem); font-variant-numeric: tabular-nums; }
 .figure-pre, .figure-unit { color: var(--bianco); font-size: clamp(1.3rem, 2vw, 1.8rem); }
 .figure dd { max-width: 24ch; margin: 12px 0 0; color: var(--grigio-cartello); }
@@ -289,6 +294,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .need h3 { margin: 0; font-size: 1.5rem; line-height: 1.15; }
 .need p { margin: 10px 0 0; color: var(--grigio-cartello); font-size: .95rem; }
 .included .need { background: transparent; border: 2px solid var(--notte); }
+/* TL-26: la scheda sotto il «cursore» che passa si illumina un istante. */
+.included .need { transition: background-color .3s ease, box-shadow .3s ease; }
+.included .need.is-lit { background: var(--bianco); box-shadow: 0 0 0 4px rgb(255 255 255 / .35), 0 12px 30px rgb(0 0 0 / .18); }
 .included .need p, .included .photo-note { color: var(--notte); }
 .pictogram { display: block; margin-bottom: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .included .photo-note { max-width: 70ch; margin-top: 28px; font-size: .95rem; }
@@ -301,8 +309,6 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 /* Flotta: binario orizzontale con filtro per classe */
 .fleet-photo { position: relative; margin: 0 0 28px; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); aspect-ratio: 16 / 6; }
 .fleet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%; }
-.hero-credit { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: var(--raggio-piccolo); background: #0f1115d9; font-size: .8rem; }
-.hero-credit:hover { color: var(--giallo-segnale); }
 .filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; font-size: .95rem; }
@@ -327,25 +333,81 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .fleet-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); cursor: pointer; }
 .fleet-arrow:hover { border-color: var(--giallo-segnale); color: var(--giallo-segnale); }
 .fleet-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; background: var(--asfalto-chiaro); }
+/* Scheda «targa» (TL-24, variante C del PM): chiara come un cartello, foto incorniciata, classe come una targhetta,
+   posti come sedili, capienza su una riga, due azioni piene. */
+.car { display: flex; flex-direction: column; background: var(--bianco); color: var(--notte); border: 3px solid var(--bianco); }
+.car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; border-radius: 10px; background: var(--asfalto-chiaro); }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.car-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 18px; }
-.car-class { margin: 0; color: var(--grigio-cartello); font-size: .85rem; font-weight: 500; }
-.car h3 { margin: 2px 0 0; font-size: 1.35rem; line-height: 1.15; }
-.car-capacity { margin: 4px 0 0; color: var(--grigio-cartello); font-size: .85rem; }
-.car-link { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: var(--raggio-piccolo); border: 2px solid var(--bordo-controllo); color: var(--giallo-segnale); transition: background .2s, color .2s; }
-.car-link:hover { color: var(--notte); background: var(--giallo-segnale); border-color: var(--giallo-segnale); }
-.fleet .photo-note { margin-top: 14px; }
+.car-info { display: flex; flex: 1; flex-direction: column; padding: 14px 13px 15px; }
+.car-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.car-class { margin: 0; padding: 4px 7px; border: 2px solid var(--notte); border-radius: 4px; font: 700 .8rem/1 var(--font-insegna); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.car-seats { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 110px; }
+.car-seats i { width: 9px; height: 13px; border-radius: 3px 3px 2px 2px; background: var(--notte); }
+.car h3 { margin: 12px 0 0; font: 700 1.6rem/1.02 var(--font-insegna); }
+.car-capacity { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
+.car-capacity svg { flex: none; fill: currentColor; }
+.car-access { margin: 4px 0 0; color: #4b5058; font-size: .9rem; }
+.car-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 14px; }
+.car-actions a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--notte); border-radius: var(--raggio-piccolo); font-weight: 700; transition: background .2s, color .2s; }
+.car-request { background: var(--notte); color: var(--giallo-segnale); }
+.car-request:hover { background: var(--asfalto); }
+.car-whatsapp { color: var(--notte); }
+.car-whatsapp:hover { background: var(--notte); color: var(--bianco); }
+.car a:focus-visible { outline-color: var(--giallo-segnale); outline-offset: 2px; }
 
 /* Condizioni */
+/* Pannelli apribili delle domande frequenti. */
 .fare-details { border-top: 1px solid var(--asfalto-chiaro); }
 .fare-details details { border-bottom: 1px solid var(--asfalto-chiaro); }
 .fare-details summary { padding: 16px 0; cursor: pointer; font: 600 1.5rem/1.2 var(--font-insegna); }
 .fare-details p { max-width: 62ch; margin: 0 0 18px; color: var(--grigio-cartello); }
-.tariffs-action { margin-top: 24px; }
+
+/* «Prima di partire» interattivo (TL-25): a sinistra la meta divide il prezzo in acconto e saldo su una barra;
+   a destra le condizioni da concordare si aprono come cartelli e il modo di pagamento si sceglie. */
+.planner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.planner-destinations { margin: 0; padding: 0; border: 0; }
+.planner-destinations legend { margin-bottom: 12px; color: var(--grigio-cartello); font-weight: 600; }
+.planner .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 14px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); cursor: pointer; font-weight: 600; transition: border-color .2s, background-color .2s, color .2s; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip b { color: var(--giallo-segnale); font: 700 1.1rem/1 var(--font-insegna); }
+.chip:hover { border-color: var(--bianco); }
+.chip:has(input:checked) { border-color: var(--giallo-segnale); background: var(--giallo-segnale); color: var(--notte); }
+.chip:has(input:checked) b { color: var(--notte); }
+.chip:has(input:focus-visible) { outline: 3px solid var(--giallo-segnale); outline-offset: 3px; }
+.split { margin-top: 28px; }
+.split-bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--bianco); }
+.split-deposit { flex: 0 0 var(--share); background: var(--giallo-segnale); transition: flex-basis .5s cubic-bezier(.22, 1, .36, 1); }
+.split-balance { flex: 1; }
+.split-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; }
+.split-item dt { color: var(--grigio-cartello); font-size: .95rem; }
+.split-item dt::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; vertical-align: 1px; }
+.split-item.deposit dt::before { background: var(--giallo-segnale); }
+.split-item.balance dt::before { background: var(--bianco); }
+.split-item.total dt::before { border: 2px solid var(--bordo-controllo); box-sizing: border-box; }
+.split-item dd { margin: 4px 0 0; font: 700 clamp(1.8rem, 3vw, 2.6rem)/1 var(--font-insegna); font-variant-numeric: tabular-nums; }
+.planner-note { max-width: 56ch; margin: 18px 0 0; color: var(--grigio-cartello); }
+.planner-extra h3 { margin: 0 0 12px; font: 700 1.5rem/1.1 var(--font-insegna); }
+.planner-extra h3 + * { margin-bottom: 28px; }
+.toggles { display: grid; gap: 8px; }
+.toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); background: none; color: var(--bianco); font: 600 1rem/1.2 var(--font-testo); text-align: left; cursor: pointer; }
+.toggle::after { content: "+"; color: var(--giallo-segnale); font: 700 1.4rem/1 var(--font-insegna); transition: transform .25s; }
+.toggle[aria-expanded="true"] { border-color: var(--giallo-segnale); }
+.toggle[aria-expanded="true"]::after { transform: rotate(45deg); }
+.toggle-panel { margin: 0 0 6px; padding: 0 14px; color: var(--grigio-cartello); }
+.pays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pay { display: grid; align-content: start; gap: 6px; min-height: 104px; padding: 14px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); background: none; color: var(--bianco); font: 400 .9rem/1.35 var(--font-testo); text-align: left; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.pay strong { font: 700 1.2rem/1.05 var(--font-insegna); }
+.pay span { color: var(--grigio-cartello); }
+.pay:hover { border-color: var(--bianco); }
+.pay[aria-pressed="true"] { border-color: var(--bianco); background: var(--bianco); color: var(--notte); }
+.pay[aria-pressed="true"] span { color: #4b5058; }
+.tariffs-action { margin-top: 32px; }
 
 /* Autisti */
 .about-copy { max-width: 68ch; margin: 0 0 28px; color: var(--grigio-cartello); }
+/* TL-27: il timbro parte al 135 % e quasi trasparente; senza taglio la pagina scorreva di lato. */
+.drivers { overflow-x: clip; }
 .drivers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .driver { padding: 24px 16px; border-radius: var(--raggio-medio); background: var(--asfalto); text-align: center; }
 .driver-avatar { width: min(160px, 100%); aspect-ratio: 1; margin: auto; border-radius: 50%; background-color: var(--asfalto-chiaro); background-size: cover; background-position: center; background-repeat: no-repeat; }
@@ -375,6 +437,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 @media (max-width: 900px) { .drivers-grid, .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .needs-grid:not(.included .needs-grid) { grid-template-columns: 1fr; } }
 @media (max-width: 1100px) {
+  .planner { grid-template-columns: minmax(0, 1fr); }
   .journey-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
   .journey-list::before { display: none; }
   .figures-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
@@ -382,7 +445,13 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .coverage-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; }
 }
 @media (max-width: 720px) {
+  .pays { grid-template-columns: minmax(0, 1fr); }
+  .pay { min-height: 0; }
+  .split-legend { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-item.total { grid-column: 1 / -1; }
   .trunk { grid-template-columns: minmax(0, 1fr); }
+  /* Sul telefono la sfumatura dei bordi del nastro è più stretta: le schede restano leggibili. */
+  :root:not([data-motion="reduce"]) .cars { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
   .trunk-canvas { height: 240px; }
   .journey-list { grid-template-columns: minmax(0, 1fr); }
   .figures-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -391,7 +460,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .wordmark img { width: 130px; }
   .top-cta { display: none; }
   .top nav { gap: 0 16px; font-size: .9rem; }
-  /* Sul telefono resta solo la levetta: il nome «Animazioni» è ancora letto dagli screen reader. */
+  /* Sul telefono il cartello mostra solo l'onda: il nome «Animazioni» è ancora letto dagli screen reader. */
   .motion-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .section-head { display: block; }
   .section-head > p { margin-top: 14px; }
@@ -409,6 +478,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .need { padding: 18px; }
 }
 @media (max-width: 400px) {
+  /* TL-27: «dal 2011» resta su una riga anche a 320 px. */
+  .figure-value { font-size: 2.7rem; }
   .top nav { gap: 0 12px; }
   .ticket { grid-template-columns: minmax(0, 1fr); }
   .ticket-stub { grid-auto-flow: column; gap: 10px; align-items: baseline; justify-content: start; border-left: 0; border-top: 3px dotted var(--asfalto); border-radius: 0 0 var(--raggio-medio) var(--raggio-medio); }
