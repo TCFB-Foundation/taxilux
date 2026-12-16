@@ -356,22 +356,20 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 
 /* Flotta: binario orizzontale con filtro per classe */
 /* TL-36: la flotta è una rimessa di notte. Pavimento d'asfalto con luci dal soffitto, segnaletica a terra per i
-   filtri, uno stallo numerato per scheda con linee e fermaruota, uscita verso i contatti. Le schede a targa restano. */
+   filtri, uno stallo numerato per scheda con linee e fermaruota. TL-40: in fondo una fascia zebrata chiude la rimessa. Le schede a targa restano. */
 .garage { --linea: #e9e3c9; position: relative; isolation: isolate; padding: 26px clamp(12px, 2.4vw, 28px) 22px; border-radius: var(--raggio-cartello); background: radial-gradient(120% 70% at 50% -12%, #2b2f36 0, #17191d 62%); overflow: hidden; }
 .garage-lamps { position: absolute; z-index: -1; inset: 0 0 auto; height: 90px; background: radial-gradient(60px 46px at 16% 0, #fff6c855, transparent), radial-gradient(60px 46px at 50% 0, #fff6c855, transparent), radial-gradient(60px 46px at 84% 0, #fff6c855, transparent); pointer-events: none; }
 .garage .filters > button { border-style: dashed; border-radius: 6px; font: 700 1rem/1 var(--font-insegna); letter-spacing: .05em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
 .garage .filters > button[aria-pressed="true"] { border-style: solid; background: var(--giallo-segnale); border-color: var(--giallo-segnale); }
-.filter-count { font-weight: 700; opacity: .75; }
-.filter-count::before { content: "· "; }
 .garage .cars { grid-auto-columns: 280px; gap: 24px; padding: 44px 12px 34px; }
 .garage .car { overflow: visible; }
 /* Stallo: linee laterali e di fondo a 12 px dalla scheda; due stalli vicini condividono la linea (gap 24 px). */
 .garage .car::before { content: attr(data-bay); position: absolute; z-index: -1; inset: -36px -12px -26px; padding: 8px 0 0 12px; border: 2px solid var(--linea); border-bottom: 0; color: var(--linea); font: 700 1rem/1 var(--font-insegna); letter-spacing: .06em; opacity: .85; pointer-events: none; }
 .garage .car::after { content: ""; position: absolute; left: 28%; right: 28%; bottom: -20px; height: 7px; border-radius: 4px; background: #f4d03f; box-shadow: 0 0 0 0 #ffcc0000; transition: box-shadow .3s ease; pointer-events: none; }
 .garage .car:hover::after, .garage .car:focus-within::after { box-shadow: 0 0 18px 4px #ffcc0066; }
-.garage-exit { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 14px auto 0; min-height: 44px; width: fit-content; padding: 6px 12px; color: var(--linea); font: 700 1rem/1 var(--font-insegna); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
-.garage-exit:hover, .garage-exit:focus-visible { color: var(--giallo-segnale); }
-@media (max-width: 560px) { .garage .cars { grid-auto-columns: 250px; } .garage .filters > button { padding: 8px 11px; font-size: .9rem; } .garage-exit { letter-spacing: .08em; } }
+/* Fine della rimessa: fascia zebrata a terra, sfumata ai lati. Solo decorazione. */
+.garage-floor { display: block; width: min(560px, 72%); height: 12px; margin: 16px auto 14px; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--giallo-segnale) 0 12px, transparent 12px 24px); opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+@media (max-width: 560px) { .garage .cars { grid-auto-columns: 250px; } .garage .filters > button { padding: 8px 11px; font-size: .9rem; } }
 .fleet-photo { position: relative; margin: 0 0 28px; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); aspect-ratio: 16 / 6; }
 .fleet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%; }
 .filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
@@ -379,8 +377,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .filters button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; font-size: .95rem; }
 .filters button:hover { border-color: var(--giallo-segnale); }
 .filters button[aria-pressed="true"] { color: var(--notte); background: var(--bianco); border-color: var(--bianco); }
-.filter-row #count { margin-inline-start: auto; }
-#count, .photo-note { color: var(--grigio-cartello); font-size: .875rem; margin: 0; }
+.photo-note { color: var(--grigio-cartello); font-size: .875rem; margin: 0; }
 /* Nastro della flotta (TL-17): niente barra di scorrimento; si scorre con rotella, dito, tastiera e frecce.
    Il margine interno lascia spazio alla scheda ingrandita; l'aggancio resta solo a nastro fermo. */
 .cars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; padding: 18px 12px; margin: -18px -12px 0; scrollbar-width: none; }
@@ -400,6 +397,13 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .car { display: flex; flex-direction: column; background: var(--bianco); color: var(--notte); border: 3px solid var(--bianco); }
 .car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; border-radius: 10px; background: var(--asfalto-chiaro); }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+/* TL-40: due foto dello stesso modello nella stessa cella; la seconda compare e scompare in dissolvenza, 3 s per foto
+   (ciclo 6 s, dissolvenza 0,8 s). Senza JavaScript o con «Animazioni» spento resta la prima (la preferenza di sistema non spegne le animazioni,
+   decisione del PM del 16/12/2026). */
+.car-photo img { grid-area: 1 / 1; }
+.car-photo .car-photo-second { opacity: 0; }
+:root.js:not([data-motion="reduce"]) .car-photo .car-photo-second { animation: photo-swap 6s ease-in-out -.8s infinite; }
+@keyframes photo-swap { 0% { opacity: 1; } 13.33% { opacity: 0; } 50% { opacity: 0; } 63.33% { opacity: 1; } 100% { opacity: 1; } }
 .car-info { display: flex; flex: 1; flex-direction: column; padding: 14px 13px 15px; }
 .car-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .car-class { margin: 0; padding: 4px 7px; border: 2px solid var(--notte); border-radius: 4px; font: 700 .8rem/1 var(--font-insegna); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }

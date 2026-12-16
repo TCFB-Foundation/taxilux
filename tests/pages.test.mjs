@@ -217,17 +217,35 @@ test('TL-31: «Chiama» della testata in giallo con icona, animato solo con Java
   assert.match(css, /@keyframes call-pulse \{[^}]*box-shadow/);
 });
 
-test('TL-36: la flotta è una rimessa con stalli numerati, segnaletica dei filtri e uscita verso i contatti', () => {
-  for (const [language, exit] of [['it', '<a class="garage-exit" href="#contatti">Contattaci</a>'], ['en', '<a class="garage-exit" href="#contact">Contact us</a>']]) {
-    const garage = html[language].match(/<div class="garage">[\s\S]*?<\/div>\n    <\/section>|<div class="garage">[\s\S]*?garage-exit[^\n]*\n\s*<\/div>/)?.[0] ?? '';
+test('TL-36/TL-40: la flotta è una rimessa con stalli numerati, filtri senza conteggi e una fascia zebrata in fondo', () => {
+  for (const language of ['it', 'en']) {
+    const garage = html[language].match(/<div class="garage">[\s\S]*?<\/div>\n      <noscript>/)?.[0] ?? '';
     assert.ok(garage.includes('<span class="garage-lamps" aria-hidden="true"></span>'), `${language}: luci decorative`);
     assert.ok(garage.includes('<div id="cars" class="cars"></div>'), `${language}: nastro dentro la rimessa`);
-    assert.ok(garage.includes(exit), `${language}: uscita`);
+    assert.ok(garage.includes('<span class="garage-floor" aria-hidden="true"></span>'), `${language}: fine della rimessa`);
+    assert.ok(!garage.includes('garage-exit'), `${language}: niente pulsante di uscita`);
+    assert.ok(!html[language].includes('id="count"'), `${language}: niente conteggio dei modelli`);
   }
   const css = read('style.css');
   assert.match(css, /\.garage \.car::before \{ content: attr\(data-bay\);/);
   assert.match(css, /\.garage \.cars \{ grid-auto-columns: 280px; gap: 24px;/);
+  assert.match(css, /\.garage-floor \{[^}]*repeating-linear-gradient/);
+  assert.doesNotMatch(css, /garage-exit|filter-count|#count/);
   const site = read('site.js');
   assert.match(site, /card\.dataset\.bay = `P\$\{String\(position \+ 1\)\.padStart\(2, "0"\)\}`/);
   assert.match(site, /bays: true,/);
+  assert.match(site, /button\.textContent = label;/);
+  assert.doesNotMatch(site, /filter-count|fleet\.length|modelli"|"models"/);
+});
+
+test('TL-40: due foto che si alternano in dissolvenza, 3 s ciascuna, ferme con «Animazioni» spento', () => {
+  const css = read('style.css');
+  assert.match(css, /:root\.js:not\(\[data-motion="reduce"\]\) \.car-photo \.car-photo-second \{ animation: photo-swap 6s ease-in-out -\.8s infinite; \}/);
+  assert.match(css, /@keyframes photo-swap \{ 0% \{ opacity: 1; \} 13\.33% \{ opacity: 0; \} 50% \{ opacity: 0; \} 63\.33% \{ opacity: 1; \} 100% \{ opacity: 1; \} \}/);
+  assert.match(css, /\.car-photo \.car-photo-second \{ opacity: 0; \}/);
+  assert.doesNotMatch(css, /prefers-reduced-motion/, 'la preferenza di sistema non spegne le animazioni (decisione del PM)');
+  const site = read('site.js');
+  assert.match(site, /if \(car\.second\) \{/);
+  assert.match(site, /mountFleetImage\(second, local\(car\.second\)\);/);
+  assert.match(site, /image\.alt = car\.name;/);
 });

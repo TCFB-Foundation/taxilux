@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.32 |
+| Riferimento | TL-MAP-ver1.4.33 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.32 |
+| Versione | 1.4.33 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -58,6 +58,7 @@
 | 16/12/2026 | 1.4.30 | TL-30…TL-36 completate (TL-37). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.31 | Scheda TL-38. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.32 | Scheda TL-39. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.33 | Scheda TL-40. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -113,7 +114,8 @@
 | TL-36 | TL-R06, TL-NF06 | La flotta come rimessa notturna | Completata (#113) |
 | TL-37 | — | Accettazione delle esecuzioni 11–13 e decisioni aperte | Completata (#115) |
 | TL-38 | TL-R03, TL-NF01 | Tariffe approvate dal PO e barra orizzontale confermata | Completata (#117) |
-| TL-39 | TL-R03, TL-R06 | Mappa più ariosa, foto dei modelli e rimessa senza frecce | In revisione (#119) |
+| TL-39 | TL-R03, TL-R06 | Mappa più ariosa, foto dei modelli e rimessa senza frecce | Completata (#120) |
+| TL-40 | TL-R06 | Foto Commons scelte dal PM, doppia foto in dissolvenza, rimessa senza conteggi né «Contattaci»; TL-39 completata | In revisione (#121) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

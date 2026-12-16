@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.23.2 |
+| Riferimento | TL-TCS-ver1.24.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.23.2 |
+| Versione | 1.24.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 16/12/2026 | 1.23.0 | Nuovo TC-TL-38 (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.23.1 | TC-TL-23 con la rimessa (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.23.2 | TC-TL-19, 23 e 38 dopo TL-39. | Denis7Kom (DK) |
+| 16/12/2026 | 1.24.0 | Nuovo TC-TL-39 (TL-40). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -107,6 +108,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-36 | Matrice delle tariffe per classe | TL-R03 | — |
 | TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
 | TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
+| TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -190,14 +192,14 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 **Flusso di eventi**
 
 1. Scegliere **Special One**.
-2. Leggere il conteggio e aprire i collegamenti «Richiedi» e «WhatsApp» della scheda Mercedes-Benz Sprinter (senza inviare).
+2. Contare le schede visibili e aprire i collegamenti «Richiedi» e «WhatsApp» della scheda Mercedes-Benz Sprinter (senza inviare).
 3. Scegliere **Tutti**, poi **First Class**, **Business Class**, **Comfort Class** e **Lounge Class**.
 
 | Input | Valore |
 |---|---|
 | Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** I conteggi sono 2, 28, 6, 6, 8 e 6 con testo «2 modelli», «28 modelli», … In **Tutti** due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
+**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -392,7 +394,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 1. Con il mouse fuori dal nastro leggere `scrollLeft` a 0 e 1 s; contare le copie in coda.
 2. Portare il mouse su una scheda; leggere `scrollLeft` a 0,5 e 1,3 s e la trasformazione della scheda; togliere il mouse.
-3. Scegliere «Van»; leggere conteggio, schede visibili, copie e movimento.
+3. Scegliere «Van»; leggere schede visibili, copie e movimento.
 4. Premere la freccia ›, poi ‹.
 5. Portare il nastro 20 px prima della fine dell'anello; leggere dopo 1,2 s.
 6. Dare il fuoco al collegamento di una scheda; leggere `scrollLeft` per 0,8 s. Scorrere la pagina fino in cima.
@@ -669,10 +671,28 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 **Flusso di eventi**
 
 1. Portare la flotta nello schermo e leggere `scrollLeft` del nastro ogni 0,5 s per 4 s.
-2. Leggere testo dei filtri, numeri degli stalli delle prime schede e di una copia, destinazione dell'uscita.
+2. Leggere testo dei filtri, numeri degli stalli delle prime schede e di una copia, fine della rimessa.
 3. Spegnere «Animazioni».
 
-**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti · 28», «First Class · 6», «Business Class · 6», «Comfort Class · 8», «Lounge Class · 6», «Special One · 2»; stalli P01, P02, P03; la copia di P01 dice P01; uscita «Contattaci» `#contatti` (EN «Contact us» `#contact`, TL-39). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti», «First Class», «Business Class», «Comfort Class», «Lounge Class», «Special One» senza numeri (TL-40); stalli P01, P02, P03; la copia di P01 dice P01; in fondo la fascia zebrata, senza collegamento (TL-40). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-39 · Foto scelte, doppia foto e fine della rimessa
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-39 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440 e 390 px; «Animazioni» acceso, poi spento.
+
+**Flusso di eventi**
+
+1. In «Business Class» trovare Li Auto L7 e osservare la foto per 7 s.
+2. Controllare che ogni scheda dei 20 modelli dell'elenco in DECISIONI mostri la foto di Commons; bloccare `upload.wikimedia.org` e ricaricare.
+3. Leggere i filtri e la fine della rimessa.
+4. Spegnere «Animazioni» e guardare di nuovo Li Auto L7.
+
+**Oracolo.** 1: le due foto si alternano in dissolvenza, ognuna visibile circa 3 s; stesso comportamento per Li Auto L9. 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (la seconda foto sparisce e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
 
 ### 1.3 Tariffe e condizioni
 

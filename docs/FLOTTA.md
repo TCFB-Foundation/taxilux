@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.2.0 |
+| Riferimento | TL-FLT-ver1.2.1 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.2.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | TL-34: tolti Chevrolet Captiva e Impala, aggiunta BMW 7 Series, «Ford Fusion». | Denis7Kom (DK) |
+| 16/12/2026 | 1.2.1 | Origine delle foto delle schede (TL-40). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -74,3 +75,5 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Zeekr 009 | 6 | 5 | [Scheda di riferimento](https://www.datocms-assets.com/130529/1771919710-zeekr-009-brochure_2026.pdf#page=14) |
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
+
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Li Auto L7 e L9 hanno due foto che si alternano.

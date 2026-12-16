@@ -33,6 +33,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Tariffe per meta e classe calcolate in `pricing.js` (Business Class base, Comfort −10 %, First +40 %, Signature +90 %, Lounge +35 %, Special One +70 %): mappa con prezzi «da», classi con prezzo nella richiesta, prezzo, acconto e saldo al passo Invio e nel biglietto, scelta della classe in «Prima di partire», messaggi WhatsApp ed email con classe e prezzo calcolato (TL-35).
 - La flotta è una rimessa di notte (direzione A scelta dal PM): stalli numerati P01… con linee a terra e fermaruota, filtri come segnaletica a terra con il numero di modelli, uscita «Richiedi un transfer»; il nastro avanza da uno stallo al successivo e sosta 1,4 s (TL-36).
 - Mappa delle mete con più spazio tra nome, fermata e prezzo e senza la nota «non in scala»; foto fornite dal PM per Volkswagen Crafter, Mercedes-Benz Sprinter, Chevrolet Traverse e BYD Han; rimessa senza frecce e con l'uscita «Contattaci» / «Contact us» (TL-39).
+- Foto di 20 modelli da Wikimedia Commons scelte dal PM, con la foto di prima come riserva; Li Auto L7 e L9 alternano due foto in dissolvenza, 3 s ciascuna; i filtri della flotta non mostrano più il numero di modelli e «Contattaci» in fondo alla rimessa diventa una fascia zebrata decorativa; testo alternativo delle foto senza colore (TL-40).
 
 ### Documenti e test
 

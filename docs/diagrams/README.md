@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DGM-ver1.3.0 |
+| Riferimento | TL-DGM-ver1.3.1 |
 | Documento | Diagrammi |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.3.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.0 | Un file per diagramma con ID, versione e autori; indice (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Nuovo SD-TL-06; NP-TL-01 2.0, SD-TL-04 e SD-TL-05 1.1 per il redesign v2 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.1 | SD-TL-04 1.2: niente conteggio dei modelli (TL-40). | Denis7Kom (DK) |
 
 ## Team members
 
