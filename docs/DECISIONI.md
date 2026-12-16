@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.2.0 |
+| Riferimento | TL-DEC-ver1.3.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 15/12/2026 | 1.1.5 | Profili degli autisti mantenuti sul sito pubblico (decisione del PM). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.6 | Testi verificati, Partita IVA non fornita, limite di GitHub Pages (TL-07). | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | Approvazione dei testi del redesign v2 e decisione sulla licenza di GSAP (16/12/2026). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Decisione sul movimento: pulsante al posto della preferenza di sistema (TL-15). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -47,5 +48,6 @@
 | Capienza | La scheda tecnica di una variante è un riferimento. Per furgoni, modifiche del salone e configurazioni accessibili, la capacità del veicolo assegnato va confermata con la documentazione del mezzo e con l’operatore. |
 | Immagini | Il referente conferma il permesso di usare le foto del catalogo. Mantenere traccia delle fonti e verificare il caricamento. |
 | Profili | Immagini, nominativi e anzianità dei profili degli autisti sono dati di esempio. Il Project Manager ha deciso il 15/12/2026 di mantenerli sul sito pubblico così come sono. Si sostituiscono quando il referente fornisce i dati reali. |
+| Movimento | Il PM ha deciso il 16/12/2026 che le animazioni sono attive per tutti e si spengono con il pulsante «Riduci movimento» nella testata; la preferenza di sistema «riduci movimento» non si applica da sola. Conseguenza: il criterio WCAG 2.3.3 (livello AAA) non è più soddisfatto; l'obiettivo WCAG 2.2 AA resta, e 2.2.2 è rispettato (momento d'apertura ≤ 3 s). Un visitatore sensibile al movimento vede l'apertura almeno una volta prima di trovare il pulsante. |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |

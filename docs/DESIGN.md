@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.5.0 |
+| Riferimento | TL-DSN-ver1.6.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.3.0 | Direzione scelta (variante A) e impaginazione della home (TL-10). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Movimento: disegno unico delle linee con GSAP e risposta al filtro (TL-12). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Animazioni in risposta alle azioni (TL-14). | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Pulsante «Riduci movimento» (TL-15). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -80,7 +81,7 @@ Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro dire
 | ≥ 900 px | Schema con linee SVG decorative (`aria-hidden`) e fermate posizionate in percentuale della viewBox 820 × 560. |
 | ≥ 1400 px | Testo e mappa affiancati. |
 
-Le linee vengono disegnate una sola volta con GSAP in TL-12; senza JavaScript o con movimento ridotto la mappa resta statica e completa.
+Le linee vengono disegnate una sola volta con GSAP in TL-12; senza JavaScript o con il pulsante «Riduci movimento» la mappa resta statica e completa.
 
 ## Direzione visiva
 
@@ -103,7 +104,7 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Filtro della flotta | Le schede visibili compaiono in 0,24 s | — |
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
-Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con «riduci movimento», senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con il pulsante «Riduci movimento» nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
 ## Prestazioni
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.2.0 |
+| Riferimento | TL-TIR-ver1.3.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.1.0 | Ambiente dell'esecuzione 5 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | Ambiente dell'esecuzione 6 (TL-14). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Ambiente dell'esecuzione 7 (TL-15). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -97,10 +98,21 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (573 825 byte), servito via HTTP da `/taxilux/` |
 | Prestazioni | Come nell'esecuzione 5 |
 
+### 4.4 Esecuzione 7
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 7 · 16/12/2026 · scheda TL-15 (#66) |
+| Commit | `80e6b1d` (ramo `feat/tl-15-pulsante-movimento`) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 85 test, 85 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; 320, 390, 768, 900, 1024, 1280 e 1440 px; preferenza di sistema «riduci movimento», pulsante attivo, senza JavaScript, GSAP bloccato, archivio del browser bloccato |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (577 434 byte), servito via HTTP da `/taxilux/` |
+| Prestazioni | Come nell'esecuzione 5 |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nelle esecuzioni 1, 2, 5 e 6: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1, 2, 5, 6 e 7: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.

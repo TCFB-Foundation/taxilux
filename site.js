@@ -13,13 +13,36 @@ const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
 const heroCredit = document.querySelector("#hero-credit");
 const english = document.documentElement.lang === "en";
+// TL-15: il movimento si spegne solo con il pulsante «Riduci movimento» (decisione del PM, 16/12/2026).
+// La scelta è già letta dallo script in testa, che imposta data-motion="reduce" sull'elemento html.
+const reducedByChoice = document.documentElement.dataset.motion === "reduce";
 const motion = setupMotion(document.querySelector(".hero"), {
   gsap: window.gsap,
-  reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  reducedMotion: reducedByChoice,
   mapVisible: document.documentElement.classList.contains("motion"),
   mapMode: () => matchMedia("(min-width: 900px)").matches,
 });
 const locale = english ? "en" : "it";
+
+const motionToggle = document.querySelector("#motion-toggle");
+if (motionToggle) {
+  const page = document.documentElement;
+  const apply = reduce => {
+    motionToggle.setAttribute("aria-pressed", String(reduce));
+    if (reduce) { page.dataset.motion = "reduce"; page.classList.remove("motion"); } else delete page.dataset.motion;
+    motion.setReduced(reduce);
+  };
+  apply(reducedByChoice);
+  motionToggle.addEventListener("click", () => {
+    const reduce = motionToggle.getAttribute("aria-pressed") !== "true";
+    apply(reduce);
+    try {
+      if (reduce) localStorage.setItem("taxilux-motion", "reduce"); else localStorage.removeItem("taxilux-motion");
+    } catch (error) {
+      // Archivio non disponibile (navigazione privata, permessi): la scelta vale per questa pagina.
+    }
+  });
+}
 
 function createCar(car) {
   const article = template.content.firstElementChild.cloneNode(true);

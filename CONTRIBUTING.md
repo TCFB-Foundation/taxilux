@@ -35,7 +35,7 @@ npm test
 deno test --allow-read tests/
 ```
 
-Poi esegui i casi TCS della scheda. Per un cambiamento visivo servono catture a desktop e telefono, focus visibile e controllo con «riduci movimento».
+Poi esegui i casi TCS della scheda. Per un cambiamento visivo servono catture a desktop e telefono, focus visibile e controllo con il pulsante «Riduci movimento».
 
 ## Pull request
 

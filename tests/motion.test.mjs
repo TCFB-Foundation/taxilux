@@ -177,6 +177,24 @@ test('tabellone: crea una casella per lettera; senza movimento il testo è subit
   assert.equal(board.rows[1].className, 'flap-row flap-price');
 });
 
+test('setReduced: il pulsante porta alla fine l\'apertura e spegne le animazioni seguenti; si possono riaccendere', () => {
+  const gsap = fakeGsap();
+  const root = fakeRoot();
+  const motion = setupMotion(root, { gsap });
+  motion.setReduced(true);
+  const { api } = gsap.calls.find(call => call.kind === 'create');
+  assert.equal(api.progressValue, 1, 'apertura portata alla fine');
+  assert.equal(api.killed, true);
+  const before = gsap.calls.length;
+  motion.ride(2);
+  assert.equal(gsap.calls.length, before, 'nessuna animazione dopo il pulsante');
+  assert.match(root.parts.trail.style.strokeDasharray, /^0\.\d+ 2$/, 'stato finale subito');
+  assert.equal(motion.takeOff(), false);
+  motion.setReduced(false);
+  motion.ride(1);
+  assert.ok(gsap.calls.length > before, 'animazioni di nuovo attive');
+});
+
 test('tabellone su telefono: niente apertura, ma risposta al filtro breve', () => {
   const gsap = fakeGsap();
   const motion = setupMotion(fakeRoot(), { gsap, mapVisible: false });
@@ -188,10 +206,10 @@ test('tabellone su telefono: niente apertura, ma risposta al filtro breve', () =
   assert.match(tween.to.clearProps, /opacity/);
 });
 
-test('pagine: linee con pathLength, classe .motion solo con schermo largo e movimento consentito, riserva CSS', () => {
+test('pagine: linee con pathLength, classe .motion solo con schermo largo e senza «Riduci movimento», riserva CSS', () => {
   for (const language of ['it', 'en']) {
     assert.equal((html[language].match(/<path class="line-[a-z]+" pathLength="1"/g) ?? []).length, 3);
-    assert.match(html[language], /matchMedia\("\(min-width: 900px\) and \(prefers-reduced-motion: no-preference\)"\)/);
+    assert.match(html[language], /dataset\.motion !== "reduce" && matchMedia\("\(min-width: 900px\)"\)\.matches\) document\.documentElement\.classList\.add\("motion"\)/);
   }
   const css = read('style.css');
   assert.match(css, /\.motion \.route-lines :is\(\.line-branch, \.line-main\)\s*\{[^}]*stroke-dashoffset:\s*1;[^}]*animation:\s*linee-riserva 0s 3\.5s forwards/);

@@ -36,7 +36,7 @@
 - [ ] `deno test --allow-read tests/` superato
 - [ ] Casi TCS applicabili eseguiti o limiti documentati
 - [ ] Parità IT/EN: stessi ID, sezioni, importi
-- [ ] Per modifiche visive: catture desktop e telefono, focus, «riduci movimento»
+- [ ] Per modifiche visive: catture desktop e telefono, focus, pulsante «Riduci movimento»
 - [ ] Nessuna dipendenza, tracker o script esterno senza conferma del Project Manager
 - [ ] Nessun segreto, `.env` o dato personale
 - [ ] Documenti aggiornati nello stesso PR, con Revision History

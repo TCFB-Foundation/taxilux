@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.3.1 |
+| Riferimento | TL-MT-ver1.3.2 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.1 |
+| Versione | 1.3.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Redesign v2: TL-NF06, TC-TL-18…20, SD-TL-06, schede TL-09…TL-12 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.1 | TC-TL-21 e scheda TL-14. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.2 | TC-TL-22 e scheda TL-15. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -63,7 +64,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13, 19 | TL-05, TL-06, TL-10 |
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
-| TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js`, GSAP locale, riserva CSS | 08, 20, 21 | TL-12, TL-14 |
+| TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js`, GSAP locale, riserva CSS, pulsante «Riduci movimento» | 08, 20, 21, 22 | TL-12, TL-14, TL-15 |
 
 ## Diagrammi
 
