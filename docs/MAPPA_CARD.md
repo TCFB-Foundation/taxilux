@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.20 |
+| Riferimento | TL-MAP-ver1.4.21 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.20 |
+| Versione | 1.4.21 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 16/12/2026 | 1.4.18 | Scheda TL-27. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -85,11 +86,11 @@
 | TL-20 | TL-NF06 | Racconto a scorrimento con GSAP ScrollTrigger | Completata (#77) |
 | TL-21 | TL-NF06 | Cielo della prima schermata su GPU | Completata (#78) |
 | TL-22 | TL-R05, TL-NF06 | Bagagliaio con Rapier, esecuzione 9 | Completata (#79) |
-| TL-23 | TL-R07, TL-R08 | Cartelli lingua e animazioni nella testata | In revisione (#85) |
-| TL-24 | TL-R06, TL-NF06 | Classi VIP, schede «targa», capienza per classe | In revisione (#86) |
-| TL-25 | TL-R03, TL-NF05 | Prima di partire interattivo | In revisione (#87) |
-| TL-26 | TL-NF06 | Ingressi di autisti, servizi e inclusi | In revisione (#88) |
-| TL-27 | TL-NF01, TL-R08 | Nessun testo sovrapposto, esecuzione 10 | In revisione (#89) |
+| TL-23 | TL-R07, TL-R08 | Cartelli lingua e animazioni nella testata | Completata (#85) |
+| TL-24 | TL-R06, TL-NF06 | Classi VIP, schede «targa», capienza per classe | Completata (#86) |
+| TL-25 | TL-R03, TL-NF05 | Prima di partire interattivo | Completata (#87) |
+| TL-26 | TL-NF06 | Ingressi di autisti, servizi e inclusi | Completata (#88) |
+| TL-27 | TL-NF01, TL-R08 | Nessun testo sovrapposto, esecuzione 10 | Completata (#89) |
 | TL-28 | — | Escaping completo dei selettori nei test (CodeQL) | In revisione (#96) |
 
 ## TL-01 · Prima versione visuale e bilingue

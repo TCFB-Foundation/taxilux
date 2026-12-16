@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.10.1 |
+| Riferimento | TL-TR-ver1.10.2 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.1 |
+| Versione | 1.10.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.9.0 | Sezione 13: esecuzione TL-19…TL-22. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Esecuzione 10. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.1 | Esecuzione TL-19…TL-22 accettata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.2 | Esecuzione TL-23…TL-27 accettata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -268,7 +269,7 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Data e commit | 16/12/2026 · `5702b02` (ramo `feat/tl-27-testi-sovrapposti`) |
 | Ambiente | Vedi [TIR](TIR.md) §4.7 |
 | Test automatici | 109 test con `npm test` e `deno test`, 109 passati |
-| Esito | Stato dei 31 casi 29 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §11); accettazione del Project Manager in attesa |
+| Esito | Stato dei 31 casi 29 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §11); esecuzione accettata dal Project Manager il 16/12/2026 |
 
 | Misura | Esecuzione 9 | Esecuzione 10 | Nota |
 |---|---|---|---|

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.20 |
+| Riferimento | TL-SCRUM-ver1.4.21 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.20 |
+| Versione | 1.4.21 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 16/12/2026 | 1.4.18 | Scheda TL-27. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -135,11 +136,11 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-20 | Racconto a scorrimento (#77) | Sito | Media | DK | GF | Completata |
 | TL-21 | Cielo su GPU (#78) | Sito | Alta | DK | GF | Completata |
 | TL-22 | Bagagliaio con Rapier (#79) | Sito | Alta | DK | GF | Completata |
-| TL-23 | Cartelli della testata (#85) | Sito | Bassa | DK | GF | In revisione |
-| TL-24 | Classi VIP e schede «targa» (#86) | Sito | Alta | DK | GF | In revisione |
-| TL-25 | Prima di partire interattivo (#87) | Sito | Media | DK | GF | In revisione |
-| TL-26 | Ingressi di sezione (#88) | Sito | Media | DK | GF | In revisione |
-| TL-27 | Nessun testo sovrapposto (#89) | Sito | Media | DK | GF | In revisione |
+| TL-23 | Cartelli della testata (#85) | Sito | Bassa | DK | GF | Completata |
+| TL-24 | Classi VIP e schede «targa» (#86) | Sito | Alta | DK | GF | Completata |
+| TL-25 | Prima di partire interattivo (#87) | Sito | Media | DK | GF | Completata |
+| TL-26 | Ingressi di sezione (#88) | Sito | Media | DK | GF | Completata |
+| TL-27 | Nessun testo sovrapposto (#89) | Sito | Media | DK | GF | Completata |
 | TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
