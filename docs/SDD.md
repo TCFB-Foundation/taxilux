@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.6.0 |
+| Riferimento | TL-SDD-ver1.7.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.5.1 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.2 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Ordine degli script e cielo su GPU (TL-20, TL-21). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | Bagagliaio con Rapier (TL-22). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -101,7 +102,7 @@ La sezione 2 descrive l'architettura del sito esistente. La sezione 3 descrive s
 
 ## 2. Architettura software corrente
 
-Ogni pagina contiene i contenuti statici (`index.html` in italiano, `en/index.html` in inglese) e carica, nell'ordine e con `defer`, `fleet.js` (dati), `booking.js` (collegamenti di contatto), `images.js` (montaggio delle foto), `request-flow.js` (passi della richiesta, funzione pura), `vendor/gsap/gsap.min.js`, `vendor/gsap/ScrollTrigger.min.js` (TL-20), `motion.js` (movimento, TL-12), `sky.js` (cielo su GPU, TL-21) e `site.js` (interfaccia). Gli stili sono in `style.css`. Il flusso di conferma non appartiene al browser.
+Ogni pagina contiene i contenuti statici (`index.html` in italiano, `en/index.html` in inglese) e carica, nell'ordine e con `defer`, `fleet.js` (dati), `booking.js` (collegamenti di contatto), `images.js` (montaggio delle foto), `request-flow.js` (passi della richiesta, funzione pura), `vendor/gsap/gsap.min.js`, `vendor/gsap/ScrollTrigger.min.js` (TL-20), `motion.js` (movimento, TL-12), `sky.js` (cielo su GPU, TL-21), `trunk.js` (bagagliaio con la fisica, TL-22) e `site.js` (interfaccia). `trunk.js` carica `vendor/rapier/rapier2d-compat.mjs` con `import()` solo quando la sezione è vicina. Gli stili sono in `style.css`. Il flusso di conferma non appartiene al browser.
 
 ## 3. Architettura software proposta
 
@@ -125,7 +126,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
 | Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro; il pannello compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
-| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), racconto a scorrimento (`setupScrollStory` con GSAP ScrollTrigger, TL-20), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
+| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), racconto a scorrimento (`setupScrollStory` con GSAP ScrollTrigger, TL-20), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21), bagagliaio con la fisica (`setupTrunk` in `trunk.js` con Rapier 2D, TL-22) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
 
 Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.
@@ -181,7 +182,7 @@ Regole:
 
 Il flusso è guidato dagli eventi del visitatore.
 
-1. **Avvio.** Il browser carica la pagina e, con `defer`, i nove script nell'ordine `fleet.js`, `booking.js`, `images.js`, `request-flow.js`, `vendor/gsap/gsap.min.js`, `vendor/gsap/ScrollTrigger.min.js`, `motion.js`, `sky.js`, `site.js`.
+1. **Avvio.** Il browser carica la pagina e, con `defer`, i dieci script nell'ordine `fleet.js`, `booking.js`, `images.js`, `request-flow.js`, `vendor/gsap/gsap.min.js`, `vendor/gsap/ScrollTrigger.min.js`, `motion.js`, `sky.js`, `trunk.js`, `site.js`.
 2. **Inizializzazione.** `site.js` costruisce le schede dal modello `fleet`, crea i pulsanti di classe, imposta il conteggio, monta la foto del primo schermo e riscrive i collegamenti di contatto con la lingua della pagina.
 3. **Esecuzione.** Un clic su un filtro aggiorna la visibilità delle schede e il conteggio; le schede visibili compaiono con una breve transizione (TL-12). Una fermata della mappa apre la richiesta in tre passi ([SD-TL-06](diagrams/SD-TL-06.md)). Un clic su un collegamento di contatto apre l'app esterna.
 4. **Arresto.** Nessun processo da fermare: chiudere la pagina termina il codice.

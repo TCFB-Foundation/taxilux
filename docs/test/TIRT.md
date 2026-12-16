@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.7.1 |
+| Riferimento | TL-TIRT-ver1.8.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.1 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -28,6 +28,7 @@
 | 16/12/2026 | 1.6.1 | Esecuzione 7 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Esecuzione 8: TL-16, TL-17, TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | Esecuzione 8 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.0 | Esecuzione 9: TL-19…TL-22. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -49,7 +50,8 @@
 - [7. Esecuzione 6 · 16/12/2026 · animazioni TL-14](#7-esecuzione-6--16122026--animazioni-tl-14)
 - [8. Esecuzione 7 · 16/12/2026 · pulsante «Riduci movimento» TL-15](#8-esecuzione-7--16122026--pulsante-riduci-movimento-tl-15)
 - [9. Esecuzione 8 · 16/12/2026 · levetta, nastro e luce TL-16…TL-18](#9-esecuzione-8--16122026--levetta-nastro-e-luce-tl-16tl-18)
-- [10. Riepilogo](#10-riepilogo)
+- [10. Esecuzione 9 · 16/12/2026 · pagina più lunga, scorrimento, GPU e fisica TL-19…TL-22](#10-esecuzione-9--16122026--pagina-più-lunga-scorrimento-gpu-e-fisica-tl-19tl-22)
+- [11. Riepilogo](#11-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -184,7 +186,25 @@ Casi toccati dalle schede TL-16, TL-17 e TL-18 e regressione, al commit `a16e8db
 | TC-TL-23 | — | Claude | 16/12/2026 | PASS | 1440 px: 39 px in 1 s; 29 copie inert e aria-hidden. Mouse sopra: fermo, scheda `scale(1.06)`; riparte all'uscita. Van: 6 schede e 6 copie, in movimento. › avanza di 282 px, ‹ torna. Anello: da 20 px prima della fine a 28 px dall'inizio. Fuoco su una scheda: fermo. Fuori schermo: fermo. Levetta spenta: nessuna copia, aggancio `x`, fermo; › sposta di 280 px. Barra: `scrollbar-width: none`, 0 px. Nessuno scorrimento della pagina da 320 a 1440 px. |
 | TC-TL-24 | — | Claude | 16/12/2026 | PASS | Alone visibile con il centro sotto il puntatore (700, 420), `pointer-events: none`; il clic su «Tariffe» passa (`#tariffe`); nessuno scorrimento orizzontale con il mouse nell'angolo; levetta spenta: `display: none`; iPhone 13: `display: none`. |
 
-## 10. Riepilogo
+## 10. Esecuzione 9 · 16/12/2026 · pagina più lunga, scorrimento, GPU e fisica TL-19…TL-22
+
+Casi toccati dalle schede TL-19, TL-20, TL-21 e TL-22 e regressione, al commit `bd8542d` (ramo `feat/tl-22-fisica-rapier`, che contiene anche TL-19…TL-21), sul pacchetto di anteprima servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 8. Ambiente nel [TIR](TIR.md) §4.6, misure nel [Test Report](TEST_REPORT.md) §13.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi Van 6, Tutti 29, Signature 5, Business 8, SUV 10; email della Sprinter con il modello. |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 72 fermate di tabulazione nell'ordine del DOM (le nuove: otto domande frequenti e i due pulsanti del bagagliaio); levetta ottava, contorno 3 px. Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN. Pagina a 1440 px alta 9 803 px (IT) con la sezione fissata. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | LCP 704–724 ms (IT) e 700–708 ms (EN), elemento `H1#heading`, circa 40 ms in più dell'esecuzione 8; CLS 0,014 / 0,055 invariato. Rapier non è scaricato all'apertura. Non è un INP; nessun dato di campo. |
+| TC-TL-18 | — | Claude | 16/12/2026 | PASS | IT ed EN, solo tastiera: invariato. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD, nessuna sovrapposizione; senza JavaScript tariffe, linee e fermate visibili, tela del cielo, levetta, frecce, luce e bagagliaio nascosti. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | Solo il nucleo GSAP bloccato: linee nascoste a 3,5 s dalla navigazione, complete a 4,0 s (la riserva CSS parte 3,5 s dopo l'applicazione degli stili). Preferenza di sistema ignorata, levetta spenta e 390 px come nell'esecuzione 8. Schede SUV a opacità 1,00 dopo 0,7 s dal filtro. Nessun errore in console. |
+| TC-TL-25 | — | Claude | 16/12/2026 | PASS | Quattro capitoli, cinque cifre, sette località nello schema e nell'elenco, otto domande in IT e in EN; nessuna cifra fuori dal RAD; sotto 720 px solo l'elenco; nessuno scorrimento orizzontale. |
+| TC-TL-26 | — | Claude | 16/12/2026 | PASS | 8 ScrollTrigger; sezione fissata a 0 px; `--story` 0 → 0,19 → 0,38 → 0,63 → 0,88; fermate accese in ordine, testo sempre a opacità 1; cifre finali 2011, 24/7, 30, 2, 1; linee disegnate; levetta spenta: 0 ScrollTrigger, riaccesa: 8; a 390 e 768 px nessuna sezione fissata, a 1024 sì. |
+| TC-TL-27 | — | Claude | 16/12/2026 | PASS | `webgl2` senza opzioni, `webgpu` con WebGPU su SwiftShader; in movimento a 1440 px; fermo a 390 px e con la levetta spenta (catture identiche). WGSL e GLSL sullo stesso fotogramma 256 × 144: differenza media 0,37/255, massima 19/255, massimo 41/255 in entrambi. Limite: nessuna GPU reale; la cattura headless di una tela WebGPU è bianca anche per un semplice clear. |
+| TC-TL-28 | — | Claude | 16/12/2026 | PASS | Nessuna richiesta a Rapier all'apertura; una quando il bagagliaio è vicino; pronto in 515 ms su rete locale; fermo dopo 2,75 s; oggetto preso, trascinato e lanciato; «Scuoti» e «Ricomincia» lo rimettono in moto; levetta spenta: riquadro nascosto, riaccesa: di nuovo in moto; iPhone 13 ed EN funzionano, `touch-action: pan-y`, nessuno scorrimento orizzontale. |
+
+## 11. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -196,6 +216,7 @@ Casi toccati dalle schede TL-16, TL-17 e TL-18 e regressione, al commit `a16e8db
 | 6 (stato aggiornato dei 21 casi) | 20 | 1 | 0 | 0 |
 | 7 (stato aggiornato dei 22 casi) | 21 | 1 | 0 | 0 |
 | 8 (stato aggiornato dei 24 casi) | 23 | 1 | 0 | 0 |
+| 9 (stato aggiornato dei 28 casi) | 27 | 1 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
@@ -206,3 +227,5 @@ Casi toccati dalle schede TL-16, TL-17 e TL-18 e regressione, al commit `a16e8db
 **Esecuzione 7 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 22 casi: 21 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
 
 **Esecuzione 8 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 24 casi: 23 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
+
+**Esecuzione 9 accettata:** in attesa del Project Manager. Stato dei 28 casi: 27 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).

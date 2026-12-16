@@ -18,6 +18,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Pagina più lunga: «Dall'atterraggio alla meta», «In numeri», «Torino e Milano» e «Domande frequenti», con i soli fatti già confermati (TL-19).
 - Racconto a scorrimento con GSAP ScrollTrigger: «Dall'atterraggio alla meta» resta fissa e si compie con la rotella, le cifre contano, lo schema delle città si disegna (TL-20).
 - Cielo notturno dietro la prima schermata, disegnato dalla scheda grafica con WebGPU o WebGL2; luci lontane in movimento e punto di fuga che segue il mouse (TL-21).
+- In «Inclusi» un bagagliaio con la fisica (Rapier 2D): gli oggetti dei servizi cadono e si possono lanciare col mouse o toccare; «Scuoti» e «Ricomincia» da tastiera (TL-22).
 
 ### Documenti e test
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.12.0 |
+| Riferimento | TL-TCS-ver1.13.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.10.0 | Nuovo TC-TL-25 (TL-19). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Nuovo TC-TL-26 (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Nuovo TC-TL-27 (TL-21). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.0 | Nuovo TC-TL-28 (TL-22). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -80,6 +81,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-25 | Nuove sezioni dai fatti del RAD | TL-R01, TL-R03, TL-R04, TL-R05, TL-R07 | UC-TL-03 |
 | TC-TL-26 | Racconto a scorrimento | TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
+| TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -449,6 +451,26 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Misurare LCP e CLS come in TC-TL-13.
 
 **Oracolo.** 1: `webgpu` con WebGPU, `webgl2` senza; in movimento; tela visibile. 2: differenza media sotto 1 livello su 255, massimo di entrambi ≤ 41 (0,16). 3: fermo, catture identiche. 4: `webgl2` o `webgpu`, fermo. 5: LCP entro 800 ms, CLS invariato. Nessun errore in console.
+
+### TC-TL-28 · Bagagliaio con la fisica
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-28 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT a 1440 px con mouse, interruttore «Animazioni» acceso.
+
+**Flusso di eventi**
+
+1. Aprire la pagina; contare le richieste a `vendor/rapier/`.
+2. Portare il bagagliaio nello schermo; misurare il tempo fino a «pronto» e fino a «fermo».
+3. Prendere un oggetto e trascinarlo in alto; lasciarlo.
+4. Premere «Scuoti», poi «Ricomincia».
+5. Spegnere l'interruttore; riaccenderlo con il bagagliaio nello schermo.
+6. Ripetere 2 come iPhone 13 e nella pagina EN.
+
+**Oracolo.** 1: nessuna richiesta. 2: una richiesta; pronto in meno di 1 s su rete locale; fermo entro 5 s. 3: l'oggetto segue il mouse e vola. 4: gli oggetti si muovono di nuovo. 5: spento: riquadro nascosto, mondo liberato; acceso: di nuovo in movimento. 6: funziona, `touch-action: pan-y`, nessuno scorrimento orizzontale. Nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

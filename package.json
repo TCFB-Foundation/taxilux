@@ -13,7 +13,7 @@
     "url": "https://github.com/TCFB-Foundation/taxilux/issues"
   },
   "scripts": {
-    "check": "node --check fleet.js && node --check site.js && node --check images.js && node --check booking.js && node --check request-flow.js && node --check motion.js && node --check sky.js && node scripts/check-site.mjs && node scripts/check-booking.mjs && node scripts/check-images.mjs",
+    "check": "node --check fleet.js && node --check site.js && node --check images.js && node --check booking.js && node --check request-flow.js && node --check motion.js && node --check sky.js && node --check trunk.js && node scripts/check-site.mjs && node scripts/check-booking.mjs && node scripts/check-images.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "test:deno": "deno test --allow-read tests/"
   },
