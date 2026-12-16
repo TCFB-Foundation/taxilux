@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.5.0 |
+| Riferimento | TL-TIRT-ver1.5.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.5.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.4.0 | Esecuzione 5 sul redesign v2 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.1 | TC-TL-14 PASS dopo l'approvazione dei testi; esecuzione 5 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Esecuzione 6: animazioni TL-14. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -159,4 +160,4 @@ Casi toccati dalla scheda TL-14 e regressione, al commit `af6ef8e` (ramo `feat/t
 
 **Esecuzione 5 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 20 casi: 19 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4, fonti tecniche dei mezzi non riaperte).
 
-**Esecuzione 6:** stato dei 21 casi = 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4). Accettazione del Project Manager da registrare.
+**Esecuzione 6 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 21 casi: 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).

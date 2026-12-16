@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.6.0 |
+| Riferimento | TL-TR-ver1.6.1 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.6.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.5.0 | Sezione 9: esecuzione TL-13 sul redesign v2. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione TL-13 accettata; TC-TL-14 chiuso. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Sezione 10: esecuzione TL-14. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.1 | Esecuzione TL-14 accettata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -185,7 +186,7 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Data e commit | 16/12/2026 · `af6ef8e` (ramo `feat/tl-14-animazioni-interattive`) |
 | Ambiente | Vedi [TIR](TIR.md) §4.3 |
 | Test automatici | 83 test con `npm test` e `deno test`, 83 passati |
-| Esito | Casi rieseguiti tutti PASS; stato dei 21 casi 20 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §7) |
+| Esito | Casi rieseguiti tutti PASS; stato dei 21 casi 20 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §7); esecuzione accettata dal Project Manager il 16/12/2026 |
 
 | Misura | Esecuzione 5 | Esecuzione 6 | Nota |
 |---|---|---|---|

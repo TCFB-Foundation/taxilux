@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.4.0 |
+| Riferimento | TL-TSR-ver1.4.1 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.3.0 | Esecuzione 5 sul redesign v2 e nuovi file di test (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.1 | Esecuzione 5 accettata; TC-TL-14 PASS. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Esecuzione 6 (TL-14). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -99,7 +100,7 @@ Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi no
 
 Dopo l'esecuzione 5 (redesign v2, 20 casi): 19 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). Testi del redesign approvati da Denis7Kom (DK). Esecuzione accettata dal Project Manager il 16/12/2026. Nessun incidente.
 
-Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Accettazione del Project Manager da registrare.
+Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 ## 5. Limiti
 
