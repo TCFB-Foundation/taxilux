@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.7.1 |
+| Riferimento | TL-SDD-ver1.7.2 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.1 |
+| Versione | 1.7.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.6.0 | Ordine degli script e cielo su GPU (TL-20, TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Bagagliaio con Rapier (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | Classi e passeggeri in fleet.js (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.2 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -127,7 +128,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
 | Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro; il pannello compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
-| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), racconto a scorrimento (`setupScrollStory` con GSAP ScrollTrigger, TL-20), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21), bagagliaio con la fisica (`setupTrunk` in `trunk.js` con Rapier 2D, TL-22) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
+| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), racconto a scorrimento e ingressi di autisti, servizi e inclusi (`setupScrollStory` con GSAP ScrollTrigger, TL-20, TL-26), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21), bagagliaio con la fisica (`setupTrunk` in `trunk.js` con Rapier 2D, TL-22) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
 
 Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.

@@ -46,3 +46,16 @@ test('ScrollTrigger 3.15.1 locale, stessa versione del nucleo, caricato dopo GSA
   }
   assert.match(read('site.js'), /scrollStory\.setReduced\(reduce\);/);
 });
+
+test('ingressi di sezione (TL-26): timbro per gli autisti, caduta con rimbalzo per i servizi, accensione in sequenza per gli inclusi', () => {
+  const motion = read('motion.js');
+  assert.match(motion, /stamp: Object\.freeze\(\{ from: 1\.35, duration: 0\.45, stagger: 0\.22 \}\)/);
+  assert.match(motion, /drop: Object\.freeze\(\{ from: -140, duration: 0\.9, stagger: 0\.14 \}\)/);
+  assert.match(motion, /light: Object\.freeze\(\{ dim: 0\.35, step: 0\.18, glow: 0\.45 \}\)/);
+  assert.match(motion, /ease: "back\.out\(2\.2\)"/);
+  assert.match(motion, /ease: "bounce\.out"/);
+  for (const selector of ['.drivers .driver', '.services .need', '.included .need']) assert.ok(motion.includes(`doc.querySelectorAll("${selector}")`), selector);
+  // Ogni ingresso finisce entro 2 s (WCAG 2.2.2): durata + ritardo dell'ultima scheda.
+  assert.ok(0.45 + 0.22 * 3 < 2 && 0.9 + 0.14 * 3 < 2 && 0.18 * 5 + 0.45 < 2);
+  assert.match(read('style.css'), /\.included \.need\.is-lit \{/);
+});

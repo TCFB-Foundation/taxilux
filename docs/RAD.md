@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.7.0 |
+| Riferimento | TL-RAD-ver1.7.1 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.7.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.6.2 | TL-NF06: cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.3 | TL-NF06: bagagliaio con la fisica (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | TL-R06 e UC-TL-02: classi di servizio e capienza per classe (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.1 | TL-NF06: ingressi di sezione (TL-26). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -141,7 +142,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF02 | Affidabilità | Il guasto di una risorsa esterna non blocca il sito. | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
 | TL-NF03 | Prestazioni | Il layout è stabile e i media hanno un budget. | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
-| TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
+| TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). Autisti, servizi e inclusi entrano una volta allo scorrimento (timbro, caduta con rimbalzo, accensione in sequenza), ciascuno in meno di 2 s (TL-26). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
 
 ### 3.4 Modelli del sistema

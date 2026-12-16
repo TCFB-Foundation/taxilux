@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.14.0 |
+| Riferimento | TL-TCS-ver1.15.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.13.1 | TC-TL-22 con i cartelli (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.2 | TC-TL-04 e TC-TL-23 con le classi del PM e 70 px/s (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Nuovo TC-TL-29 (TL-25). | Denis7Kom (DK) |
+| 16/12/2026 | 1.15.0 | Nuovo TC-TL-30 (TL-26). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -86,6 +87,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
 | TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
 | TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
+| TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -494,6 +496,25 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Aprire la pagina senza JavaScript.
 
 **Oracolo.** 1: €65,48 / €34,52 / €100 (EN €65.48 / €34.52), barra al 65,48 %, «Richiedi un transfer per Torino». 2: Serre Chevalier €65,48 / €415,52 / €481, barra 13,61 %, email con «Serre Chevalier» nell'oggetto; Montgenèvre €286,52 / €352. 3: pannello aperto, l'altro chiuso. 4: solo «Fattura» premuta. 5: cifre di Torino, pannelli visibili, pulsante con l'email generica. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-30 · Ingressi di sezione
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-30 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT a 1440 px, interruttore acceso.
+
+**Flusso di eventi**
+
+1. All'apertura leggere opacità e trasformazione delle schede di autisti, servizi e inclusi.
+2. Portare al centro «Inclusi»; leggere a 0,15; 0,45; 0,8 e 1,6 s.
+3. Portare al centro «Servizi»; leggere a 0,15; 0,5 e 1,6 s.
+4. Portare al centro gli autisti; leggere a 0,12; 0,4 e 1,6 s.
+5. Spegnere l'interruttore.
+
+**Oracolo.** 1: autisti a opacità 0, ingranditi e inclinati; servizi a opacità 0, 140 px più in alto; inclusi a 0,35. 2: si accendono in ordine, la scheda raggiunta è bianca un istante; tutte a 1 entro 1,6 s. 3: cadono una dopo l'altra; tutte a posto entro 1,6 s. 4: tutte a scala 1, rotazione 0, opacità 1 entro 1,6 s. 5: tutte a opacità 1, nessuna trasformazione. Nessun errore.
 
 ### 1.3 Tariffe e condizioni
 
