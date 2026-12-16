@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.22.0 |
+| Riferimento | TL-TCS-ver1.23.1 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.22.0 |
+| Versione | 1.23.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -43,6 +43,8 @@
 | 16/12/2026 | 1.20.1 | TC-TL-04 e TC-TL-23 con 28 modelli e classi mescolate (TL-34). | Denis7Kom (DK) |
 | 16/12/2026 | 1.21.0 | Nuovo TC-TL-36 (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.22.0 | Nuovo TC-TL-37; TC-TL-05, 17 e 29 con prezzi per classe (TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.23.0 | Nuovo TC-TL-38 (TL-36). | Denis7Kom (DK) |
+| 16/12/2026 | 1.23.1 | TC-TL-23 con la rimessa (TL-36). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -103,6 +105,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-35 | Nessuna barra di scorrimento orizzontale | TL-NF01 | — |
 | TC-TL-36 | Matrice delle tariffe per classe | TL-R03 | — |
 | TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
+| TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -395,7 +398,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento; premere ›.
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 70 px/s; 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s (dal TL-36 a scatti: 220 px/s fino allo stallo successivo, poi 1,4 s di sosta); 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 
@@ -652,6 +655,23 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 6. Ripetere da tastiera (Invio sulla fermata, Tab, Invio) e misurare lo scorrimento orizzontale.
 
 **Oracolo.** 1: «da €90», «da €249», «da €302», «da €302», «da €317», «da €433» (EN «from»). 2: Comfort €302 (1–4), Business €335 (1–3), First €469 (1–2), Lounge €452 (2–6), Special One €570 (Group & Access, 6–12), «Indifferente» da €302; Signature Class assente (nessun modello). 3: «Aeroporto di Torino → Sestriere · First Class · €469»; €469 / €65,48 / €403,52 (EN €65.48 / €403.52); biglietto «Sestriere | First Class | €469» con timbro «Richiesta»; messaggio come TC-TL-17; telefono `tel:+393509234138`. 4: Comfort €302 / €236,52; Torino: €90, €100, €140, €135, €170, da €90; Comfort €90 / €24,52; Indifferente «da €90», saldo «da confermare», messaggio «indicativo» senza saldo. 5: €65,48 / €403,52 / €469, barra 13,96 %, mete €140, €388, €469, €469, €493, €673, classi €302, €335, €469, €452, €570, email con «Classe: First Class» e «Prezzo del transfer: €469». 6: dalla fermata Serre Chevalier il focus va a Comfort, Tab + Invio sceglie Business (€481) e porta il focus su WhatsApp; scorrimento orizzontale 0. Nessun errore in console.
+
+### TC-TL-38 · Rimessa notturna
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-38 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440, 390 e 320 px; «Animazioni» acceso, poi spento.
+
+**Flusso di eventi**
+
+1. Portare la flotta nello schermo e leggere `scrollLeft` del nastro ogni 0,5 s per 4 s.
+2. Leggere testo dei filtri, numeri degli stalli delle prime schede e di una copia, destinazione dell'uscita.
+3. Spegnere «Animazioni».
+
+**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti · 28», «First Class · 6», «Business Class · 6», «Comfort Class · 8», «Lounge Class · 6», «Special One · 2»; stalli P01, P02, P03; la copia di P01 dice P01; uscita `#contatti` (EN `#contact`). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
 
 ### 1.3 Tariffe e condizioni
 

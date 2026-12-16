@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.4.2 |
+| Riferimento | TL-MU-ver1.4.3 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.2 |
+| Versione | 1.4.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 16/12/2026 | 1.4.0 | Classi di servizio e schede (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.1 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.2 | Tariffe per meta e classe (TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.3 | Flotta come rimessa (TL-36). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -78,6 +79,8 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | 3. Sulla scheda leggi la capienza: «Capienza: 1–2 passeggeri» indica quante persone la classe ammette su quel veicolo. Premi **Richiedi** per l'email o **WhatsApp** per il messaggio, con il modello già scritto. | Requisito TL-R06 |
 | 4. Per i mezzi accessibili in sedia a rotelle cerca l'avviso sulla scheda. Sono indicati solo Mercedes-Benz Sprinter e Volkswagen Crafter, con conferma dell'allestimento da parte dell'operatore. | Requisito TL-R05 |
 | 5. Se una foto non si carica, la scheda resta utilizzabile con nome, capienza e collegamento. | Caso alternativo |
+
+Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto, come la segnaletica a terra, mostrano quanti modelli ha ogni classe. Il nastro avanza da uno stallo all'altro e si ferma quando passi sopra con il mouse, tocchi o usi le frecce.
 
 ### 2.4. Conoscere tariffe e condizioni
 

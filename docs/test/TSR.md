@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.10.0 |
+| Riferimento | TL-TSR-ver1.11.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.0 |
+| Versione | 1.11.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.8.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Esecuzione 11. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Esecuzione 12. | Denis7Kom (DK) |
+| 16/12/2026 | 1.11.0 | Esecuzione 13. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -75,6 +76,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 **Esecuzione 11 (16/12/2026):** 114 test, 114 passati, con `npm test` e con `deno test`.
 
 **Esecuzione 12 (16/12/2026):** 128 test, 128 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 13 (16/12/2026):** 130 test, 130 passati, con `npm test` e con `deno test`.
 
 **Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
 
@@ -146,3 +149,5 @@ Dopo l'esecuzione 10 (cartelli, classi di servizio, «Prima di partire», ingres
 Dopo l'esecuzione 11 (lingua, «Chiama», percorso delle città e scorrimento orizzontale TL-30…TL-33, 35 casi): 33 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per 10 misure LCP su 36 oltre 800 ms). Nessun incidente. Accettazione del Project Manager in attesa.
 
 Dopo l'esecuzione 12 (catalogo TL-34 e tariffe per classe TL-35, 37 casi): 35 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per 12 misure LCP su 18 oltre 800 ms). Nessun incidente. Accettazione del Project Manager in attesa.
+
+Dopo l'esecuzione 13 (rimessa notturna TL-36, 38 casi): 36 PASS e 2 PARZIALE (TC-TL-07, TC-TL-27). Nessun incidente. Accettazione del Project Manager in attesa.

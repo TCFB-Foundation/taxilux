@@ -124,3 +124,24 @@ test('nastro: barra grigia nascosta, frecce nelle due lingue, schede ingrandite 
     assert.match(source, new RegExp(`class="fleet-arrow" data-step="1" aria-controls="cars" aria-label="${next}"`));
   }
 });
+
+test('TL-36: in rimessa il nastro va da uno stallo al successivo e si ferma, poi riparte', () => {
+  const frames = [];
+  const children = [0, 1, 2, 3].map(index => ({ offsetLeft: index * 304, offsetWidth: 280, hidden: false, hasAttribute: () => false, setAttribute() {}, removeAttribute() {} }));
+  const track = {
+    children, scrollLeft: 0, clientWidth: 600, get scrollWidth() { return 2000; },
+    querySelectorAll: () => [], querySelector: () => ({ offsetLeft: 1216 }), append() {}, addEventListener() {},
+  };
+  const marquee = setupMarquee(track, { bays: true, frame: callback => frames.push(callback), cancelFrame() {}, observe() {}, doc: null, copy: card => ({ ...card }) });
+  const run = now => frames.shift()(now);
+  run(0);
+  let now = 0;
+  while (track.scrollLeft < 304 && now < 5000) { now += 50; run(now); }
+  assert.equal(track.scrollLeft, 304, 'si ferma esattamente sullo stallo successivo');
+  const stoppedAt = now;
+  for (let t = stoppedAt + 50; t < stoppedAt + 1400; t += 50) run(t);
+  assert.equal(track.scrollLeft, 304, 'sosta di 1,4 s');
+  run(stoppedAt + 1450); run(stoppedAt + 1500);
+  assert.ok(track.scrollLeft > 304, 'poi riparte');
+  assert.ok(marquee);
+});

@@ -31,6 +31,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Nessuna barra di scorrimento orizzontale della pagina, anche quando un'animazione sporge per un istante e nei browser senza `overflow: clip` (TL-33).
 - Catalogo: tolti Chevrolet Captiva e Chevrolet Impala, aggiunta BMW 7 Series (First Class), «Ford Fusion»; Comfort e Business riassegnate dal PM; nuova foto della Classe V; in «Tutti» le classi sono mescolate (TL-34).
 - Tariffe per meta e classe calcolate in `pricing.js` (Business Class base, Comfort −10 %, First +40 %, Signature +90 %, Lounge +35 %, Special One +70 %): mappa con prezzi «da», classi con prezzo nella richiesta, prezzo, acconto e saldo al passo Invio e nel biglietto, scelta della classe in «Prima di partire», messaggi WhatsApp ed email con classe e prezzo calcolato (TL-35).
+- La flotta è una rimessa di notte (direzione A scelta dal PM): stalli numerati P01… con linee a terra e fermaruota, filtri come segnaletica a terra con il numero di modelli, uscita «Richiedi un transfer»; il nastro avanza da uno stallo al successivo e sosta 1,4 s (TL-36).
 
 ### Documenti e test
 

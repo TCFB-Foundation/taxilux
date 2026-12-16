@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.7 |
+| Riferimento | TL-DSN-ver1.17.8 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.7 |
+| Versione | 1.17.8 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -43,6 +43,7 @@
 | 16/12/2026 | 1.17.5 | Nessuno scorrimento orizzontale (TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.6 | Ordine di «Tutti» (TL-34). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.7 | Prezzi per classe (TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.8 | Rimessa notturna (TL-36). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -135,6 +136,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato.
 
 **Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
+
+**Rimessa notturna (TL-36).** Direzione A scelta dal PM tra tre proposte (rimessa, tabellone partenze, corsie per classe). Le schede a targa restano. Intorno: pavimento d'asfalto con tre luci dal soffitto; filtri tratteggiati in maiuscolo condensato come segnaletica a terra, con il numero di modelli (quello scelto diventa giallo pieno); ogni scheda sta in uno stallo con linee laterali condivise (gap 24 px, linee a 12 px) e il numero P01… in alto, fermaruota giallo sotto; il passaggio del mouse ingrandisce la foto e accende il fermaruota invece di ingrandire la scheda (le linee dello stallo appartengono alla scheda). Il nastro avanza a 220 px/s fino allo stallo successivo e sosta 1,4 s (media circa 100 px/s); con «Animazioni» spento è fermo come prima. Il numero dello stallo resta con il modello anche filtrando. Sotto, l'uscita «→ Uscita · Richiedi un transfer →» porta ai contatti.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

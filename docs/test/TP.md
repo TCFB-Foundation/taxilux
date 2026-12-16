@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.17 |
+| Riferimento | TL-TP-ver1.5.18 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.17 |
+| Versione | 1.5.18 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 16/12/2026 | 1.5.15 | TC-TL-35 (TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.16 | TC-TL-36 (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.17 | TC-TL-37 (TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.18 | TC-TL-38 (TL-36). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -242,6 +243,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-35 | Nessuna barra di scorrimento orizzontale | — |
 | TC-TL-36 | Matrice delle tariffe per classe | — |
 | TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | — |
+| TC-TL-38 | Rimessa notturna | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |
 | TC-TL-13 | Misure di prestazione | — |
