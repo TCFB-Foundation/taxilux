@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.4.0 |
+| Riferimento | TL-TIRT-ver1.4.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.0 | Esecuzione 4: revisione dei testi (TL-07). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Esecuzione 5 sul redesign v2 (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.1 | TC-TL-14 PASS dopo l'approvazione dei testi; esecuzione 5 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -118,7 +119,7 @@ Casi rieseguiti dopo TL-09…TL-12 (scheda TL-13), al commit `914407e`, sul pacc
 | TC-TL-11 | — | Claude | 16/12/2026 | PASS | Sito pubblico al commit `914407e` (GitHub Pages, distribuzione riuscita): HTTPS, nuovo titolo, sei tariffe, sei fermate selezionabili, GSAP caricato; `style.css`, `fleet.js`, `booking.js`, `images.js`, `request-flow.js`, `vendor/gsap/gsap.min.js`, `motion.js`, `site.js`, foto di apertura ed `en/` rispondono 200. |
 | TC-TL-12 | — | Claude | 16/12/2026 | PASS | `tests/booking.test.mjs` e `tests/request-flow.test.mjs`: caratteri speciali, iniezione, prezzo non pubblicato scartato. |
 | TC-TL-13 | — | Claude | 16/12/2026 | PASS | Laboratorio a 390 × 844, DPR 2, rete 1,6 Mbit/s e 150 ms, CPU ×4, cache disattivata, tre ripetizioni per lingua: LCP 584–600 ms (IT) e 572–600 ms (EN), elemento `H1#heading`; CLS 0,015 (IT) e 0,055 (EN). Dal clic su una fermata a due fotogrammi dopo: 157–167 ms, misura che comprende il tempo dello strumento e non è un INP. Nessun dato di campo. |
-| TC-TL-14 | — | Claude | 16/12/2026 | PARZIALE | Nessuno script esterno, modulo o iframe; `noindex` presente. I testi nuovi del redesign (titolo, Come si prenota, Inclusi, pannello della richiesta) non sono ancora stati rivisti da DK o dal referente. |
+| TC-TL-14 | — | Claude, DK | 16/12/2026 | PASS | Nessuno script esterno, modulo o iframe; `noindex` presente. Testi nuovi del redesign (titolo, Come si prenota, Inclusi, pannello della richiesta) approvati da Denis7Kom (DK) il 16/12/2026. |
 | TC-TL-15 | — | Claude | 16/12/2026 | PASS | `tests/booking.test.mjs`: canale sconosciuto → `null`. |
 | TC-TL-16 | — | Claude | 16/12/2026 | PASS | `tests/booking.test.mjs`: lingua `fr` → italiano. |
 | TC-TL-17 | — | Claude | 16/12/2026 | PASS | `.tariffs-action` in «Prima di partire»: «Partenza: Aeroporto di Torino» e «Pickup: Turin Airport». |
@@ -134,8 +135,8 @@ Casi rieseguiti dopo TL-09…TL-12 (scheda TL-13), al commit `914407e`, sul pacc
 | 2 (stato aggiornato dei 17 casi) | 13 | 3 | 1 | 0 |
 | 3 (stato aggiornato dei 17 casi) | 14 | 3 | 0 | 0 |
 | 4 (stato aggiornato dei 17 casi) | 16 | 1 | 0 | 0 |
-| 5 (stato aggiornato dei 20 casi) | 18 | 2 | 0 | 0 |
+| 5 (stato aggiornato dei 20 casi) | 19 | 1 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
-**Esecuzione 5:** stato dei 20 casi = 18 PASS e 2 PARZIALE (TC-TL-07 dall'esecuzione 4; TC-TL-14 per la revisione dei testi nuovi). Accettazione del Project Manager da registrare.
+**Esecuzione 5 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 20 casi: 19 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4, fonti tecniche dei mezzi non riaperte).
