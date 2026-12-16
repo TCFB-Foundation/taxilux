@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.8.0 |
+| Riferimento | TL-DSN-ver1.9.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.0 |
+| Versione | 1.9.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 16/12/2026 | 1.6.0 | Pulsante «Riduci movimento» (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.0 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -109,6 +110,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
 **Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 40 px/s e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
+
+**Luce del cursore (TL-18).** Un cerchio di 520 px con gradiente radiale giallo segnale (10 % al centro, 5 % a metà, trasparente al bordo) segue il puntatore sopra tutta la pagina: illumina la strada notturna del sito senza coprire testi o comandi (`pointer-events: none`). Si sposta solo con `transform`, al massimo una volta per fotogramma; compare e sparisce in 0,3 s. Assente su telefoni e tablet (nessun puntatore preciso), con l'interruttore spento e senza JavaScript.
 
 ## Prestazioni
 

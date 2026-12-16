@@ -26,6 +26,8 @@ const locale = english ? "en" : "it";
 
 // Nastro della flotta (TL-17): creato dopo le schede, più sotto.
 let marquee = null;
+// Luce del cursore (TL-18).
+const cursorGlow = setupCursorGlow(document.querySelector(".cursor-glow"), { reduced: document.documentElement.dataset.motion === "reduce" });
 
 const motionToggle = document.querySelector("#motion-toggle");
 if (motionToggle) {
@@ -35,6 +37,7 @@ if (motionToggle) {
     if (reduce) { page.dataset.motion = "reduce"; page.classList.remove("motion"); } else delete page.dataset.motion;
     motion.setReduced(reduce);
     marquee?.setReduced(reduce);
+    cursorGlow.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {

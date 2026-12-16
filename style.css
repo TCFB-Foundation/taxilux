@@ -39,6 +39,12 @@ h2 { margin: 0; font-size: clamp(2.75rem, 5.6vw, 6rem); }
 h2 span { color: var(--giallo-segnale); }
 h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 
+/* Luce del cursore (TL-18): alone giallo tenue sopra la pagina, segue il mouse; non riceve clic.
+   Il centro dell'alone è nell'angolo in alto a sinistra dell'elemento: transform lo porta sotto il puntatore. */
+.cursor-glow { position: fixed; top: -260px; left: -260px; z-index: 50; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgb(255 204 0 / .10) 0%, rgb(255 204 0 / .05) 35%, rgb(255 204 0 / 0) 70%); pointer-events: none; opacity: 0; transition: opacity .3s ease; will-change: transform; }
+@media not ((hover: hover) and (pointer: fine)) { .cursor-glow { display: none; } }
+:root[data-motion="reduce"] .cursor-glow, :root:not(.js) .cursor-glow { display: none; }
+
 /* Testata */
 .top { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .wordmark { display: inline-flex; align-items: center; flex-shrink: 0; }
