@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.9.0 |
+| Riferimento | TL-TCS-ver1.10.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 16/12/2026 | 1.7.0 | TC-TL-08 e TC-TL-22 con l'interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Nuovo TC-TL-23 · Nastro della flotta (TL-17). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Nuovo TC-TL-24 · Luce del cursore (TL-18). | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.0 | Nuovo TC-TL-25 (TL-19). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -74,6 +75,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-22 | Interruttore «Animazioni» | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-23 | Nastro della flotta | TL-R06, TL-NF01, TL-NF06 | UC-TL-02 |
 | TC-TL-24 | Luce del cursore | TL-R08, TL-NF01 | — |
+| TC-TL-25 | Nuove sezioni dai fatti del RAD | TL-R01, TL-R03, TL-R04, TL-R05, TL-R07 | UC-TL-03 |
 
 ### 1.1 Presentazione e lingua
 
@@ -386,6 +388,24 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Aprire la pagina come iPhone 13 (tocco) e toccare la pagina.
 
 **Oracolo.** 1: alone visibile, opacità 1, centro sotto il puntatore, `pointer-events: none`. 2: la pagina va a `#tariffe`. 3: nessuno scorrimento orizzontale. 4: spento: `display: none`; acceso: di nuovo visibile. 5: `display: none`. Nessun errore in console.
+
+### TC-TL-25 · Nuove sezioni dai fatti del RAD
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-25 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN.
+
+**Flusso di eventi**
+
+1. Leggere «Dall'atterraggio alla meta», «In numeri», «Torino e Milano» e «Domande frequenti».
+2. Confrontare ogni cifra e ogni affermazione con TL-R01, TL-R03, TL-R04, TL-R05 e TL-R07.
+3. Aprire le otto domande con la tastiera.
+4. Aprire la pagina a 320, 390, 768, 1024 e 1440 px.
+
+**Oracolo.** 1: quattro capitoli, cinque cifre (2011, 24/7, 30 min, 2 ore, 1 ora), sette località nello schema e nell'elenco, otto domande, in IT e in EN. 2: nessuna cifra o affermazione assente dal RAD. 3: ogni domanda si apre con Invio. 4: nessuno scorrimento orizzontale; sotto 720 px lo schema lascia il posto all'elenco.
 
 ### 1.3 Tariffe e condizioni
 
