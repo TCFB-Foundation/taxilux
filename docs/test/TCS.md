@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.2.1 |
+| Riferimento | TL-TCS-ver1.3.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Ogni caso con test frame, pre-condizione, flusso di eventi e oracolo; nuovi TC-TL-15…17; corrispondenza con T01–T09 (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Nuovo TC-TL-18 per la richiesta in tre passi; TC-TL-17 aggiornato alla nuova sezione (TL-11). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -60,6 +61,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-15 | Canale sconosciuto | TL-R02, TL-NF02 | UC-TL-01 |
 | TC-TL-16 | Lingua sconosciuta | TL-R07 | UC-TL-01 |
 | TC-TL-17 | Richiesta dalla tariffa | TL-R02, TL-R03 | UC-TL-04 |
+| TC-TL-18 | Richiesta in tre passi dalla mappa | TL-R02, TL-R03, TL-R08 | UC-TL-01, UC-TL-04 |
 
 ### 1.1 Presentazione e lingua
 
@@ -223,13 +225,38 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. Ispezionare il collegamento **Richiedi un transfer** nella sezione Tariffe, nelle due lingue.
+1. Ispezionare il collegamento **Richiedi un transfer** nella sezione «Prima di partire» (EN «Before you travel»), nelle due lingue.
 
 | Input | Valore |
 |---|---|
 | Lingue | it, en |
 
 **Oracolo.** L'email ha «Partenza: Aeroporto di Torino» (EN: «Pickup: Turin Airport») già compilata; destinatario TaxiLux.
+
+### TC-TL-18 · Richiesta in tre passi dalla mappa
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-18 |
+| Test frame | CNL1 LNG1 MOD1 PRT2 · CNL2 LNG1 MOD1 PRT2 · CNL1 LNG2 MOD1 PRT2 |
+
+**Pre-condizione.** Home aperta, JavaScript attivo. Il pannello «La tua richiesta» (EN «Your request») non è visibile.
+
+**Flusso di eventi**
+
+1. Con la sola tastiera, raggiungere la fermata **Sestriere** sulla mappa (o sul tabellone) e premere Invio.
+2. Verificare che il pannello compaia al passo **Auto**, con il focus sul primo pulsante di classe.
+3. Scegliere **SUV**: il passo diventa **Invio** e il focus va su **WhatsApp**.
+4. Ispezionare i collegamenti WhatsApp, Email e Chiama senza attivarli.
+5. Premere Esc: il pannello si chiude e il focus torna sulla fermata scelta.
+
+| Input | Valore |
+|---|---|
+| Meta | Sestriere (€335) |
+| Classe | SUV |
+| Lingue | it, en |
+
+**Oracolo.** Il testo di WhatsApp contiene «Destinazione: Sestriere — €335», «Partenza: Aeroporto di Torino» e «Modello preferito: Classe SUV» (EN «Destination: Sestriere — €335», «Pickup: Turin Airport», «Preferred vehicle: SUV class»); l'oggetto email termina con «Sestriere, Classe SUV»; destinatari di TaxiLux; nessun messaggio parte da solo. Senza JavaScript il pannello resta nascosto e le sei tariffe restano leggibili.
 
 ### 1.3 Tariffe e condizioni
 

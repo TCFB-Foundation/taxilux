@@ -107,9 +107,37 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .tariff:nth-child(6) p { grid-area: price; }
   .route-note { display: block; position: absolute; right: 0; bottom: -36px; margin: 0; color: var(--grigio-cartello); font-size: .875rem; }
 }
+@media (min-width: 900px) { .tariff .stop-select { inset: -8px -10px; } }
 @media (min-width: 1400px) {
-  .hero-inner { grid-template-columns: minmax(0, 460px) minmax(0, 820px); justify-content: space-between; align-items: center; gap: 32px; }
+  .hero-inner { grid-template-columns: minmax(0, 460px) minmax(0, 820px); grid-template-areas: "copy route" "request route"; justify-content: space-between; align-items: center; column-gap: 32px; row-gap: 24px; }
+  .hero-copy { grid-area: copy; align-self: end; }
+  .route { grid-area: route; }
+  .request { grid-area: request; align-self: start; }
 }
+
+/* Richiesta in tre passi (TL-11): fermate selezionabili e pannello Meta → Auto → Invio. Solo con JavaScript. */
+.stop-select { position: absolute; z-index: 2; inset: 0; margin: 0; padding: 0; border: 0; border-radius: var(--raggio-piccolo); background: transparent; cursor: pointer; }
+.tariff:hover h3 { color: var(--giallo-segnale); }
+.tariff[data-chosen]::before { background: var(--giallo-segnale); border-color: var(--notte); scale: 1.3; box-shadow: 0 0 0 3px var(--notte), 0 0 0 6px var(--giallo-segnale); }
+.tariff[data-chosen] p { padding: 0 8px; border-radius: 6px; background: var(--giallo-segnale); color: var(--notte); }
+.request { display: grid; gap: 18px; max-width: 560px; padding: clamp(20px, 3vw, 32px); border-radius: var(--raggio-cartello); background: var(--asfalto); }
+.request h2 { font-size: clamp(2rem, 3vw, 2.5rem); }
+.request h2:focus { outline: none; }
+.request-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: passo-richiesta; }
+.request-steps li { counter-increment: passo-richiesta; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 22px; border: 2px solid var(--bordo-controllo); color: var(--grigio-cartello); font-weight: 600; }
+.request-steps li::before { content: counter(passo-richiesta); }
+.request-steps li[data-done] { border-color: var(--verde-libero); color: var(--bianco); }
+.request-steps li[data-done]::before { content: "✓"; color: var(--verde-libero); }
+.request-steps li[aria-current="step"] { border-color: var(--giallo-segnale); background: var(--giallo-segnale); color: var(--notte); }
+.request-summary { margin: 0; font: 600 1.5rem/1.2 var(--font-insegna); }
+.request-summary:empty { display: none; }
+.request-panel { display: grid; gap: 14px; }
+.request-panel p { margin: 0; color: var(--grigio-cartello); }
+.request-classes, .request-send, .request-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.request-classes button, .request-nav button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; }
+.request-classes button:hover, .request-nav button:hover { border-color: var(--giallo-segnale); }
+.request-classes button[aria-pressed="true"] { background: var(--bianco); border-color: var(--bianco); color: var(--notte); }
+.request-nav button { border-color: transparent; padding-inline: 4px; color: var(--grigio-cartello); text-decoration: underline; text-underline-offset: .2em; }
 
 /* Come si prenota: tre passi reali, collegati da un tratto di linea */
 .steps { padding-block: 0 clamp(64px, 8vw, 112px); }
