@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.21 |
+| Riferimento | TL-MAP-ver1.4.22 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.21 |
+| Versione | 1.4.22 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.22 | TL-28 completata; TL-29 chiusura del progetto. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -91,7 +92,8 @@
 | TL-25 | TL-R03, TL-NF05 | Prima di partire interattivo | Completata (#87) |
 | TL-26 | TL-NF06 | Ingressi di autisti, servizi e inclusi | Completata (#88) |
 | TL-27 | TL-NF01, TL-R08 | Nessun testo sovrapposto, esecuzione 10 | Completata (#89) |
-| TL-28 | — | Escaping completo dei selettori nei test (CodeQL) | In revisione (#96) |
+| TL-28 | — | Escaping completo dei selettori nei test (CodeQL) | Completata (#96) |
+| TL-29 | — | Chiusura del progetto | Completata (#99) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

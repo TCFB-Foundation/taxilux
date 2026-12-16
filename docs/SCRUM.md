@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.21 |
+| Riferimento | TL-SCRUM-ver1.5.0 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.21 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -48,6 +48,7 @@
 | 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | TL-28 completata; chiusura del progetto (TL-29). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -65,6 +66,7 @@
 - [3. Piano degli sprint](#3-piano-degli-sprint)
 - [4. Eventi e aggiornamento](#4-eventi-e-aggiornamento)
 - [5. Ingresso e uscita di una scheda](#5-ingresso-e-uscita-di-una-scheda)
+- [6. Chiusura del progetto](#6-chiusura-del-progetto)
 
 ## 1. Obiettivo, ruoli e artefatti
 
@@ -141,7 +143,8 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-25 | Prima di partire interattivo (#87) | Sito | Media | DK | GF | Completata |
 | TL-26 | Ingressi di sezione (#88) | Sito | Media | DK | GF | Completata |
 | TL-27 | Nessun testo sovrapposto (#89) | Sito | Media | DK | GF | Completata |
-| TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | In revisione |
+| TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | Completata |
+| TL-29 | Chiusura del progetto (#99) | Documenti | Bassa | DK | GF | Completata |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
@@ -173,3 +176,18 @@ Agenda e verbale seguono i modelli di [meetings](meetings/README.md).
 **Definition of Done (documenti):** tutte le sezioni presenti, intestazione e Revision History aggiornate, ID e riferimenti coerenti, un'altra persona ha riletto, il file è nella cartella prevista.
 
 Una scheda approvata non autorizza un rilascio pubblico. Una scheda passa a «Completata» dopo la review di un'altra persona.
+
+## 6. Chiusura del progetto
+
+Il Project Manager ha chiuso il progetto il 16/12/2026 (TL-29, #99).
+
+| Voce | Stato finale |
+|---|---|
+| Schede | Tutte «Completata» nella [Mappa delle schede](MAPPA_CARD.md), fino a TL-29 |
+| Esecuzioni dei casi di test | Ultima: esecuzione 10, accettata il 16/12/2026; 31 casi: 29 PASS, 2 PARZIALE ([TIRT](test/TIRT.md)) |
+| Casi parziali | TC-TL-07: fonti tecniche dei mezzi non riaperte. TC-TL-27: una misura LCP su 18 a 808 ms, oltre gli 800 ms del caso |
+| Test automatici | 109 test con `npm test` e `deno test`, tutti passati; `npm run check` superato; CI verde su `main` |
+| Pubblicazione | Sito su GitHub Pages da `main`: https://tcfb-foundation.github.io/taxilux/ |
+| Issue e pull request aperte | Nessuna |
+
+**Limiti noti alla chiusura.** Mai verificati: GPU reale, Safari, telefono vero, lettore di schermo, dati di campo (INP). Il sito non ha numeri di versione (`package.json` 0.0.0): le voci «Non rilasciato» del CHANGELOG sono già online. Chi riapre il progetto parte da questi punti.
