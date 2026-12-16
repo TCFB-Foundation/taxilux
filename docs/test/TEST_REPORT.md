@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.12.0 |
+| Riferimento | TL-TR-ver1.12.1 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.12.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.10.2 | Esecuzione TL-23…TL-27 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Esecuzione 11. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Esecuzione 12. | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.1 | Esecuzioni 11 e 12 accettate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -292,7 +293,7 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Data | 16/12/2026 |
 | Ambiente | Vedi [TIR](TIR.md) §4.8 |
 | Test automatici | 114 test con `npm test` e `deno test`, 114 passati |
-| Esito | Stato dei 35 casi 33 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §12); accettazione del Project Manager in attesa |
+| Esito | Stato dei 35 casi 33 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §12); esecuzione accettata dal Project Manager il 16/12/2026 |
 
 | Misura | Esecuzione 10 | Esecuzione 11 | Nota |
 |---|---|---|---|
@@ -311,7 +312,7 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Data | 16/12/2026 |
 | Ambiente | Vedi [TIR](TIR.md) §4.9 |
 | Test automatici | 128 test con `npm test` e `deno test`, 128 passati (13 nuovi per il sistema tariffario e i messaggi) |
-| Esito | Stato dei 37 casi 35 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §13); accettazione del Project Manager in attesa |
+| Esito | Stato dei 37 casi 35 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §13); esecuzione accettata dal Project Manager il 16/12/2026 |
 
 **Matrice delle tariffe (euro per veicolo).**
 

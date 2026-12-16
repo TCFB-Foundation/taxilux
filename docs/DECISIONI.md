@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.10.4 |
+| Riferimento | TL-DEC-ver1.10.5 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.4 |
+| Versione | 1.10.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.10.2 | Catalogo e classi rivisti (TL-34). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.3 | Tariffe per classe (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.4 | Flotta come rimessa (TL-36). | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.5 | BMW 7 Series confermata in First Class; nessun credito fotografico sul sito (TL-37). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -73,7 +74,7 @@
 | Classi di servizio | Il 16/12/2026 il PM ha sostituito Signature, Business, SUV e Van con cinque classi: First Class (Classe S, Flying Spur, Mulsanne, Hongqi H9, Audi S8), Business Class (Hongqi H5, Audi A7, Cadillac CTS, Impala, Chrysler 300C, Ford Fusion), Comfort Class (Audi Q7, EXEED VX, Changan CS95, Traverse, Bestune T99, Captiva, BYD Han, BYD Destroyer 05, BMW iX, Li Auto L7), Lounge Class (Classe V, Zeekr 009, Li Auto L9, Cadillac Escalade, Express Explorer, Econoline) e Special One · Group & Access (Sprinter, Crafter). Motion e classe «Elettrica» esclusi (TL-24). |
 | Flotta come rimessa | Il 16/12/2026 il PM ha scelto la direzione A «Rimessa notturna» tra tre proposte (pagina «La flotta, tre direzioni»): stalli numerati, segnaletica a terra, nastro a scatti tra gli stalli (TL-36). |
 | Tariffe per classe | Il 16/12/2026 il PM ha chiesto tariffe per meta e classe (TL-35): Business Class base (le sei tariffe di prima), Comfort 0,90, First 1,40, Signature 1,90, Lounge 1,35, Special One 1,70; arrotondamento all'euro con 0,5 verso l'alto, minimo e acconto €65,48, calcolo in centesimi in `pricing.js`. La mappa mostra «da» con la classe prenotabile più economica. Signature Class è configurata ma non ha modelli: non si offre finché `fleet.js` non gliene assegna. «Indifferente» resta, con prezzo «da» indicativo e senza saldo. Il biglietto dice «Richiesta», non conferma la prenotazione. Approvazione del Product Owner (TT): in attesa. Rischio: il calcolo è nel browser, quindi informativo; vale il prezzo confermato dall'operatore. |
-| Catalogo e classi rivisti | Il 16/12/2026 il PM ha tolto Chevrolet Captiva e Chevrolet Impala, ha chiesto «Ford Fusion» invece di «Ford Fusion (Nord America)», ha aggiunto BMW 7 Series e ha spostato i modelli: Comfort Class ora comprende Ford Fusion, Chrysler 300C, Cadillac CTS e Audi A7; Business Class Li Auto L7, BMW iX, Audi Q7, BYD Han ed EXEED VX con Hongqi H5. BMW 7 Series in First Class è una proposta del team (berlina ammiraglia come Classe S e S8), da confermare con il PM. In «Tutti» le classi sono mescolate a ogni apertura. Foto di Classe V e BMW 7 Series da Wikimedia Commons: Classe V CC0; BMW 7 Series CC BY-SA 4.0 (Alexander-93, ritocco NearEMPTiness), che chiede di citare autore e licenza: il credito oggi è solo in `fleet.js` e qui, nessuno sul sito (TL-34). |
+| Catalogo e classi rivisti | Il 16/12/2026 il PM ha tolto Chevrolet Captiva e Chevrolet Impala, ha chiesto «Ford Fusion» invece di «Ford Fusion (Nord America)», ha aggiunto BMW 7 Series e ha spostato i modelli: Comfort Class ora comprende Ford Fusion, Chrysler 300C, Cadillac CTS e Audi A7; Business Class Li Auto L7, BMW iX, Audi Q7, BYD Han ed EXEED VX con Hongqi H5. BMW 7 Series in First Class: proposta del team confermata dal PM il 16/12/2026. In «Tutti» le classi sono mescolate a ogni apertura. Foto di Classe V e BMW 7 Series da Wikimedia Commons: Classe V CC0; BMW 7 Series CC BY-SA 4.0 (Alexander-93, ritocco NearEMPTiness), che chiede di citare autore e licenza: il credito è in `fleet.js` e qui. Il 16/12/2026 il PM ha deciso: sul sito nessuna didascalia e nessun collegamento di credito (TL-37). Rischio: la licenza CC BY-SA chiede l'attribuzione dove si usa la foto; se serve, la foto BMW si sostituisce con una CC0 o con una foto propria. |
 | Capienza per classe | Decisione del PM del 16/12/2026: la classe fissa i passeggeri ammessi, First 1–2, Business 1–3, Comfort al massimo 4, Lounge da 2 al massimo del veicolo, Special One 6–12; Express Explorer ed Econoline 3–6. Il massimo del veicolo resta posti di riferimento meno il conducente ([FLOTTA](FLOTTA.md)). La parola «indicativa» è tolta; il veicolo resta confermato dall'operatore (domande frequenti) (TL-24). |
 | Nota sulle foto e credito della foto d'apertura | Il 16/12/2026 il PM ha chiesto di togliere la nota «Le foto illustrano i modelli…» e il collegamento con il credito sotto la foto della Classe S. Rischio noto: la foto d'apertura viene da una pagina di Mercedes-Benz Group senza credito visibile sul sito; la fonte resta in `fleet.js` (`heroReference`) e in [RELEASE](RELEASE.md) (TL-24). |
 | Prima di partire interattivo | Il 16/12/2026 il PM ha chiesto «Prima di partire» più interattivo e meno simile a un elenco. Calcolo di acconto e saldo per le sei mete con `splitFare` (centesimi, acconto €65,48, RAD TL-R03), condizioni come cartelli apribili, modi di pagamento come scelte. Nessun testo nuovo oltre ai fatti del RAD (TL-25). |

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.29 |
+| Riferimento | TL-MAP-ver1.4.30 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.29 |
+| Versione | 1.4.30 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -55,6 +55,7 @@
 | 16/12/2026 | 1.4.27 | Scheda TL-34. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.28 | Scheda TL-35. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.29 | Scheda TL-36. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.30 | TL-30…TL-36 completate (TL-37). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -101,13 +102,14 @@
 | TL-27 | TL-NF01, TL-R08 | Nessun testo sovrapposto, esecuzione 10 | Completata (#89) |
 | TL-28 | — | Escaping completo dei selettori nei test (CodeQL) | Completata (#96) |
 | TL-29 | — | Chiusura del progetto | Completata (#99) |
-| TL-30 | TL-R07, TL-NF06 | Cambio di lingua fluido | In revisione (#101) |
-| TL-31 | TL-R02, TL-NF06 | «Chiama» in evidenza e animato | In revisione (#102) |
-| TL-32 | TL-NF06 | Percorso «Torino e Milano» che appare in modo fluido | In revisione (#103) |
-| TL-33 | TL-NF01 | Nessuna barra di scorrimento orizzontale | In revisione (#104) |
-| TL-34 | TL-R06 | Catalogo: modelli, foto e classi | In revisione (#109) |
-| TL-35 | TL-R03, TL-R02 | Tariffe per meta e classe | In revisione (#111) |
-| TL-36 | TL-R06, TL-NF06 | La flotta come rimessa notturna | In revisione (#113) |
+| TL-30 | TL-R07, TL-NF06 | Cambio di lingua fluido | Completata (#101) |
+| TL-31 | TL-R02, TL-NF06 | «Chiama» in evidenza e animato | Completata (#102) |
+| TL-32 | TL-NF06 | Percorso «Torino e Milano» che appare in modo fluido | Completata (#103) |
+| TL-33 | TL-NF01 | Nessuna barra di scorrimento orizzontale | Completata (#104) |
+| TL-34 | TL-R06 | Catalogo: modelli, foto e classi | Completata (#109) |
+| TL-35 | TL-R03, TL-R02 | Tariffe per meta e classe | Completata (#111) |
+| TL-36 | TL-R06, TL-NF06 | La flotta come rimessa notturna | Completata (#113) |
+| TL-37 | — | Accettazione delle esecuzioni 11–13 e decisioni aperte | Completata (#115) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
