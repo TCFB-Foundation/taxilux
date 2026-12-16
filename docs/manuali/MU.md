@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.3.3 |
+| Riferimento | TL-MU-ver1.4.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.3 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.3.1 | Interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.2 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.3 | Cartelli lingua e animazioni (TL-23). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Classi di servizio e schede (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -71,8 +72,8 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | Passi | Riferimento |
 |---|---|
 | 1. Premi **Flotta** (Fleet) o il pulsante **Scopri la flotta** (Explore the fleet). | ![TL-MU-03](../img/TL-MU-03.png) |
-| 2. Premi **Signature**, **Business**, **SUV** o **Van** per vedere una sola classe. Il conteggio in alto cambia (ad esempio «6 modelli» per Van). | Requisito TL-R06 |
-| 3. Sulla scheda leggi la capienza. Se compare «Capienza indicativa: n passeggeri» il valore è di riferimento. Se compare «Capienza da confermare con l’operatore» la configurazione va confermata. | Casi: Sprinter, Crafter, Econoline |
+| 2. Premi **First Class**, **Business Class**, **Comfort Class**, **Lounge Class** o **Special One** per vedere una sola classe. Il conteggio in alto cambia (ad esempio «2 modelli» per Special One). | Requisito TL-R06 |
+| 3. Sulla scheda leggi la capienza: «Capienza: 1–2 passeggeri» indica quante persone la classe ammette su quel veicolo. Premi **Richiedi** per l'email o **WhatsApp** per il messaggio, con il modello già scritto. | Requisito TL-R06 |
 | 4. Per i mezzi accessibili in sedia a rotelle cerca l'avviso sulla scheda. Sono indicati solo Mercedes-Benz Sprinter e Volkswagen Crafter, con conferma dell'allestimento da parte dell'operatore. | Requisito TL-R05 |
 | 5. Se una foto non si carica, la scheda resta utilizzabile con nome, capienza e collegamento. | Caso alternativo |
 
@@ -121,5 +122,5 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | Tariffa fissa | Importo stabilito per percorso, veicolo e viaggio, entro la capienza |
 | Acconto | Parte del prezzo versata alla prenotazione, poi detratta dal totale |
 | Saldo | Importo restante dopo l'acconto |
-| Capienza indicativa | Passeggeri di riferimento senza il conducente, non garanzia sul veicolo assegnato |
+| Capienza | Passeggeri minimi e massimi ammessi dalla classe sul veicolo, senza il conducente |
 | Operatore | Persona di TaxiLux che conferma disponibilità e prenotazione |

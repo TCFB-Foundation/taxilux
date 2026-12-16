@@ -59,13 +59,13 @@ test('nastro (TL-17): copie inert e aria-hidden in coda, anello pari a una serie
   assert.ok(marquee.running);
 });
 
-test('nastro: avanza a 40 px/s e ricomincia senza stacco alla fine dell\'anello', () => {
+test('nastro: avanza a 70 px/s e ricomincia senza stacco alla fine dell\'anello', () => {
   const track = fakeTrack();
   const c = clock();
   const marquee = setupMarquee(track, c);
   c.run(0); c.run(1000 / 60);
   for (let t = 2; t <= 60; t++) c.run((t * 1000) / 60);
-  assert.ok(Math.abs(track.scrollLeft - 40) < 0.01, String(track.scrollLeft));
+  assert.ok(Math.abs(track.scrollLeft - 70) < 0.01, String(track.scrollLeft));
   track.scrollLeft = marquee.loop - 1;
   c.run(1000 + 50);
   assert.ok(track.scrollLeft < 5, 'torna all\'inizio dell\'anello');

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.7 |
+| Riferimento | TL-TP-ver1.5.8 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.7 |
+| Versione | 1.5.8 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.5.5 | TC-TL-26 (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.6 | TC-TL-27 (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.7 | TC-TL-28 (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.8 | Classi del PM (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -159,7 +160,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 
 | Parametro | Categoria | Scelte |
 |---|---|---|
-| Classe | Valore | FLT1 Tutti (29) · FLT2 Signature (5) · FLT3 Business (8) · FLT4 SUV (10) · FLT5 Van (6) |
+| Classe | Valore | FLT1 Tutti (29) · FLT2 First Class (5) · FLT3 Business Class (6) · FLT4 Comfort Class (10) · FLT5 Lounge Class (6) · FLT6 Special One (2) |
 
 | Test case | Test frame | Esito |
 |---|---|---|

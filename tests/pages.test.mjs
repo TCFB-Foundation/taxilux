@@ -134,7 +134,7 @@ test('richiesta in tre passi (TL-11): pannello nascosto senza JavaScript, passi 
     const panel = html[language].match(/<section class="request" id="request"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(panel, /^<section class="request" id="request" aria-labelledby="request-heading" hidden>/, `${language}: il pannello deve partire nascosto`);
     assert.deepEqual([...panel.matchAll(/<li data-step="([a-z]+)">/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
-    assert.deepEqual([...panel.matchAll(/data-class="([a-z]+)"/g)].map(m => m[1]), ['signature', 'business', 'suv', 'van', 'any']);
+    assert.deepEqual([...panel.matchAll(/data-class="([a-z]+)"/g)].map(m => m[1]), ['first', 'business', 'comfort', 'lounge', 'special', 'any']);
     assert.deepEqual([...panel.matchAll(/data-channel="([a-z]+)"/g)].map(m => m[1]), ['whatsapp', 'email', 'phone']);
     assert.doesNotMatch(panel, /\bhref=/, `${language}: i collegamenti si compongono solo dopo la scelta`);
   }

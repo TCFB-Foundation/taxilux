@@ -38,7 +38,7 @@ assert.ok(fleet.length > 0, 'empty fleet');
 assert.equal(new Set(fleet.map(vehicle => vehicle.name)).size, fleet.length, 'duplicate vehicle');
 for (const vehicle of fleet) {
   assert.ok(vehicle.name.trim(), 'empty vehicle name');
-  assert.ok(['signature', 'business', 'suv', 'van'].includes(vehicle.category), vehicle.name);
+  assert.ok(['first', 'business', 'comfort', 'lounge', 'special'].includes(vehicle.category), vehicle.name);
   assert.equal(new URL(vehicle.image).protocol, 'https:', vehicle.name);
 }
 

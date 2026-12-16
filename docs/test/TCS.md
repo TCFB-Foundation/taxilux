@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.13.1 |
+| Riferimento | TL-TCS-ver1.13.2 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.1 |
+| Versione | 1.13.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.12.0 | Nuovo TC-TL-27 (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Nuovo TC-TL-28 (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.1 | TC-TL-22 con i cartelli (TL-23). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.2 | TC-TL-04 e TC-TL-23 con le classi del PM e 70 px/s (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -165,15 +166,15 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. Scegliere **Van**.
-2. Leggere il conteggio e aprire il collegamento della scheda Mercedes-Benz Sprinter (senza inviare).
-3. Scegliere **Tutti**, poi **Signature**, **Business** e **SUV**.
+1. Scegliere **Special One**.
+2. Leggere il conteggio e aprire i collegamenti «Richiedi» e «WhatsApp» della scheda Mercedes-Benz Sprinter (senza inviare).
+3. Scegliere **Tutti**, poi **First Class**, **Business Class**, **Comfort Class** e **Lounge Class**.
 
 | Input | Valore |
 |---|---|
-| Classe | Van, Tutti, Signature, Business, SUV |
+| Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** I conteggi sono 6, 29, 5, 8 e 10 con testo «6 modelli», «29 modelli», … L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
+**Oracolo.** I conteggi sono 2, 29, 5, 6, 10 e 6 con testo «2 modelli», «29 modelli», … Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito». Nella pagina inglese il testo è «n models».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -375,7 +376,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento; premere ›.
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 40 px/s; 29 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s; 29 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 

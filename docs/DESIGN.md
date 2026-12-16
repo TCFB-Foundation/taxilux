@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.14.0 |
+| Riferimento | TL-DSN-ver1.15.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.12.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Bagagliaio (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
+| 16/12/2026 | 1.15.0 | Schede «targa» e classi (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -78,7 +79,7 @@ Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro dire
 | 2 | Come si prenota | Tre passi reali: meta e modello, richiesta, conferma con acconto. |
 | 3 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
 | 4 | Servizi | Quattro servizi. |
-| 5 | Flotta | Foto Classe S con credito, filtro per classe e binario orizzontale di schede. |
+| 5 | Flotta | Foto Classe S senza credito, filtro per cinque classi e nastro di schede «targa». |
 | 6 | Prima di partire | Acconto e saldo, pedaggi, pagamenti, richiesta via email. |
 | 7 | Autisti | Quattro profili. |
 | 8 | Contatti | Cartello giallo con bordo interno scuro; azioni scure, focus scuro. |
@@ -114,6 +115,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
+**Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, email) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
+
 **Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
 
 **Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
@@ -124,7 +127,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Bagagliaio (TL-22).** In «Inclusi, senza supplemento», sotto i sei servizi: un vano con il bordo superiore tratteggiato (aperto) e gli angoli bassi arrotondati, tratto nero su giallo come i pittogrammi. Dentro cadono otto oggetti disegnati con lo stesso tratto (due valigie, seggiolino, due paia di sci, trasportino, bottiglia d'acqua, caricabatterie). Col mouse si prendono e si lanciano; sul telefono un tocco li fa saltare e lo scorrimento verticale resta libero (`touch-action: pan-y`). Accanto: titolo, avviso che è un gioco e i pulsanti «Scuoti» e «Ricomincia», usabili da tastiera.
 
-**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 40 px/s e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
+**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 70 px/s (40 px/s fino a TL-24) e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
 
 **Luce del cursore (TL-18).** Un cerchio di 520 px con gradiente radiale giallo segnale (10 % al centro, 5 % a metà, trasparente al bordo) segue il puntatore sopra tutta la pagina: illumina la strada notturna del sito senza coprire testi o comandi (`pointer-events: none`). Si sposta solo con `transform`, al massimo una volta per fotogramma; compare e sparisce in 0,3 s. Assente su telefoni e tablet (nessun puntatore preciso), con l'interruttore spento e senza JavaScript.
 
