@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.7.1 |
+| Riferimento | TL-RAD-ver1.7.2 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.1 |
+| Versione | 1.7.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.6.3 | TL-NF06: bagagliaio con la fisica (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | TL-R06 e UC-TL-02: classi di servizio e capienza per classe (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | TL-NF06: ingressi di sezione (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.2 | TL-34: 28 modelli, classi mescolate in «Tutti». | Denis7Kom (DK) |
 
 ## Team members
 
@@ -103,7 +104,7 @@ La sezione 2 descrive il sito esistente. La sezione 3 riporta requisiti, scenari
 
 ## 2. Sistema corrente
 
-Il sito in italiano presenta 29 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 26 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
+Il sito in italiano presenta 28 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 26 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
 
 ### 2.1 Activity diagram
 
@@ -216,7 +217,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flusso principale*
 
 1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** e il conteggio "29 modelli".
+2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** e il conteggio "28 modelli", con le classi mescolate in **Tutti** (TL-34).
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi e aggiorna il conteggio ("1 modello" o "`<n>` modelli").
 5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.

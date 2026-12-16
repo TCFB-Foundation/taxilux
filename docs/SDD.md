@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.7.2 |
+| Riferimento | TL-SDD-ver1.7.3 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.2 |
+| Versione | 1.7.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.7.0 | Bagagliaio con Rapier (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | Classi e passeggeri in fleet.js (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.2 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.3 | TL-34: 28 elementi e mixedOrder. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -207,7 +208,7 @@ Il diagramma ER non è presente: il sito non ha database e i dati sono file vers
 
 Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del visitatore: niente cookie, database o riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
 
-**FleetVehicle** (`fleet.js`, array `fleet`, 29 elementi). `*` indica un attributo facoltativo.
+**FleetVehicle** (`fleet.js`, array `fleet`, 28 elementi; `mixedOrder(list, random)` dà l'ordine di «Tutti», TL-34). `*` indica un attributo facoltativo.
 
 | Attributo | Tipo |
 |---|---|

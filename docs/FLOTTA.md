@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.1.3 |
+| Riferimento | TL-FLT-ver1.2.0 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.3 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.2.0 | TL-34: tolti Chevrolet Captiva e Impala, aggiunta BMW 7 Series, «Ford Fusion». | Denis7Kom (DK) |
 
 ## Team members
 
@@ -48,14 +49,14 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Bentley Mulsanne | 4 | 3 | [Scheda di riferimento](https://www.bentleymotors.com/en/about-bentley/history-and-heritage/mulsanne.html) |
 | Hongqi H9 | 4 | 3 | [Scheda di riferimento](https://www.hongqi-auto.com/pages/cartype/cartype_h9.html) |
 | Audi S8 | 5 | 4 | [Scheda di riferimento](https://media.audi.com/is/content/audi/country/nz/assets/specifications/2025/A8-MY25-Specifications-0.1.pdf#page=1) |
+| BMW 7 Series | 5 | 4 | [Scheda di riferimento](https://www.velocityjournal.com/models/38467/configuration/102247) |
 | Hongqi H5 | 5 | 4 | [Scheda di riferimento](https://www.drom.ru/catalog/hongqi/h5/specs/number_seats/) |
 | Audi A7 | 5 | 4 | [Scheda di riferimento](https://www.audiworld.com/wp-content/uploads/2014/01/14A7S7RS7_tech.pdf#page=5) |
 | BYD Han | 5 | 4 | [Scheda di riferimento](https://www.byd.sa/en/new-cars/byd-han/) |
 | BYD Destroyer 05 | 5 | 4 | [Scheda di riferimento](https://rifumotors.com/vehicles/hybrid?lang=en) |
 | Cadillac CTS | 5 | 4 | [Scheda di riferimento](https://www.cadillac.com/content/dam/cadillac/na/us/english/index/downloads/vehiclebrochures/brochures/2016/2016-cadillac-cts-sedan-brochure.pdf#page=26) |
-| Chevrolet Impala | 5 | 4 | [Scheda di riferimento](https://gmauthority.com/blog/wp-content/uploads/2018/04/2019-Chevrolet-Impala-Order-Guide-April-20-2018.pdf#page=35) |
 | Chrysler 300C | 5 | 4 | [Scheda di riferimento](https://www.australiancar.reviews/_pdfs/Chrysler_300C_LXII_TechnicalSpecifications_200802.pdf#page=3) |
-| Ford Fusion (Nord America) | 5 | 4 | [Scheda di riferimento](https://manuals.plus/m/8c30578b2cc67a341dd502c20cf309c95cc840dcd8e48755f592ec767cc507b7.pdf#page=1) |
+| Ford Fusion | 5 | 4 | [Scheda di riferimento](https://manuals.plus/m/8c30578b2cc67a341dd502c20cf309c95cc840dcd8e48755f592ec767cc507b7.pdf#page=1) |
 | BMW iX | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/bmw/ix/2024/xdrive50/features-specs/) |
 | Cadillac Escalade | 7 | 6 | [Scheda di riferimento](https://www.cadillac.com/escalades) |
 | Audi Q7 | 5 | 4 | [Scheda di riferimento](https://emea-dam.audi.com/adobe/assets/urn%3Aaaid%3Aaem%3Ac38167d5-42e8-479b-897c-eb4a26d5c674/original/as/preisliste_q7-suv.pdf#page=140) |
@@ -63,7 +64,6 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Li Auto L9 | 6 | 5 | [Scheda di riferimento](https://lixiangauto.ge/l9) |
 | EXEED VX | 6 | 5 | [Scheda di riferimento](https://exeed.ru/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-%D0%BB%D0%B8%D1%81%D1%82%20VXFL%20%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_4695222996041140992.pdf#page=3) |
 | Changan CS95 | 7 | 6 | [Scheda di riferimento](https://autocatalogarchive.com/wp-content/uploads/2021/11/Changan-CS95-2020-PH.pdf#page=2) |
-| Chevrolet Captiva | 5 | 4 | [Scheda di riferimento](https://gf-css-files-production.s3-eu-west-1.amazonaws.com/autov10/69a4fb65e48e6bcf9da120a96c890a61d720d53e/pdf/23_CHEV_Captiva_OM_en_US_I_MEO_2022APR08_HI.pdf#page=26) |
 | Chevrolet Traverse | 7 | 6 | [Scheda di riferimento](https://www.chevrolet.com/suvs/previous-year/traverse?msockid=0dfc0b5249be64c029a61d8a4862651b) |
 | FAW Bestune T99 | 5 | 4 | [Scheda di riferimento](https://sainmotors.mn/en/brands/bestune/t99/) |
 | Mercedes-Benz Classe V | 6 | 5 | [Scheda di riferimento](https://www.mercedes-benz.co.uk/passengercars/models/7-seater.html) |
