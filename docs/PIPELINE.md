@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-PL-ver1.0.3 |
+| Riferimento | TL-PL-ver1.1.0 |
 | Documento | Audit di repository e pipeline |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.3 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -19,6 +19,7 @@
 | 15/12/2026 | 1.0.1 | `deno test` nella CI (P02 decisa). (TL-CI2). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Pubblicazione su GitHub Pages verificata, P03 decisa (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.3 | Ruolo di DK aggiornato; P04 decisa. | Denis7Kom (DK) |
+| 16/12/2026 | 1.1.0 | Audit aggiornato dopo TL-13: file del repository, `.nvmrc`, CODEOWNERS, Dependabot, CI con `npm run check` (TL-RP). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -44,22 +45,23 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 
 | Dato | Valore |
 |---|---|
-| Data della verifica | 15/12/2026 |
-| Commit verificato | `9755205` (main dopo TL-D5) |
+| Data della verifica | 16/12/2026 |
+| Commit verificato | `30bef0f` (main dopo TL-13) |
 | Repository | `TCFB-Foundation/taxilux` |
 
 ## 2. Repository
 
 | Voce | Stato | Evidenza |
 |---|---|---|
-| README, CONTRIBUTING, AGENTS, SECURITY, CODE_OF_CONDUCT | Esiste | File nella radice |
+| README, CONTRIBUTING, AGENTS, SECURITY, CODE_OF_CONDUCT, ACCESSIBILITY, SUPPORT, CHANGELOG, LICENSE (AGPL v3) | Esiste | File nella radice, aggiornati in TL-RP |
 | Template del PR | Esiste | `.github/pull_request_template.md` |
-| Template delle issue (scheda, difetto) | Esiste | `.github/ISSUE_TEMPLATE/` (TL-D6) |
+| Template delle issue (scheda, difetto) e collegamenti di contatto | Esiste | `.github/ISSUE_TEMPLATE/` (TL-D6, `config.yml` in TL-RP) |
+| Segnalazione privata di vulnerabilità | Esiste | Attiva via API; modulo `.github/VULNERABILITY_REPORT.yml` |
 | Modelli di agenda e verbale | Esiste | `docs/meetings/` (TL-D6) |
 | README nelle sottocartelle `docs/`, `tests/`, `scripts/`, `.github/` | Esiste | TL-D6 |
-| Versione del runtime pinned (`.nvmrc`) | Da predisporre | Il `package.json` indica `node >=22` e la CI usa Node 24 |
-| Dependabot o aggiornamento delle action | Da predisporre | Nessun file di configurazione |
-| CODEOWNERS | Da predisporre | Nessun file |
+| Versione del runtime pinned (`.nvmrc`) | Esiste | `.nvmrc` = 24; `engines` `>=24`; la CI legge `.nvmrc` (TL-RP) |
+| Dependabot o aggiornamento delle action | Esiste | `.github/dependabot.yml`, settimanale (#55) |
+| CODEOWNERS | Esiste | `.github/CODEOWNERS`: Denis7Kom, GodFobos (#53) |
 | Protezione del ramo `main` | Da verificare | Le impostazioni non sono leggibili da questa sessione |
 
 ## 3. Pipeline
@@ -67,15 +69,15 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 | Passo | Stato | Evidenza |
 |---|---|---|
 | CI su push a `main` e su ogni PR | Esiste | `.github/workflows/ci.yml` |
-| Controlli sintattici di `fleet.js` e `site.js` | Esiste | Passi `node --check` |
+| Controlli sintattici di tutti i moduli | Esiste | Passo `npm run check` (sei moduli `node --check`) |
 | Controlli di pagina, richieste e foto | Esiste | `scripts/check-site.mjs`, `check-booking.mjs`, `check-images.mjs` |
-| Test automatici (`npm test`, 51 test) | Esiste | Passo `npm test` nella CI |
+| Test automatici (`npm test`, 76 test) | Esiste | Passo `npm test` nella CI |
 | Pacchetto di anteprima come artefatto (7 giorni) | Esiste | `scripts/package-site.mjs` e `upload-artifact` |
 | Analisi CodeQL (javascript-typescript, actions) | Esiste | Check «Analyze» nei PR; configurazione predefinita di GitHub |
 | `deno test` nella CI | Esiste | Action `denoland/setup-deno@v2`, Deno v2.x, approvata dal Project Manager il 15/12/2026 (TL-CI2) |
 | Lint e controllo dei tipi | Non applicabile | Nessuno strumento configurato; il sito è JavaScript statico senza dipendenze |
 | pgTAP | Non applicabile | Nessun database |
-| Pubblicazione su GitHub Pages | Esiste | Workflow «pages build and deployment» di GitHub dopo ogni merge su `main`; indirizzo https://tcfb-foundation.github.io/taxilux/; ultima pubblicazione verificata il 15/12/2026 |
+| Pubblicazione su GitHub Pages | Esiste | Workflow «pages build and deployment» di GitHub dopo ogni merge su `main`; indirizzo https://tcfb-foundation.github.io/taxilux/; ultima pubblicazione verificata il 16/12/2026 (commit `914407e`) |
 
 ## 4. Flusso di una scheda
 
@@ -91,7 +93,7 @@ Questo documento fotografa repository e pipeline. Ogni voce ha una etichetta: **
 
 | ID | Domanda | Chi decide |
 |---|---|---|
-| P01 | Convenzione dei nomi dei rami: `feat/tl-01-…` (AGENTS) o altra? | DK |
+| P01 | Convenzione dei nomi dei rami: `feat/`, `fix/`, `docs/`, `chore/` + ID della scheda. Decisa nella pratica di TL-09…TL-13 e scritta in CONTRIBUTING e AGENTS (TL-RP) | DK |
 | P02 | Aggiungere `denoland/setup-deno` alla CI? Decisa: sì, il 15/12/2026 | DK |
 | P03 | La pubblicazione automatica su `main` è voluta prima dell'approvazione del rilascio? Decisa: sì, GitHub Pages da `main`, il 15/12/2026 | DK |
 | P04 | Chi è revisore di ogni scheda? Decisa: GodFobos (GF), vedi [SCRUM](SCRUM.md) | Team |

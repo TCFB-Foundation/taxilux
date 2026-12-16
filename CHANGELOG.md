@@ -1,10 +1,22 @@
 # Changelog
 
-Le modifiche significative saranno registrate qui per ogni versione pubblicata. Per la cronologia precedente consultare la cronologia Git e i documenti di progetto.
+Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di versione: ogni merge su `main` viene pubblicato su GitHub Pages, quindi le voci di «Non rilasciato» sono già online. Per la cronologia precedente consultare la cronologia Git e i documenti di progetto.
 
 ## Non rilasciato
 
-- Nuova home secondo il redesign v2 «Segnaletica»: mappa delle linee con le tariffe, «Come si prenota», cartello «Inclusi», flotta a binario, cartello contatti (TL-10).
+### Sito
+
+- Fondamenta del redesign v2 «Segnaletica»: token di colore, caratteri Barlow locali, anello di focus, contrasti verificati (TL-09).
+- Nuova home: mappa delle linee con le tariffe e tabellone su telefono, «Come si prenota», cartello «Inclusi», flotta a binario, «Prima di partire», cartello contatti (TL-10).
 - Richiesta in tre passi (Meta → Auto → Invio) dalla mappa, con meta e prezzo già nel messaggio; nessun invio automatico (TL-11).
 - Disegno unico delle linee della mappa con GSAP 3.15.1 locale e risposta breve al filtro della flotta; statico con «riduci movimento» (TL-12).
-- Aggiunti documenti di accessibilità e supporto, modulo per segnalazioni di vulnerabilità e configurazioni per il repository.
+
+### Documenti e test
+
+- Documenti e test allineati al redesign, esecuzione 5 dei casi di test accettata: 19 PASS, 1 PARZIALE (TL-13).
+- File del repository aggiornati: README, AGENTS, CONTRIBUTING, ACCESSIBILITY, SECURITY, modelli di GitHub, `.nvmrc`; la CI usa `npm run check` (TL-RP).
+
+### Repository
+
+- Licenza GNU AGPL v3 per il codice; materiali di terzi con le proprie licenze.
+- CODEOWNERS, Dependabot per le GitHub Actions, documenti di accessibilità e supporto, modulo per segnalazioni private di vulnerabilità.

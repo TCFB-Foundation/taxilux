@@ -1,6 +1,7 @@
 name: Segnalazione di difetto
 description: Qualcosa non funziona come descritto nel RAD o nel TCS
 title: "Bug: "
+labels: ["bug"]
 body:
   - type: textarea
     id: cosa
