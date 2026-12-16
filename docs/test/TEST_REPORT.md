@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.5.1 |
+| Riferimento | TL-TR-ver1.6.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.1 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 15/12/2026 | 1.4.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Sezione 9: esecuzione TL-13 sul redesign v2. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione TL-13 accettata; TC-TL-14 chiuso. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Sezione 10: esecuzione TL-14. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -45,6 +46,7 @@
 - [7. Esecuzione TL-06: accessibilità, prestazioni e regressione](#7-esecuzione-tl-06-accessibilità-prestazioni-e-regressione)
 - [8. Collaudo pubblico del 15/12/2026](#8-collaudo-pubblico-del-15122026)
 - [9. Esecuzione TL-13: redesign v2](#9-esecuzione-tl-13-redesign-v2)
+- [10. Esecuzione TL-14: animazioni in risposta](#10-esecuzione-tl-14-animazioni-in-risposta)
 
 | Attributo | Valore |
 |---|---|
@@ -175,3 +177,19 @@ Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di sch
 | Larghezze | 320…1440 px senza scorrimento orizzontale né sovrapposizioni sulla mappa | IT ed EN. |
 
 Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK) il 16/12/2026 e TC-TL-14 è PASS.
+
+## 10. Esecuzione TL-14: animazioni in risposta
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `af6ef8e` (ramo `feat/tl-14-animazioni-interattive`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.3 |
+| Test automatici | 83 test con `npm test` e `deno test`, 83 passati |
+| Esito | Casi rieseguiti tutti PASS; stato dei 21 casi 20 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §7) |
+
+| Misura | Esecuzione 5 | Esecuzione 6 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 572–600 ms | 612–648 ms | Elemento `H1#heading` in entrambe; circa 40 ms in più per il codice aggiunto. |
+| CLS di laboratorio | 0,015 / 0,055 | 0,015 / 0,061 | IT / EN, sotto 0,1. |
+| Dal clic su una fermata a due fotogrammi dopo | 157–167 ms | 171–263 ms | Misura che comprende lo strumento, non un INP. Il lavoro in più è taxi e tabellone. |
+| Apertura | Linee complete a 2,6 s | Linee e fermate complete a 3,0 s | Un solo momento ≤ 3 s; fermo dopo. |
