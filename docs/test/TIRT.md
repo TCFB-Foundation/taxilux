@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.12.0 |
+| Riferimento | TL-TIRT-ver1.12.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.12.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -35,6 +35,7 @@
 | 16/12/2026 | 1.10.0 | Esecuzione 11 (TL-30…TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Esecuzione 12 (TL-34, TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Esecuzione 13 (TL-36). | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.1 | Esecuzioni 11–13 accettate dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -312,6 +313,8 @@ Caso nuovo di TL-36 e regressione della flotta, sul ramo `feat/tl-36-rimessa` (c
 | 11 (stato aggiornato dei 35 casi) | 33 | 2 | 0 | 0 |
 | 12 (stato aggiornato dei 37 casi) | 35 | 2 | 0 | 0 |
 | 13 (stato aggiornato dei 38 casi) | 36 | 2 | 0 | 0 |
+
+**Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
