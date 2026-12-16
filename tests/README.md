@@ -45,6 +45,7 @@ Test con `node:test`, senza dipendenze. Il helper `helpers.mjs` carica gli scrip
 | `images.test.mjs` | Foto e fallback |
 | `pages.test.mjs` | Pagine IT/EN |
 | `release.test.mjs` | Pacchetto e CI |
+| `design.test.mjs` | Token del redesign, contrasti, caratteri locali, focus |
 
 ## 2. Comandi
 

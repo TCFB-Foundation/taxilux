@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.1.3 |
+| Riferimento | TL-DSN-ver1.2.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.3 |
+| Versione | 1.2.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.2.0 | Token, caratteri e focus del redesign v2 (TL-09). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -32,10 +33,27 @@
 
 ## Sommario
 
+- [Redesign v2 «Segnaletica»](#redesign-v2-segnaletica)
 - [Direzione visiva](#direzione-visiva)
 - [Percorso proposto](#percorso-proposto)
 - [Movimento](#movimento)
 - [Prestazioni](#prestazioni)
+
+## Redesign v2 «Segnaletica»
+
+La fonte del disegno è il file Figma «TaxiLux — Redesign 2026», pagina «Redesign v2 · Segnaletica». Il tema nasce dalla segnaletica stradale e dalle linee di trasporto: una mappa schematica dei percorsi da Caselle alle Alpi porta le tariffe fisse sulle fermate; su telefono diventa un tabellone. Il giallo segnale è l'unico accento; il simbolo Torino del logo resta oro.
+
+| Token | Valore | Uso |
+|---|---|---|
+| `--notte` | #0F1115 | Fondo |
+| `--asfalto` / `--asfalto-chiaro` | #1A1D22 / #262A31 | Superfici e foto in attesa |
+| `--bianco` | #F4F4F1 | Testo |
+| `--grigio-cartello` | #9AA0A8 | Testo secondario (≥ 5,4:1 su tutte le superfici) |
+| `--bordo-controllo` | #6E747E | Bordi di pulsanti e filtri (≥ 3:1, WCAG 1.4.11) |
+| `--giallo-segnale` | #FFCC00 | Azioni, linee, prezzi |
+| `--verde-libero` | #3DDC84 | Indicatore «in servizio» |
+
+Caratteri: Barlow Condensed (insegne e titoli) e Barlow (testo), licenza SIL OFL 1.1, ospitati in `assets/fonts/` senza richieste esterne. Focus: anello giallo di 3 px con stacco di 3 px. I contrasti e i caratteri locali sono verificati da `tests/design.test.mjs`.
 
 ## Direzione visiva
 
