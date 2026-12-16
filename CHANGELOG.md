@@ -29,6 +29,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - «Chiama» nella testata diventa giallo pieno con l'icona del telefono, squilla e pulsa ogni 4 s; sul telefono resta come pulsante rotondo invece di sparire (TL-31).
 - Lo schema «Torino e Milano, giorno e notte» si compone in modo fluido: linea, fermate, rami, ramo tratteggiato e scritte in sequenza; anche le linee della mappa iniziale ora si disegnano gradualmente invece di comparire di colpo (TL-32).
 - Nessuna barra di scorrimento orizzontale della pagina, anche quando un'animazione sporge per un istante e nei browser senza `overflow: clip` (TL-33).
+- Catalogo: tolti Chevrolet Captiva e Chevrolet Impala, aggiunta BMW 7 Series (First Class), «Ford Fusion»; Comfort e Business riassegnate dal PM; nuova foto della Classe V; in «Tutti» le classi sono mescolate (TL-34).
 
 ### Documenti e test
 

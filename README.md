@@ -10,7 +10,7 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 |---|---|
 | `index.html`, `en/index.html` | Pagine IT ed EN, con gli stessi ID e le stesse sezioni |
 | `style.css` | Token del redesign v2 «Segnaletica», mappa, tabellone, sezioni |
-| `fleet.js` | Dati della flotta: 29 modelli, classi e fonti delle foto |
+| `fleet.js` | Dati della flotta: 28 modelli, classi, fonti delle foto e ordine mescolato di «Tutti» |
 | `booking.js` | Facade e Adapter dei collegamenti di richiesta (telefono, WhatsApp, email) |
 | `images.js` | Proxy delle foto con una sorgente di riserva |
 | `request-flow.js` | Passi della richiesta (Meta → Auto → Invio), funzione pura |

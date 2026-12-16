@@ -116,7 +116,8 @@ function selectClass(category, { animate = true } = {}) {
   if (animate) motion.reveal([...grid.children].filter(card => !card.hidden && !card.hasAttribute("data-copy")));
 }
 
-grid.append(...fleet.map(createCar));
+// TL-34: ordine mescolato tra le classi, nuovo a ogni apertura della pagina (fleet.js, mixedOrder).
+grid.append(...mixedOrder(fleet).map(index => createCar(fleet[index], index)));
 for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti", ...classes })) {
   const button = document.createElement("button");
   button.type = "button";
