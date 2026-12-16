@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.10.0 |
+| Riferimento | TL-DSN-ver1.11.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.0 |
+| Versione | 1.11.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,7 @@
 | 16/12/2026 | 1.8.0 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Nuove sezioni (TL-19). | Denis7Kom (DK) |
+| 16/12/2026 | 1.11.0 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -111,6 +112,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
 **Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
+
+**Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo passa da opacità 0,6 e 16 px più in basso a pieno, con la fermata che diventa gialla. Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
 
 **Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 40 px/s e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
 

@@ -31,3 +31,4 @@ export const attributeValues = (page, attribute) =>
 export const decodeEntities = value => value.replaceAll('&amp;', '&');
 export const setupMarquee = runInNewContext(`${read('motion.js')}\nsetupMarquee`);
 export const setupCursorGlow = runInNewContext(`${read('motion.js')}\nsetupCursorGlow`);
+export const setupScrollStory = runInNewContext(`${read('motion.js')}\nsetupScrollStory`);

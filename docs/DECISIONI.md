@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.6.0 |
+| Riferimento | TL-DEC-ver1.7.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,7 @@
 | 16/12/2026 | 1.4.0 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Pagina più lunga con soli fatti del RAD (TL-19). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | GSAP ScrollTrigger (TL-20). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -57,5 +58,6 @@
 | Nastro della flotta | Il 16/12/2026 il PM ha chiesto che le schede dei modelli scorrano da sole come un nastro e si fermino al passaggio del mouse, con la scheda sotto il mouse ingrandita, e che la barra di scorrimento grigia sparisca. Il nastro scorre a 40 px/s con `scrollLeft` (tastiera, rotella e dito restano nativi) e ricomincia senza stacco grazie a copie inert e aria-hidden. Si ferma con mouse sopra, fuoco, tocco (riparte dopo 3 s), fuori schermo, scheda del browser nascosta e interruttore spento: così WCAG 2.2.2 resta rispettato. Senza barra, due frecce sostituiscono lo scorrimento con il mouse (TL-17). |
 | Luce del cursore | Il 16/12/2026 il PM ha chiesto che il cursore sia illuminato. Scelta: un alone giallo tenue (al massimo 10 % di opacità al centro, 520 px) segue il puntatore sopra la pagina, come un faro di notte; il cursore di sistema resta. Solo con mouse o trackpad, non riceve clic, spento con l'interruttore «Animazioni» e senza JavaScript (TL-18). |
 | Pagina più lunga | Il 16/12/2026 il PM ha chiesto una pagina più lunga senza fornire nuovi materiali. Le nuove sezioni (TL-19) riordinano solo fatti già confermati nel RAD: «Dall'atterraggio alla meta» (TL-R04, TL-R05, TL-R03), «In numeri» (2011, 24/7, 30 min, 2 ore, 1 ora), «Torino e Milano» come schema di linea, non come carta in scala, e otto domande frequenti. Nessuna cifra, recensione o storia nuova. Motion escluso: le animazioni restano su GSAP. |
+| GSAP ScrollTrigger | Il 16/12/2026 il PM ha chiesto GSAP ScrollTrigger e ha escluso Motion. ScrollTrigger 3.15.1, stessa versione e stessa licenza «no charge» del nucleo già approvata, copiato senza modifiche in `vendor/gsap/` (44 683 byte). Usato solo per il racconto a scorrimento (TL-20); con l'interruttore spento tutti gli ScrollTrigger vengono rimossi. |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |
