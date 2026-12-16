@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.4 |
+| Riferimento | TL-SCRUM-ver1.4.5 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.4 |
+| Versione | 1.4.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.4.2 | Scheda TL-14. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.3 | TL-14 completata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.4 | Scheda TL-15. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.5 | TL-15 completata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -111,7 +112,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-12 | Movimento con GSAP locale (#49) | Sito | Media | DK | GF | Completata |
 | TL-13 | Documenti e test del redesign (#50) | Documenti | Media | DK | GF | Completata |
 | TL-14 | Animazioni in risposta alle azioni (#63) | Sito | Media | DK | GF | Completata |
-| TL-15 | Pulsante «Riduci movimento» (#66) | Sito | Media | DK | GF | In revisione |
+| TL-15 | Pulsante «Riduci movimento» (#66) | Sito | Media | DK | GF | Completata |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
