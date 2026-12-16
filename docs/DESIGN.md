@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.13.0 |
+| Riferimento | TL-DSN-ver1.14.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.14.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.11.0 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Bagagliaio (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.14.0 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -112,6 +113,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+**Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
 
 **Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
 

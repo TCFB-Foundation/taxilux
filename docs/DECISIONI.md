@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.9.0 |
+| Riferimento | TL-DEC-ver1.9.1 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.9.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.7.0 | GSAP ScrollTrigger (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Rapier 2D (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.1 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -63,5 +64,6 @@
 | GSAP ScrollTrigger | Il 16/12/2026 il PM ha chiesto GSAP ScrollTrigger e ha escluso Motion. ScrollTrigger 3.15.1, stessa versione e stessa licenza «no charge» del nucleo già approvata, copiato senza modifiche in `vendor/gsap/` (44 683 byte). Usato solo per il racconto a scorrimento (TL-20); con l'interruttore spento tutti gli ScrollTrigger vengono rimossi. |
 | Cielo su GPU | Il 16/12/2026 il PM ha chiesto WebGPU e GLSL. `sky.js` disegna lo stesso cielo notturno con WebGPU (shader in WGSL, il linguaggio di WebGPU) e, dove WebGPU manca, con WebGL2 (shader in GLSL ES 3.0); senza nessuno dei due resta lo sfondo CSS. Nessuna libreria. Luminosità massima 0,16 (41/255) perché il testo sopra resti oltre 4,5:1. Movimento continuo solo da 900 px, fino a 30 fotogrammi al secondo, fermo fuori schermo, con la scheda nascosta e con l'interruttore spento: così WCAG 2.2.2 resta rispettato (TL-21). |
 | Rapier 2D | Il 16/12/2026 il PM ha approvato Rapier. `@dimforge/rapier2d-compat` 0.21.0, Apache 2.0, copiato senza modifiche in `vendor/rapier/` (3 409 863 byte, circa 1,29 MB con gzip: il WebAssembly è incluso). Si usa la variante `-compat` perché si carica nel browser senza bundler. `trunk.js` lo importa solo quando il bagagliaio è a meno di 600 px dallo schermo e l'interruttore è acceso: apertura della pagina e LCP non cambiano. Il gioco non indica capienze di bagagli: nessun dato verificato le sostiene (TL-22). |
+| Cartelli della testata | Il 16/12/2026 il PM ha scelto la variante C: «IT | EN» e «Animazioni» come due cartelli stradali fuori dal menu, perché «EN» si confondeva con le voci del menu e con la levetta (TL-23). |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |

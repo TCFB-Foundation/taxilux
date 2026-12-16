@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.3.2 |
+| Riferimento | TL-MU-ver1.3.3 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.2 |
+| Versione | 1.3.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 16/12/2026 | 1.3.0 | Pulsante «Riduci movimento» (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.1 | Interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.2 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.3 | Cartelli lingua e animazioni (TL-23). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -110,7 +111,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 |---|---|
 | 1. Premi **Tab** per spostarti tra menu, mete della mappa, filtri, schede e contatti. Il contorno attorno all'elemento mostra dove sei. Dopo la scelta di una meta il cursore passa da solo al passo successivo; Esc chiude la richiesta. | TC-TL-08, TC-TL-18 |
 | 2. Premi **Invio** per attivare un collegamento o un filtro. | Requisito TL-R08 |
-| 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta e le fermate si accendono al passaggio della linea, in circa due secondi e mezzo; poi tutto resta fermo. Le altre animazioni partono solo quando agisci: il taxi verso la meta, il tabellone con meta e prezzo, il biglietto con il timbro. Per spegnere le animazioni sposta a sinistra la levetta **Animazioni** (Animations), ultima voce del menu: diventa grigia e il sito lo ricorda alla visita successiva. Spostala di nuovo per riaccenderle. | TL-NF01, TL-NF06, TC-TL-22 |
+| 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta e le fermate si accendono al passaggio della linea, in circa due secondi e mezzo; poi tutto resta fermo. Le altre animazioni partono solo quando agisci: il taxi verso la meta, il tabellone con meta e prezzo, il biglietto con il timbro. Per spegnere le animazioni premi il cartello giallo **Animazioni** (Animations), accanto al cartello **IT | EN**: diventa grigio e il sito lo ricorda alla visita successiva. Premilo di nuovo per riaccenderle. Per cambiare lingua premi **EN** o **IT** sul cartello bianco. | TL-NF01, TL-NF06, TC-TL-22 |
 
 ## 3. Glossario
 

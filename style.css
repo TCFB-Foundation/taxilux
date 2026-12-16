@@ -52,29 +52,34 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 .top nav { display: flex; gap: clamp(14px, 3vw, 40px); font-weight: 600; font-size: .95rem; }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .top nav a:hover, .footer a:hover { color: var(--giallo-segnale); }
-.top nav .motion-switch { margin-inline-start: clamp(6px, 1vw, 12px); }
+.top .plates { margin-inline-start: auto; }
 /* Testata su due righe quando non c'è spazio: logo e «Chiama» sopra, menu sotto (TL-15, TL-16). */
 @media (max-width: 960px) {
   .top { flex-wrap: wrap; row-gap: 0; padding-block: 10px; }
   .top nav { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: 0 clamp(14px, 3vw, 32px); }
 }
 
-/* Interruttore «Animazioni» nell'ultimo posto del menu (TL-16): piccolo, con lo stato leggibile dal cursore.
-   Lo stato visivo segue :root[data-motion], già impostato dalla testata prima del disegno: nessun lampo dallo stato acceso a quello spento. */
-.motion-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--grigio-cartello); font: 600 .8rem/1 var(--font-testo); cursor: pointer; }
+/* Lingua e animazioni come cartelli stradali (TL-23, variante C del PM): fuori dal menu, uno accanto all'altro.
+   «IT | EN» è un cartello bianco a due segmenti; «Animazioni» un cartello giallo con l'onda, grigio e piatto se spento.
+   Lo stato visivo segue :root[data-motion], già impostato dalla testata prima del disegno. */
+.plates { display: flex; align-items: center; gap: 10px; }
+.plate { display: inline-flex; align-items: stretch; min-height: 36px; border: 2px solid var(--bianco); border-radius: 6px; overflow: hidden; font: 700 .95rem/1 var(--font-insegna); letter-spacing: .04em; text-transform: uppercase; }
+.plate-lang > * { display: inline-flex; align-items: center; padding: 0 10px; }
+.plate-lang [aria-current="true"] { background: var(--bianco); color: var(--notte); }
+.plate-lang a:hover { background: var(--asfalto-chiaro); color: var(--bianco); }
+.motion-switch { gap: 6px; align-items: center; padding: 0 10px; border-color: var(--giallo-segnale); background: none; color: var(--giallo-segnale); cursor: pointer; }
 :root:not(.js) .motion-switch { display: none; }
-.motion-switch-track { position: relative; width: 34px; height: 20px; border-radius: 999px; background: var(--giallo-segnale); transition: background-color .25s ease; }
-.motion-switch-knob { position: absolute; top: 2px; left: 16px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--notte); transition: left .25s cubic-bezier(.65, 0, .35, 1); }
-.motion-switch svg { width: 10px; height: 10px; fill: none; stroke: var(--giallo-segnale); stroke-width: 1.6; stroke-linecap: round; overflow: visible; }
+.motion-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; overflow: visible; }
 .motion-switch .wave-on { animation: motion-wave 1.6s ease-in-out infinite alternate; }
 .motion-switch .wave-off { opacity: 0; }
-@keyframes motion-wave { to { transform: translateX(-1.5px); } }
-.motion-switch:hover { color: var(--bianco); }
-:root[data-motion="reduce"] .motion-switch-track { background: var(--bordo-controllo); }
-:root[data-motion="reduce"] .motion-switch-knob { left: 2px; background: var(--grigio-cartello); }
-:root[data-motion="reduce"] .motion-switch svg { stroke: var(--notte); }
+@keyframes motion-wave { to { transform: translateX(-2px); } }
+.motion-switch:hover { background: rgb(255 204 0 / .12); }
+:root[data-motion="reduce"] .motion-switch { border-color: var(--bordo-controllo); color: var(--grigio-cartello); }
 :root[data-motion="reduce"] .motion-switch .wave-on { opacity: 0; }
 :root[data-motion="reduce"] .motion-switch .wave-off { opacity: 1; }
+/* Le targhette sono alte 36 px; il bersaglio arriva a 44 px con il margine invisibile. */
+.plate-lang > *, .motion-switch { position: relative; }
+.plate-lang > a::after, .motion-switch::after { content: ""; position: absolute; inset: -4px 0; }
 
 /* Pulsanti */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: var(--raggio-piccolo); font-weight: 600; font-size: 1rem; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
@@ -391,7 +396,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .wordmark img { width: 130px; }
   .top-cta { display: none; }
   .top nav { gap: 0 16px; font-size: .9rem; }
-  /* Sul telefono resta solo la levetta: il nome «Animazioni» è ancora letto dagli screen reader. */
+  /* Sul telefono il cartello mostra solo l'onda: il nome «Animazioni» è ancora letto dagli screen reader. */
   .motion-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .section-head { display: block; }
   .section-head > p { margin-top: 14px; }
