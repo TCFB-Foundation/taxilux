@@ -22,3 +22,9 @@ npm test
 Il workflow CI esegue i controlli, `npm test` e `deno test` nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
 
 Per contribuire, leggere [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e il [codice di condotta](CODE_OF_CONDUCT.md). Le segnalazioni riservate seguono [SECURITY](SECURITY.md).
+
+## Licenza
+
+Copyright © 2026 TCFB Foundation. Il codice del progetto è distribuito secondo la [GNU Affero General Public License v3.0](LICENSE).
+
+Fotografie e altri materiali di terzi sono soggetti ai diritti e alle autorizzazioni dei rispettivi titolari. La licenza del codice non concede diritti su marchi o materiali di terzi.
