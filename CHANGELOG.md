@@ -12,6 +12,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Disegno unico delle linee della mappa con GSAP 3.15.1 locale e risposta breve al filtro della flotta; statico con «riduci movimento» (TL-12).
 - Animazioni in risposta alle azioni: fermate che si accendono con la linea, linea evidenziata, taxi verso la meta, tabellone a palette, biglietto con timbro e matrice da strappare, aereo nascosto; la griglia delle fermate non copre più «Aeroporto di Torino» (TL-14).
 - Pulsante «Riduci movimento» nella testata: spegne ogni animazione e il browser ricorda la scelta; la preferenza di sistema non si applica più da sola. Testata su due righe sotto 1100 px (TL-15).
+- Il pulsante «Riduci movimento» diventa la levetta «Animazioni» nel menu: gialla accesa, grigia spenta, sul telefono senza testo visibile. Testata di nuovo su una riga da 961 px (TL-16).
 
 ### Documenti e test
 

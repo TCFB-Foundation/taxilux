@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.5 |
+| Riferimento | TL-MAP-ver1.4.6 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.5 |
+| Versione | 1.4.6 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.4.3 | TL-14 completata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.4 | Scheda TL-15. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.5 | TL-15 completata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.6 | Scheda TL-16. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -63,6 +64,7 @@
 | TL-13 | Tutti | Documenti e test del redesign, esecuzione 5 | Completata (#50) |
 | TL-14 | TL-R08, TL-NF01/06 | Animazioni in risposta alle azioni, esecuzione 6 | Completata (#63) |
 | TL-15 | TL-R08, TL-NF01/06 | Pulsante «Riduci movimento», esecuzione 7 | Completata (#66) |
+| TL-16 | TL-R08, TL-NF01 | Interruttore «Animazioni» al posto del pulsante | In revisione (#69) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

@@ -153,20 +153,25 @@ test('animazioni in risposta (TL-14): taxi, aereo, tabellone e biglietto decorat
   }
 });
 
-test('pulsante «Riduci movimento» (TL-15): in testata, IT/EN, nascosto senza JavaScript, scelta letta prima del disegno', () => {
-  for (const [language, label] of [['it', 'Riduci movimento'], ['en', 'Reduce motion']]) {
+test('interruttore «Animazioni» (TL-16): ultimo nel menu, role=switch, IT/EN, nascosto senza JavaScript, scelta letta prima del disegno', () => {
+  for (const [language, label] of [['it', 'Animazioni'], ['en', 'Animations']]) {
     const page = html[language];
     const header = page.match(/<header class="top wrap">[\s\S]*?<\/header>/)?.[0] ?? '';
-    assert.match(header, new RegExp(`</nav>\\s*<button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">${label}</button>`));
+    const nav = header.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
+    assert.match(nav, new RegExp(`<button type="button" class="motion-switch" id="motion-toggle" role="switch" aria-checked="true">[\\s\\S]*?<span class="motion-switch-label">${label}</span></button></nav>`));
+    assert.match(nav, /<span class="motion-switch-track" aria-hidden="true">/, `${language}: la grafica dell'interruttore non è letta`);
+    assert.doesNotMatch(header, /class="motion-toggle"|Riduci movimento|Reduce motion/);
     const head = page.slice(0, page.indexOf('</head>'));
     assert.match(head, /localStorage\.getItem\("taxilux-motion"\) === "reduce"/);
     assert.match(head, /dataset\.motion = "reduce"/);
     assert.match(head, /classList\.add\("js"\)/, `${language}: il pulsante occupa il suo posto prima di site.js`);
     assert.doesNotMatch(head, /prefers-reduced-motion/, `${language}: la preferenza di sistema non si applica da sola`);
   }
-  assert.match(read('style.css'), /:root:not\(\.js\) \.motion-toggle \{ display: none; \}/);
+  assert.match(read('style.css'), /:root:not\(\.js\) \.motion-switch \{ display: none; \}/);
   const site = read('site.js');
   assert.match(site, /localStorage\.setItem\("taxilux-motion", "reduce"\)/);
   assert.match(site, /catch \(error\)/, 'archivio non disponibile gestito');
   assert.doesNotMatch(site, /prefers-reduced-motion/);
+  assert.match(site, /setAttribute\("aria-checked", String\(!reduce\)\)/, 'acceso = animazioni attive');
+  assert.match(read('style.css'), /:root\[data-motion="reduce"\] \.motion-switch-knob \{ left: 2px;/, 'stato spento leggibile');
 });

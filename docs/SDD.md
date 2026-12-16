@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.4.3 |
+| Riferimento | TL-SDD-ver1.4.4 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.3 |
+| Versione | 1.4.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.4.1 | Esecuzione senza barra delle classi; rimando a SD-TL-06 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.2 | Animazioni in risposta alle azioni (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.3 | Pulsante «Riduci movimento» (TL-15). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.4 | Interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -70,7 +71,7 @@ Il disegno traduce il [RAD](RAD.md) in una struttura implementabile senza aggiun
 | Alta | DG-TL-03 | Il guasto di una foto o di un'app esterna non impedisce di leggere e contattare. | Affidabilità | TL-NF02 |
 | Alta | DG-TL-04 | Nessun segreto, dato personale o dato di pagamento entra nel sito. | Dati e pubblicazione | TL-NF05 |
 | Media | DG-TL-05 | Il layout è stabile da 320 px e il carico iniziale è contenuto. | Prestazioni | TL-NF03 |
-| Media | DG-TL-06 | Il sito è usabile da tastiera e il movimento si spegne con un pulsante. | Usabilità | TL-NF01, TL-R08 |
+| Media | DG-TL-06 | Il sito è usabile da tastiera e il movimento si spegne con un interruttore. | Usabilità | TL-NF01, TL-R08 |
 | Media | DG-TL-07 | La manutenzione non richiede compilazione e il sito funziona da una sottocartella. | Supportabilità | TL-NF04 |
 
 ### 1.3 Trade-off
@@ -115,12 +116,12 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 
 | Sottosistema | Fornisce | File | Casi d'uso |
 |---|---|---|---|
-| Presentazione | Home, servizi, condizioni, contatti, cambio lingua, stili e pulsante «Riduci movimento». | `index.html`, `en/index.html`, `style.css` | UC-TL-03, UC-TL-04 |
+| Presentazione | Home, servizi, condizioni, contatti, cambio lingua, stili e interruttore «Animazioni». | `index.html`, `en/index.html`, `style.css` | UC-TL-03, UC-TL-04 |
 | Catalogo | Categoria, modello, capacità di riferimento, filtri e conteggio. | `fleet.js`, `site.js` | UC-TL-02 |
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
 | Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro; il pannello compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
-| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con il pulsante «Riduci movimento» o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
+| Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
 
 Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.
