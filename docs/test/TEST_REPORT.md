@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.4.1 |
+| Riferimento | TL-TR-ver1.5.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.1 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.3.0 | Esecuzione TL-06: TC-TL-08, 09 e 13 eseguiti, TC-TL-14 in parte, regressione (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.4.0 | Collaudo pubblico: TC-TL-11 e TC-TL-02 (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.4.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | Sezione 9: esecuzione TL-13 sul redesign v2. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -42,6 +43,7 @@
 - [6. Esecuzione del 15/12/2026](#6-esecuzione-del-15122026)
 - [7. Esecuzione TL-06: accessibilità, prestazioni e regressione](#7-esecuzione-tl-06-accessibilità-prestazioni-e-regressione)
 - [8. Collaudo pubblico del 15/12/2026](#8-collaudo-pubblico-del-15122026)
+- [9. Esecuzione TL-13: redesign v2](#9-esecuzione-tl-13-redesign-v2)
 
 | Attributo | Valore |
 |---|---|
@@ -155,3 +157,20 @@ Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di sch
 
 `drivers.png` risponde 404: è stato rimosso con TL-08 ed è atteso. Nessuna richiesta reale inviata.
 
+## 9. Esecuzione TL-13: redesign v2
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `914407e` (TL-09…TL-12 in `main`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.2 |
+| Test automatici | 75 test con `npm test` e `deno test`, 75 passati; `npm run check` superato |
+| Esito dei 20 casi | 18 PASS, 2 PARZIALE (TC-TL-07 non rieseguito; TC-TL-14 per i testi nuovi), 0 FAIL ([TIRT](TIRT.md) §6) |
+
+| Misura | Risultato | Nota |
+|---|---|---|
+| LCP di laboratorio, 390 px | 584–600 ms (IT), 572–600 ms (EN), elemento `H1#heading` | Il titolo sostituisce la foto come elemento più grande: prima era 1 904 ms sulla foto. |
+| CLS di laboratorio | 0,015 (IT), 0,055 (EN) | Sotto 0,1. Causa probabile: sostituzione dei caratteri con `font-display: swap`; non analizzata oltre. |
+| Disegno delle linee | Completo tra 0,2 s e 2,6 s, fermo dopo | Una volta sola; statico con «riduci movimento», senza JavaScript e sul telefono. |
+| Larghezze | 320…1440 px senza scorrimento orizzontale né sovrapposizioni sulla mappa | IT ed EN. |
+
+Azione aperta: revisione dei testi nuovi del redesign da parte di DK o del referente, per chiudere TC-TL-14.

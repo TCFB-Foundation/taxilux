@@ -4,8 +4,8 @@
 |---|---|
 | ID | SD-TL-04 |
 | Tipo | Sequence diagram |
-| Versione | 1.0 |
-| Data | 15/12/2026 |
+| Versione | 1.1 |
+| Data | 16/12/2026 |
 | Autori | Denis7Kom (DK) |
 | In riferimento a | UC-TL-02 · RAD 3.4.4 |
 | Codice corrispondente | `site.js` |
@@ -25,6 +25,6 @@ sequenceDiagram
   S->>F: Aggiorna il conteggio ("1 modello" o "n modelli")
 ```
 
-Anche i collegamenti della barra sotto il primo schermo (`.classbar a`) chiamano `selectClass` con la propria classe.
+Dopo un clic, `selectClass` chiama `motion.reveal` sulle schede visibili: compaiono in 0,24 s, oppure subito con «riduci movimento» (TL-12). Al caricamento non c'è animazione.
 
 [Indice dei diagrammi](README.md)

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.4.0 |
+| Riferimento | TL-SDD-ver1.4.1 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Richiesta in tre passi e Facade con meta e prezzo (TL-11). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Moduli e ordine degli script con il movimento (TL-12). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.1 | Esecuzione senza barra delle classi; rimando a SD-TL-06 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -175,7 +176,7 @@ Il flusso è guidato dagli eventi del visitatore.
 
 1. **Avvio.** Il browser carica la pagina e, con `defer`, i sette script nell'ordine `fleet.js`, `booking.js`, `images.js`, `request-flow.js`, `vendor/gsap/gsap.min.js`, `motion.js`, `site.js`.
 2. **Inizializzazione.** `site.js` costruisce le schede dal modello `fleet`, crea i pulsanti di classe, imposta il conteggio, monta la foto del primo schermo e riscrive i collegamenti di contatto con la lingua della pagina.
-3. **Esecuzione.** Un clic su un filtro o su un collegamento della barra delle classi aggiorna la visibilità delle schede e il conteggio. Un clic su un collegamento di contatto apre l'app esterna.
+3. **Esecuzione.** Un clic su un filtro aggiorna la visibilità delle schede e il conteggio; le schede visibili compaiono con una breve transizione (TL-12). Una fermata della mappa apre la richiesta in tre passi ([SD-TL-06](diagrams/SD-TL-06.md)). Un clic su un collegamento di contatto apre l'app esterna.
 4. **Arresto.** Nessun processo da fermare: chiudere la pagina termina il codice.
 
 ### 3.6 Condizioni eccezionali

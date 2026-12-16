@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.0.1 |
+| Riferimento | TL-MU-ver1.1.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.1 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 15/12/2026 | 1.0.0 | Prima versione: sette funzioni, passi eseguiti sul sito reale (TL-D7). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.1.0 | Redesign v2: mappa e tabellone, richiesta in tre passi, movimento, nuovi mockup (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -50,7 +51,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | Passi | Riferimento |
 |---|---|
 | 1. Apri la pagina del sito. La pagina italiana è la radice, quella inglese è nella cartella `en/`. | Mockup TL-MU-01 (IT) e TL-MU-07 (EN) |
-| 2. Leggi in alto zona servita (Torino e Milano), disponibilità 24/7 e tempo di arrivo di 30 minuti per le richieste immediate. | ![TL-MU-01](../img/TL-MU-01.png) |
+| 2. Leggi in alto zona servita (Torino e Milano), disponibilità 24/7, tempo di arrivo di 30 minuti per le richieste immediate e le tariffe fisse dall'aeroporto di Torino. Subito sotto trovi **Come si prenota** in tre passi. | ![TL-MU-01](../img/TL-MU-01.png) · ![TL-MU-10](../img/TL-MU-10.png) |
 | 3. Per cambiare lingua premi **EN** nel menu. Nella pagina inglese premi **IT** per tornare. | ![TL-MU-07](../img/TL-MU-07.png) |
 
 ### 2.2. Scoprire i servizi
@@ -74,17 +75,18 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 
 | Passi | Riferimento |
 |---|---|
-| 1. Premi **Tariffe** (Fares). | ![TL-MU-04](../img/TL-MU-04.png) |
+| 1. Le tariffe sono nel primo schermo: sul telefono in un tabellone con la linea gialla, su schermi larghi in uno schema delle linee (non in scala). Dal menu, **Tariffe** (Fares) riporta qui. | ![TL-MU-04](../img/TL-MU-04.png) · ![TL-MU-09](../img/TL-MU-09.png) |
 | 2. Leggi le sei tariffe fisse dall'aeroporto di Torino: Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono per veicolo e per viaggio, entro la capienza. | Requisito TL-R03 |
-| 3. Apri **Acconto e saldo**: importo minimo e acconto €65,48; su un transfer da €100 il saldo è €34,52. | Mockup TL-MU-04 |
+| 3. In **Prima di partire** (Before you travel) apri **Acconto e saldo**: importo minimo e acconto €65,48; su un transfer da €100 il saldo è €34,52. | Requisito TL-R03 |
 | 4. Apri **Pedaggi e spese del viaggio** e **Metodi di pagamento**. | Requisito TL-NF05 |
-| 5. Leggi attesa gratuita di due ore dall'arrivo effettivo e cancellazione gratuita fino a un'ora prima. | ![TL-MU-05](../img/TL-MU-05.png) · Requisito TL-R04 |
+| 5. Nel cartello giallo **Inclusi, senza supplemento** leggi attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi senza supplemento. | ![TL-MU-05](../img/TL-MU-05.png) · Requisito TL-R04 |
 
 ### 2.5. Chiedere un transfer
 
 | Passi | Riferimento |
 |---|---|
-| 1. Premi **Richiedi un transfer** (Request a transfer). Nella sezione Tariffe lo stesso pulsante prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
+| 1. Il modo più rapido: tocca una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): scegli la classe dell'auto (o **Indifferente**), poi WhatsApp, email o telefono. Il messaggio contiene già meta, prezzo, partenza «Aeroporto di Torino» e classe. **Indietro** torna al passo precedente, **Annulla** o Esc chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
+| 1a. In alternativa premi **Richiedi un transfer** (Request a transfer). In **Prima di partire** lo stesso pulsante prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
 | 2. Oppure, su una scheda della flotta, premi la freccia ↗ per preparare una email con il modello scelto nell'oggetto e nel messaggio. | UC-TL-01 |
 | 3. Si apre il tuo programma di posta con destinatario e testo già compilati. **Il messaggio non parte da solo**: controlla, completa percorso, orario e passeggeri, poi invia. | Requisito TL-R02 |
 | 4. Se non si apre alcun programma, copia l'indirizzo `taxilux@gmail.com` e scrivi dal tuo account. | Caso alternativo |
@@ -102,9 +104,9 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 
 | Passi | Riferimento |
 |---|---|
-| 1. Premi **Tab** per spostarti tra menu, filtri, schede e contatti. Il contorno attorno all'elemento mostra dove sei. | TC-TL-08 |
+| 1. Premi **Tab** per spostarti tra menu, mete della mappa, filtri, schede e contatti. Il contorno attorno all'elemento mostra dove sei. Dopo la scelta di una meta il cursore passa da solo al passo successivo; Esc chiude la richiesta. | TC-TL-08, TC-TL-18 |
 | 2. Premi **Invio** per attivare un collegamento o un filtro. | Requisito TL-R08 |
-| 3. Se il sistema chiede meno animazioni, il sito ne rispetta la preferenza. | TL-NF01 |
+| 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta in circa due secondi, poi restano ferme. Se il sistema chiede meno animazioni, la mappa compare subito completa. | TL-NF01, TL-NF06 |
 
 ## 3. Glossario
 

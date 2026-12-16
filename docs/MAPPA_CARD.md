@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.3.5 |
+| Riferimento | TL-MAP-ver1.4.0 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.5 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 15/12/2026 | 1.3.3 | TL-06 completata; TL-07 in revisione. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.4 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.5 | TL-07 completata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Schede TL-09…TL-13 del redesign v2. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -40,7 +41,7 @@
 - [TL-01 · Prima versione visuale e bilingue](#tl-01--prima-versione-visuale-e-bilingue)
 - [Dipendenze e verifiche delle altre schede](#dipendenze-e-verifiche-delle-altre-schede)
 
-| Scheda | Requisiti | Consegna | Stato su GitHub (15/12/2026) |
+| Scheda | Requisiti | Consegna | Stato su GitHub (16/12/2026) |
 |---|---|---|---|
 | TL-01 | TL-R01/R07/R08, TL-NF01/04 | Home, servizi, navigazione IT/EN | Completata (#1) |
 | TL-02 | TL-R02/R07, TL-NF02 | Facade e Adapter per motore di richiesta | Completata (#2) |
@@ -50,6 +51,11 @@
 | TL-06 | TL-R08, TL-NF01/03 | Verifica funzionale, accessibilità, prestazioni e report | Completata (#6) |
 | TL-07 | TL-NF04/05 | Preparazione dell'hosting e verifica pubblica | Completata (#7) |
 | TL-08 | TL-R07/R08, TL-NF03 | Foto degli autisti in file separati, senza bordi bianchi, centrate sul volto | Completata (#36) |
+| TL-09 | TL-R08, TL-NF01 | Token v2, caratteri locali, focus e contrasti del redesign | Completata (#46) |
+| TL-10 | TL-R01/R03/R07/R08, TL-NF03 | Home del redesign v2: mappa delle tariffe, tabellone, sezioni nuove | Completata (#47) |
+| TL-11 | TL-R02/R03 | Richiesta in tre passi dalla mappa | Completata (#48) |
+| TL-12 | TL-R08, TL-NF01/06 | Disegno unico delle linee con GSAP locale | Completata (#49) |
+| TL-13 | Tutti | Documenti e test del redesign, esecuzione 5 | In revisione (#50) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

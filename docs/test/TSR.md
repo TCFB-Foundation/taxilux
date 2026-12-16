@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.2.2 |
+| Riferimento | TL-TSR-ver1.3.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.2 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.2.0 | Esecuzione 3: TC-TL-11 superato sul sito pubblico (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Esecuzione 4 e accettazione (TL-07). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Esecuzione 5 sul redesign v2 e nuovi file di test (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -48,6 +49,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 ## 3. Testing unitario e di integrazione
 
+**Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
+
 Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
 
 | File | Cosa verifica | Casi |
@@ -57,8 +60,11 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/booking.test.mjs` | Canali, lingue, modello, caratteri speciali, iniezione | TC-TL-03, 04, 12, 15, 16 |
 | `tests/fleet.test.mjs` | 29 modelli, classi, capienze, accessibilità, FLOTTA | TC-TL-04, TC-TL-07 |
 | `tests/images.test.mjs` | Foto primaria, riserva, fallimenti | TC-TL-10 |
-| `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout | TC-TL-01, TC-TL-02, TC-TL-09 |
+| `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19 |
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
+| `tests/design.test.mjs` | Token, contrasti, caratteri locali, focus | TC-TL-08, TC-TL-09 |
+| `tests/request-flow.test.mjs` | Passi della richiesta e messaggio con meta e prezzo | TC-TL-12, TC-TL-18 |
+| `tests/motion.test.mjs` | Movimento con GSAP finto, adattatore nullo, riserva CSS, integrità di GSAP | TC-TL-20 |
 
 Struttura dei test: importazioni, inizializzazione (contesto `node:vm` o lettura delle pagine), esecuzione, nessuna pulizia. Non ci sono mock di persistenza perché il sito non ha un database. pgTAP non è applicabile.
 
@@ -68,13 +74,13 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 
 | Sottosistema | Test case | Esiti |
 |---|---|---|
-| Presentazione | TC-TL-01, 02, 08, 09 | 4 PASS (08 e 09 nell'esecuzione 2) |
+| Presentazione | TC-TL-01, 02, 08, 09, 19, 20 | 6 PASS (esecuzione 5) |
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
-| Richiesta | TC-TL-03, 12, 15, 16, 17 | 5 PASS |
+| Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
 | Tariffe e condizioni | TC-TL-05, 06 | 1 PASS, 1 PARZIALE |
-| Contenuti | TC-TL-14 | 1 PARZIALE (parte automatica superata nell'esecuzione 2) |
-| Rilascio e prestazioni | TC-TL-11, 13 | 2 PASS (13 nell'esecuzione 2, 11 nell'esecuzione 3 sul sito pubblico) |
+| Contenuti | TC-TL-14 | 1 PARZIALE (testi nuovi del redesign da rivedere) |
+| Rilascio e prestazioni | TC-TL-11, 13 | 2 PASS (esecuzione 5, 11 sul sito pubblico) |
 
 | Esecuzione | Fallimenti | Successi | Parziali | Non eseguiti |
 |---|---|---|---|---|
@@ -82,12 +88,16 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 2 (stato aggiornato) | 0 | 13 | 3 | 1 |
 | 3 (stato aggiornato) | 0 | 14 | 3 | 0 |
 | 4 (stato aggiornato) | 0 | 16 | 1 | 0 |
+| 5 (stato aggiornato, 20 casi) | 0 | 18 | 2 | 0 |
 
 Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
+
+Dopo l'esecuzione 5 (redesign v2, 20 casi): 18 PASS e 2 PARZIALE (TC-TL-07 come prima; TC-TL-14 perché i testi nuovi non sono ancora stati rivisti). Nessun incidente. Accettazione del Project Manager da registrare.
 
 ## 5. Limiti
 
 - Le foto esterne non sono raggiungibili dall'ambiente: TC-TL-10 usa risposte simulate e non prova i siti reali.
+- L'animazione è verificata leggendo `stroke-dashoffset` in istanti fissi, non osservata da una persona.
 - Lo script di sistema non è nel repository: la prova non è ripetibile con un solo comando.
 - Nessun lettore di schermo, nessun telefono reale.
 - Le prestazioni sono misure di laboratorio con rete e CPU simulate; non ci sono dati di campo.
