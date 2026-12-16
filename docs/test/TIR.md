@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.6.0 |
+| Riferimento | TL-TIR-ver1.7.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.4.0 | Ambiente dell'esecuzione 8. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Ambiente dell'esecuzione 9. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Esecuzione 10. | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | Esecuzione 11. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -145,6 +146,17 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Pacchetto | Output di `node scripts/package-site.mjs`, 32 file (4 123 411 byte), servito via HTTP da `/taxilux/` |
 | Strumento esterno | Controllo delle sovrapposizioni (TC-TL-31) con uno script Playwright fuori dal repository, come gli altri script di questa esecuzione |
 | Limite | Le foto dei modelli da siti esterni non sono raggiungibili dall'ambiente di prova (rete con elenco di siti consentiti) |
+
+### 4.8 Esecuzione 11
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 11 · 16/12/2026 · schede TL-30 (#101), TL-31 (#102), TL-32 (#103), TL-33 (#104) |
+| Codice | Ramo `fix/tl-33-scorrimento-orizzontale` su `main` `4c01ff2` |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 114 test, 114 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux, anche con barre di scorrimento classiche (15 px); 320–1440 px; levetta spenta, senza JavaScript |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 32 file (4 131 175 byte) |
+| Limite | Il browser e il sistema in cui il PM ha visto la barra orizzontale non sono noti; foto dei modelli da siti esterni non raggiungibili dall'ambiente di prova |
 
 ## 5. Test Incident Report
 

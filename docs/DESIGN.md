@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.4 |
+| Riferimento | TL-DSN-ver1.17.5 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.4 |
+| Versione | 1.17.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -40,6 +40,7 @@
 | 16/12/2026 | 1.17.2 | Cambio di lingua fluido (TL-30). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.3 | «Chiama» in evidenza (TL-31). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.4 | Percorso delle città (TL-32). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.5 | Nessuno scorrimento orizzontale (TL-33). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -126,6 +127,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **«Chiama» in evidenza (TL-31).** Il pulsante «Chiama» della testata è giallo pieno con l'icona del telefono. Ogni 4 s l'icona squilla per circa un secondo e un alone giallo si allarga dal bordo (ombra, quindi nessuno scorrimento laterale). L'animazione si ferma al passaggio del mouse, al fuoco, con «Animazioni» spento e senza JavaScript. Sotto 720 px resta un pulsante rotondo di 44 px con la sola icona (il nome resta per gli screen reader); sotto 360 px marchio e cartelli si stringono perché tutto stia sulla prima riga.
 
 **Percorso delle città (TL-32).** Lo schema si compone in 2,6 s quando entra nello schermo: la linea gialla Torino–Milano si disegna da sinistra (1,1 s) e ogni fermata si accende con un piccolo rimbalzo quando la linea la raggiunge; poi i tre rami verso gli aeroporti, uno dopo l'altro; il ramo tratteggiato verso Roma si scopre con una maschera; le scritte arrivano in dissolvenza dopo la loro fermata. Causa del «di colpo» trovata durante il lavoro: GSAP arrotondava `stroke-dashoffset` al pixel e, con `pathLength="1"`, le linee passavano da 1 a 0 in un solo fotogramma (anche nella mappa iniziale); ora `autoRound: false`.
+
+**Nessuno scorrimento orizzontale (TL-33).** Il PM vedeva una barra di scorrimento orizzontale in fondo alla pagina con le animazioni accese. In Chromium su Linux non si riproduce, nemmeno con le barre di scorrimento classiche: la causa più probabile è il timbro degli autisti (TL-26) in un browser senza `overflow: clip` o con la versione precedente in cache. Due difese: `overflow-x: hidden` su `html` (il valore passa alla finestra, quindi scorrimento verticale, pin di ScrollTrigger e sticky non cambiano) e `overflow: hidden` sulla sezione autisti dove `clip` non esiste.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

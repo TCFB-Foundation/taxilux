@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.9.2 |
+| Riferimento | TL-TIRT-ver1.10.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.2 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.9.0 | Esecuzione 10 (TL-23…TL-27). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.0 | Esecuzione 11 (TL-30…TL-33). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -231,7 +232,32 @@ Casi toccati dalle schede TL-23…TL-27 e regressione, al commit `5702b02` (ramo
 | TC-TL-30 | — | Claude | 16/12/2026 | PASS | Autisti dal 135 % e trasparenti a 1, servizi da −140 px con rimbalzo, inclusi da 0,35 a 1 in ordine; levetta spenta: stato finale subito. |
 | TC-TL-31 | — | Claude | 16/12/2026 | PASS | 14 pagine (IT ed EN a 7 larghezze): 0 sovrapposizioni tra testi e tra testi e linee. Trovato e corretto: «dal 2011» / «since 2011» a 320 px. Controllo dello strumento: la scritta aggiunta su Milano Linate è segnalata due volte. |
 
-## 12. Riepilogo
+## 12. Esecuzione 11 · 16/12/2026 · lingua, «Chiama», percorso delle città, scorrimento orizzontale TL-30…TL-33
+
+Casi nuovi delle schede TL-30…TL-33 e regressione, sul ramo `fix/tl-33-scorrimento-orizzontale` (che contiene TL-30…TL-32 già in `main`), pacchetto servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 10. Ambiente nel [TIR](TIR.md) §4.8, misure nel [Test Report](TEST_REPORT.md) §15.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-02 | — | Claude | 16/12/2026 | PASS | `/taxilux/` ↔ `/taxilux/en/` con il cartello animato; `lang` corretto. |
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi invariati: Tutti 29, First 5, Business 6, Comfort 10, Lounge 6, Special One 2. |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 80 fermate di tabulazione; dopo «English» vengono «Animazioni» e «Chiama». |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN, anche con barre di scorrimento classiche. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | 36 misure a 390 px: LCP 764–836 ms, `H1#heading`; CLS 0,014 / 0,053. Sotto i 2,5 s del caso. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | 11 ScrollTrigger; pin, cifre e schema delle città come previsto; levetta spenta: stato finale. |
+| TC-TL-21 | — | Claude | 16/12/2026 | PASS | WebGL2 e WebGPU in movimento, fermi con la levetta spenta; nessun errore. |
+| TC-TL-22 | — | Claude | 16/12/2026 | PASS | Cartelli e «Chiama» sulla prima riga: testata 116 px a 320 px, 120 px a 390 px. |
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | Nastro a 70 px/s, 29 copie nascoste, pause e frecce come prima. |
+| TC-TL-27 | — | Claude | 16/12/2026 | PARZIALE | Differenza media WGSL/GLSL 0,37/255. LCP: 10 misure su 36 oltre gli 800 ms del caso (mediana circa 793 ms, circa 35 ms più dell'esecuzione 10 nella stessa sessione). |
+| TC-TL-28 | — | Claude | 16/12/2026 | PASS | Rapier pronto in 511 ms, fermo dopo 2,75 s; comandi come prima. |
+| TC-TL-29 | — | Claude | 16/12/2026 | PASS | Torino €65,48 + €34,52 = €100; Serre Chevalier €481. |
+| TC-TL-30 | — | Claude | 16/12/2026 | PASS | Sequenze di autisti, servizi e inclusi invariate. |
+| TC-TL-31 | — | Claude | 16/12/2026 | PASS | 14 pagine, 0 sovrapposizioni (lo strumento ora ignora i testi nascosti per gli screen reader con `clip-path: inset(50%)`). |
+| TC-TL-32 | — | Claude | 16/12/2026 | PASS | Cursore a metà corsa a 150 ms, `/en/` dopo circa 370 ms; indietro fermo su IT; con la levetta spenta nessuna attesa. |
+| TC-TL-33 | — | Claude | 16/12/2026 | PASS | Giallo, `tel:+393509234138`, animazioni attive e ferme con la levetta spenta; 44 × 44 px sul telefono sulla prima riga. |
+| TC-TL-34 | — | Claude | 16/12/2026 | PASS | Linea dello schema 1 → 0,91 → 0,69 → 0,36 → 0,12 → 0 ogni 200 ms; mappa iniziale da 0,92 a 0 in 1,6 s; senza JavaScript schema completo. |
+| TC-TL-35 | — | Claude | 16/12/2026 | PASS | 0 a ogni passo (3 larghezze × levetta accesa/spenta); con un elemento largo 3000 px `scrollX` resta 0. La barra vista dal PM non è stata riprodotta: browser e sistema del PM non noti. |
+
+## 13. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -245,6 +271,7 @@ Casi toccati dalle schede TL-23…TL-27 e regressione, al commit `5702b02` (ramo
 | 8 (stato aggiornato dei 24 casi) | 23 | 1 | 0 | 0 |
 | 9 (stato aggiornato dei 28 casi) | 27 | 1 | 0 | 0 |
 | 10 (stato aggiornato dei 31 casi) | 29 | 2 | 0 | 0 |
+| 11 (stato aggiornato dei 35 casi) | 33 | 2 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
