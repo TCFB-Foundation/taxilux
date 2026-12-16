@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.9.1 |
+| Riferimento | TL-TIRT-ver1.9.2 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.1 |
+| Versione | 1.9.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.8.0 | Esecuzione 9: TL-19…TL-22. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Esecuzione 10 (TL-23…TL-27). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -256,3 +257,5 @@ Casi toccati dalle schede TL-23…TL-27 e regressione, al commit `5702b02` (ramo
 **Esecuzione 8 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 24 casi: 23 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
 
 **Esecuzione 9 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 28 casi: 27 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
+
+**Esecuzione 10 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 31 casi: 29 PASS e 2 PARZIALE (TC-TL-07 dall'esecuzione 4; TC-TL-27, una misura LCP a 808 ms su 18).
