@@ -215,6 +215,45 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .steps-list p { max-width: 38ch; margin: 10px 0 0; color: var(--grigio-cartello); }
 
 /* Inclusi: cartello giallo a tutta larghezza */
+/* Dall'atterraggio alla meta (TL-19): quattro capitoli lungo una linea, come le fermate della mappa.
+   TL-20 la fissa durante lo scorrimento; qui è statica e completa. */
+.journey { padding-block: clamp(56px, 7vw, 104px); background: var(--asfalto); }
+.journey-list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 8px 0 0; padding: 36px 0 0; list-style: none; counter-reset: capitolo; }
+.journey-list::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 6px; border-radius: 3px; background: var(--giallo-segnale); }
+.chapter { position: relative; counter-increment: capitolo; }
+.chapter::before { content: ""; position: absolute; top: -36px; left: 0; width: 24px; height: 24px; border: 5px solid var(--giallo-segnale); border-radius: 50%; background: var(--notte); box-sizing: border-box; }
+.chapter h3 { margin: 0; font: 700 clamp(1.6rem, 2.4vw, 2.1rem)/1.05 var(--font-insegna); }
+.chapter h3::before { content: counter(capitolo, decimal-leading-zero) " "; color: var(--giallo-segnale); }
+.chapter p { max-width: 34ch; margin: 10px 0 0; color: var(--grigio-cartello); }
+
+/* In numeri (TL-19): cifre già pubblicate nel RAD, nessuna nuova. TL-20 le fa contare. */
+.figures { padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--asfalto-chiaro); }
+.figures-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; }
+.figure dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-family: var(--font-insegna); font-weight: 700; line-height: .9; }
+.figure-value { color: var(--giallo-segnale); font-size: clamp(3.2rem, 6vw, 5.6rem); font-variant-numeric: tabular-nums; }
+.figure-pre, .figure-unit { color: var(--bianco); font-size: clamp(1.3rem, 2vw, 1.8rem); }
+.figure dd { max-width: 24ch; margin: 12px 0 0; color: var(--grigio-cartello); }
+
+/* Torino e Milano (TL-19): schema di linea, non una carta geografica. */
+.coverage { padding-block: clamp(64px, 8vw, 112px) 0; }
+.coverage-figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.coverage-map { width: 100%; height: auto; overflow: visible; }
+.coverage-line, .coverage-branch, .coverage-air { fill: none; stroke-linecap: round; }
+.coverage-line { stroke: var(--giallo-segnale); stroke-width: 10; }
+.coverage-air { stroke: var(--bianco); stroke-width: 6; }
+.coverage-branch { stroke: var(--bordo-controllo); stroke-width: 6; stroke-dasharray: 2 14; }
+.coverage-stops circle { fill: var(--notte); stroke: var(--bianco); stroke-width: 5; }
+.coverage-labels text { fill: var(--grigio-cartello); font: 600 17px var(--font-testo); }
+.coverage-labels .big { fill: var(--bianco); font: 700 30px var(--font-insegna); }
+.coverage-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.coverage-list li { padding-left: 16px; border-left: 4px solid var(--asfalto-chiaro); }
+.coverage-list strong { display: block; font-weight: 600; }
+.coverage-list span { color: var(--grigio-cartello); font-size: .95rem; }
+
+/* Domande frequenti (TL-19): stessi pannelli di «Prima di partire». */
+.faq { padding-block: clamp(64px, 8vw, 112px) 0; }
+.faq-list { max-width: 900px; }
+
 .included { background: var(--giallo-segnale); color: var(--notte); padding-block: clamp(56px, 7vw, 96px); }
 .included h2 span { color: inherit; }
 .included .section-head > p { color: var(--notte); }
@@ -309,7 +348,17 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 @media (max-width: 1180px) { .included .needs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .drivers-grid, .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .needs-grid:not(.included .needs-grid) { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .journey-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+  .journey-list::before { display: none; }
+  .figures-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+  .coverage-figure { grid-template-columns: minmax(0, 1fr); }
+  .coverage-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; }
+}
 @media (max-width: 720px) {
+  .journey-list { grid-template-columns: minmax(0, 1fr); }
+  .figures-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coverage-map { display: none; }
   .top { min-height: 68px; gap: 12px; }
   .wordmark img { width: 130px; }
   .top-cta { display: none; }

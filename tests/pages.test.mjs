@@ -11,9 +11,9 @@ test('lang: it per index.html e en per en/index.html', () => {
 });
 
 // Le ancore delle sezioni sono localizzate di proposito: il resto degli ID è identico.
-const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact' };
+const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq' };
 
-test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le quattro ancore localizzate', () => {
+test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le sette ancore localizzate', () => {
   for (const language of ['it', 'en']) {
     const values = ids(html[language]);
     assert.equal(new Set(values).size, values.length, `${language}: ID duplicati`);
@@ -174,4 +174,18 @@ test('interruttore «Animazioni» (TL-16): ultimo nel menu, role=switch, IT/EN, 
   assert.doesNotMatch(site, /prefers-reduced-motion/);
   assert.match(site, /setAttribute\("aria-checked", String\(!reduce\)\)/, 'acceso = animazioni attive');
   assert.match(read('style.css'), /:root\[data-motion="reduce"\] \.motion-switch-knob \{ left: 2px;/, 'stato spento leggibile');
+});
+
+test('nuove sezioni (TL-19): solo cifre già nel RAD, IT/EN in parità, schema delle città leggibile come elenco', () => {
+  for (const [language, ids] of [['it', ['viaggio', 'citta', 'domande']], ['en', ['journey', 'cities', 'faq']]]) {
+    const page = html[language];
+    for (const id of ids) assert.match(page, new RegExp(`<section id="${id}"`), `${language}: manca #${id}`);
+    assert.equal((page.match(/class="chapter"/g) ?? []).length, 4, `${language}: quattro capitoli`);
+    assert.equal((page.match(/class="figure"/g) ?? []).length, 5, `${language}: cinque cifre`);
+    assert.deepEqual([...page.matchAll(/data-count="(\d+)"/g)].map(match => match[1]), ['30', '2', '1']);
+    assert.match(page, /class="figure-value">2011</);
+    assert.match(page, /<svg class="coverage-map" viewBox="0 0 900 300" aria-hidden="true"/);
+    assert.equal((page.match(/<ul class="coverage-list">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) ?? []).length, 7, `${language}: sette località anche come testo`);
+    assert.equal((page.match(/<div class="fare-details faq-list">[\s\S]*?<\/div>/)?.[0].match(/<details>/g) ?? []).length, 8, `${language}: otto domande`);
+  }
 });

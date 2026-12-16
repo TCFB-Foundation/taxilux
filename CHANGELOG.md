@@ -15,6 +15,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Il pulsante «Riduci movimento» diventa la levetta «Animazioni» nel menu: gialla accesa, grigia spenta, sul telefono senza testo visibile. Testata di nuovo su una riga da 961 px (TL-16).
 - Le schede della flotta scorrono da sole come un nastro; si fermano con il mouse sopra e la scheda indicata si ingrandisce. Barra di scorrimento grigia tolta, frecce ‹ › accanto al conteggio (TL-17).
 - Un alone giallo tenue segue il mouse sui dispositivi con puntatore preciso; spento con la levetta «Animazioni» (TL-18).
+- Pagina più lunga: «Dall'atterraggio alla meta», «In numeri», «Torino e Milano» e «Domande frequenti», con i soli fatti già confermati (TL-19).
 
 ### Documenti e test
 

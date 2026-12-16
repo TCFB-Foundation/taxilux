@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.9 |
+| Riferimento | TL-SCRUM-ver1.4.10 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.9 |
+| Versione | 1.4.10 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.4.7 | Scheda TL-17. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.8 | Scheda TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.9 | TL-16, TL-17, TL-18 completate. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.10 | Scheda TL-19. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -120,6 +121,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-16 | Interruttore «Animazioni» (#69) | Sito | Bassa | DK | GF | Completata |
 | TL-17 | Nastro della flotta (#70) | Sito | Media | DK | GF | Completata |
 | TL-18 | Luce del cursore (#71) | Sito | Bassa | DK | GF | Completata |
+| TL-19 | Nuove sezioni dai fatti del RAD (#76) | Sito | Media | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
