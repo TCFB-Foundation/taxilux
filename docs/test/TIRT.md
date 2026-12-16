@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.12.1 |
+| Riferimento | TL-TIRT-ver1.12.2 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.1 |
+| Versione | 1.12.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.11.0 | Esecuzione 12 (TL-34, TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Esecuzione 13 (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.1 | Esecuzioni 11–13 accettate dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.2 | TC-TL-35: conferma del PM sul dispositivo reale (TL-38). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -258,7 +259,7 @@ Casi nuovi delle schede TL-30…TL-33 e regressione, sul ramo `fix/tl-33-scorrim
 | TC-TL-32 | — | Claude | 16/12/2026 | PASS | Cursore a metà corsa a 150 ms, `/en/` dopo circa 370 ms; indietro fermo su IT; con la levetta spenta nessuna attesa. |
 | TC-TL-33 | — | Claude | 16/12/2026 | PASS | Giallo, `tel:+393509234138`, animazioni attive e ferme con la levetta spenta; 44 × 44 px sul telefono sulla prima riga. |
 | TC-TL-34 | — | Claude | 16/12/2026 | PASS | Linea dello schema 1 → 0,91 → 0,69 → 0,36 → 0,12 → 0 ogni 200 ms; mappa iniziale da 0,92 a 0 in 1,6 s; senza JavaScript schema completo. |
-| TC-TL-35 | — | Claude | 16/12/2026 | PASS | 0 a ogni passo (3 larghezze × levetta accesa/spenta); con un elemento largo 3000 px `scrollX` resta 0. La barra vista dal PM non è stata riprodotta: browser e sistema del PM non noti. |
+| TC-TL-35 | — | Claude | 16/12/2026 | PASS | 0 a ogni passo (3 larghezze × levetta accesa/spenta); con un elemento largo 3000 px `scrollX` resta 0. La barra vista dal PM non è stata riprodotta: browser e sistema del PM non noti. Il 16/12/2026 il PM ha confermato con una prova sul proprio dispositivo che la barra non compare più (TL-38). |
 
 ## 13. Esecuzione 12 · 16/12/2026 · catalogo TL-34 e tariffe per classe TL-35
 
