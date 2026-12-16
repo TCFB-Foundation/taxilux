@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.2.0 |
+| Riferimento | TL-DSN-ver1.3.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.0 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.1.2 | Aggiunte le intestazioni di sezione e il Sommario (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.1.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | Token, caratteri e focus del redesign v2 (TL-09). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Direzione scelta (variante A) e impaginazione della home (TL-10). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -34,6 +35,7 @@
 ## Sommario
 
 - [Redesign v2 «Segnaletica»](#redesign-v2-segnaletica)
+- [Impaginazione della home (TL-10)](#impaginazione-della-home-tl-10)
 - [Direzione visiva](#direzione-visiva)
 - [Percorso proposto](#percorso-proposto)
 - [Movimento](#movimento)
@@ -54,6 +56,29 @@ La fonte del disegno è il file Figma «TaxiLux — Redesign 2026», pagina «Re
 | `--verde-libero` | #3DDC84 | Indicatore «in servizio» |
 
 Caratteri: Barlow Condensed (insegne e titoli) e Barlow (testo), licenza SIL OFL 1.1, ospitati in `assets/fonts/` senza richieste esterne. Focus: anello giallo di 3 px con stacco di 3 px. I contrasti e i caratteri locali sono verificati da `tests/design.test.mjs`.
+
+## Impaginazione della home (TL-10)
+
+Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro direzioni (Figma, pagina «Varianti · Direzioni (16/12/2026)»). La mappa delle linee è l'elemento principale; il giallo si usa come superficie di cartello, non come accento diffuso.
+
+| Ordine | Sezione | Note |
+|---|---|---|
+| 1 | Apertura (`#tariffe` / `#fares`) | Titolo, testo, due azioni e mappa delle linee dall'aeroporto di Torino. Le sei tariffe restano in HTML; la mappa è solo disposizione CSS. |
+| 2 | Come si prenota | Tre passi reali: meta e modello, richiesta, conferma con acconto. |
+| 3 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
+| 4 | Servizi | Quattro servizi. |
+| 5 | Flotta | Foto Classe S con credito, filtro per classe e binario orizzontale di schede. |
+| 6 | Prima di partire | Acconto e saldo, pedaggi, pagamenti, richiesta via email. |
+| 7 | Autisti | Quattro profili. |
+| 8 | Contatti | Cartello giallo con bordo interno scuro; azioni scure, focus scuro. |
+
+| Larghezza | Mappa |
+|---|---|
+| < 900 px | Tabellone verticale: linea gialla, fermate e prezzi in riga (righe ≥ 64 px). |
+| ≥ 900 px | Schema con linee SVG decorative (`aria-hidden`) e fermate posizionate in percentuale della viewBox 820 × 560. |
+| ≥ 1400 px | Testo e mappa affiancati. |
+
+Le linee vengono disegnate una sola volta con GSAP in TL-12; senza JavaScript o con movimento ridotto la mappa resta statica e completa.
 
 ## Direzione visiva
 

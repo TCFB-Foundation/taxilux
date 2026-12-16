@@ -63,9 +63,6 @@ for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti",
   button.addEventListener("click", () => selectClass(category));
   filters.append(button);
 }
-for (const link of document.querySelectorAll(".classbar a")) {
-  link.addEventListener("click", () => selectClass(link.dataset.class));
-}
 selectClass("all");
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
 
