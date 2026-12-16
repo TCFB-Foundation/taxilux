@@ -29,3 +29,4 @@ export const attributeValues = (page, attribute) =>
   [...page.matchAll(new RegExp(`\\b${attribute}="([^"]*)"`, 'g'))].map(match => match[1]);
 
 export const decodeEntities = value => value.replaceAll('&amp;', '&');
+export const setupMarquee = runInNewContext(`${read('motion.js')}\nsetupMarquee`);

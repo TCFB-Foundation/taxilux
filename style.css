@@ -237,9 +237,25 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .filters button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; font-size: .95rem; }
 .filters button:hover { border-color: var(--giallo-segnale); }
 .filters button[aria-pressed="true"] { color: var(--notte); background: var(--bianco); border-color: var(--bianco); }
+.filter-row #count { margin-inline-start: auto; }
 #count, .photo-note { color: var(--grigio-cartello); font-size: .875rem; margin: 0; }
-.cars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 14px; scrollbar-color: var(--bordo-controllo) transparent; }
-.car { min-width: 0; scroll-snap-align: start; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); }
+/* Nastro della flotta (TL-17): niente barra di scorrimento; si scorre con rotella, dito, tastiera e frecce.
+   Il margine interno lascia spazio alla scheda ingrandita; l'aggancio resta solo a nastro fermo. */
+.cars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; padding: 18px 12px; margin: -18px -12px 0; scrollbar-width: none; }
+.cars::-webkit-scrollbar { display: none; }
+/* Bordi sfumati mentre il nastro scorre: le schede entrano ed escono senza un taglio netto. */
+:root:not([data-motion="reduce"]) .cars { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+:root[data-motion="reduce"] .cars { scroll-snap-type: x proximity; scroll-padding-inline: 12px; }
+.car { position: relative; min-width: 0; scroll-snap-align: start; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
+@media (hover: hover) {
+  .car:hover { z-index: 1; transform: scale(1.06); box-shadow: 0 18px 44px rgb(0 0 0 / .5), 0 0 0 1px var(--bordo-controllo); }
+}
+.car:focus-within { z-index: 1; box-shadow: 0 0 0 1px var(--bordo-controllo); }
+.fleet-arrows { display: flex; gap: 8px; }
+:root:not(.js) .fleet-arrows { display: none; }
+.fleet-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); cursor: pointer; }
+.fleet-arrow:hover { border-color: var(--giallo-segnale); color: var(--giallo-segnale); }
+.fleet-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; background: var(--asfalto-chiaro); }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .car-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 18px; }

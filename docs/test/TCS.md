@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.7.0 |
+| Riferimento | TL-TCS-ver1.8.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.5.0 | TC-TL-20 aggiornato e nuovo TC-TL-21 (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | TC-TL-08/20/21 con il pulsante; nuovo TC-TL-22 (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | TC-TL-08 e TC-TL-22 con l'interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.0 | Nuovo TC-TL-23 · Nastro della flotta (TL-17). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -70,6 +71,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-20 | Movimento della mappa | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-21 | Animazioni in risposta alle azioni | TL-R08, TL-NF01, TL-NF06 | UC-TL-01, UC-TL-03 |
 | TC-TL-22 | Interruttore «Animazioni» | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
+| TC-TL-23 | Nastro della flotta | TL-R06, TL-NF01, TL-NF06 | UC-TL-02 |
 
 ### 1.1 Presentazione e lingua
 
@@ -341,6 +343,28 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 6. Ripetere 2 con l'archivio del browser bloccato; aprire la pagina senza JavaScript e a 320, 390, 768, 1024 e 1440 px.
 
 **Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore ultima voce del menu, `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), levetta gialla a destra. 2: `aria-checked="false"`, `data-motion="reduce"`, levetta grigia a sinistra con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, levetta gialla, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px; sotto 720 px solo la levetta, nome ancora presente per gli screen reader.
+
+### TC-TL-23 · Nastro della flotta
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-23 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN a 1440 px, nastro della flotta visibile, interruttore «Animazioni» acceso.
+
+**Flusso di eventi**
+
+1. Con il mouse fuori dal nastro leggere `scrollLeft` a 0 e 1 s; contare le copie in coda.
+2. Portare il mouse su una scheda; leggere `scrollLeft` a 0,5 e 1,3 s e la trasformazione della scheda; togliere il mouse.
+3. Scegliere «Van»; leggere conteggio, schede visibili, copie e movimento.
+4. Premere la freccia ›, poi ‹.
+5. Portare il nastro 20 px prima della fine dell'anello; leggere dopo 1,2 s.
+6. Dare il fuoco al collegamento di una scheda; leggere `scrollLeft` per 0,8 s. Scorrere la pagina fino in cima.
+7. Spegnere l'interruttore; leggere copie, aggancio e movimento; premere ›.
+8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
+
+**Oracolo.** 1: avanza di circa 40 px/s; 29 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)`; riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

@@ -219,3 +219,117 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     },
   });
 }
+
+// Nastro della flotta (TL-17): le schede scorrono da sole come un nastro e ricominciano senza stacco.
+// Si ferma con il mouse sopra, con il fuoco su una scheda, al tocco (riparte 3 s dopo), fuori dallo schermo,
+// con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
+// fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
+// Le copie in coda servono solo all'anello: sono inert e aria-hidden.
+const MARQUEE = Object.freeze({ speed: 40, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
+
+function setupMarquee(track, {
+  reduced: startReduced = false,
+  speed = MARQUEE.speed,
+  frame = globalThis.requestAnimationFrame?.bind(globalThis),
+  cancelFrame = globalThis.cancelAnimationFrame?.bind(globalThis),
+  setTimer = globalThis.setTimeout?.bind(globalThis),
+  clearTimer = globalThis.clearTimeout?.bind(globalThis),
+  observe = (element, callback) => {
+    if (!globalThis.IntersectionObserver) return;
+    new IntersectionObserver(entries => callback(entries[entries.length - 1].isIntersecting)).observe(element);
+  },
+  doc = globalThis.document,
+  copy: makeCopy = card => card.cloneNode(true),
+} = {}) {
+  let reduced = Boolean(startReduced);
+  let position = 0;
+  let loop = 0;
+  let last = null;
+  let handle = null;
+  const holds = new Set();
+  const timers = new Map();
+
+  const originals = () => [...track.children].filter(card => !card.hasAttribute("data-copy") && !card.hidden);
+  const clearCopies = () => { for (const copy of [...track.querySelectorAll("[data-copy]")]) copy.remove(); };
+
+  function build() {
+    clearCopies();
+    loop = 0;
+    position = 0;
+    track.scrollLeft = 0;
+    const cards = originals();
+    if (reduced || !cards.length || track.scrollWidth <= track.clientWidth + 1) return;
+    for (const card of cards) {
+      const copy = makeCopy(card);
+      copy.setAttribute("data-copy", "");
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      copy.removeAttribute("id");
+      track.append(copy);
+    }
+    loop = track.querySelector("[data-copy]").offsetLeft - cards[0].offsetLeft;
+  }
+
+  function tick(now) {
+    handle = null;
+    if (!running()) { last = null; return; }
+    // Il visitatore ha spostato il nastro (rotella, dito, tastiera): si riparte da lì.
+    if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
+    const step = last === null ? 0 : Math.min((now - last) / 1000, MARQUEE.maxStep);
+    last = now;
+    position += speed * step;
+    if (position >= loop) position -= loop;
+    track.scrollLeft = position;
+    handle = frame(tick);
+  }
+
+  const running = () => !reduced && loop > 0 && holds.size === 0;
+  function update() {
+    if (running() && handle === null && frame) handle = frame(tick);
+    if (!running() && handle !== null) { cancelFrame?.(handle); handle = null; last = null; }
+  }
+  function hold(reason) { holds.add(reason); update(); }
+  function release(reason) { holds.delete(reason); position = track.scrollLeft; update(); }
+  function holdFor(reason, ms) {
+    hold(reason);
+    if (timers.has(reason)) clearTimer(timers.get(reason));
+    timers.set(reason, setTimer(() => { timers.delete(reason); release(reason); }, ms));
+  }
+
+  track.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") hold("hover"); });
+  track.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") release("hover"); });
+  track.addEventListener("pointerdown", event => { if (event.pointerType !== "mouse") hold("touch"); });
+  const touchEnd = event => { if (event.pointerType !== "mouse") holdFor("touch", MARQUEE.touchResume); };
+  track.addEventListener("pointerup", touchEnd);
+  track.addEventListener("pointercancel", touchEnd);
+  track.addEventListener("wheel", () => holdFor("user", MARQUEE.userResume), { passive: true });
+  track.addEventListener("focusin", () => hold("focus"));
+  track.addEventListener("focusout", event => { if (!track.contains(event.relatedTarget)) release("focus"); });
+  observe(track, visible => (visible ? release("offscreen") : hold("offscreen")));
+  doc?.addEventListener?.("visibilitychange", () => (doc.hidden ? hold("hidden") : release("hidden")));
+
+  build();
+  update();
+
+  return Object.freeze({
+    /** Dopo un filtro: ricostruisce l'anello sulle schede visibili e riparte dall'inizio. */
+    refresh() { build(); update(); },
+    /** Frecce: una scheda avanti o indietro; il nastro aspetta un attimo e poi riparte da lì. */
+    step(direction) {
+      const cards = originals();
+      if (!cards.length) return;
+      const width = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
+      holdFor("user", MARQUEE.userResume);
+      let from = track.scrollLeft;
+      if (loop > 0 && direction < 0 && from - width < 0) { from += loop; track.scrollLeft = from; }
+      if (loop > 0 && direction > 0 && from + width >= loop * 2 - track.clientWidth) { from -= loop; track.scrollLeft = from; }
+      position = from;
+      track.scrollTo({ left: from + direction * width, behavior: reduced ? "auto" : "smooth" });
+    },
+    /** Interruttore «Animazioni»: spento ferma il nastro e toglie le copie; acceso lo fa ripartire. */
+    setReduced(value) { reduced = Boolean(value); build(); update(); },
+    get running() { return running(); },
+    get loop() { return loop; },
+    get holds() { return [...holds]; },
+  });
+}
