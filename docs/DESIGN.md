@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.16.0 |
+| Riferimento | TL-DSN-ver1.17.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.16.0 |
+| Versione | 1.17.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -35,6 +35,7 @@
 | 16/12/2026 | 1.14.0 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Schede «targa» e classi (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.0 | Ingressi di sezione (TL-26). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -115,6 +116,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+**Ingressi di sezione (TL-26).** Una volta, quando la sezione entra nello schermo. Autisti: ogni scheda arriva come un timbro, da 1,35 volte e inclinata di 6°, e si posa con un rimbalzo (back.out, 0,45 s, una ogni 0,22 s). Servizi: le schede cadono da 140 px più in alto e rimbalzano sul fondo (bounce.out, 0,9 s, una ogni 0,14 s). Inclusi: partono attenuate (opacità 0,35) e si accendono nell'ordine di lettura, una ogni 0,18 s; la scheda appena raggiunta diventa bianca per 0,45 s, come sotto un cursore che passa. Ogni ingresso finisce entro 2 s; con l'interruttore spento non c'è.
 
 **Prima di partire (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
 

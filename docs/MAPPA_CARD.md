@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.16 |
+| Riferimento | TL-MAP-ver1.4.17 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.16 |
+| Versione | 1.4.17 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -42,6 +42,7 @@
 | 16/12/2026 | 1.4.14 | Scheda TL-23. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.15 | Scheda TL-24. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.16 | Scheda TL-25. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.17 | Scheda TL-26. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -84,6 +85,7 @@
 | TL-23 | TL-R07, TL-R08 | Cartelli lingua e animazioni nella testata | In revisione (#85) |
 | TL-24 | TL-R06, TL-NF06 | Classi VIP, schede «targa», capienza per classe | In revisione (#86) |
 | TL-25 | TL-R03, TL-NF05 | Prima di partire interattivo | In revisione (#87) |
+| TL-26 | TL-NF06 | Ingressi di autisti, servizi e inclusi | In revisione (#88) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
