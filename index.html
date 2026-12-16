@@ -11,7 +11,7 @@
   <title>TaxiLux Torino — Transfer premium</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script>if (matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion");</script>
+  <script>try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="fleet.js"></script>
   <script defer src="booking.js"></script>
   <script defer src="images.js"></script>
@@ -25,6 +25,7 @@
   <header class="top wrap">
     <a class="wordmark" href="#" aria-label="TaxiLux, pagina iniziale"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a>
     <nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#flotta">Flotta</a><a href="#tariffe">Tariffe</a><a href="#contatti">Contatti</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+    <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Riduci movimento</button>
     <a class="button button-outline top-cta" href="tel:+393509234138">Chiama</a>
   </header>
   <main id="main">

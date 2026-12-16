@@ -85,7 +85,7 @@ test('layout stabile: immagini con dimensioni, schede del catalogo con rapporto 
   }
   const css = read('style.css');
   assert.match(css, /\.car-photo\s*\{[^}]*aspect-ratio:\s*[\d.]+/);
-  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(css, /:root\[data-motion="reduce"\] \*,[^{]*\{[^}]*animation:\s*none !important;[^}]*transition:\s*none !important;/);
 });
 
 test('autisti: quattro foto separate, ritagliate sul volto e adattate al cerchio', () => {
@@ -151,4 +151,20 @@ test('animazioni in risposta (TL-14): taxi, aereo, tabellone e biglietto decorat
     assert.deepEqual([...ticket.matchAll(/data-ticket="([a-z]+)"/g)].map(m => m[1]), ['destination', 'class', 'price']);
     assert.match(page, /<p class="ticket-note" id="ticket-note" role="status"><\/p>/);
   }
+});
+
+test('pulsante «Riduci movimento» (TL-15): in testata, IT/EN, nascosto senza JavaScript, scelta letta prima del disegno', () => {
+  for (const [language, label] of [['it', 'Riduci movimento'], ['en', 'Reduce motion']]) {
+    const page = html[language];
+    const header = page.match(/<header class="top wrap">[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.match(header, new RegExp(`</nav>\\s*<button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>${label}</button>`));
+    const head = page.slice(0, page.indexOf('</head>'));
+    assert.match(head, /localStorage\.getItem\("taxilux-motion"\) === "reduce"/);
+    assert.match(head, /dataset\.motion = "reduce"/);
+    assert.doesNotMatch(head, /prefers-reduced-motion/, `${language}: la preferenza di sistema non si applica da sola`);
+  }
+  const site = read('site.js');
+  assert.match(site, /localStorage\.setItem\("taxilux-motion", "reduce"\)/);
+  assert.match(site, /catch \(error\)/, 'archivio non disponibile gestito');
+  assert.doesNotMatch(site, /prefers-reduced-motion/);
 });

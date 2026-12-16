@@ -46,6 +46,17 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 .top nav { display: flex; gap: clamp(14px, 3vw, 40px); font-weight: 600; font-size: .95rem; }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .top nav a:hover, .footer a:hover { color: var(--giallo-segnale); }
+.top .motion-toggle { margin-inline-start: auto; }
+/* Testata su due righe quando non c'è spazio: logo e pulsanti sopra, menu sotto (TL-15). */
+@media (max-width: 1100px) {
+  .top { flex-wrap: wrap; row-gap: 0; padding-block: 10px; }
+  .top nav { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: 0 clamp(14px, 3vw, 32px); }
+}
+
+/* Pulsante «Riduci movimento» nella testata (TL-15) */
+.motion-toggle { cursor: pointer; min-height: 44px; padding: 8px 14px; border-radius: var(--raggio-piccolo); border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); font: 600 .9rem/1.2 var(--font-testo); white-space: nowrap; }
+.motion-toggle:hover { border-color: var(--giallo-segnale); }
+.motion-toggle[aria-pressed="true"] { background: var(--bianco); border-color: var(--bianco); color: var(--notte); }
 
 /* Pulsanti */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: var(--raggio-piccolo); font-weight: 600; font-size: 1rem; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
@@ -268,7 +279,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .top { min-height: 68px; gap: 12px; }
   .wordmark img { width: 130px; }
   .top-cta { display: none; }
-  .top nav { gap: 0 14px; font-size: .85rem; flex-wrap: wrap; justify-content: flex-end; }
+  .top nav { gap: 0 16px; font-size: .9rem; }
+  .motion-toggle { padding: 8px 10px; font-size: .85rem; }
   .section-head { display: block; }
   .section-head > p { margin-top: 14px; }
   .contact-inner { grid-template-columns: 1fr; }
@@ -290,6 +302,5 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 }
 @keyframes linee-riserva { to { stroke-dashoffset: 0; } }
 @keyframes fermate-riserva { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-}
+/* TL-15: pulsante «Riduci movimento». La preferenza di sistema non si applica da sola (decisione del PM, 16/12/2026). */
+:root[data-motion="reduce"], :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

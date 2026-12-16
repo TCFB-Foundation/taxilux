@@ -4,7 +4,7 @@
 // Un solo momento parte da solo: all'apertura le linee della mappa si disegnano e ogni fermata si accende
 // quando la linea la raggiunge, in meno di 3 s, poi tutto resta fermo (WCAG 2.2.2, TL-NF06).
 // Il resto risponde a un'azione del visitatore e dura al massimo 1,2 s.
-// Senza GSAP o con «riduci movimento» ogni metodo mostra subito lo stato finale.
+// Senza GSAP o con il pulsante «Riduci movimento» ogni metodo mostra subito lo stato finale (TL-15).
 
 // Tempi e curve in un solo posto. Curve GSAP equivalenti a easings.net:
 // power3.out = easeOutQuart, power2.inOut = easeInOutCubic, expo.out = easeOutExpo, back.out(1.7) = easeOutBack.
@@ -44,7 +44,8 @@ function locateStops(lines) {
 }
 
 function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, mapMode = () => mapVisible } = {}) {
-  const animate = Boolean(root && gsap && !reducedMotion);
+  let reduced = Boolean(reducedMotion);
+  const animate = () => Boolean(root && gsap && !reduced);
   const lines = root ? [...root.querySelectorAll(".route-lines .line-branch, .route-lines .line-main")] : [];
   const stops = root ? [...root.querySelectorAll(".route .tariff")] : [];
   const trail = root?.querySelector(".ride-trail");
@@ -58,7 +59,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
 
   // ---------- Apertura (un solo momento, ≤ 3 s) ----------
   let intro = null;
-  if (animate && mapVisible && lines.length > 0) {
+  if (animate() && mapVisible && lines.length > 0) {
     const t = TIMING.intro;
     const hub = root.querySelector(".route-hub");
     intro = gsap.timeline();
@@ -76,7 +77,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
   // ---------- Risposta al filtro della flotta ----------
   function reveal(items) {
     const list = [...items];
-    if (!animate || list.length === 0) return;
+    if (!animate() || list.length === 0) return;
     gsap.fromTo(list, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: TIMING.reveal, stagger: 0.02, ease: EASE.out, clearProps: "opacity,transform" });
   }
 
@@ -111,7 +112,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
       taxi.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
       trail.style.strokeDasharray = `${share * progress} 2`;
     };
-    if (!animate) { put(1); taxi.style.opacity = 0; return; }
+    if (!animate()) { put(1); taxi.style.opacity = 0; return; }
     taxi.style.opacity = 1;
     const longest = Math.max(...lines.map(l => l.getTotalLength()));
     const duration = TIMING.ride.min + (TIMING.ride.max - TIMING.ride.min) * (p.at / longest);
@@ -130,7 +131,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     const from = centre(origin);
     const to = centre(stops[index]);
     boardTaxi.style.opacity = 1;
-    if (!animate) { boardTaxi.style.transform = `translateY(${to}px)`; return; }
+    if (!animate()) { boardTaxi.style.transform = `translateY(${to}px)`; return; }
     rideTween = gsap.fromTo(boardTaxi, { y: from }, { y: to, duration: Math.min(TIMING.ride.min + 0.1 * index, TIMING.ride.max), ease: EASE.travel });
   }
 
@@ -150,7 +151,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
       }
       return row;
     }));
-    if (!animate) return;
+    if (!animate()) return;
     const f = TIMING.flap;
     flapTimeline = gsap.timeline();
     [...board.querySelectorAll(".flap:not(.flap-space)")].forEach((tile, i) => {
@@ -167,7 +168,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     if (!element) return;
     const stub = element.querySelector(".ticket-stub");
     if (stub) { delete stub.dataset.torn; stub.style.visibility = ""; }
-    if (!animate) return;
+    if (!animate()) return;
     if (stub) gsap.set(stub, { clearProps: "transform,opacity" });
     gsap.fromTo(element, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: TIMING.ticket, ease: EASE.panel, clearProps: "transform,opacity" });
     const stamp = element.querySelector(".stamp");
@@ -179,7 +180,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     const stub = element?.querySelector(".ticket-stub");
     if (!stub || stub.dataset.torn) return false;
     stub.dataset.torn = "1";
-    if (!animate) { stub.style.visibility = "hidden"; return true; }
+    if (!animate()) { stub.style.visibility = "hidden"; return true; }
     gsap.timeline()
       .to(element.querySelector(".ticket-body"), { x: -3, duration: 0.05, repeat: 3, yoyo: true, ease: "none" })
       .to(stub, { x: 46, y: 70, rotate: 22, opacity: 0, duration: TIMING.tear, ease: "power2.in" }, ">-0.05");
@@ -188,7 +189,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
 
   // ---------- Aereo (cinque clic sull'aeroporto) ----------
   function takeOff() {
-    if (!animate || !plane || !mapMode()) return false;
+    if (!animate() || !plane || !mapMode()) return false;
     const state = { t: 0 };
     gsap.to(state, {
       t: 1, duration: TIMING.plane, ease: "power2.in",
@@ -208,5 +209,13 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     duration: intro ? intro.duration() : 0,
     reveal, highlight, ride, flap, ticket, tear, takeOff,
     stop() { if (intro) { intro.progress(1); intro.kill(); } },
+    /** Pulsante «Riduci movimento» (TL-15): porta alla fine ciò che si muove e spegne le animazioni seguenti. */
+    setReduced(value) {
+      reduced = Boolean(value);
+      if (!reduced) return;
+      if (intro) { intro.progress(1); intro.kill(); }
+      rideTween?.progress(1);
+      flapTimeline?.progress(1);
+    },
   });
 }
