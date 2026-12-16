@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.23.1 |
+| Riferimento | TL-TCS-ver1.23.2 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.23.1 |
+| Versione | 1.23.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -45,6 +45,7 @@
 | 16/12/2026 | 1.22.0 | Nuovo TC-TL-37; TC-TL-05, 17 e 29 con prezzi per classe (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.23.0 | Nuovo TC-TL-38 (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.23.1 | TC-TL-23 con la rimessa (TL-36). | Denis7Kom (DK) |
+| 16/12/2026 | 1.23.2 | TC-TL-19, 23 e 38 dopo TL-39. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -318,7 +319,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Verificare che nomi e prezzi non si sovrappongano e che la pagina non scorra in orizzontale.
 4. Ripetere senza JavaScript.
 
-**Oracolo.** Sei fermate con gli importi del RAD (TL-R03), «Schema non in scala» (EN «Diagram not to scale») sullo schema, nessuna sovrapposizione né scorrimento orizzontale; senza JavaScript tariffe e linee restano visibili.
+**Oracolo.** Sei fermate con gli importi del RAD (TL-R03), nessuna nota «non in scala» (tolta dal PM, TL-39); almeno 12 px tra nome e prezzo nello schema, nessuna sovrapposizione né scorrimento orizzontale; senza JavaScript tariffe e linee restano visibili.
 
 ### TC-TL-20 · Movimento della mappa
 
@@ -395,7 +396,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Premere la freccia ›, poi ‹.
 5. Portare il nastro 20 px prima della fine dell'anello; leggere dopo 1,2 s.
 6. Dare il fuoco al collegamento di una scheda; leggere `scrollLeft` per 0,8 s. Scorrere la pagina fino in cima.
-7. Spegnere l'interruttore; leggere copie, aggancio e movimento; premere ›.
+7. Spegnere l'interruttore; leggere copie, aggancio e movimento (dal TL-39 non ci sono più le frecce ‹ ›).
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
 **Oracolo.** 1: avanza di circa 70 px/s (dal TL-36 a scatti: 220 px/s fino allo stallo successivo, poi 1,4 s di sosta); 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
@@ -671,7 +672,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 2. Leggere testo dei filtri, numeri degli stalli delle prime schede e di una copia, destinazione dell'uscita.
 3. Spegnere «Animazioni».
 
-**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti · 28», «First Class · 6», «Business Class · 6», «Comfort Class · 8», «Lounge Class · 6», «Special One · 2»; stalli P01, P02, P03; la copia di P01 dice P01; uscita `#contatti` (EN `#contact`). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti · 28», «First Class · 6», «Business Class · 6», «Comfort Class · 8», «Lounge Class · 6», «Special One · 2»; stalli P01, P02, P03; la copia di P01 dice P01; uscita «Contattaci» `#contatti` (EN «Contact us» `#contact`, TL-39). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
 
 ### 1.3 Tariffe e condizioni
 

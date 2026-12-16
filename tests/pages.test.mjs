@@ -105,11 +105,11 @@ test('autisti: quattro foto separate, ritagliate sul volto e adattate al cerchio
   }
 });
 
-test('redesign v2 (TL-10): apertura con mappa delle linee, tariffe sulle fermate e nota «non in scala»', () => {
-  for (const [language, note] of [['it', 'Schema non in scala.'], ['en', 'Diagram not to scale.']]) {
-    const route = html[language].match(/<div class="route"[\s\S]*?<p class="route-note">([^<]*)<\/p>/);
+test('redesign v2 (TL-10): apertura con mappa delle linee e tariffe sulle fermate; nota «non in scala» tolta (TL-39)', () => {
+  for (const language of ['it', 'en']) {
+    const route = html[language].match(/<div class="route"[\s\S]*?<\/div>\n\s*<\/div>/);
     assert.ok(route, `${language}: mappa delle linee mancante`);
-    assert.equal(route[1], note);
+    assert.doesNotMatch(html[language], /route-note|Schema non in scala|Diagram not to scale/, `${language}: nota tolta dal PM`);
     assert.match(route[0], /<svg class="route-lines"[^>]*aria-hidden="true"/, `${language}: linee non decorative`);
     assert.equal((route[0].match(/<article class="tariff" data-route="[a-z]+">/g) ?? []).length, 6, `${language}: tariffe fuori dalla mappa`);
   }
@@ -117,6 +117,8 @@ test('redesign v2 (TL-10): apertura con mappa delle linee, tariffe sulle fermate
   for (let stop = 1; stop <= 6; stop++) {
     assert.match(css, new RegExp(`\\.tariff:nth-child\\(${stop}\\)\\s*\\{[^}]*--x:\\s*[\\d.]+%;\\s*--y:\\s*[\\d.]+%`), `fermata ${stop} senza coordinate`);
   }
+  // TL-39: 12 px tra nome, fermata e prezzo, con lo spostamento che tiene il punto sulla linea (28 + 12 + 11).
+  assert.match(css, /text-align: center; translate: -50% -51px; \}/);
 });
 
 test('redesign v2 (TL-10): «Come si prenota» in tre passi e cartello «Inclusi» con sei voci, senza JavaScript', () => {
@@ -216,7 +218,7 @@ test('TL-31: «Chiama» della testata in giallo con icona, animato solo con Java
 });
 
 test('TL-36: la flotta è una rimessa con stalli numerati, segnaletica dei filtri e uscita verso i contatti', () => {
-  for (const [language, exit] of [['it', '<a class="garage-exit" href="#contatti">Uscita · Richiedi un transfer</a>'], ['en', '<a class="garage-exit" href="#contact">Exit · Request a transfer</a>']]) {
+  for (const [language, exit] of [['it', '<a class="garage-exit" href="#contatti">Contattaci</a>'], ['en', '<a class="garage-exit" href="#contact">Contact us</a>']]) {
     const garage = html[language].match(/<div class="garage">[\s\S]*?<\/div>\n    <\/section>|<div class="garage">[\s\S]*?garage-exit[^\n]*\n\s*<\/div>/)?.[0] ?? '';
     assert.ok(garage.includes('<span class="garage-lamps" aria-hidden="true"></span>'), `${language}: luci decorative`);
     assert.ok(garage.includes('<div id="cars" class="cars"></div>'), `${language}: nastro dentro la rimessa`);

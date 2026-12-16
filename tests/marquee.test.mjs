@@ -113,15 +113,15 @@ test('nastro: fermo se le schede stanno tutte nello schermo; dopo un filtro l\'a
   assert.equal(m.loop, 5 * 320);
 });
 
-test('nastro: barra grigia nascosta, frecce nelle due lingue, schede ingrandite al passaggio', () => {
+test('nastro: barra grigia nascosta, niente frecce (TL-39), schede ingrandite al passaggio', () => {
   const css = read('style.css');
   assert.match(css, /\.cars \{[^}]*scrollbar-width: none;/);
   assert.match(css, /\.cars::-webkit-scrollbar \{ display: none; \}/);
   assert.match(css, /@media \(hover: hover\) \{\s*\.car:hover \{[^}]*transform: scale\(1\.06\)/);
   for (const [page, prev, next] of [['index.html', 'Modelli precedenti', 'Modelli successivi'], ['en/index.html', 'Previous models', 'Next models']]) {
     const source = read(page);
-    assert.match(source, new RegExp(`class="fleet-arrow" data-step="-1" aria-controls="cars" aria-label="${prev}"`));
-    assert.match(source, new RegExp(`class="fleet-arrow" data-step="1" aria-controls="cars" aria-label="${next}"`));
+    // TL-39: il PM ha tolto le frecce; si scorre con rotella, dito o Tab, e il nastro si ferma.
+    assert.doesNotMatch(source, /fleet-arrow/, `${page}: ${prev} / ${next} tolti`);
   }
 });
 

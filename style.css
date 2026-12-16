@@ -126,7 +126,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .hero-copy p { margin: 0 0 14px; color: var(--grigio-cartello); font-size: 1.1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .route { position: relative; }
-.route-lines, .route-note { display: none; }
+.route-lines { display: none; }
 .route-origin { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 64px; margin: 0; padding: 18px 0 14px 48px; }
 .route-origin strong { font: 600 1.5rem/1.15 var(--font-insegna); }
 .route-origin span { color: var(--grigio-cartello); font-size: .875rem; font-weight: 500; }
@@ -169,7 +169,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .route-origin::before, .route-origin::after, .tariff::after { display: none; }
   .route-origin span { display: block; }
   .tariff-grid { position: absolute; inset: 0; }
-  .tariff { position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 0; border: 0; text-align: center; translate: -50% -45px; }
+  .tariff { position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; padding: 0; border: 0; text-align: center; translate: -50% -51px; }
   .tariff h3 { order: 0; font-size: 1.5rem; line-height: 28px; white-space: nowrap; }
   .tariff p { order: 2; line-height: 30px; }
   .tariff::before { position: static; order: 1; width: 22px; height: 22px; border-width: 5px; translate: none; }
@@ -177,14 +177,13 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .tariff:nth-child(1)::before { order: -1; }
   .tariff:nth-child(2) { --x: 56.1%; --y: 60.71%; }
   .tariff:nth-child(3) { --x: 37.8%; --y: 60.71%; }
-  .tariff:nth-child(4) { --x: 29.27%; --y: 21.43%; translate: -50% -81px; }
+  .tariff:nth-child(4) { --x: 29.27%; --y: 21.43%; translate: -50% -93px; }
   .tariff:nth-child(4)::before { order: 3; }
   .tariff:nth-child(5) { --x: 19.51%; --y: 60.71%; }
-  .tariff:nth-child(6) { --x: 12.2%; --y: 89.29%; display: grid; grid-template-columns: 22px auto; grid-template-areas: "dot name" "dot price"; column-gap: 12px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; translate: -11px -50%; }
+  .tariff:nth-child(6) { --x: 12.2%; --y: 89.29%; display: grid; grid-template-columns: 22px auto; grid-template-areas: "dot name" "dot price"; column-gap: 12px; row-gap: 6px; align-items: center; justify-items: start; text-align: left; translate: -11px -50%; }
   .tariff:nth-child(6)::before { grid-area: dot; }
   .tariff:nth-child(6) h3 { grid-area: name; }
   .tariff:nth-child(6) p { grid-area: price; }
-  .route-note { display: block; position: absolute; right: 0; bottom: -36px; margin: 0; color: var(--grigio-cartello); font-size: .875rem; }
 }
 @media (min-width: 900px) { .tariff .stop-select { inset: -8px -10px; } }
 @media (min-width: 1400px) {
@@ -371,9 +370,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .garage .car::after { content: ""; position: absolute; left: 28%; right: 28%; bottom: -20px; height: 7px; border-radius: 4px; background: #f4d03f; box-shadow: 0 0 0 0 #ffcc0000; transition: box-shadow .3s ease; pointer-events: none; }
 .garage .car:hover::after, .garage .car:focus-within::after { box-shadow: 0 0 18px 4px #ffcc0066; }
 .garage-exit { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 14px auto 0; min-height: 44px; width: fit-content; padding: 6px 12px; color: var(--linea); font: 700 1rem/1 var(--font-insegna); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
-.garage-exit::before, .garage-exit::after { content: "→ → →"; letter-spacing: .3em; opacity: .7; }
 .garage-exit:hover, .garage-exit:focus-visible { color: var(--giallo-segnale); }
-@media (max-width: 560px) { .garage .cars { grid-auto-columns: 250px; } .garage .filters > button { padding: 8px 11px; font-size: .9rem; } .garage-exit { letter-spacing: .08em; } .garage-exit::before, .garage-exit::after { content: "→"; letter-spacing: 0; } }
+@media (max-width: 560px) { .garage .cars { grid-auto-columns: 250px; } .garage .filters > button { padding: 8px 11px; font-size: .9rem; } .garage-exit { letter-spacing: .08em; } }
 .fleet-photo { position: relative; margin: 0 0 28px; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); aspect-ratio: 16 / 6; }
 .fleet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%; }
 .filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
@@ -397,11 +395,6 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .garage .car:hover .car-photo img { transform: scale(1.06); }
 }
 .car:focus-within { z-index: 1; box-shadow: 0 0 0 1px var(--bordo-controllo); }
-.fleet-arrows { display: flex; gap: 8px; }
-:root:not(.js) .fleet-arrows { display: none; }
-.fleet-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); cursor: pointer; }
-.fleet-arrow:hover { border-color: var(--giallo-segnale); color: var(--giallo-segnale); }
-.fleet-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Scheda «targa» (TL-24, variante C del PM): chiara come un cartello, foto incorniciata, classe come una targhetta,
    posti come sedili, capienza su una riga, due azioni piene. */
 .car { display: flex; flex-direction: column; background: var(--bianco); color: var(--notte); border: 3px solid var(--bianco); }

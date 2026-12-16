@@ -8,6 +8,7 @@ const destination = resolve(process.argv[2]);
 const files = [
   'index.html', 'en/index.html', 'style.css', 'fleet.js', 'pricing.js', 'site.js', 'booking.js', 'images.js', 'request-flow.js', 'motion.js', 'sky.js', 'trunk.js', 'vendor/rapier/rapier2d-compat.mjs', 'vendor/rapier/LICENSE', 'vendor/rapier/README.md', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/gsap/README.md',
   'favicon.svg', 'logo-torino-dark.svg', 'logo-torino-light.svg', 'assets/hero-s-class.jpg',
+  'assets/fleet/byd-han.jpg', 'assets/fleet/chevrolet-traverse.jpg', 'assets/fleet/mercedes-sprinter.jpg', 'assets/fleet/volkswagen-crafter.jpg',
   'assets/fonts/barlow-latin-400-normal.woff2', 'assets/fonts/barlow-latin-500-normal.woff2', 'assets/fonts/barlow-latin-600-normal.woff2',
   'assets/fonts/barlow-condensed-latin-600-normal.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2',
   'assets/fonts/OFL-Barlow.txt', 'assets/fonts/OFL-Barlow-Condensed.txt',

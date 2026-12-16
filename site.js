@@ -97,7 +97,9 @@ function createCar(car, index) {
   const whatsapp = article.querySelector(".car-whatsapp");
   whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });
   whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
-  mountFleetImage(image, car, car.alternate);
+  // TL-39: le foto fornite dal PM stanno in assets/fleet/; dalla pagina inglese il percorso parte da «../».
+  const local = source => source && !/^https:/.test(source.image) ? { ...source, image: (english ? "../" : "") + source.image } : source;
+  mountFleetImage(image, local(car), local(car.alternate));
   return article;
 }
 
@@ -145,9 +147,6 @@ marquee = setupMarquee(grid, {
   },
   bays: true,
 });
-for (const arrow of document.querySelectorAll(".fleet-arrow")) {
-  arrow.addEventListener("click", () => marquee.step(Number(arrow.dataset.step)));
-}
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {

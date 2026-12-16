@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { fleet, read } from './helpers.mjs';
+import { exists, fleet, read } from './helpers.mjs';
 
 // Elenco dei 28 modelli concordati con il referente (nomi del catalogo italiano). TL-34: tolti Captiva e Impala,
 // aggiunta BMW 7 Series, «Ford Fusion» senza «(Nord America)».
@@ -45,11 +45,24 @@ test('flotta: classi del PM 6 First, 6 Business, 8 Comfort, 6 Lounge, 2 Special 
   assert.deepEqual(fixed, { 'Mercedes-Benz Sprinter': '6–12', 'Chevrolet Express Explorer Limited SE': '3–6', 'Volkswagen Crafter': '6–12', 'Ford Econoline Conversion Van': '3–6' });
 });
 
-test('flotta: ogni modello ha foto e pagina fonte su https', () => {
+// TL-39: quattro foto fornite dal PM stanno nel repository (assets/fleet/, fonte «PM»), con la foto di prima come riserva.
+const PM_PHOTOS = { 'BYD Han': 'byd-han', 'Chevrolet Traverse': 'chevrolet-traverse', 'Mercedes-Benz Sprinter': 'mercedes-sprinter', 'Volkswagen Crafter': 'volkswagen-crafter' };
+
+test('flotta: ogni modello ha foto e pagina fonte su https, o una foto del PM nel repository', () => {
   for (const car of fleet) {
+    if (Object.hasOwn(PM_PHOTOS, car.name)) {
+      assert.equal(car.image, `assets/fleet/${PM_PHOTOS[car.name]}.jpg`);
+      assert.equal(car.page, 'PM');
+      assert.ok(exists(car.image), `${car.name}: file mancante`);
+      assert.equal(new URL(car.alternate.image).protocol, 'https:', `${car.name}: riserva`);
+      continue;
+    }
     assert.equal(new URL(car.image).protocol, 'https:', `${car.name}: foto`);
     assert.equal(new URL(car.page).protocol, 'https:', `${car.name}: pagina fonte`);
   }
+  assert.match(read('site.js'), /image: \(english \? "\.\.\/" : ""\) \+ source\.image/, 'dalla pagina inglese il percorso parte da ../');
+  const packaged = read('scripts/package-site.mjs');
+  for (const file of Object.values(PM_PHOTOS)) assert.ok(packaged.includes(`'assets/fleet/${file}.jpg'`), `${file} nel pacchetto`);
 });
 
 test('capienza: 25 valori di riferimento e 3 da confermare con l\'operatore', () => {
