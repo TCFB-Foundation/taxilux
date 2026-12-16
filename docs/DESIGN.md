@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.3.0 |
+| Riferimento | TL-DSN-ver1.4.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 15/12/2026 | 1.1.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | Token, caratteri e focus del redesign v2 (TL-09). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Direzione scelta (variante A) e impaginazione della home (TL-10). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Movimento: disegno unico delle linee con GSAP e risposta al filtro (TL-12). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -90,7 +91,7 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 
 ## Movimento
 
-**Movimento proposto:** un ingresso breve per la foto principale, transizioni leggere per pulsanti e schede, orientamento stabile durante il filtro. Obiettivo di progetto di 160–240 ms per il feedback sui controlli. Con movimento ridotto, le transizioni decorative sono disattivate. Il contenuto e il focus restano accessibili. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+**Movimento (TL-12):** un solo momento orchestrato. All'apertura, su schermi da 900 px in su, le tre linee della mappa si disegnano una volta con GSAP 3.15.1 (solo nucleo, copia locale in `vendor/gsap/`), circa 2,1 s in totale, poi restano ferme: nessun movimento continuo (WCAG 2.2.2). L'unica altra animazione risponde a un'azione: quando si filtra la flotta, le schede visibili compaiono in 0,24 s. Con «riduci movimento», senza JavaScript o sul tabellone del telefono la pagina è statica e completa; se GSAP non si carica, una regola CSS di riserva mostra le linee dopo 3,5 s. Il modulo `motion.js` espone `setupMotion(root, { gsap, reducedMotion, mapVisible })` → `{ animated, duration, reveal(), stop() }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
 
 ## Prestazioni
 

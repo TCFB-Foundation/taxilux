@@ -54,10 +54,10 @@ test('percorsi relativi: nessun percorso assoluto e ogni risorsa locale esiste',
   }
 });
 
-test('script: fleet, booking, images, site in quest\'ordine e con defer', () => {
+test('script: fleet, booking, images, gsap, motion, site in quest\'ordine e con defer', () => {
   for (const language of ['it', 'en']) {
     const scripts = [...html[language].matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
-    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'booking.js', 'images.js', 'site.js']);
+    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'booking.js', 'images.js', 'vendor/gsap/gsap.min.js', 'motion.js', 'site.js']);
     for (const match of scripts) assert.match(match[0], /\bdefer\b/);
   }
 });

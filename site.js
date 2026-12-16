@@ -13,6 +13,11 @@ const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
 const heroCredit = document.querySelector("#hero-credit");
 const english = document.documentElement.lang === "en";
+const motion = setupMotion(document.querySelector(".hero"), {
+  gsap: window.gsap,
+  reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  mapVisible: document.documentElement.classList.contains("motion"),
+});
 const locale = english ? "en" : "it";
 
 function createCar(car) {
@@ -41,7 +46,7 @@ function createCar(car) {
   return article;
 }
 
-function selectClass(category) {
+function selectClass(category, { animate = true } = {}) {
   for (const button of filters.children) {
     button.setAttribute("aria-pressed", String(button.dataset.class === category));
   }
@@ -52,6 +57,7 @@ function selectClass(category) {
   }
   const unit = english ? (visible === 1 ? "model" : "models") : (visible === 1 ? "modello" : "modelli");
   count.textContent = visible + " " + unit;
+  if (animate) motion.reveal([...grid.children].filter(card => !card.hidden));
 }
 
 grid.append(...fleet.map(createCar));
@@ -63,7 +69,7 @@ for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti",
   button.addEventListener("click", () => selectClass(category));
   filters.append(button);
 }
-selectClass("all");
+selectClass("all", { animate: false });
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference, heroCredit);
 
 for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {

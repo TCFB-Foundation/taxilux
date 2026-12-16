@@ -86,6 +86,10 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .line-branch { stroke: var(--bianco); stroke-width: 8; }
   .line-main { stroke: var(--giallo-segnale); stroke-width: 12; }
   .route-hub { fill: var(--notte); stroke: var(--giallo-segnale); stroke-width: 9; }
+  /* TL-12: con la classe .motion (script in testa) le linee partono nascoste e GSAP le disegna una volta.
+     Se GSAP non arriva, l'animazione di riserva le mostra comunque dopo 3,5 s. */
+  .motion .route-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: linee-riserva 0s 3.5s forwards; }
+  .route-hub { transform-box: fill-box; }
   .route-origin { position: absolute; left: calc(78.05% + 34px); top: 39.29%; display: block; min-height: 0; padding: 0; white-space: nowrap; translate: 0 -30px; }
   .route-origin::before, .route-origin::after, .tariff::after { display: none; }
   .route-origin span { display: block; }
@@ -212,6 +216,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .included .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need { padding: 18px; }
 }
+@keyframes linee-riserva { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }

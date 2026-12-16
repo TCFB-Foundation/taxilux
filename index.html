@@ -11,9 +11,12 @@
   <title>TaxiLux Torino — Transfer premium</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script>if (matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="fleet.js"></script>
   <script defer src="booking.js"></script>
   <script defer src="images.js"></script>
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -34,7 +37,7 @@
         </div>
         <div class="route" role="group" aria-labelledby="route-heading">
           <h2 id="route-heading" class="visually-hidden">Le tariffe</h2>
-          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" d="M640 220 L540 120 L240 120"/><path class="line-branch" d="M640 220 L640 340 L740 440"/><path class="line-main" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/></svg>
+          <svg class="route-lines" viewBox="0 0 820 560" aria-hidden="true" focusable="false"><path class="line-branch" pathLength="1" d="M640 220 L540 120 L240 120"/><path class="line-branch" pathLength="1" d="M640 220 L640 340 L740 440"/><path class="line-main" pathLength="1" d="M640 220 L520 340 L100 340 L100 500"/><circle class="route-hub" cx="640" cy="220" r="15"/></svg>
           <p class="route-origin"><strong>Aeroporto di Torino</strong> <span>Partenza · prezzi fissi</span></p>
           <div class="tariff-grid">
             <article class="tariff"><h3>Torino</h3><p>€100</p></article>
