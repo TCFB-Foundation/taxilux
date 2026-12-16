@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.9.0 |
+| Riferimento | TL-TR-ver1.10.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.8.0 | Sezione 12: esecuzione TL-16…TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.1 | Esecuzione TL-16…TL-18 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Sezione 13: esecuzione TL-19…TL-22. | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.0 | Esecuzione 10. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -258,3 +259,24 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Cielo WGSL e GLSL | — | 0,37/255 di differenza media | Stesso fotogramma; massimo 41/255 (0,16). |
 
 **Limiti.** Nessuna GPU reale, nessun Safari, nessun telefono vero, nessun lettore di schermo. La cattura headless della tela WebGPU è bianca: i pixel sono stati verificati leggendoli dalla GPU.
+
+## 14. Esecuzione TL-23…TL-27: cartelli, classi, «Prima di partire», ingressi e testi
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `5702b02` (ramo `feat/tl-27-testi-sovrapposti`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.7 |
+| Test automatici | 109 test con `npm test` e `deno test`, 109 passati |
+| Esito | Stato dei 31 casi 29 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §11); accettazione del Project Manager in attesa |
+
+| Misura | Esecuzione 9 | Esecuzione 10 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 700–724 ms | 728–808 ms | 18 misure; una sola sopra 800 ms (808, la prima a freddo). Mediana circa 748 ms. |
+| CLS di laboratorio | 0,014 / 0,055 | 0,014 / 0,055 | IT / EN. |
+| Testata a 320 px | 153 px | 112 px | Cartelli fuori dal menu (TL-23). |
+| Scorrimento laterale con animazioni accese | non misurato | 0 px | Prima della correzione fino a 41 px (900 px), dal timbro degli autisti. |
+| Testi sovrapposti | non misurato | 0 su 14 pagine | Prima della correzione 2 («dal 2011» / «since 2011» a 320 px). |
+| Velocità del nastro | 40 px/s | 70 px/s | Richiesta del Project Manager. |
+| Pacchetto | 4 105 090 byte | 4 123 411 byte | |
+
+**Limiti.** Nessuna GPU reale, nessun Safari, nessun telefono vero, nessun lettore di schermo. Il controllo delle sovrapposizioni guarda i testi visibili in stato finale (animazioni spente) e le linee SVG lunghe; non le scritte dentro le foto.

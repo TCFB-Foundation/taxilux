@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.15.0 |
+| Riferimento | TL-TCS-ver1.16.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -35,6 +35,7 @@
 | 16/12/2026 | 1.13.2 | TC-TL-04 e TC-TL-23 con le classi del PM e 70 px/s (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Nuovo TC-TL-29 (TL-25). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Nuovo TC-TL-30 (TL-26). | Denis7Kom (DK) |
+| 16/12/2026 | 1.16.0 | Nuovo TC-TL-31 (TL-27). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -88,6 +89,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
 | TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
 | TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
+| TC-TL-31 | Nessun testo sovrapposto | TL-NF01, TL-R08 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -515,6 +517,23 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Spegnere l'interruttore.
 
 **Oracolo.** 1: autisti a opacità 0, ingranditi e inclinati; servizi a opacità 0, 140 px più in alto; inclusi a 0,35. 2: si accendono in ordine, la scheda raggiunta è bianca un istante; tutte a 1 entro 1,6 s. 3: cadono una dopo l'altra; tutte a posto entro 1,6 s. 4: tutte a scala 1, rotazione 0, opacità 1 entro 1,6 s. 5: tutte a opacità 1, nessuna trasformazione. Nessun errore.
+
+### TC-TL-31 · Nessun testo sovrapposto
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-31 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; interruttore «Animazioni» spento (stati finali); IT ed EN a 320, 390, 768, 900, 1024, 1280 e 1440 px.
+
+**Flusso di eventi**
+
+1. Per ogni pagina e larghezza, raccogliere i rettangoli di ogni testo visibile (anche grigio, anche nelle tele SVG), esclusi i pannelli chiusi delle domande, le copie del nastro e il nastro stesso (che scorre).
+2. Confrontare ogni coppia di testi di elementi diversi (tolleranza 2 px) e ogni testo con le linee SVG larghe più di 200 px (spessore della linea compreso).
+3. Controllo dello strumento: aggiungere a 1440 px una scritta sopra il ramo di Milano Linate e ripetere.
+
+**Oracolo.** 1–2: nessuna sovrapposizione in nessuna pagina e larghezza. 3: lo strumento segnala la scritta aggiunta (contro «Milano Linate» e contro la linea).
 
 ### 1.3 Tariffe e condizioni
 

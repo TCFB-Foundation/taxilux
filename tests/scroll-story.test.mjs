@@ -59,3 +59,9 @@ test('ingressi di sezione (TL-26): timbro per gli autisti, caduta con rimbalzo p
   assert.ok(0.45 + 0.22 * 3 < 2 && 0.9 + 0.14 * 3 < 2 && 0.18 * 5 + 0.45 < 2);
   assert.match(read('style.css'), /\.included \.need\.is-lit \{/);
 });
+
+test('TL-27: il timbro ingrandito non fa scorrere la pagina di lato; le cifre di «In numeri» non vanno a capo', () => {
+  const css = read('style.css');
+  assert.match(css, /\.drivers \{ overflow-x: clip; \}/);
+  assert.match(css, /\.figure dt \{[^}]*flex-wrap: nowrap;[^}]*white-space: nowrap;/);
+});
