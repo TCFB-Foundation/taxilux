@@ -55,6 +55,8 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 
 /* Pulsante «Riduci movimento» nella testata (TL-15) */
 .motion-toggle { cursor: pointer; min-height: 44px; padding: 8px 14px; border-radius: var(--raggio-piccolo); border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); font: 600 .9rem/1.2 var(--font-testo); white-space: nowrap; }
+/* Il pulsante serve solo con JavaScript; la classe js arriva dallo script nella testata, prima del disegno, così il pulsante non sposta la pagina. */
+:root:not(.js) .motion-toggle { display: none; }
 .motion-toggle:hover { border-color: var(--giallo-segnale); }
 .motion-toggle[aria-pressed="true"] { background: var(--bianco); border-color: var(--bianco); color: var(--notte); }
 

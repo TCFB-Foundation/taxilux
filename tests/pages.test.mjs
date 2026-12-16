@@ -157,12 +157,14 @@ test('pulsante «Riduci movimento» (TL-15): in testata, IT/EN, nascosto senza J
   for (const [language, label] of [['it', 'Riduci movimento'], ['en', 'Reduce motion']]) {
     const page = html[language];
     const header = page.match(/<header class="top wrap">[\s\S]*?<\/header>/)?.[0] ?? '';
-    assert.match(header, new RegExp(`</nav>\\s*<button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>${label}</button>`));
+    assert.match(header, new RegExp(`</nav>\\s*<button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">${label}</button>`));
     const head = page.slice(0, page.indexOf('</head>'));
     assert.match(head, /localStorage\.getItem\("taxilux-motion"\) === "reduce"/);
     assert.match(head, /dataset\.motion = "reduce"/);
+    assert.match(head, /classList\.add\("js"\)/, `${language}: il pulsante occupa il suo posto prima di site.js`);
     assert.doesNotMatch(head, /prefers-reduced-motion/, `${language}: la preferenza di sistema non si applica da sola`);
   }
+  assert.match(read('style.css'), /:root:not\(\.js\) \.motion-toggle \{ display: none; \}/);
   const site = read('site.js');
   assert.match(site, /localStorage\.setItem\("taxilux-motion", "reduce"\)/);
   assert.match(site, /catch \(error\)/, 'archivio non disponibile gestito');

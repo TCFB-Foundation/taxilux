@@ -33,7 +33,6 @@ if (motionToggle) {
     motion.setReduced(reduce);
   };
   apply(reducedByChoice);
-  motionToggle.hidden = false;
   motionToggle.addEventListener("click", () => {
     const reduce = motionToggle.getAttribute("aria-pressed") !== "true";
     apply(reduce);

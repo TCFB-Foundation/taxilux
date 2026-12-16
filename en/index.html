@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="./">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
+  <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="../fleet.js"></script>
   <script defer src="../booking.js"></script>
   <script defer src="../images.js"></script>
@@ -25,7 +25,7 @@
   <header class="top wrap">
     <a class="wordmark" href="#" aria-label="TaxiLux home"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a>
     <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#fares">Fares</a><a href="#contact">Contact</a><a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a></nav>
-    <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Reduce motion</button>
+    <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Reduce motion</button>
     <a class="button button-outline top-cta" href="tel:+393509234138">Call</a>
   </header>
   <main id="main">
