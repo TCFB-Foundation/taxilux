@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 if (!process.argv[2]) throw new Error('Usage: node scripts/package-site.mjs <new-output-directory>');
 const destination = resolve(process.argv[2]);
 const files = [
-  'index.html', 'en/index.html', 'style.css', 'fleet.js', 'site.js', 'booking.js', 'images.js', 'motion.js', 'vendor/gsap/gsap.min.js', 'vendor/gsap/README.md',
+  'index.html', 'en/index.html', 'style.css', 'fleet.js', 'site.js', 'booking.js', 'images.js', 'request-flow.js', 'motion.js', 'vendor/gsap/gsap.min.js', 'vendor/gsap/README.md',
   'favicon.svg', 'logo-torino-dark.svg', 'logo-torino-light.svg', 'assets/hero-s-class.jpg',
   'assets/fonts/barlow-latin-400-normal.woff2', 'assets/fonts/barlow-latin-500-normal.woff2', 'assets/fonts/barlow-latin-600-normal.woff2',
   'assets/fonts/barlow-condensed-latin-600-normal.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2',

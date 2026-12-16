@@ -78,3 +78,71 @@ for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tar
   const pickup = link.classList.contains("tariffs-action") ? (english ? "Turin Airport" : "Aeroporto di Torino") : "";
   link.href = bookingLinks.build(channel, { locale, pickup });
 }
+
+// Richiesta in tre passi (TL-11). Le tariffe restano HTML: meta e prezzo si leggono dalla fermata scelta.
+const request = document.querySelector("#request");
+if (request) {
+  const stops = [...document.querySelectorAll(".route .tariff")];
+  const summary = request.querySelector("#request-summary");
+  const classButtons = [...request.querySelectorAll(".request-classes button")];
+  const sendLinks = [...request.querySelectorAll(".request-send a")];
+  const pickup = english ? "Turin Airport" : "Aeroporto di Torino";
+  const classLabel = value => value === "any" ? "" : (english ? classes[value] + " class" : "Classe " + classes[value]);
+  let state = requestFlow.initial;
+
+  const stopButtons = stops.map(stop => {
+    const name = stop.querySelector("h3").textContent.replace(/\s+/g, " ").trim();
+    const price = stop.querySelector("p").textContent.trim();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stop-select";
+    button.dataset.destination = name;
+    button.setAttribute("aria-label", (english ? "Choose " : "Scegli ") + name + ", " + price);
+    button.addEventListener("click", () => dispatch({ type: "chooseDestination", destination: name, price }));
+    stop.append(button);
+    return button;
+  });
+
+  function render(previous) {
+    request.hidden = state.step === "meta";
+    for (const button of stopButtons) {
+      const chosen = state.step !== "meta" && button.dataset.destination === state.destination;
+      button.setAttribute("aria-pressed", String(chosen));
+      button.closest(".tariff").toggleAttribute("data-chosen", chosen);
+    }
+    for (const item of request.querySelectorAll(".request-steps li")) {
+      const index = requestFlow.steps.indexOf(item.dataset.step);
+      const current = requestFlow.steps.indexOf(state.step);
+      if (index === current) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+      item.toggleAttribute("data-done", index < current);
+    }
+    for (const panel of request.querySelectorAll("[data-step-panel]")) panel.hidden = panel.dataset.stepPanel !== state.step;
+    for (const button of classButtons) button.setAttribute("aria-pressed", String(button.dataset.class === state.vehicleClass));
+    const chosenClass = state.vehicleClass ? (state.vehicleClass === "any" ? request.querySelector('[data-class="any"]').textContent : classes[state.vehicleClass]) : "";
+    summary.textContent = state.destination
+      ? [state.destination, state.price + (english ? " from Turin Airport" : " dall’aeroporto di Torino"), chosenClass].filter(Boolean).join(" · ")
+      : "";
+    for (const link of sendLinks) {
+      link.href = bookingLinks.build(link.dataset.channel, {
+        locale, pickup, destination: state.destination, price: state.price, model: state.vehicleClass ? classLabel(state.vehicleClass) : "",
+      });
+    }
+    // Il focus segue il passo, così tastiera e lettori di schermo restano nel punto giusto.
+    if (state.step === "auto" && previous.step !== "auto") (classButtons.find(b => b.dataset.class === state.vehicleClass) ?? classButtons[0]).focus();
+    if (state.step === "invio") sendLinks[0].focus();
+    if (state.step === "meta" && previous.step !== "meta") {
+      (stopButtons.find(b => b.dataset.destination === previous.destination) ?? stopButtons[0]).focus();
+    }
+  }
+
+  function dispatch(action) {
+    const previous = state;
+    state = requestFlow.next(state, action);
+    if (state !== previous) render(previous);
+  }
+
+  for (const button of classButtons) button.addEventListener("click", () => dispatch({ type: "chooseClass", vehicleClass: button.dataset.class }));
+  request.querySelector(".request-back").addEventListener("click", () => dispatch({ type: "back" }));
+  request.querySelector(".request-reset").addEventListener("click", () => dispatch({ type: "reset" }));
+  request.addEventListener("keydown", event => { if (event.key === "Escape") dispatch({ type: "reset" }); });
+}

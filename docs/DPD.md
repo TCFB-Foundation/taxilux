@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DPD-ver1.2.1 |
+| Riferimento | TL-DPD-ver1.3.0 |
 | Documento | Design Patterns Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Pattern presenti nel codice, struttura definizione-vantaggi-conclusione e rimandi ai diagrammi PD (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Richiesta in tre passi e Facade con meta e prezzo (TL-11). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -61,7 +62,7 @@ TaxiLux permette di esplorare il catalogo e avviare una richiesta esterna. Il pu
 
 ### 2.1 Facade · costruzione della richiesta
 
-La Facade `bookingLinks.build` in `booking.js` è l'unico punto da cui schede, tariffe e contatti ottengono il collegamento di contatto nella lingua della pagina. In questo modo si ottengono diversi vantaggi:
+La Facade `bookingLinks.build` in `booking.js` è l'unico punto da cui schede, tariffe, contatti e la richiesta in tre passi ottengono il collegamento di contatto nella lingua della pagina. Dalla TL-11 accetta anche `destination` e `price`: la meta e il prezzo scelti sulla mappa entrano nel campo «Destinazione» e nell'oggetto; un prezzo che non ha la forma pubblicata (`€` seguito da cifre) viene scartato. In questo modo si ottengono diversi vantaggi:
 
 - le viste non conoscono la sintassi dei canali;
 - italiano e inglese condividono la stessa logica;

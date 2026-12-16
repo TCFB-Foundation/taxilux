@@ -14,6 +14,7 @@ export const html = { it: read(pages.it), en: read(pages.en) };
 export const fleet = JSON.parse(runInNewContext(`${read('fleet.js')}\nJSON.stringify(fleet)`));
 export const buildLink = runInNewContext(`${read('booking.js')}\nbookingLinks.build`);
 export const mountFleetImage = runInNewContext(`${read('images.js')}\nmountFleetImage`);
+export const requestFlow = runInNewContext(`${read('request-flow.js')}\nrequestFlow`);
 export const setupMotion = runInNewContext(`${read('motion.js')}\nsetupMotion`);
 
 const stripTags = text => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

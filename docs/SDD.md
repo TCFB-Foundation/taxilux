@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.2.2 |
+| Riferimento | TL-SDD-ver1.4.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.2 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,8 @@
 | 15/12/2026 | 1.2.0 | Struttura completa secondo lo standard (TL-D3), mockup, dati e team aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Dichiarata l'assenza del diagramma ER (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Richiesta in tre passi e Facade con meta e prezzo (TL-11). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Moduli e ordine degli script con il movimento (TL-12). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -91,7 +93,7 @@ La sezione 2 descrive l'architettura del sito esistente. La sezione 3 descrive s
 
 ## 2. Architettura software corrente
 
-Ogni pagina contiene i contenuti statici (`index.html` in italiano, `en/index.html` in inglese) e carica, nell'ordine e con `defer`, `fleet.js` (dati), `booking.js` (collegamenti di contatto), `images.js` (montaggio delle foto) e `site.js` (interfaccia). Gli stili sono in `style.css`. Il flusso di conferma non appartiene al browser.
+Ogni pagina contiene i contenuti statici (`index.html` in italiano, `en/index.html` in inglese) e carica, nell'ordine e con `defer`, `fleet.js` (dati), `booking.js` (collegamenti di contatto), `images.js` (montaggio delle foto), `request-flow.js` (passi della richiesta, funzione pura), `vendor/gsap/gsap.min.js` e `motion.js` (movimento, TL-12) e `site.js` (interfaccia). Gli stili sono in `style.css`. Il flusso di conferma non appartiene al browser.
 
 ## 3. Architettura software proposta
 
@@ -114,6 +116,8 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Catalogo | Categoria, modello, capacità di riferimento, filtri e conteggio. | `fleet.js`, `site.js` | UC-TL-02 |
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
+| Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro; il pannello compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
+| Movimento | Un solo disegno delle linee della mappa (≤ 3 s) e risposta breve al filtro; adattatore nullo con «riduci movimento», senza GSAP o su telefono. | `motion.js`, `vendor/gsap/` | UC-TL-03 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
 
 Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.
@@ -169,7 +173,7 @@ Regole:
 
 Il flusso è guidato dagli eventi del visitatore.
 
-1. **Avvio.** Il browser carica la pagina e, con `defer`, i quattro script nell'ordine `fleet.js`, `booking.js`, `images.js`, `site.js`.
+1. **Avvio.** Il browser carica la pagina e, con `defer`, i sette script nell'ordine `fleet.js`, `booking.js`, `images.js`, `request-flow.js`, `vendor/gsap/gsap.min.js`, `motion.js`, `site.js`.
 2. **Inizializzazione.** `site.js` costruisce le schede dal modello `fleet`, crea i pulsanti di classe, imposta il conteggio, monta la foto del primo schermo e riscrive i collegamenti di contatto con la lingua della pagina.
 3. **Esecuzione.** Un clic su un filtro o su un collegamento della barra delle classi aggiorna la visibilità delle schede e il conteggio. Un clic su un collegamento di contatto apre l'app esterna.
 4. **Arresto.** Nessun processo da fermare: chiudere la pagina termina il codice.
