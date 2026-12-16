@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.13.0 |
+| Riferimento | TL-TCS-ver1.13.1 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.13.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.11.0 | Nuovo TC-TL-26 (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Nuovo TC-TL-27 (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Nuovo TC-TL-28 (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.1 | TC-TL-22 con i cartelli (TL-23). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -352,7 +353,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Premere di nuovo l'interruttore e scegliere Sestriere.
 6. Ripetere 2 con l'archivio del browser bloccato; aprire la pagina senza JavaScript e a 320, 390, 768, 1024 e 1440 px.
 
-**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore ultima voce del menu, `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), levetta gialla a destra. 2: `aria-checked="false"`, `data-motion="reduce"`, levetta grigia a sinistra con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, levetta gialla, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px; sotto 720 px solo la levetta, nome ancora presente per gli screen reader.
+**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore come cartello giallo dopo il menu e dopo il cartello «IT | EN», `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), onda gialla. 2: `aria-checked="false"`, `data-motion="reduce"`, cartello grigio con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, cartello giallo, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px, su due righe sotto (logo e cartelli sopra, menu sotto); sotto 720 px il cartello mostra solo l'onda, nome ancora presente per gli screen reader. Il cartello della lingua marca la lingua corrente con `aria-current` e collega l'altra.
 
 ### TC-TL-23 · Nastro della flotta
 
