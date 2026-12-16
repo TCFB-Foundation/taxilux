@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.6.0 |
+| Riferimento | TL-TSR-ver1.6.1 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.6.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 16/12/2026 | 1.5.0 | Esecuzione 7 (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione 7 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Esecuzione 8. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.1 | Esecuzione 8 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -113,7 +114,7 @@ Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07)
 
 Dopo l'esecuzione 7 (pulsante «Riduci movimento» TL-15, 22 casi): 21 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
-Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-18, 24 casi): 23 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Accettazione del Project Manager in attesa.
+Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-18, 24 casi): 23 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 ## 5. Limiti
 

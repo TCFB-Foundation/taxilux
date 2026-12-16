@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.8 |
+| Riferimento | TL-MAP-ver1.4.9 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.8 |
+| Versione | 1.4.9 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.4.6 | Scheda TL-16. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.7 | Scheda TL-17. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.8 | Scheda TL-18. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.9 | TL-16, TL-17, TL-18 completate. | Denis7Kom (DK) |
 
 ## Team members
 
