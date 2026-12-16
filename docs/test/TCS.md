@@ -421,13 +421,13 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 **Flusso di eventi**
 
 1. Leggere il numero di ScrollTrigger e le cifre di «In numeri» all'apertura.
-2. Scorrere da «Dall'atterraggio alla meta» per 0; 0,3; 0,6; 1,0 e 1,4 schermate; leggere posizione della sezione, `--story` e opacità dei capitoli.
+2. Scorrere da «Dall'atterraggio alla meta» per 0; 0,3; 0,6; 1,0 e 1,4 schermate; leggere posizione della sezione, `--story`, opacità e fermate dei capitoli.
 3. Portare «In numeri» nello schermo; leggere le cifre dopo 1,6 s.
 4. Portare lo schema delle città nello schermo; leggere `stroke-dashoffset` delle linee dopo 1,6 s.
 5. Spegnere l'interruttore; riaccenderlo.
 6. Aprire la pagina a 390, 768 e 1024 px e scorrere fino in fondo.
 
-**Oracolo.** 1: ScrollTrigger presenti; 30, 2 e 1 partono da 0. 2: la sezione resta in cima (0 px), `--story` cresce, i capitoli si accendono uno dopo l'altro. 3: 2011, 24/7, 30, 2, 1. 4: tutte a 0. 5: spento: nessuno ScrollTrigger, cifre finali, capitoli a opacità 1, nessuna sezione fissata; acceso: di nuovo attivi. 6: sotto 900 px nessuna sezione fissata, cifre finali, nessuno scorrimento orizzontale; a 1024 px sezione fissata. Nessun errore in console.
+**Oracolo.** 1: ScrollTrigger presenti; 30, 2 e 1 partono da 0. 2: la sezione resta in cima (0 px), `--story` cresce, le fermate dei capitoli diventano gialle una dopo l'altra, testo sempre a opacità 1. 3: 2011, 24/7, 30, 2, 1. 4: tutte a 0. 5: spento: nessuno ScrollTrigger, cifre finali, capitoli a opacità 1, nessuna sezione fissata; acceso: di nuovo attivi. 6: sotto 900 px nessuna sezione fissata, cifre finali, nessuno scorrimento orizzontale; a 1024 px sezione fissata. Nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

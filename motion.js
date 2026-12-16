@@ -403,7 +403,7 @@ function setupScrollStory(doc, {
         });
         story.fromTo(list, { "--story": 0 }, { "--story": 1, duration: chapters.length });
         chapters.forEach((chapter, index) => {
-          story.fromTo(chapter, { opacity: 0.6, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, index + 0.1);
+          story.fromTo(chapter, { y: 16 }, { y: 0, duration: 0.5 }, index + 0.1);
           story.call(() => chapter.classList.toggle("is-reached", story.scrollTrigger.progress * chapters.length >= index), [], index);
         });
       }
