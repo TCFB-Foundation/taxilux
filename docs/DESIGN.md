@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.3 |
+| Riferimento | TL-DSN-ver1.17.4 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.3 |
+| Versione | 1.17.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -39,6 +39,7 @@
 | 16/12/2026 | 1.17.1 | Nessun testo sovrapposto (TL-27). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.2 | Cambio di lingua fluido (TL-30). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.3 | «Chiama» in evidenza (TL-31). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.4 | Percorso delle città (TL-32). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -123,6 +124,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Cambio di lingua fluido (TL-30).** Con JavaScript il fondo bianco del cartello IT/EN è un cursore: al clic scorre verso l'altra lingua in 0,32 s e poi si apre l'altra pagina; `@view-transition` fa la dissolvenza tra le due pagine dove il browser la supporta (gli altri cambiano pagina come prima). Con «Animazioni» spento il cambio è immediato; Ctrl/Cmd-clic apre la scheda nuova senza animazione. Senza JavaScript resta il cartello statico.
 
 **«Chiama» in evidenza (TL-31).** Il pulsante «Chiama» della testata è giallo pieno con l'icona del telefono. Ogni 4 s l'icona squilla per circa un secondo e un alone giallo si allarga dal bordo (ombra, quindi nessuno scorrimento laterale). L'animazione si ferma al passaggio del mouse, al fuoco, con «Animazioni» spento e senza JavaScript. Sotto 720 px resta un pulsante rotondo di 44 px con la sola icona (il nome resta per gli screen reader); sotto 360 px marchio e cartelli si stringono perché tutto stia sulla prima riga.
+
+**Percorso delle città (TL-32).** Lo schema si compone in 2,6 s quando entra nello schermo: la linea gialla Torino–Milano si disegna da sinistra (1,1 s) e ogni fermata si accende con un piccolo rimbalzo quando la linea la raggiunge; poi i tre rami verso gli aeroporti, uno dopo l'altro; il ramo tratteggiato verso Roma si scopre con una maschera; le scritte arrivano in dissolvenza dopo la loro fermata. Causa del «di colpo» trovata durante il lavoro: GSAP arrotondava `stroke-dashoffset` al pixel e, con `pathLength="1"`, le linee passavano da 1 a 0 in un solo fotogramma (anche nella mappa iniziale); ora `autoRound: false`.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

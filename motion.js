@@ -65,7 +65,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
     intro = gsap.timeline();
     if (hub) intro.fromTo(hub, { scale: 0.3, transformOrigin: "50% 50%" }, { scale: 1, duration: t.hub, ease: EASE.pop }, 0);
     lines.forEach((line, i) => {
-      intro.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: t.line, ease: "none" }, t.lineStart + i * t.stagger);
+      intro.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: t.line, ease: "none" }, t.lineStart + i * t.stagger);
     });
     stops.forEach((stop, i) => {
       const p = place(i);
@@ -376,6 +376,8 @@ function setupCursorGlow(glow, {
 // Tutto parte da un'azione del visitatore (lo scorrimento). Senza GSAP, senza ScrollTrigger o con l'interruttore
 // «Animazioni» spento la pagina resta statica e completa: lo stato finale è quello dell'HTML.
 const STORY = Object.freeze({ pin: 1.6, count: 1.2, draw: 1.2, rise: 0.6, wide: "(min-width: 900px)" });
+// TL-32: tempi dello schema delle città, in secondi. Tutto finisce entro 2,6 s (WCAG 2.2.2).
+const COVERAGE = Object.freeze({ line: 1.1, air: 0.7, airStagger: 0.12, branchAt: 0.35, branch: 0.9, label: 0.45 });
 // TL-26: tempi degli ingressi di autisti, servizi e inclusi (secondi). Ogni ingresso dura meno di 2 s.
 const SECTIONS = Object.freeze({
   stamp: Object.freeze({ from: 1.35, duration: 0.45, stagger: 0.22 }),
@@ -392,6 +394,26 @@ function setupScrollStory(doc, {
   let reduced = Boolean(startReduced);
   let context = null;
   const available = () => Boolean(doc && gsap && ScrollTrigger);
+
+  function buildCoverage(map) {
+    const line = map.querySelector(".coverage-line");
+    const airs = [...map.querySelectorAll(".coverage-air")];
+    const branch = map.querySelector(".coverage-branch-mask");
+    const stops = [...map.querySelectorAll(".coverage-stops circle")];
+    const labels = [...map.querySelectorAll(".coverage-labels text")];
+    if (!line || airs.length !== 3 || stops.length !== 7 || labels.length !== 7) return;
+    const { line: lineTime, air, airStagger, branchAt, branch: branchTime, label } = COVERAGE;
+    // Momento in cui la linea principale (x 70 → 540) raggiunge una fermata.
+    const onLine = x => ((x - 70) / 470) * lineTime;
+    const airEnd = index => lineTime + index * airStagger + air;
+    const at = [onLine(70), onLine(210), lineTime, airEnd(0), airEnd(1), airEnd(2), branchAt + branchTime];
+    const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: "top 80%", once: true } });
+    tl.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: lineTime, ease: "power1.inOut" }, 0);
+    airs.forEach((path, index) => tl.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: air, ease: "power2.out" }, lineTime + index * airStagger));
+    if (branch) tl.fromTo(branch, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: branchTime, ease: "power1.inOut" }, branchAt);
+    stops.forEach((stop, index) => tl.fromTo(stop, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, Math.max(at[index] - 0.1, 0)));
+    labels.forEach((text, index) => tl.fromTo(text, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: label, ease: "power2.out" }, at[index] + 0.05));
+  }
 
   function build() {
     if (reduced || !available()) return;
@@ -424,13 +446,10 @@ function setupScrollStory(doc, {
           onComplete: () => { value.textContent = String(end); },
         });
       }
+      // TL-32: lo schema delle città si compone come un viaggio. La linea Torino–Milano si disegna da sinistra,
+      // ogni fermata si accende quando la linea la raggiunge, poi i rami verso gli aeroporti e Roma, poi le scritte.
       const map = doc.querySelector(".coverage-map");
-      if (map) {
-        gsap.fromTo(map.querySelectorAll(".coverage-line, .coverage-air"), { strokeDashoffset: 1 }, {
-          strokeDashoffset: 0, duration: STORY.draw, ease: "power2.inOut", stagger: 0.15,
-          scrollTrigger: { trigger: map, start: "top 80%", once: true },
-        });
-      }
+      if (map) buildCoverage(map);
       for (const heading of doc.querySelectorAll(".journey h2, .coverage h2, .faq h2")) {
         gsap.from(heading, { y: 24, opacity: 0, duration: STORY.rise, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 90%", once: true } });
       }

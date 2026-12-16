@@ -137,7 +137,8 @@
       <div class="section-head"><h2 id="coverage-heading">Turin and Milan, day and night<span>.</span></h2><p>City taxis and transfers between the four airports of north-west Italy. Other airports and international routes by arrangement.</p></div>
       <figure class="coverage-figure">
         <svg class="coverage-map" viewBox="0 0 900 300" aria-hidden="true" focusable="false">
-          <path class="coverage-branch" d="M210 150 C 280 150 300 250 380 250"/>
+          <defs><mask id="coverage-branch-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="300"><path class="coverage-branch-mask" pathLength="1" d="M210 150 C 280 150 300 250 380 250"/></mask></defs>
+          <path class="coverage-branch" mask="url(#coverage-branch-mask)" d="M210 150 C 280 150 300 250 380 250"/>
           <path class="coverage-line" pathLength="1" d="M70 150 H 540"/>
           <path class="coverage-air" pathLength="1" d="M540 150 C 600 150 620 70 690 70"/>
           <path class="coverage-air" pathLength="1" d="M540 150 H 710"/>
