@@ -5,7 +5,7 @@ Regole per chi lavora nel repository con un agente. Sono regole, non un riassunt
 ## 1. Stack e versioni
 
 - HTML, CSS e JavaScript statici, senza build e senza dipendenze npm. Node.js 24 (versione in `.nvmrc`) e Deno 2 servono solo per controlli e test.
-- GSAP 3.15.1 è copiato in `vendor/gsap/`: si usa solo il nucleo, non si modifica il file e non si caricano versioni da CDN.
+- GSAP 3.15.1 è copiato in `vendor/gsap/`: il nucleo e il plugin ScrollTrigger (TL-20), della stessa versione. Non si modificano i file e non si caricano versioni da CDN. Motion non si usa (decisione del PM del 16/12/2026).
 - Non fidarti della memoria su versioni e API: leggi `package.json`, `.nvmrc`, `vendor/gsap/README.md` e la documentazione della versione indicata.
 
 ## 2. Cosa leggere
