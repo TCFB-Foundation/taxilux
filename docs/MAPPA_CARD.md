@@ -67,9 +67,9 @@
 | TL-13 | Tutti | Documenti e test del redesign, esecuzione 5 | Completata (#50) |
 | TL-14 | TL-R08, TL-NF01/06 | Animazioni in risposta alle azioni, esecuzione 6 | Completata (#63) |
 | TL-15 | TL-R08, TL-NF01/06 | Pulsante «Riduci movimento», esecuzione 7 | Completata (#66) |
-| TL-16 | TL-R08, TL-NF01 | Interruttore «Animazioni» al posto del pulsante | In revisione (#69) |
-| TL-17 | TL-R06, TL-NF06 | Nastro della flotta, barra nascosta, frecce | In revisione (#70) |
-| TL-18 | TL-R08 | Luce del cursore, esecuzione 8 | In revisione (#71) |
+| TL-16 | TL-R08, TL-NF01 | Interruttore «Animazioni» al posto del pulsante | Completata (#69) |
+| TL-17 | TL-R06, TL-NF06 | Nastro della flotta, barra nascosta, frecce | Completata (#70) |
+| TL-18 | TL-R08 | Luce del cursore, esecuzione 8 | Completata (#71) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
