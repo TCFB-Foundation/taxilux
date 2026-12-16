@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.6 |
+| Riferimento | TL-SCRUM-ver1.5.7 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.6 |
+| Versione | 1.5.7 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -55,6 +55,7 @@
 | 16/12/2026 | 1.5.4 | Scheda TL-32. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.5 | Scheda TL-33. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.6 | Scheda TL-34. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.7 | Scheda TL-35. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -156,6 +157,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-32 | Percorso delle città fluido (#103) | Sito | Media | DK | GF | In revisione |
 | TL-33 | Nessuno scorrimento orizzontale (#104) | Sito | Alta | DK | GF | In revisione |
 | TL-34 | Catalogo e classi (#109) | Sito | Alta | DK | GF | In revisione |
+| TL-35 | Tariffe per classe (#111) | Sito | Alta | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

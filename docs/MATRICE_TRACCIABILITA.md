@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.3.9 |
+| Riferimento | TL-MT-ver1.3.10 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.9 |
+| Versione | 1.3.10 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.3.7 | TC-TL-26 e scheda TL-20. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.8 | TC-TL-27 e scheda TL-21. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.9 | TC-TL-28 e scheda TL-22. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.10 | TL-R03 con TC-TL-36, TC-TL-37 e TL-35. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -60,7 +61,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 |---|---|---|---|---|
 | TL-R01 | SC-TL-01, SC-TL-04, UC-TL-04 | Hero, servizi e condizioni | 01, 06, 14, 25 | TL-01, TL-03, TL-19 |
 | TL-R02 | SC-TL-01, SC-TL-02, UC-TL-01 | BookingFacade, ChannelAdapter, requestFlow, contatti | 03, 04, 12, 15, 17, 18 | TL-02, TL-11 |
-| TL-R03 | SC-TL-04, UC-TL-04 | Mappa delle tariffe, acconto, extra e pagamenti | 05, 14, 17, 18, 19 | TL-03, TL-10, TL-11 |
+| TL-R03 | SC-TL-04, UC-TL-04, UC-TL-01 | Tariffe per meta e classe (`pricing.js`), mappa «da», classi con prezzo, biglietto, «Prima di partire», messaggi | 05, 14, 17, 18, 19, 29, 36, 37 | TL-03, TL-10, TL-11, TL-25, TL-35 |
 | TL-R04 | SC-TL-04, UC-TL-04 | Condizioni aeroporto e cancellazione | 06, 25 | TL-03, TL-19 |
 | TL-R05 | SC-TL-02, UC-TL-02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
 | TL-R06 | SC-TL-02, UC-TL-02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |

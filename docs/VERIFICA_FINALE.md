@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-VF-ver1.0.5 |
+| Riferimento | TL-VF-ver1.0.6 |
 | Documento | Verifica finale |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.5 |
+| Versione | 1.0.6 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.0.3 | Aggiornato dopo il collaudo pubblico (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.4 | Ruolo di DK aggiornato; P04 decisa. | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.5 | Aggiornato dopo TL-07. | Denis7Kom (DK) |
+| 16/12/2026 | 1.0.6 | Importi con tariffe per classe (TL-35). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -49,7 +50,7 @@ Rapporto della verifica finale dei documenti contro il codice e tra loro (scheda
 | Ogni TC-TL-01…17 compare nella matrice | Stesso script | Sì |
 | Ogni diagramma citato dalla matrice esiste | Stesso script | Sì |
 | Nomi di funzioni e campi nei documenti esistono nel codice | `grep` di `bookingLinks`, `mountFleetImage`, `selectClass`, `heroReference`, `referenceSeats`, `wheelchairAvailable` e delle chiamate citate | Tutti trovati |
-| Importi uniformi nei documenti | `grep` | €100, €277, €335, €352, €481, €65,48, €34,52 coerenti |
+| Importi uniformi nei documenti | `grep` | Tariffe base €100, €277, €335, €352, €481; prezzi «da» €90, €249, €302, €317, €433; €65,48, €34,52 coerenti; matrice 6 × 6 in `tests/pricing.test.mjs` (TL-35) |
 | Link e ancore tra i file Markdown | Script ad hoc e `scripts/check-site.mjs` | Nessun errore |
 | `npm run check` | Locale, Node 22.23.5 | Superato |
 | `npm test` | Locale | 51 su 51 |

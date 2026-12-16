@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="fleet.js"></script>
+  <script defer src="pricing.js"></script>
   <script defer src="booking.js"></script>
   <script defer src="images.js"></script>
   <script defer src="request-flow.js"></script>
@@ -38,7 +39,7 @@
         <div class="hero-copy">
           <h1 id="heading">Dall’aeroporto di Torino alle montagne. Prezzo fisso.</h1>
           <p>Taxi e transfer premium a Torino e Milano, disponibili 24 ore su 24. Per le richieste immediate, il tempo di arrivo è di 30 minuti.</p>
-          <p>Partenza dall’aeroporto di Torino. Prezzi fissi per veicolo e per viaggio, validi per qualsiasi modello entro la sua capienza.</p>
+          <p>Partenza dall’aeroporto di Torino. Prezzi fissi per veicolo e per viaggio: dipendono dalla meta e dalla classe, uguali per tutti i modelli della stessa classe.</p>
           <div class="hero-actions"><a class="button button-yellow" href="#contatti">Richiedi un transfer</a><a class="button button-outline" href="#flotta">Scopri la flotta</a></div>
         </div>
         <div class="route" role="group" aria-labelledby="route-heading">
@@ -47,12 +48,12 @@
           <span class="board-taxi" aria-hidden="true"></span>
           <p class="route-origin"><strong>Aeroporto di Torino</strong> <span>Partenza · prezzi fissi</span></p>
           <div class="tariff-grid">
-            <article class="tariff"><h3>Torino</h3><p>€100</p></article>
-            <article class="tariff"><h3>Sauze d’Oulx</h3><p>€277</p></article>
-            <article class="tariff"><h3>Sestriere</h3><p>€335</p></article>
-            <article class="tariff"><h3>Breuil-Cervinia</h3><p>€335</p></article>
-            <article class="tariff"><h3>Montgenèvre</h3><p>€352</p></article>
-            <article class="tariff"><h3>Serre Chevalier <small>La Salle-les-Alpes</small></h3><p>€481</p></article>
+            <article class="tariff" data-route="torino"><h3>Torino</h3><p>da €90</p></article>
+            <article class="tariff" data-route="sauze"><h3>Sauze d’Oulx</h3><p>da €249</p></article>
+            <article class="tariff" data-route="sestriere"><h3>Sestriere</h3><p>da €302</p></article>
+            <article class="tariff" data-route="cervinia"><h3>Breuil-Cervinia</h3><p>da €302</p></article>
+            <article class="tariff" data-route="montgenevre"><h3>Montgenèvre</h3><p>da €317</p></article>
+            <article class="tariff" data-route="serre"><h3>Serre Chevalier <small>La Salle-les-Alpes</small></h3><p>da €433</p></article>
           </div>
           <p class="route-note">Schema non in scala.</p>
         </div>
@@ -62,12 +63,14 @@
           <div class="flap-board" aria-hidden="true"></div>
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
-            <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo resta lo stesso per qualsiasi modello entro la sua capienza.</p>
-            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="first">First Class</button><button type="button" data-class="business">Business Class</button><button type="button" data-class="comfort">Comfort Class</button><button type="button" data-class="lounge">Lounge Class</button><button type="button" data-class="special">Special One</button><button type="button" data-class="any">Indifferente</button></div>
+            <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo è per veicolo e vale per ogni modello della classe, entro la sua capienza.</p>
+            <div class="request-classes" role="group" aria-labelledby="request-classes-label"></div>
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>Il messaggio contiene già meta, prezzo e classe. Aggiungi data, orario e passeggeri, poi invialo tu: non parte nulla in automatico.</p>
-            <div class="ticket" aria-hidden="true"><div class="ticket-body"><p><span>Da</span><b>Aeroporto di Torino</b></p><p><span>A</span><b data-ticket="destination"></b></p><p><span>Classe</span><b data-ticket="class"></b></p></div><div class="ticket-stub"><b data-ticket="price"></b><span>per veicolo</span><i class="stamp">Prezzo fisso</i></div></div>
+            <div class="ticket" aria-hidden="true"><div class="ticket-body"><p><span>Da</span><b>Aeroporto di Torino</b></p><p><span>A</span><b data-ticket="destination"></b></p><p><span>Classe</span><b data-ticket="class"></b></p></div><div class="ticket-stub"><b data-ticket="price"></b><span>per veicolo</span><i class="stamp">Richiesta</i></div></div>
+            <dl class="request-fare" aria-live="polite"><div><dt>Prezzo del transfer</dt><dd data-fare="total"></dd></div><div><dt>Acconto alla prenotazione</dt><dd data-fare="deposit"></dd></div><div><dt>Saldo dopo il viaggio</dt><dd data-fare="balance"></dd></div></dl>
+            <p class="request-confirm">È una richiesta: classe, auto e prezzo valgono dopo la conferma dell’operatore.</p>
             <div class="request-send"><a class="button button-yellow" data-channel="whatsapp">WhatsApp</a><a class="button button-outline" data-channel="email">Email</a><a class="button button-outline" data-channel="phone">Chiama</a></div>
             <p class="ticket-note" id="ticket-note" role="status"></p>
           </div>
@@ -178,19 +181,20 @@
       <noscript><p>Attiva JavaScript per consultare i modelli della flotta.</p></noscript>
     </section>
     <section class="wrap conditions" aria-labelledby="conditions-heading">
-      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2><p>Scegli la meta: vedi subito quanto paghi alla prenotazione e quanto dopo il viaggio.</p></div>
+      <div class="section-head"><h2 id="conditions-heading">Prima di partire<span>.</span></h2><p>Scegli meta e classe: vedi subito quanto paghi alla prenotazione e quanto dopo il viaggio.</p></div>
       <div class="planner">
         <div class="planner-fare">
-          <fieldset class="planner-destinations"><legend>Meta dall’aeroporto di Torino</legend><div class="chips"><label class="chip"><input type="radio" name="planner-destination" value="Torino" data-cents="10000" checked><span>Torino</span><b>€100</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sauze d’Oulx" data-cents="27700"><span>Sauze d’Oulx</span><b>€277</b></label><label class="chip"><input type="radio" name="planner-destination" value="Sestriere" data-cents="33500"><span>Sestriere</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Breuil-Cervinia" data-cents="33500"><span>Breuil-Cervinia</span><b>€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="Montgenèvre" data-cents="35200"><span>Montgenèvre</span><b>€352</b></label><label class="chip"><input type="radio" name="planner-destination" value="Serre Chevalier" data-cents="48100"><span>Serre Chevalier</span><b>€481</b></label></div></fieldset>
+          <fieldset class="planner-destinations"><legend>Meta dall’aeroporto di Torino</legend><div class="chips"><label class="chip"><input type="radio" name="planner-destination" value="torino" checked><span>Torino</span><b data-route-price="torino">€100</b></label><label class="chip"><input type="radio" name="planner-destination" value="sauze"><span>Sauze d’Oulx</span><b data-route-price="sauze">€277</b></label><label class="chip"><input type="radio" name="planner-destination" value="sestriere"><span>Sestriere</span><b data-route-price="sestriere">€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="cervinia"><span>Breuil-Cervinia</span><b data-route-price="cervinia">€335</b></label><label class="chip"><input type="radio" name="planner-destination" value="montgenevre"><span>Montgenèvre</span><b data-route-price="montgenevre">€352</b></label><label class="chip"><input type="radio" name="planner-destination" value="serre"><span>Serre Chevalier</span><b data-route-price="serre">€481</b></label></div></fieldset>
+          <fieldset class="planner-classes"><legend>Classe</legend><div class="chips"><label class="chip"><input type="radio" name="planner-class" value="comfort"><span>Comfort Class</span><b data-class-price="comfort">€90</b></label><label class="chip"><input type="radio" name="planner-class" value="business" checked><span>Business Class</span><b data-class-price="business">€100</b></label><label class="chip"><input type="radio" name="planner-class" value="first"><span>First Class</span><b data-class-price="first">€140</b></label><label class="chip"><input type="radio" name="planner-class" value="lounge"><span>Lounge Class</span><b data-class-price="lounge">€135</b></label><label class="chip"><input type="radio" name="planner-class" value="special"><span>Special One</span><b data-class-price="special">€170</b></label></div></fieldset>
           <div class="split" aria-live="polite">
             <div class="split-bar" aria-hidden="true"><span class="split-deposit" style="--share: 65.48%"></span><span class="split-balance"></span></div>
             <dl class="split-legend">
               <div class="split-item deposit"><dt>Alla prenotazione</dt><dd data-split="deposit">€65,48</dd></div>
               <div class="split-item balance"><dt>Dopo il viaggio</dt><dd data-split="balance">€34,52</dd></div>
-              <div class="split-item total"><dt>Prezzo fisso</dt><dd data-split="total">€100</dd></div>
+              <div class="split-item total"><dt>Prezzo del transfer</dt><dd data-split="total">€100</dd></div>
             </dl>
           </div>
-          <p class="planner-note">Prezzo per veicolo e per viaggio, entro la capienza. Il prezzo minimo è €65,48 e l’acconto viene detratto dal totale.</p>
+          <p class="planner-note">Prezzo per veicolo e per viaggio, secondo meta e classe, entro la capienza. Il prezzo minimo è €65,48 e l’acconto viene detratto dal totale. Il prezzo vale dopo la conferma dell’operatore.</p>
         </div>
         <div class="planner-extra">
           <h3>Da concordare a parte</h3>

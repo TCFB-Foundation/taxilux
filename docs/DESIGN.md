@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.6 |
+| Riferimento | TL-DSN-ver1.17.7 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.6 |
+| Versione | 1.17.7 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -42,6 +42,7 @@
 | 16/12/2026 | 1.17.4 | Percorso delle città (TL-32). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.5 | Nessuno scorrimento orizzontale (TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.6 | Ordine di «Tutti» (TL-34). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.7 | Prezzi per classe (TL-35). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -132,6 +133,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Nessuno scorrimento orizzontale (TL-33).** Il PM vedeva una barra di scorrimento orizzontale in fondo alla pagina con le animazioni accese. In Chromium su Linux non si riproduce, nemmeno con le barre di scorrimento classiche: la causa più probabile è il timbro degli autisti (TL-26) in un browser senza `overflow: clip` o con la versione precedente in cache. Due difese: `overflow-x: hidden` su `html` (il valore passa alla finestra, quindi scorrimento verticale, pin di ScrollTrigger e sticky non cambiano) e `overflow: hidden` sulla sezione autisti dove `clip` non esiste.
 
 **Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato.
+
+**Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

@@ -216,6 +216,28 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .request-classes button, .request-nav button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; }
 .request-classes button:hover, .request-nav button:hover { border-color: var(--giallo-segnale); }
 .request-classes button[aria-pressed="true"] { background: var(--bianco); border-color: var(--bianco); color: var(--notte); }
+/* TL-35: ogni classe mostra nome, descrizione e capienza, prezzo. Griglia fissa: il prezzo non sposta nulla quando cambia. */
+.request-classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.request-classes button { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "detail price"; align-items: center; column-gap: 12px; row-gap: 2px; padding: 10px 14px; text-align: start; }
+.request-classes .class-name { grid-area: name; font-weight: 700; }
+.request-classes .class-detail { grid-area: detail; color: var(--grigio-cartello); font-size: .85rem; }
+.request-classes .class-price { grid-area: price; min-width: 4.5ch; text-align: end; color: var(--giallo-segnale); font: 700 1.35rem/1 var(--font-insegna); }
+.request-classes button[aria-pressed="true"] .class-detail { color: var(--asfalto); }
+.request-classes button[aria-pressed="true"] .class-price { color: var(--notte); }
+.request-classes button { position: relative; }
+.request-classes button[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 8px; font-size: .75rem; }
+.request-fare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 8px; margin: 14px 0 0; }
+.request-fare div { padding: 10px 12px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); }
+.request-fare dt { color: var(--grigio-cartello); font-size: .8rem; font-weight: 600; }
+.request-fare dd { margin: 4px 0 0; font: 700 1.4rem/1.1 var(--font-insegna); }
+.request-fare div:first-child { border-color: var(--giallo-segnale); }
+.request-fare div:first-child dd { color: var(--giallo-segnale); font-size: 1.7rem; }
+.request-confirm { margin: 10px 0 0; color: var(--grigio-cartello); font-size: .9rem; }
+.class-price, .request-fare dd, .chip b, .split-legend dd, .ticket-stub b, .tariff p { font-variant-numeric: tabular-nums; }
+.price-tick { animation: price-tick .3s ease-out; }
+@keyframes price-tick { from { opacity: .25; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+:root[data-motion="reduce"] .price-tick { animation: none; }
+.chip b { display: inline-block; }
 .request-nav button { border-color: transparent; padding-inline: 4px; color: var(--grigio-cartello); text-decoration: underline; text-underline-offset: .2em; }
 
 /* TL-14: elementi del movimento in risposta alle azioni */
@@ -392,8 +414,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 /* «Prima di partire» interattivo (TL-25): a sinistra la meta divide il prezzo in acconto e saldo su una barra;
    a destra le condizioni da concordare si aprono come cartelli e il modo di pagamento si sceglie. */
 .planner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.planner-destinations { margin: 0; padding: 0; border: 0; }
-.planner-destinations legend { margin-bottom: 12px; color: var(--grigio-cartello); font-weight: 600; }
+.planner-destinations, .planner-classes { margin: 0; padding: 0; border: 0; }
+.planner-destinations legend, .planner-classes legend { margin-bottom: 12px; color: var(--grigio-cartello); font-weight: 600; }
+.planner-classes { margin-top: 18px; }
 .planner .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 14px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); cursor: pointer; font-weight: 600; transition: border-color .2s, background-color .2s, color .2s; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }

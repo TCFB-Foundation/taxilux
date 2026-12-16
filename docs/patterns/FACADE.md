@@ -52,7 +52,7 @@ Le schede della flotta, la sezione «Prima di partire», la sezione Contatti e l
 
 Esempio: la scheda del Mercedes-Benz Sprinter chiama `build("email", { locale: "it", model: "Mercedes-Benz Sprinter" })` e ottiene un `mailto:` con oggetto «Richiesta transfer TaxiLux — Mercedes-Benz Sprinter» e il modello nel campo «Modello preferito». Gli altri campi restano vuoti perché li compila il visitatore.
 
-Nella richiesta in tre passi (TL-11) `site.js` chiama ad esempio `build("whatsapp", { locale: "it", pickup: "Aeroporto di Torino", destination: "Sestriere", price: "€335", model: "Classe SUV" })`: il testo contiene «Destinazione: Sestriere — €335» e «Partenza: Aeroporto di Torino». La sequenza dei passi vive in `request-flow.js`, una funzione pura `next(state, action)` che non conosce i canali.
+Dal TL-35 la richiesta con meta passa `{ destination, vehicleClass, fare, estimate }`, dove `fare` arriva da `pricing.calculatePaymentSplit`: per Sestriere e First Class il messaggio contiene «Classe: First Class», «Prezzo del transfer: €469», «Acconto: €65,48», «Saldo: €403,52». Prima del TL-35, nella richiesta in tre passi (TL-11) `site.js` chiamava ad esempio `build("whatsapp", { locale: "it", pickup: "Aeroporto di Torino", destination: "Sestriere", price: "€335", model: "Classe SUV" })`: il testo contiene «Destinazione: Sestriere — €335» e «Partenza: Aeroporto di Torino». La sequenza dei passi vive in `request-flow.js`, una funzione pura `next(state, action)` che non conosce i canali.
 
 ## Passi
 

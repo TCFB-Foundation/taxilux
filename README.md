@@ -11,6 +11,7 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 | `index.html`, `en/index.html` | Pagine IT ed EN, con gli stessi ID e le stesse sezioni |
 | `style.css` | Token del redesign v2 «Segnaletica», mappa, tabellone, sezioni |
 | `fleet.js` | Dati della flotta: 28 modelli, classi, fonti delle foto e ordine mescolato di «Tutti» |
+| `pricing.js` | Sistema tariffario: tariffe base, coefficienti di classe, minimo, acconto, calcolo e formato degli importi (TL-35) |
 | `booking.js` | Facade e Adapter dei collegamenti di richiesta (telefono, WhatsApp, email) |
 | `images.js` | Proxy delle foto con una sorgente di riserva |
 | `request-flow.js` | Passi della richiesta (Meta → Auto → Invio), funzione pura |
@@ -23,7 +24,7 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 | `assets/` | Foto locali, caratteri Barlow (SIL OFL 1.1) |
 | `tests/`, `scripts/` | Test automatici e controlli ([tests](tests/README.md), [scripts](scripts/README.md)) |
 
-Per cambiare la flotta modifica `fleet.js`. I recapiti sono in `index.html`, `en/index.html` e `booking.js`. Le tariffe sono testo delle pagine: si cambiano in entrambe le lingue e nel [RAD](docs/RAD.md) (requisito TL-R03), poi si aggiorna `tests/fares.test.mjs`.
+Per cambiare la flotta modifica `fleet.js`. I recapiti sono in `index.html`, `en/index.html` e `booking.js`. Le tariffe (base, coefficienti di classe, minimo, acconto) stanno in `pricing.js` (TL-35); le pagine ripetono solo il prezzo «da» per chi non ha JavaScript. Prima del TL-35 le tariffe erano testo delle pagine: si cambiavano in entrambe le lingue e nel [RAD](docs/RAD.md) (requisito TL-R03), poi si aggiorna `tests/fares.test.mjs`.
 
 ## Avvio e verifiche
 

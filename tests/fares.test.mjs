@@ -2,24 +2,25 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { html, readFares, read } from './helpers.mjs';
 
-// Elenco fisso degli importi pubblicati (RAD, TL-R03): arrotondati all'euro e confermati dal referente.
-// Non si deriva dal sito: un errore uguale in IT ed EN deve far fallire il test.
+// Prezzi «da» pubblicati sulla mappa (TL-35: classe prenotabile più economica, Comfort Class). Elenco fisso:
+// non si deriva dal sito né da pricing.js, così un errore uguale in IT ed EN fa fallire il test.
 const PUBLISHED = [
-  { it: 'Torino', en: 'Turin', amount: '€100' },
-  { it: 'Sauze d’Oulx', en: 'Sauze d’Oulx', amount: '€277' },
-  { it: 'Sestriere', en: 'Sestriere', amount: '€335' },
-  { it: 'Breuil-Cervinia', en: 'Breuil-Cervinia', amount: '€335' },
-  { it: 'Montgenèvre', en: 'Montgenèvre', amount: '€352' },
-  { it: 'Serre Chevalier La Salle-les-Alpes', en: 'Serre Chevalier La Salle-les-Alpes', amount: '€481' },
+  { route: 'torino', it: 'Torino', en: 'Turin', amount: '€90' },
+  { route: 'sauze', it: 'Sauze d’Oulx', en: 'Sauze d’Oulx', amount: '€249' },
+  { route: 'sestriere', it: 'Sestriere', en: 'Sestriere', amount: '€302' },
+  { route: 'cervinia', it: 'Breuil-Cervinia', en: 'Breuil-Cervinia', amount: '€302' },
+  { route: 'montgenevre', it: 'Montgenèvre', en: 'Montgenèvre', amount: '€317' },
+  { route: 'serre', it: 'Serre Chevalier La Salle-les-Alpes', en: 'Serre Chevalier La Salle-les-Alpes', amount: '€433' },
 ];
+// Tariffe base Business Class (RAD TL-R03): restano gli importi confermati dal referente.
+const BASE = { torino: 100, sauze: 277, sestriere: 335, cervinia: 335, montgenevre: 352, serre: 481 };
 
 for (const language of ['it', 'en']) {
-  test(`tariffe ${language.toUpperCase()}: sei importi pubblicati, nell'ordine e sui percorsi del RAD`, () => {
+  test(`tariffe ${language.toUpperCase()}: sei prezzi «da» pubblicati, nell'ordine e sui percorsi del RAD`, () => {
     const fares = readFares(html[language]);
-    assert.deepEqual(
-      fares,
-      PUBLISHED.map(fare => ({ place: fare[language], amount: fare.amount })),
-    );
+    assert.deepEqual(fares, PUBLISHED.map(fare => ({ route: fare.route, place: fare[language], amount: fare.amount })));
+    const word = language === 'it' ? 'da' : 'from';
+    assert.equal((html[language].match(new RegExp(`<p>${word} €\\d+</p></article>`, 'g')) ?? []).length, 6, `${language}: «${word}» davanti al prezzo`);
   });
 }
 
@@ -27,7 +28,7 @@ test('tariffe: IT ed EN hanno gli stessi importi', () => {
   assert.deepEqual(readFares(html.it).map(f => f.amount), readFares(html.en).map(f => f.amount));
 });
 
-test('acconto: minimo e acconto €65,48, saldo €34,52 su €100, in entrambe le lingue (TL-25: «Prima di partire» interattivo)', () => {
+test('acconto: minimo e acconto €65,48, saldo €34,52 su €100 con Torino e Business Class di serie (TL-25, TL-35)', () => {
   for (const [language, deposit, balance, minimum] of [['it', '€65,48', '€34,52', /prezzo minimo è €65,48 e l’acconto viene detratto dal totale/], ['en', '€65.48', '€34.52', /minimum fare is €65\.48 and the deposit is deducted from the total/]]) {
     const planner = html[language].match(/<div class="planner">[\s\S]*?<a class="button button-yellow tariffs-action planner-request"/)?.[0] ?? '';
     assert.ok(planner, `${language}: «Prima di partire» mancante`);
@@ -35,9 +36,15 @@ test('acconto: minimo e acconto €65,48, saldo €34,52 su €100, in entrambe 
     assert.match(planner, new RegExp(`<dd data-split="balance">${balance}</dd>`));
     assert.match(planner, /<dd data-split="total">€100<\/dd>/);
     assert.match(planner, minimum);
-    const fares = [...planner.matchAll(/data-cents="(\d+)"/g)].map(match => Number(match[1]) / 100);
-    assert.deepEqual(fares, [100, 277, 335, 335, 352, 481], `${language}: tariffe del RAD`);
-    assert.equal((planner.match(/ checked>/g) ?? []).length, 1, `${language}: una meta scelta di serie`);
+    const routes = [...planner.matchAll(/name="planner-destination" value="([a-z]+)"/g)].map(match => match[1]);
+    assert.deepEqual(routes, Object.keys(BASE), `${language}: mete con id stabili`);
+    const routePrices = [...planner.matchAll(/data-route-price="([a-z]+)">€(\d+)</g)].map(match => [match[1], Number(match[2])]);
+    assert.deepEqual(Object.fromEntries(routePrices), BASE, `${language}: senza JavaScript le mete mostrano Business Class`);
+    const classPrices = Object.fromEntries([...planner.matchAll(/data-class-price="([a-z]+)">€(\d+)</g)].map(match => [match[1], Number(match[2])]));
+    assert.deepEqual(classPrices, { comfort: 90, business: 100, first: 140, lounge: 135, special: 170 }, `${language}: classi per Torino`);
+    assert.match(planner, /name="planner-destination" value="torino" checked>/);
+    assert.match(planner, /name="planner-class" value="business" checked>/);
+    assert.equal((planner.match(/ checked>/g) ?? []).length, 2, `${language}: una meta e una classe scelte di serie`);
   }
 });
 
@@ -64,18 +71,10 @@ test('condizioni: nessuna tariffa extra per l\'attesa dopo le due ore', () => {
   }
 });
 
-test('RAD: TL-R03 riporta gli stessi importi pubblicati', () => {
+test('RAD: TL-R03 riporta tariffe base, coefficienti, minimo e acconto', () => {
   const row = read('docs/RAD.md').split('\n').find(line => line.startsWith('| TL-R03 |')) ?? '';
   assert.ok(row, 'riga TL-R03 mancante nel RAD');
-  for (const { amount } of PUBLISHED) assert.ok(row.includes(amount), `RAD TL-R03 senza ${amount}`);
+  for (const amount of Object.values(BASE)) assert.ok(row.includes(`€${amount}`), `RAD TL-R03 senza €${amount}`);
   assert.ok(row.includes('€65,48'), 'RAD TL-R03 senza importo minimo');
-});
-
-test('splitFare (TL-25): acconto €65,48, saldo in centesimi per tutte le tariffe, mai sotto il minimo', async () => {
-  const { runInNewContext } = await import('node:vm');
-  const { read } = await import('./helpers.mjs');
-  const splitFare = runInNewContext(`${read('request-flow.js')}\nsplitFare`);
-  assert.deepEqual({ ...splitFare(10000) }, { total: 10000, deposit: 6548, balance: 3452 });
-  assert.deepEqual({ ...splitFare(48100) }, { total: 48100, deposit: 6548, balance: 41552 });
-  assert.deepEqual({ ...splitFare(5000) }, { total: 6548, deposit: 6548, balance: 0 }, 'prezzo minimo');
+  for (const factor of ['0,90', '1,00', '1,40', '1,90', '1,35', '1,70']) assert.ok(row.includes(factor), `RAD TL-R03 senza coefficiente ${factor}`);
 });

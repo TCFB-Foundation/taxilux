@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.11.0 |
+| Riferimento | TL-TR-ver1.12.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -35,6 +35,7 @@
 | 16/12/2026 | 1.10.1 | Esecuzione TL-19…TL-22 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.2 | Esecuzione TL-23…TL-27 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Esecuzione 11. | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.0 | Esecuzione 12. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -302,3 +303,34 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Pacchetto | 4 123 411 byte | 4 131 175 byte | |
 
 **Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo. La barra orizzontale vista dal PM non è stata riprodotta.
+
+## 16. Esecuzione TL-34 e TL-35: catalogo e tariffe per classe
+
+| Voce | Valore |
+|---|---|
+| Data | 16/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.9 |
+| Test automatici | 128 test con `npm test` e `deno test`, 128 passati (13 nuovi per il sistema tariffario e i messaggi) |
+| Esito | Stato dei 37 casi 35 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §13); accettazione del Project Manager in attesa |
+
+**Matrice delle tariffe (euro per veicolo).**
+
+| Meta | Comfort | Business | First | Signature | Lounge | Special One |
+|---|---:|---:|---:|---:|---:|---:|
+| Torino | 90 | 100 | 140 | 190 | 135 | 170 |
+| Sauze d’Oulx | 249 | 277 | 388 | 526 | 374 | 471 |
+| Sestriere | 302 | 335 | 469 | 637 | 452 | 570 |
+| Breuil-Cervinia | 302 | 335 | 469 | 637 | 452 | 570 |
+| Montgenèvre | 317 | 352 | 493 | 669 | 475 | 598 |
+| Serre Chevalier | 433 | 481 | 673 | 914 | 649 | 818 |
+
+Signature Class è calcolata e testata ma non si offre: nessun modello le appartiene.
+
+| Misura | Esecuzione 11 | Esecuzione 12 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 764–836 ms | 772–824 ms | 18 misure. |
+| CLS di laboratorio | 0,014 / 0,053 | 0,014 / 0,049 | IT / EN. |
+| Modelli | 29 | 28 | TL-34. |
+| Pacchetto | 4 131 175 byte | 4 148 236 byte | `pricing.js` in più. |
+
+**Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo; WhatsApp ed email verificati solo nei collegamenti, senza invio.

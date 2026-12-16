@@ -1,23 +1,25 @@
 "use strict";
 
 // Richiesta in tre passi: Meta → Auto → Invio (TL-11).
-// `next(state, action)` è una funzione pura: non legge il DOM e non invia nulla.
+// `next(state, action)` è una funzione pura: non legge il DOM e non invia nulla. Usa pricing.js (TL-35).
 // Un'azione non valida restituisce lo stesso oggetto stato, così chi chiama sa che non è cambiato niente.
 const requestFlow = (() => {
   const steps = Object.freeze(["meta", "auto", "invio"]);
-  const classes = Object.freeze(["first", "business", "comfort", "lounge", "special", "any"]);
-  const initial = Object.freeze({ step: "meta", destination: "", price: "", vehicleClass: "" });
+  // TL-35: le classi sono quelle del sistema tariffario più «any» (indifferente, prezzo «da» confermato dall'operatore).
+  const classes = Object.freeze([...pricing.classOrder, "any"]);
+  const initial = Object.freeze({ step: "meta", route: "", vehicleClass: "" });
 
   const freeze = state => Object.freeze({ ...state });
-  const isDestination = value => typeof value === "string" && value.trim().length > 0 && value.trim().length <= 80;
-  const isPrice = value => typeof value === "string" && /^€\d{1,4}$/.test(value);
+  const isRoute = value => typeof value === "string" && pricing.routes.some(route => route.id === value);
 
+  // Lo stato conserva solo meta e classe: il prezzo si ricalcola sempre da pricing.js, così non può restare
+  // un importo vecchio dopo un cambio di meta o di classe.
   function next(state, action) {
     if (!action || typeof action.type !== "string") return state;
     switch (action.type) {
       case "chooseDestination":
-        if (!isDestination(action.destination) || !isPrice(action.price)) return state;
-        return freeze({ ...state, step: "auto", destination: action.destination.trim(), price: action.price });
+        if (!isRoute(action.route)) return state;
+        return freeze({ ...state, step: "auto", route: action.route });
       case "chooseClass":
         if (state.step === "meta" || !classes.includes(action.vehicleClass)) return state;
         return freeze({ ...state, step: "invio", vehicleClass: action.vehicleClass });
@@ -34,11 +36,3 @@ const requestFlow = (() => {
 
   return Object.freeze({ steps, classes, initial, next });
 })();
-
-// «Prima di partire» (TL-25): divide un prezzo fisso in acconto alla prenotazione e saldo dopo il viaggio.
-// Lavora in centesimi per non perdere arrotondamenti. Acconto €65,48 e prezzo minimo €65,48 (RAD TL-R03).
-const DEPOSIT_CENTS = 6548;
-function splitFare(totalCents, depositCents = DEPOSIT_CENTS) {
-  const total = Math.max(Math.round(totalCents), depositCents);
-  return Object.freeze({ total, deposit: depositCents, balance: total - depositCents });
-}

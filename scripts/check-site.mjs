@@ -26,8 +26,14 @@ for (const [file, language] of pages) {
     assert.ok(!target.startsWith('/'), `${file}: asset must work under a subpath: ${target}`);
     assert.ok(exists(resolve(root, dirname(file), target.split(/[?#]/)[0])), `${file}: missing ${target}`);
   }
-  const fares = [...html.matchAll(/<article class="tariff">[\s\S]*?<p>(€\d+)<\/p>/g)].map(match => match[1]);
+  // TL-35: il prezzo «da» scritto nella pagina (senza JavaScript) deve coincidere con quello di pricing.js.
+  const fares = [...html.matchAll(/<article class="tariff" data-route="([a-z]+)">[\s\S]*?<p>(?:da|from) (€\d+)<\/p>/g)].map(match => [match[1], match[2]]);
   assert.ok(fares.length > 0, `${file}: missing fare cards`);
+  const priceTools = runInNewContext(`${read('fleet.js')}\n${read('pricing.js')}\n({ pricing, vehicleClasses, fleet })`);
+  const bookable = priceTools.pricing.availableClasses(priceTools.vehicleClasses, priceTools.fleet);
+  for (const [route, shown] of fares) {
+    assert.equal(shown, priceTools.pricing.formatFare(priceTools.pricing.getFromFare(route, bookable)), `${file}: ${route} shows ${shown}, pricing.js disagrees`);
+  }
   results.push(fares);
 }
 if (results.length > 1) assert.deepEqual(results[0], results[1], 'IT/EN fares must match');

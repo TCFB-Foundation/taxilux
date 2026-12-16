@@ -12,17 +12,19 @@ export const html = { it: read(pages.it), en: read(pages.en) };
 
 // fleet.js, booking.js e images.js sono script da browser: si caricano in un contesto isolato.
 export const fleet = JSON.parse(runInNewContext(`${read('fleet.js')}\nJSON.stringify(fleet)`));
-export const buildLink = runInNewContext(`${read('booking.js')}\nbookingLinks.build`);
+// pricing.js (TL-35) è la base di booking.js e request-flow.js: si carica prima, nello stesso contesto.
+export const pricing = runInNewContext(`${read('pricing.js')}\npricing`);
+export const buildLink = runInNewContext(`${read('pricing.js')}\n${read('booking.js')}\nbookingLinks.build`);
 export const mountFleetImage = runInNewContext(`${read('images.js')}\nmountFleetImage`);
-export const requestFlow = runInNewContext(`${read('request-flow.js')}\nrequestFlow`);
+export const requestFlow = runInNewContext(`${read('pricing.js')}\n${read('request-flow.js')}\nrequestFlow`);
 export const setupMotion = runInNewContext(`${read('motion.js')}\nsetupMotion`);
 
 const stripTags = text => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Schede tariffa di una pagina: [{ place, amount }] nell'ordine del documento. */
 export function readFares(page) {
-  return [...page.matchAll(/<article class="tariff">\s*<h3>([\s\S]*?)<\/h3>\s*<p>(€\d+)<\/p>/g)]
-    .map(([, place, amount]) => ({ place: stripTags(place), amount }));
+  return [...page.matchAll(/<article class="tariff" data-route="([a-z]+)">\s*<h3>([\s\S]*?)<\/h3>\s*<p>(?:da|from) (€\d+)<\/p>/g)]
+    .map(([, route, place, amount]) => ({ route, place: stripTags(place), amount }));
 }
 
 export const attributeValues = (page, attribute) =>
