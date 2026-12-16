@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.5.0 |
+| Riferimento | TL-TR-ver1.5.1 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.5.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 15/12/2026 | 1.4.0 | Collaudo pubblico: TC-TL-11 e TC-TL-02 (TL-07). | Denis7Kom (DK) |
 | 15/12/2026 | 1.4.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Sezione 9: esecuzione TL-13 sul redesign v2. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.1 | Esecuzione TL-13 accettata; TC-TL-14 chiuso. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -164,7 +165,7 @@ Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di sch
 | Data e commit | 16/12/2026 · `914407e` (TL-09…TL-12 in `main`) |
 | Ambiente | Vedi [TIR](TIR.md) §4.2 |
 | Test automatici | 75 test con `npm test` e `deno test`, 75 passati; `npm run check` superato |
-| Esito dei 20 casi | 18 PASS, 2 PARZIALE (TC-TL-07 non rieseguito; TC-TL-14 per i testi nuovi), 0 FAIL ([TIRT](TIRT.md) §6) |
+| Esito dei 20 casi | 19 PASS, 1 PARZIALE (TC-TL-07 non rieseguito), 0 FAIL ([TIRT](TIRT.md) §6); esecuzione accettata dal Project Manager il 16/12/2026 |
 
 | Misura | Risultato | Nota |
 |---|---|---|
@@ -173,4 +174,4 @@ Limiti: Chromium su Linux, non Edge né un telefono reale; nessun lettore di sch
 | Disegno delle linee | Completo tra 0,2 s e 2,6 s, fermo dopo | Una volta sola; statico con «riduci movimento», senza JavaScript e sul telefono. |
 | Larghezze | 320…1440 px senza scorrimento orizzontale né sovrapposizioni sulla mappa | IT ed EN. |
 
-Azione aperta: revisione dei testi nuovi del redesign da parte di DK o del referente, per chiudere TC-TL-14.
+Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK) il 16/12/2026 e TC-TL-14 è PASS.

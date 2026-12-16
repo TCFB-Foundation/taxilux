@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.0 |
+| Riferimento | TL-MAP-ver1.4.1 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.4.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 15/12/2026 | 1.3.4 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.3.5 | TL-07 completata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Schede TL-09…TL-13 del redesign v2. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.1 | TL-13 completata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -55,7 +56,7 @@
 | TL-10 | TL-R01/R03/R07/R08, TL-NF03 | Home del redesign v2: mappa delle tariffe, tabellone, sezioni nuove | Completata (#47) |
 | TL-11 | TL-R02/R03 | Richiesta in tre passi dalla mappa | Completata (#48) |
 | TL-12 | TL-R08, TL-NF01/06 | Disegno unico delle linee con GSAP locale | Completata (#49) |
-| TL-13 | Tutti | Documenti e test del redesign, esecuzione 5 | In revisione (#50) |
+| TL-13 | Tutti | Documenti e test del redesign, esecuzione 5 | Completata (#50) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.3.0 |
+| Riferimento | TL-TSR-ver1.3.1 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.3.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Esecuzione 4 e accettazione (TL-07). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Esecuzione 5 sul redesign v2 e nuovi file di test (TL-13). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.1 | Esecuzione 5 accettata; TC-TL-14 PASS. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -79,7 +80,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
 | Tariffe e condizioni | TC-TL-05, 06 | 1 PASS, 1 PARZIALE |
-| Contenuti | TC-TL-14 | 1 PARZIALE (testi nuovi del redesign da rivedere) |
+| Contenuti | TC-TL-14 | 1 PASS (testi del redesign approvati da DK il 16/12/2026) |
 | Rilascio e prestazioni | TC-TL-11, 13 | 2 PASS (esecuzione 5, 11 sul sito pubblico) |
 
 | Esecuzione | Fallimenti | Successi | Parziali | Non eseguiti |
@@ -88,11 +89,11 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 2 (stato aggiornato) | 0 | 13 | 3 | 1 |
 | 3 (stato aggiornato) | 0 | 14 | 3 | 0 |
 | 4 (stato aggiornato) | 0 | 16 | 1 | 0 |
-| 5 (stato aggiornato, 20 casi) | 0 | 18 | 2 | 0 |
+| 5 (stato aggiornato, 20 casi) | 0 | 19 | 1 | 0 |
 
 Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
 
-Dopo l'esecuzione 5 (redesign v2, 20 casi): 18 PASS e 2 PARZIALE (TC-TL-07 come prima; TC-TL-14 perché i testi nuovi non sono ancora stati rivisti). Nessun incidente. Accettazione del Project Manager da registrare.
+Dopo l'esecuzione 5 (redesign v2, 20 casi): 19 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). Testi del redesign approvati da Denis7Kom (DK). Esecuzione accettata dal Project Manager il 16/12/2026. Nessun incidente.
 
 ## 5. Limiti
 
