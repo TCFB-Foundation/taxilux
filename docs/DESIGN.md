@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.10 |
+| Riferimento | TL-DSN-ver1.17.11 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.10 |
+| Versione | 1.17.11 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 16/12/2026 | 1.17.8 | Rimessa notturna (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.9 | Mappa e rimessa più pulite (TL-39). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.10 | Foto scelte e fine della rimessa (TL-40). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.11 | Montgenèvre e nastro continuo (TL-41). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -139,11 +140,13 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 
-**Rimessa notturna (TL-36).** Direzione A scelta dal PM tra tre proposte (rimessa, tabellone partenze, corsie per classe). Le schede a targa restano. Intorno: pavimento d'asfalto con tre luci dal soffitto; filtri tratteggiati in maiuscolo condensato come segnaletica a terra (fino a TL-40 con il numero di modelli; quello scelto diventa giallo pieno); ogni scheda sta in uno stallo con linee laterali condivise (gap 24 px, linee a 12 px) e il numero P01… in alto, fermaruota giallo sotto; il passaggio del mouse ingrandisce la foto e accende il fermaruota invece di ingrandire la scheda (le linee dello stallo appartengono alla scheda). Il nastro avanza a 220 px/s fino allo stallo successivo e sosta 1,4 s (media circa 100 px/s); con «Animazioni» spento è fermo come prima. Il numero dello stallo resta con il modello anche filtrando. Sotto, l'uscita «→ Uscita · Richiedi un transfer →» porta ai contatti.
+**Rimessa notturna (TL-36).** Direzione A scelta dal PM tra tre proposte (rimessa, tabellone partenze, corsie per classe). Le schede a targa restano. Intorno: pavimento d'asfalto con tre luci dal soffitto; filtri tratteggiati in maiuscolo condensato come segnaletica a terra (fino a TL-40 con il numero di modelli; quello scelto diventa giallo pieno); ogni scheda sta in uno stallo con linee laterali condivise (gap 24 px, linee a 12 px) e il numero P01… in alto, fermaruota giallo sotto; il passaggio del mouse ingrandisce la foto e accende il fermaruota invece di ingrandire la scheda (le linee dello stallo appartengono alla scheda). Il nastro avanzava a 220 px/s fino allo stallo successivo e sostava 1,4 s; dal TL-41, su richiesta del PM, scorre di nuovo continuo a 70 px/s e si ferma solo al passaggio del mouse, al tocco o con il fuoco; con «Animazioni» spento è fermo. Il numero dello stallo resta con il modello anche filtrando. Sotto, l'uscita «→ Uscita · Richiedi un transfer →» porta ai contatti.
 
 **Mappa e rimessa più pulite (TL-39).** Su schermi larghi nome, fermata e prezzo della mappa distano 12 px (prima 6): con «from» in inglese le scritte non si toccano più. La nota «Schema non in scala» è tolta. Nella rimessa niente frecce ‹ ›: si scorre con rotella, dito o Tab e il nastro si ferma; l'uscita è solo «Contattaci» / «Contact us», senza frecce disegnate. Le foto fornite dal PM (Crafter, Sprinter, Traverse, BYD Han) sono nel repository in `assets/fleet/`, ridotte a 1280 px al massimo; la foto di prima resta come riserva.
 
 **Foto scelte e fine della rimessa (TL-40).** Venti modelli hanno una foto da Wikimedia Commons scelta dal PM, preferendo auto nere e scatti europei; la foto di prima resta come riserva. Li Auto L7 e L9 hanno due foto nella stessa cella: la seconda compare e scompare in dissolvenza (ciclo 6 s, 3 s per foto, dissolvenza 0,8 s); con «Animazioni» spento resta la prima. Il testo alternativo è solo il nome del modello, perché non tutte le auto in foto sono nere. I filtri della rimessa mostrano solo la classe, senza numeri; a destra non c'è più «n modelli». In fondo, al posto di «Contattaci», una fascia zebrata gialla sfumata ai lati chiude la rimessa come la fine di una corsia; è decorativa (aria-hidden).
+
+**Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

@@ -401,7 +401,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento (dal TL-39 non ci sono più le frecce ‹ ›).
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 70 px/s (dal TL-36 a scatti: 220 px/s fino allo stallo successivo, poi 1,4 s di sosta); 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s senza soste (dal TL-36 al TL-40 a scatti, 220 px/s e 1,4 s di sosta; continuo dal TL-41); 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 
@@ -674,7 +674,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 2. Leggere testo dei filtri, numeri degli stalli delle prime schede e di una copia, fine della rimessa.
 3. Spegnere «Animazioni».
 
-**Oracolo.** 1: il nastro sale fino a un multiplo del passo tra le schede (304 px a 1440, 274 px sotto 560 px), resta fermo circa 1,4 s e riparte. 2: «Tutti», «First Class», «Business Class», «Comfort Class», «Lounge Class», «Special One» senza numeri (TL-40); stalli P01, P02, P03; la copia di P01 dice P01; in fondo la fascia zebrata, senza collegamento (TL-40). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: il nastro sale di circa 35 px ogni 0,5 s, senza soste (TL-41); con il mouse sopra resta fermo e riparte quando il mouse esce. 2: «Tutti», «First Class», «Business Class», «Comfort Class», «Lounge Class», «Special One» senza numeri (TL-40); stalli P01, P02, P03; la copia di P01 dice P01; in fondo la fascia zebrata, senza collegamento (TL-40). 3: nastro fermo, nessuna copia. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-39 · Foto scelte, doppia foto e fine della rimessa
 

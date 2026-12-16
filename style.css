@@ -180,6 +180,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .tariff:nth-child(4) { --x: 29.27%; --y: 21.43%; translate: -50% -93px; }
   .tariff:nth-child(4)::before { order: 3; }
   .tariff:nth-child(5) { --x: 19.51%; --y: 60.71%; }
+  /* TL-41: Montgenèvre sta vicino alla curva verso Serre Chevalier; il prezzo si sposta a destra per staccarsi
+     dalla linea verticale (prima 2 px con «from» a 1440). Fermata e nome restano centrati. */
+  .tariff:nth-child(5) p { translate: 16px 0; }
   .tariff:nth-child(6) { --x: 12.2%; --y: 89.29%; display: grid; grid-template-columns: 22px auto; grid-template-areas: "dot name" "dot price"; column-gap: 12px; row-gap: 6px; align-items: center; justify-items: start; text-align: left; translate: -11px -50%; }
   .tariff:nth-child(6)::before { grid-area: dot; }
   .tariff:nth-child(6) h3 { grid-area: name; }
