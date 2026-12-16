@@ -104,3 +104,27 @@ test('autisti: quattro foto separate, ritagliate sul volto e adattate al cerchio
     for (const name of ['one', 'two', 'three', 'four']) assert.match(html[language], new RegExp(`driver-avatar driver-${name}" role="img" aria-label="[^"]+"`));
   }
 });
+
+test('redesign v2 (TL-10): apertura con mappa delle linee, tariffe sulle fermate e nota «non in scala»', () => {
+  for (const [language, note] of [['it', 'Schema non in scala.'], ['en', 'Diagram not to scale.']]) {
+    const route = html[language].match(/<div class="route"[\s\S]*?<p class="route-note">([^<]*)<\/p>/);
+    assert.ok(route, `${language}: mappa delle linee mancante`);
+    assert.equal(route[1], note);
+    assert.match(route[0], /<svg class="route-lines"[^>]*aria-hidden="true"/, `${language}: linee non decorative`);
+    assert.equal((route[0].match(/<article class="tariff">/g) ?? []).length, 6, `${language}: tariffe fuori dalla mappa`);
+  }
+  const css = read('style.css');
+  for (let stop = 1; stop <= 6; stop++) {
+    assert.match(css, new RegExp(`\\.tariff:nth-child\\(${stop}\\)\\s*\\{[^}]*--x:\\s*[\\d.]+%;\\s*--y:\\s*[\\d.]+%`), `fermata ${stop} senza coordinate`);
+  }
+});
+
+test('redesign v2 (TL-10): «Come si prenota» in tre passi e cartello «Inclusi» con sei voci, senza JavaScript', () => {
+  for (const language of ['it', 'en']) {
+    const steps = html[language].match(/<ol class="steps-list">([\s\S]*?)<\/ol>/)?.[1] ?? '';
+    assert.equal((steps.match(/<li>/g) ?? []).length, 3, `${language}: passi`);
+    const included = html[language].match(/<section class="included"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal((included.match(/class="need"/g) ?? []).length, 6, `${language}: voci incluse`);
+    assert.equal((included.match(/<svg class="pictogram"[^>]*aria-hidden="true"/g) ?? []).length, 6, `${language}: pittogrammi`);
+  }
+});
