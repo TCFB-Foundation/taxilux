@@ -27,17 +27,18 @@ test('tariffe: IT ed EN hanno gli stessi importi', () => {
   assert.deepEqual(readFares(html.it).map(f => f.amount), readFares(html.en).map(f => f.amount));
 });
 
-test('acconto: minimo e acconto €65,48, saldo €34,52 su €100, in entrambe le lingue', () => {
-  const italian = html.it.match(/<summary>Acconto e saldo<\/summary><p>([\s\S]*?)<\/p>/)?.[1];
-  const english = html.en.match(/<summary>Deposit and balance<\/summary><p>([\s\S]*?)<\/p>/)?.[1];
-  assert.ok(italian, 'sezione acconto IT mancante');
-  assert.ok(english, 'sezione acconto EN mancante');
-  assert.match(italian, /prezzo minimo è €65,48/);
-  assert.match(italian, /acconto di €65,48/);
-  assert.match(italian, /€100 restano €34,52/);
-  assert.match(english, /minimum fare is €65\.48/);
-  assert.match(english, /€65\.48 deposit/);
-  assert.match(english, /€100 transfer, the remaining €34\.52/);
+test('acconto: minimo e acconto €65,48, saldo €34,52 su €100, in entrambe le lingue (TL-25: «Prima di partire» interattivo)', () => {
+  for (const [language, deposit, balance, minimum] of [['it', '€65,48', '€34,52', /prezzo minimo è €65,48 e l’acconto viene detratto dal totale/], ['en', '€65.48', '€34.52', /minimum fare is €65\.48 and the deposit is deducted from the total/]]) {
+    const planner = html[language].match(/<div class="planner">[\s\S]*?<a class="button button-yellow tariffs-action planner-request"/)?.[0] ?? '';
+    assert.ok(planner, `${language}: «Prima di partire» mancante`);
+    assert.match(planner, new RegExp(`<dd data-split="deposit">${deposit}</dd>`));
+    assert.match(planner, new RegExp(`<dd data-split="balance">${balance}</dd>`));
+    assert.match(planner, /<dd data-split="total">€100<\/dd>/);
+    assert.match(planner, minimum);
+    const fares = [...planner.matchAll(/data-cents="(\d+)"/g)].map(match => Number(match[1]) / 100);
+    assert.deepEqual(fares, [100, 277, 335, 335, 352, 481], `${language}: tariffe del RAD`);
+    assert.equal((planner.match(/ checked>/g) ?? []).length, 1, `${language}: una meta scelta di serie`);
+  }
 });
 
 test('acconto: il saldo su €100 è la differenza tra prezzo e acconto (in centesimi)', () => {
@@ -47,8 +48,8 @@ test('acconto: il saldo su €100 è la differenza tra prezzo e acconto (in cent
 });
 
 test('condizioni: pedaggi e parcheggi esclusi, attesa di due ore, cancellazione un\'ora prima', () => {
-  assert.match(html.it, /Pedaggi e parcheggi non sono inclusi/);
-  assert.match(html.en, /Tolls and parking are excluded/);
+  assert.match(html.it, /<span>Pedaggi e parcheggi<\/span><\/button>\s*<p id="planner-tolls" class="toggle-panel">Non sono inclusi nelle tariffe indicate e si concordano con l’operatore\.<\/p>/);
+  assert.match(html.en, /<span>Tolls and parking<\/span><\/button>\s*<p id="planner-tolls" class="toggle-panel">They are not included in the listed fares and are agreed with the operator\.<\/p>/);
   assert.match(html.it, /l’attesa è gratuita per due ore dall’arrivo effettivo del volo\. Dopo questo periodo il conducente lascia l’aeroporto/);
   assert.match(html.en, /waiting is free for two hours from the actual flight arrival\. The driver leaves after this period/);
   assert.match(html.it, /Cancellazione gratuita fino a un’ora prima del viaggio/);
@@ -68,4 +69,13 @@ test('RAD: TL-R03 riporta gli stessi importi pubblicati', () => {
   assert.ok(row, 'riga TL-R03 mancante nel RAD');
   for (const { amount } of PUBLISHED) assert.ok(row.includes(amount), `RAD TL-R03 senza ${amount}`);
   assert.ok(row.includes('€65,48'), 'RAD TL-R03 senza importo minimo');
+});
+
+test('splitFare (TL-25): acconto €65,48, saldo in centesimi per tutte le tariffe, mai sotto il minimo', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const { read } = await import('./helpers.mjs');
+  const splitFare = runInNewContext(`${read('request-flow.js')}\nsplitFare`);
+  assert.deepEqual({ ...splitFare(10000) }, { total: 10000, deposit: 6548, balance: 3452 });
+  assert.deepEqual({ ...splitFare(48100) }, { total: 48100, deposit: 6548, balance: 41552 });
+  assert.deepEqual({ ...splitFare(5000) }, { total: 6548, deposit: 6548, balance: 0 }, 'prezzo minimo');
 });

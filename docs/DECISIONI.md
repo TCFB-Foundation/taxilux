@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.10.0 |
+| Riferimento | TL-DEC-ver1.10.1 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.0 |
+| Versione | 1.10.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.9.0 | Rapier 2D (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.1 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Classi, capienza, nota e credito (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.1 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -69,5 +70,6 @@
 | Classi di servizio | Il 16/12/2026 il PM ha sostituito Signature, Business, SUV e Van con cinque classi: First Class (Classe S, Flying Spur, Mulsanne, Hongqi H9, Audi S8), Business Class (Hongqi H5, Audi A7, Cadillac CTS, Impala, Chrysler 300C, Ford Fusion), Comfort Class (Audi Q7, EXEED VX, Changan CS95, Traverse, Bestune T99, Captiva, BYD Han, BYD Destroyer 05, BMW iX, Li Auto L7), Lounge Class (Classe V, Zeekr 009, Li Auto L9, Cadillac Escalade, Express Explorer, Econoline) e Special One · Group & Access (Sprinter, Crafter). Motion e classe «Elettrica» esclusi (TL-24). |
 | Capienza per classe | Decisione del PM del 16/12/2026: la classe fissa i passeggeri ammessi, First 1–2, Business 1–3, Comfort al massimo 4, Lounge da 2 al massimo del veicolo, Special One 6–12; Express Explorer ed Econoline 3–6. Il massimo del veicolo resta posti di riferimento meno il conducente ([FLOTTA](FLOTTA.md)). La parola «indicativa» è tolta; il veicolo resta confermato dall'operatore (domande frequenti) (TL-24). |
 | Nota sulle foto e credito della foto d'apertura | Il 16/12/2026 il PM ha chiesto di togliere la nota «Le foto illustrano i modelli…» e il collegamento con il credito sotto la foto della Classe S. Rischio noto: la foto d'apertura viene da una pagina di Mercedes-Benz Group senza credito visibile sul sito; la fonte resta in `fleet.js` (`heroReference`) e in [RELEASE](RELEASE.md) (TL-24). |
+| Prima di partire interattivo | Il 16/12/2026 il PM ha chiesto «Prima di partire» più interattivo e meno simile a un elenco. Calcolo di acconto e saldo per le sei mete con `splitFare` (centesimi, acconto €65,48, RAD TL-R03), condizioni come cartelli apribili, modi di pagamento come scelte. Nessun testo nuovo oltre ai fatti del RAD (TL-25). |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |

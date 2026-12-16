@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.15.0 |
+| Riferimento | TL-DSN-ver1.16.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.13.0 | Bagagliaio (TL-22). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Cartelli della testata (TL-23). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Schede «targa» e classi (TL-24). | Denis7Kom (DK) |
+| 16/12/2026 | 1.16.0 | Prima di partire interattivo (TL-25). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -80,7 +81,7 @@ Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro dire
 | 3 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
 | 4 | Servizi | Quattro servizi. |
 | 5 | Flotta | Foto Classe S senza credito, filtro per cinque classi e nastro di schede «targa». |
-| 6 | Prima di partire | Acconto e saldo, pedaggi, pagamenti, richiesta via email. |
+| 6 | Prima di partire | Calcolo di acconto e saldo per meta, condizioni da concordare apribili, modi di pagamento da scegliere, richiesta via email con la meta. |
 | 7 | Autisti | Quattro profili. |
 | 8 | Contatti | Cartello giallo con bordo interno scuro; azioni scure, focus scuro. |
 
@@ -114,6 +115,8 @@ La prima schermata deve chiarire in pochi secondi dove opera il servizio, quando
 | Cinque clic su «Aeroporto di Torino» | Un aereo decolla dall'aeroporto (1,6 s) | — |
 
 Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: easeOutQuart per le risposte, easeInOutCubic per il taxi, easeOutBack per fermate e timbro). Dai componenti React Bits è stato preso solo il comportamento, non il codice. Con l'interruttore «Animazioni» spento nella testata, senza JavaScript o senza GSAP ogni metodo mostra subito lo stato finale; il pulsante agisce anche a pagina aperta (`setReduced`) e la scelta resta nel browser. La preferenza di sistema non si applica da sola (decisione del PM, TL-15); le righe di riserva in CSS mostrano linee e fermate dopo 3,5 s. Il modulo espone `setupMotion(root, { gsap, reducedMotion, mapVisible, mapMode })` → `{ animated, duration, reveal, highlight, ride, flap, ticket, tear, takeOff, stop }` ed è verificato con un GSAP finto in `tests/motion.test.mjs`. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Tecnica W3C C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+**Prima di partire (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
 
 **Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, email) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
 

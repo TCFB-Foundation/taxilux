@@ -21,6 +21,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - In «Inclusi» un bagagliaio con la fisica (Rapier 2D): gli oggetti dei servizi cadono e si possono lanciare col mouse o toccare; «Scuoti» e «Ricomincia» da tastiera (TL-22).
 - Lingua e animazioni diventano due cartelli stradali accanto al menu: «IT | EN» bianco e «Animazioni» giallo; sul telefono la testata torna su due righe anche a 320 px (TL-23).
 - Cinque classi di servizio (First, Business, Comfort, Lounge, Special One) con capienza minima e massima su una riga; schede «targa» con «Richiedi» e WhatsApp; nastro a 70 px/s; tolti la nota sulle foto e il credito della foto d'apertura (TL-24).
+- «Prima di partire» interattivo: scegli la meta e vedi acconto e saldo su una barra; condizioni apribili; modi di pagamento da scegliere; richiesta email con la meta (TL-25).
 
 ### Documenti e test
 
