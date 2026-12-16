@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.5.1 |
+| Riferimento | TL-TSR-ver1.6.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.1 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 16/12/2026 | 1.4.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Esecuzione 7 (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione 7 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Esecuzione 8. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -58,6 +59,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 **Esecuzione 7 (16/12/2026, commit `80e6b1d`):** 85 test, 85 passati, con `npm test` e con `deno test`.
 
+**Esecuzione 8 (16/12/2026, commit `a16e8db`):** 93 test, 93 passati, con `npm test` e con `deno test`.
+
 **Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
 
 Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
@@ -83,7 +86,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 
 | Sottosistema | Test case | Esiti |
 |---|---|---|
-| Presentazione | TC-TL-01, 02, 08, 09, 19, 20, 21, 22 | 8 PASS (08, 09, 19, 20, 21, 22 nell'esecuzione 7) |
+| Presentazione | TC-TL-01, 02, 08, 09, 19, 20, 21, 22, 23, 24 | 10 PASS (08, 09, 19, 20, 22, 23, 24 nell'esecuzione 8) |
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
 | Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
@@ -100,6 +103,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 5 (stato aggiornato, 20 casi) | 0 | 19 | 1 | 0 |
 | 6 (stato aggiornato, 21 casi) | 0 | 20 | 1 | 0 |
 | 7 (stato aggiornato, 22 casi) | 0 | 21 | 1 | 0 |
+| 8 (stato aggiornato, 24 casi) | 0 | 23 | 1 | 0 |
 
 Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
 
@@ -108,6 +112,8 @@ Dopo l'esecuzione 5 (redesign v2, 20 casi): 19 PASS e 1 PARZIALE (TC-TL-07, font
 Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 Dopo l'esecuzione 7 (pulsante «Riduci movimento» TL-15, 22 casi): 21 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
+
+Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-18, 24 casi): 23 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Accettazione del Project Manager in attesa.
 
 ## 5. Limiti
 

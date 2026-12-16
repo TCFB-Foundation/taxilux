@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.3.0 |
+| Riferimento | TL-TIR-ver1.4.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 16/12/2026 | 1.1.0 | Ambiente dell'esecuzione 5 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.0 | Ambiente dell'esecuzione 6 (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Ambiente dell'esecuzione 7 (TL-15). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Ambiente dell'esecuzione 8. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -109,10 +110,21 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (577 434 byte), servito via HTTP da `/taxilux/` |
 | Prestazioni | Come nell'esecuzione 5 |
 
+### 4.5 Esecuzione 8
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 8 · 16/12/2026 · schede TL-16 (#69), TL-17 (#70), TL-18 (#71) |
+| Commit | `a16e8db` (ramo `feat/tl-18-luce-cursore`) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 93 test, 93 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; 320, 390, 768, 900, 1024, 1100, 1280 e 1440 px; mouse, iPhone 13 emulato, levetta spenta, senza JavaScript, GSAP bloccato |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (590 551 byte), servito via HTTP da `/taxilux/` |
+| Prestazioni | Come nell'esecuzione 5 |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nelle esecuzioni 1, 2, 5, 6 e 7: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1, 2, 5, 6, 7 e 8: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.

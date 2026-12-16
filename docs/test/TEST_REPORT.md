@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.7.1 |
+| Riferimento | TL-TR-ver1.8.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.1 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -28,6 +28,7 @@
 | 16/12/2026 | 1.6.1 | Esecuzione TL-14 accettata. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Sezione 11: esecuzione TL-15. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.1 | Esecuzione TL-15 accettata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.0 | Sezione 12: esecuzione TL-16…TL-18. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -51,6 +52,7 @@
 - [9. Esecuzione TL-13: redesign v2](#9-esecuzione-tl-13-redesign-v2)
 - [10. Esecuzione TL-14: animazioni in risposta](#10-esecuzione-tl-14-animazioni-in-risposta)
 - [11. Esecuzione TL-15: pulsante «Riduci movimento»](#11-esecuzione-tl-15-pulsante-riduci-movimento)
+- [12. Esecuzione TL-16…TL-18: levetta, nastro e luce](#12-esecuzione-tl-16tl-18-levetta-nastro-e-luce)
 
 | Attributo | Valore |
 |---|---|
@@ -215,3 +217,20 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Testata | 84 px su una riga | 120 px a 320–390, 116 px a 768–1024, 84 px da 1280 | Il pulsante aggiunge una voce: sotto 1100 px il menu va sulla seconda riga. |
 
 **Conseguenza per l'accessibilità.** Con la decisione del PM la preferenza di sistema non spegne più il movimento: chi la usa vede il momento d'apertura (≤ 3 s) e le risposte alle azioni finché non preme il pulsante. Il criterio WCAG 2.2.2 resta rispettato; il criterio 2.3.3 (livello AAA) non è soddisfatto ([registro decisioni](../DECISIONI.md)).
+
+## 12. Esecuzione TL-16…TL-18: levetta, nastro e luce
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `a16e8db` (ramo `feat/tl-18-luce-cursore`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.5 |
+| Test automatici | 93 test con `npm test` e `deno test`, 93 passati |
+| Esito | Casi rieseguiti tutti PASS, nuovi TC-TL-23 e TC-TL-24 PASS; stato dei 24 casi 23 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §9); accettazione del Project Manager in attesa |
+
+| Misura | Esecuzione 7 | Esecuzione 8 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 616–672 ms | 652–684 ms | Elemento `H1#heading`; circa 20 ms in più, nel rumore della misura con CPU rallentata 4×. |
+| CLS di laboratorio | 0,014 / 0,053 | 0,014 / 0,055 | IT / EN, sotto 0,1. |
+| Dal clic su una fermata a due fotogrammi dopo | 231–316 ms | 220–269 ms | Con il nastro in movimento; misura con lo strumento, non un INP. |
+| Velocità del nastro | — | 39–40 px/s | Un aggiornamento di `scrollLeft` per fotogramma; fermo fuori schermo e con la scheda del browser nascosta. |
+| Pacchetto | 577 434 byte | 590 551 byte | +13 kB di HTML, CSS e JavaScript; nessuna dipendenza nuova. |
