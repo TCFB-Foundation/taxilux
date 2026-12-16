@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.8.0 |
+| Riferimento | TL-RAD-ver1.8.1 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.0 |
+| Versione | 1.8.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.7.1 | TL-NF06: ingressi di sezione (TL-26). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.2 | TL-34: 28 modelli, classi mescolate in «Tutti». | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | TL-R03 e UC-TL-04: tariffe per meta e classe, prezzo «da», acconto e saldo (TL-35); approvazione del PO in attesa. | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.1 | TL-R03 approvato dal PO (TL-38). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -127,7 +128,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 |---|---|---|---|
 | TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. | Alta | Facile |
 | TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. Dalla mappa delle tariffe il visitatore può comporre la richiesta in tre passi (meta, classe, canale) con meta e prezzo già nel messaggio. | Alta | Media |
-| TL-R03 | Tariffe per meta e classe dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza, calcolate in un solo punto (`pricing.js`, TL-35). Tariffe base Business Class: Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Coefficienti di classe: Comfort Class 0,90, Business Class 1,00, First Class 1,40, Signature Class 1,90, Lounge Class 1,35, Special One 1,70; tutti i modelli di una classe hanno lo stesso prezzo sulla stessa meta. Prezzo = base × coefficiente arrotondato all’euro (0,5 verso l’alto), mai sotto il minimo di €65,48; calcolo in centesimi interi. Acconto fisso €65,48 alla prenotazione, incluso nel prezzo e non moltiplicato; saldo = prezzo − acconto, mai negativo. La mappa mostra il prezzo «da» della classe prenotabile più economica (oggi Comfort Class): Torino €90, Sauze d’Oulx €249, Sestriere €302, Breuil-Cervinia €302, Montgenèvre €317, Serre Chevalier €433. Una classe senza modelli (oggi Signature Class) non si offre. Con classe indifferente il prezzo è «da» e indicativo. Il prezzo vale dopo la conferma dell’operatore. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura. Approvazione del Product Owner (TT) sulla nuova politica tariffaria: in attesa. | Alta | Facile |
+| TL-R03 | Tariffe per meta e classe dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza, calcolate in un solo punto (`pricing.js`, TL-35). Tariffe base Business Class: Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Coefficienti di classe: Comfort Class 0,90, Business Class 1,00, First Class 1,40, Signature Class 1,90, Lounge Class 1,35, Special One 1,70; tutti i modelli di una classe hanno lo stesso prezzo sulla stessa meta. Prezzo = base × coefficiente arrotondato all’euro (0,5 verso l’alto), mai sotto il minimo di €65,48; calcolo in centesimi interi. Acconto fisso €65,48 alla prenotazione, incluso nel prezzo e non moltiplicato; saldo = prezzo − acconto, mai negativo. La mappa mostra il prezzo «da» della classe prenotabile più economica (oggi Comfort Class): Torino €90, Sauze d’Oulx €249, Sestriere €302, Breuil-Cervinia €302, Montgenèvre €317, Serre Chevalier €433. Una classe senza modelli (oggi Signature Class) non si offre. Con classe indifferente il prezzo è «da» e indicativo. Il prezzo vale dopo la conferma dell’operatore. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura. Politica tariffaria approvata dal Product Owner (TT) il 16/12/2026. | Alta | Facile |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
 | TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). Classi di servizio scelte dal PM il 16/12/2026: First Class (1–2 passeggeri), Business Class (1–3), Comfort Class (1–4), Lounge Class (da 2 al massimo del veicolo), Special One · Group & Access (6–12); Express Explorer ed Econoline 3–6. Ogni scheda mostra «Capienza: min–max passeggeri». | Alta | Media |

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.12.1 |
+| Riferimento | TL-TR-ver1.12.2 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.1 |
+| Versione | 1.12.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.11.0 | Esecuzione 11. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Esecuzione 12. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.1 | Esecuzioni 11 e 12 accettate. | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.2 | Conferma del PM sulla barra orizzontale (TL-38). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -303,7 +304,7 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | Scorrimento laterale | 0 px | 0 px | Anche con barre classiche e con un elemento largo 3000 px. |
 | Pacchetto | 4 123 411 byte | 4 131 175 byte | |
 
-**Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo. La barra orizzontale vista dal PM non è stata riprodotta.
+**Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo. La barra orizzontale vista dal PM non è stata riprodotta; il 16/12/2026 il PM ha confermato sul proprio dispositivo che non compare più (TL-38).
 
 ## 16. Esecuzione TL-34 e TL-35: catalogo e tariffe per classe
 
