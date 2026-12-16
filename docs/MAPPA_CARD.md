@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.28 |
+| Riferimento | TL-MAP-ver1.4.29 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.28 |
+| Versione | 1.4.29 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -54,6 +54,7 @@
 | 16/12/2026 | 1.4.26 | Scheda TL-33. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.27 | Scheda TL-34. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.28 | Scheda TL-35. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.29 | Scheda TL-36. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -106,6 +107,7 @@
 | TL-33 | TL-NF01 | Nessuna barra di scorrimento orizzontale | In revisione (#104) |
 | TL-34 | TL-R06 | Catalogo: modelli, foto e classi | In revisione (#109) |
 | TL-35 | TL-R03, TL-R02 | Tariffe per meta e classe | In revisione (#111) |
+| TL-36 | TL-R06, TL-NF06 | La flotta come rimessa notturna | In revisione (#113) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

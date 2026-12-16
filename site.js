@@ -118,11 +118,19 @@ function selectClass(category, { animate = true } = {}) {
 
 // TL-34: ordine mescolato tra le classi, nuovo a ogni apertura della pagina (fleet.js, mixedOrder).
 grid.append(...mixedOrder(fleet).map(index => createCar(fleet[index], index)));
+// TL-36: ogni modello ha il suo stallo nella rimessa (P01…), che resta lo stesso con i filtri.
+[...grid.children].forEach((card, position) => { card.dataset.bay = `P${String(position + 1).padStart(2, "0")}`; });
 for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti", ...classes })) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.class = category;
-  button.textContent = label;
+  // TL-36: segnaletica a terra con il numero di modelli della classe.
+  const name = document.createElement("span");
+  name.textContent = label;
+  const total = document.createElement("b");
+  total.className = "filter-count";
+  total.textContent = String(category === "all" ? fleet.length : fleet.filter(car => car.category === category).length);
+  button.append(name, " ", total);
   button.addEventListener("click", () => selectClass(category));
   filters.append(button);
 }
@@ -130,7 +138,12 @@ selectClass("all", { animate: false });
 // Le copie dell'anello si creano come le schede vere, così anche le loro foto hanno le fonti di riserva.
 marquee = setupMarquee(grid, {
   reduced: document.documentElement.dataset.motion === "reduce",
-  copy: card => createCar(fleet[Number(card.dataset.index)], Number(card.dataset.index)),
+  copy: card => {
+    const copy = createCar(fleet[Number(card.dataset.index)], Number(card.dataset.index));
+    copy.dataset.bay = card.dataset.bay;
+    return copy;
+  },
+  bays: true,
 });
 for (const arrow of document.querySelectorAll(".fleet-arrow")) {
   arrow.addEventListener("click", () => marquee.step(Number(arrow.dataset.step)));

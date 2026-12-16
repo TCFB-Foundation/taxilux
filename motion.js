@@ -225,7 +225,7 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
 // con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
 // fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
 // Le copie in coda servono solo all'anello: sono inert e aria-hidden.
-const MARQUEE = Object.freeze({ speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
+const MARQUEE = Object.freeze({ speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1, bays: Object.freeze({ speed: 220, dwell: 1400 }) });
 
 function setupMarquee(track, {
   reduced: startReduced = false,
@@ -240,12 +240,17 @@ function setupMarquee(track, {
   },
   doc = globalThis.document,
   copy: makeCopy = card => card.cloneNode(true),
+  // TL-36: rimessa. Con `bays` il nastro va da uno stallo al successivo e lì si ferma per `MARQUEE.bays.dwell` ms.
+  bays = false,
 } = {}) {
+  if (bays) speed = MARQUEE.bays.speed;
   let reduced = Boolean(startReduced);
   let position = 0;
   let loop = 0;
   let last = null;
   let handle = null;
+  let pitch = 0;
+  let restUntil = 0;
   const holds = new Set();
   const timers = new Map();
 
@@ -256,8 +261,10 @@ function setupMarquee(track, {
     clearCopies();
     loop = 0;
     position = 0;
+    restUntil = 0;
     track.scrollLeft = 0;
     const cards = originals();
+    pitch = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
     if (reduced || !cards.length || track.scrollWidth <= track.clientWidth + 1) return;
     for (const card of cards) {
       const copy = makeCopy(card);
@@ -277,7 +284,13 @@ function setupMarquee(track, {
     if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
     const step = last === null ? 0 : Math.min((now - last) / 1000, MARQUEE.maxStep);
     last = now;
+    if (bays && now < restUntil) { handle = frame(tick); return; }
+    const before = position;
     position += speed * step;
+    if (bays && pitch > 0) {
+      const stop = (Math.floor(before / pitch + 1e-6) + 1) * pitch;
+      if (position >= stop) { position = stop; restUntil = now + MARQUEE.bays.dwell; }
+    }
     if (position >= loop) position -= loop;
     track.scrollLeft = position;
     handle = frame(tick);

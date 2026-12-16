@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.11.0 |
+| Riferimento | TL-TIRT-ver1.12.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.9.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Esecuzione 11 (TL-30…TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Esecuzione 12 (TL-34, TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.0 | Esecuzione 13 (TL-36). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -280,7 +281,21 @@ Casi nuovi di TL-35, casi toccati da TL-34 e TL-35 e regressione, sul ramo `feat
 | TC-TL-36 | — | Claude | 16/12/2026 | PASS | 128 test con `npm test` e con `deno test`: 36 combinazioni su 36, arrotondamenti, minimo, acconto, saldo, valori non validi, formato. |
 | TC-TL-37 | — | Claude | 16/12/2026 | PASS | Tutti i punti dell'oracolo in IT ed EN a 1440, 390 e 320 px; tastiera; nessun errore in console. Nessun messaggio inviato. |
 
-## 14. Riepilogo
+## 14. Esecuzione 13 · 16/12/2026 · rimessa notturna TL-36
+
+Caso nuovo di TL-36 e regressione della flotta, sul ramo `feat/tl-36-rimessa` (che contiene TL-34 e TL-35). Gli altri casi conservano l'esito dell'esecuzione 12.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi 2, 28, 6, 6, 8, 6; email della Sprinter con il modello. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN. |
+| TC-TL-10 | — | Claude | 16/12/2026 | PASS | 28 schede, 28 email e 28 WhatsApp. |
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | Nastro a scatti tra gli stalli; 28 copie nascoste; fermo con «Animazioni» spento. |
+| TC-TL-31 | — | Claude | 16/12/2026 | PASS | 14 pagine, 0 sovrapposizioni. |
+| TC-TL-37 | — | Claude | 16/12/2026 | PASS | Prezzi per classe invariati; 0 scorrimento orizzontale a 1440, 390 e 320 px. |
+| TC-TL-38 | — | Claude | 16/12/2026 | PASS | `scrollLeft` 0 → 304 px (1440) e 0 → 274 px (390, 320), sosta, ripartenza; filtri «Tutti 28 … Special One 2»; P01–P03, copia P01; uscita `#contatti` / `#contact`; spento: fermo, 0 copie; nessun errore. |
+
+## 15. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -296,6 +311,7 @@ Casi nuovi di TL-35, casi toccati da TL-34 e TL-35 e regressione, sul ramo `feat
 | 10 (stato aggiornato dei 31 casi) | 29 | 2 | 0 | 0 |
 | 11 (stato aggiornato dei 35 casi) | 33 | 2 | 0 | 0 |
 | 12 (stato aggiornato dei 37 casi) | 35 | 2 | 0 | 0 |
+| 13 (stato aggiornato dei 38 casi) | 36 | 2 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

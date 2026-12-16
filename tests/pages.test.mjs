@@ -214,3 +214,18 @@ test('TL-31: «Chiama» della testata in giallo con icona, animato solo con Java
   assert.match(css, /:root\.js:not\(\[data-motion="reduce"\]\) \.button-call \{ animation: call-pulse 4s/);
   assert.match(css, /@keyframes call-pulse \{[^}]*box-shadow/);
 });
+
+test('TL-36: la flotta è una rimessa con stalli numerati, segnaletica dei filtri e uscita verso i contatti', () => {
+  for (const [language, exit] of [['it', '<a class="garage-exit" href="#contatti">Uscita · Richiedi un transfer</a>'], ['en', '<a class="garage-exit" href="#contact">Exit · Request a transfer</a>']]) {
+    const garage = html[language].match(/<div class="garage">[\s\S]*?<\/div>\n    <\/section>|<div class="garage">[\s\S]*?garage-exit[^\n]*\n\s*<\/div>/)?.[0] ?? '';
+    assert.ok(garage.includes('<span class="garage-lamps" aria-hidden="true"></span>'), `${language}: luci decorative`);
+    assert.ok(garage.includes('<div id="cars" class="cars"></div>'), `${language}: nastro dentro la rimessa`);
+    assert.ok(garage.includes(exit), `${language}: uscita`);
+  }
+  const css = read('style.css');
+  assert.match(css, /\.garage \.car::before \{ content: attr\(data-bay\);/);
+  assert.match(css, /\.garage \.cars \{ grid-auto-columns: 280px; gap: 24px;/);
+  const site = read('site.js');
+  assert.match(site, /card\.dataset\.bay = `P\$\{String\(position \+ 1\)\.padStart\(2, "0"\)\}`/);
+  assert.match(site, /bays: true,/);
+});
