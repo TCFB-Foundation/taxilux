@@ -26,6 +26,8 @@ const locale = english ? "en" : "it";
 
 // Nastro della flotta (TL-17): creato dopo le schede, più sotto.
 let marquee = null;
+// Racconto a scorrimento (TL-20): sezioni nuove, cifre e schema delle città.
+const scrollStory = setupScrollStory(document, { reduced: document.documentElement.dataset.motion === "reduce" });
 // Luce del cursore (TL-18).
 const cursorGlow = setupCursorGlow(document.querySelector(".cursor-glow"), { reduced: document.documentElement.dataset.motion === "reduce" });
 
@@ -38,6 +40,7 @@ if (motionToggle) {
     motion.setReduced(reduce);
     marquee?.setReduced(reduce);
     cursorGlow.setReduced(reduce);
+    scrollStory.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {

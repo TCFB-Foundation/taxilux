@@ -225,6 +225,13 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .chapter h3 { margin: 0; font: 700 clamp(1.6rem, 2.4vw, 2.1rem)/1.05 var(--font-insegna); }
 .chapter h3::before { content: counter(capitolo, decimal-leading-zero) " "; color: var(--giallo-segnale); }
 .chapter p { max-width: 34ch; margin: 10px 0 0; color: var(--grigio-cartello); }
+/* Racconto a scorrimento (TL-20): la linea si riempie con --story (0→1) e le fermate raggiunte diventano gialle. */
+.journey-list.is-story::before { transform: scaleX(var(--story, 1)); transform-origin: left center; }
+.journey-list.is-story { --story: 0; }
+.journey.is-pinned { display: grid; align-content: center; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+.is-story .chapter::before { transition: background-color .3s ease; }
+.is-story .chapter.is-reached::before { background: var(--giallo-segnale); }
+.coverage-line, .coverage-air { stroke-dasharray: 1; }
 
 /* In numeri (TL-19): cifre già pubblicate nel RAD, nessuna nuova. TL-20 le fa contare. */
 .figures { padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--asfalto-chiaro); }

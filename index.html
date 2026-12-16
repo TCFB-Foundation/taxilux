@@ -17,6 +17,7 @@
   <script defer src="images.js"></script>
   <script defer src="request-flow.js"></script>
   <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
   <script defer src="motion.js"></script>
   <script defer src="site.js"></script>
 </head>
@@ -96,9 +97,9 @@
         <dl class="figures-list">
         <div class="figure"><dt><span class="figure-pre">dal</span> <span class="figure-value">2011</span></dt><dd>in servizio a Torino</dd></div>
         <div class="figure"><dt><span class="figure-value">24/7</span></dt><dd>taxi e transfer a Torino e Milano</dd></div>
-        <div class="figure"><dt><span class="figure-value" data-count="30">30</span> <span class="figure-unit">min</span></dt><dd>per l’arrivo del veicolo su richiesta immediata, con conferma dell’operatore</dd></div>
-        <div class="figure"><dt><span class="figure-value" data-count="2">2</span> <span class="figure-unit">ore</span></dt><dd>di attesa gratuita in aeroporto dall’arrivo effettivo del volo</dd></div>
-        <div class="figure"><dt><span class="figure-value" data-count="1">1</span> <span class="figure-unit">ora</span></dt><dd>prima del viaggio: fino ad allora la cancellazione è gratuita</dd></div>
+        <div class="figure"><dt><span class="figure-value" data-count="30" aria-hidden="true">30</span><span class="visually-hidden">30</span> <span class="figure-unit">min</span></dt><dd>per l’arrivo del veicolo su richiesta immediata, con conferma dell’operatore</dd></div>
+        <div class="figure"><dt><span class="figure-value" data-count="2" aria-hidden="true">2</span><span class="visually-hidden">2</span> <span class="figure-unit">ore</span></dt><dd>di attesa gratuita in aeroporto dall’arrivo effettivo del volo</dd></div>
+        <div class="figure"><dt><span class="figure-value" data-count="1" aria-hidden="true">1</span><span class="visually-hidden">1</span> <span class="figure-unit">ora</span></dt><dd>prima del viaggio: fino ad allora la cancellazione è gratuita</dd></div>
         </dl>
       </div>
     </section>
@@ -130,10 +131,10 @@
       <figure class="coverage-figure">
         <svg class="coverage-map" viewBox="0 0 900 300" aria-hidden="true" focusable="false">
           <path class="coverage-branch" d="M210 150 C 280 150 300 250 380 250"/>
-          <path class="coverage-line" d="M70 150 H 540"/>
-          <path class="coverage-air" d="M540 150 C 600 150 620 70 690 70"/>
-          <path class="coverage-air" d="M540 150 H 710"/>
-          <path class="coverage-air" d="M540 150 C 600 150 620 230 690 230"/>
+          <path class="coverage-line" pathLength="1" d="M70 150 H 540"/>
+          <path class="coverage-air" pathLength="1" d="M540 150 C 600 150 620 70 690 70"/>
+          <path class="coverage-air" pathLength="1" d="M540 150 H 710"/>
+          <path class="coverage-air" pathLength="1" d="M540 150 C 600 150 620 230 690 230"/>
           <g class="coverage-stops">
             <circle cx="70" cy="150" r="9"/><circle cx="210" cy="150" r="13"/><circle cx="540" cy="150" r="13"/>
             <circle cx="690" cy="70" r="9"/><circle cx="710" cy="150" r="9"/><circle cx="690" cy="230" r="9"/><circle cx="380" cy="250" r="9"/>

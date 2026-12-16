@@ -366,3 +366,82 @@ function setupCursorGlow(glow, {
     get enabled() { return enabled(); },
   });
 }
+
+// Racconto a scorrimento (TL-20), con GSAP ScrollTrigger.
+// - «Dall'atterraggio alla meta» resta fissa mentre si scorre (solo da 900 px): la linea gialla si riempie e i quattro
+//   capitoli si accendono uno dopo l'altro, legati allo scorrimento (scrub), quindi fermi quando il visitatore si ferma.
+// - Le cifre di «In numeri» con data-count contano da 0 una volta, quando entrano nello schermo (1,2 s).
+// - Le linee dello schema «Torino e Milano» si disegnano una volta all'ingresso (1,2 s).
+// - I titoli delle sezioni salgono di 24 px una volta all'ingresso (0,6 s).
+// Tutto parte da un'azione del visitatore (lo scorrimento). Senza GSAP, senza ScrollTrigger o con l'interruttore
+// «Animazioni» spento la pagina resta statica e completa: lo stato finale è quello dell'HTML.
+const STORY = Object.freeze({ pin: 1.6, count: 1.2, draw: 1.2, rise: 0.6, wide: "(min-width: 900px)" });
+
+function setupScrollStory(doc, {
+  gsap = globalThis.gsap,
+  ScrollTrigger = globalThis.ScrollTrigger,
+  reduced: startReduced = false,
+  wide = () => globalThis.matchMedia?.(STORY.wide).matches ?? false,
+} = {}) {
+  let reduced = Boolean(startReduced);
+  let context = null;
+  const available = () => Boolean(doc && gsap && ScrollTrigger);
+
+  function build() {
+    if (reduced || !available()) return;
+    gsap.registerPlugin(ScrollTrigger);
+    context = gsap.context(() => {
+      const journey = doc.querySelector(".journey");
+      const list = journey?.querySelector(".journey-list");
+      const chapters = [...(journey?.querySelectorAll(".chapter") ?? [])];
+      if (journey && list && chapters.length && wide()) {
+        list.classList.add("is-story");
+        journey.classList.add("is-pinned");
+        const story = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: journey, start: "top top", end: `+=${STORY.pin * 100}%`, pin: true, scrub: 0.6 },
+        });
+        story.fromTo(list, { "--story": 0 }, { "--story": 1, duration: chapters.length });
+        chapters.forEach((chapter, index) => {
+          story.fromTo(chapter, { y: 16 }, { y: 0, duration: 0.5 }, index + 0.1);
+          story.call(() => chapter.classList.toggle("is-reached", story.scrollTrigger.progress * chapters.length >= index), [], index);
+        });
+      }
+      for (const value of doc.querySelectorAll(".figure-value[data-count]")) {
+        const end = Number(value.dataset.count);
+        const state = { n: 0 };
+        value.textContent = "0";
+        gsap.to(state, {
+          n: end, duration: STORY.count, ease: "power3.out",
+          scrollTrigger: { trigger: value, start: "top 85%", once: true },
+          onUpdate: () => { value.textContent = String(Math.round(state.n)); },
+          onComplete: () => { value.textContent = String(end); },
+        });
+      }
+      const map = doc.querySelector(".coverage-map");
+      if (map) {
+        gsap.fromTo(map.querySelectorAll(".coverage-line, .coverage-air"), { strokeDashoffset: 1 }, {
+          strokeDashoffset: 0, duration: STORY.draw, ease: "power2.inOut", stagger: 0.15,
+          scrollTrigger: { trigger: map, start: "top 80%", once: true },
+        });
+      }
+      for (const heading of doc.querySelectorAll(".journey h2, .coverage h2, .faq h2")) {
+        gsap.from(heading, { y: 24, opacity: 0, duration: STORY.rise, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 90%", once: true } });
+      }
+    });
+  }
+
+  function teardown() {
+    context?.revert();
+    context = null;
+    doc?.querySelector(".journey-list")?.classList.remove("is-story");
+    doc?.querySelector(".journey")?.classList.remove("is-pinned");
+    for (const value of doc?.querySelectorAll(".figure-value[data-count]") ?? []) value.textContent = value.dataset.count;
+  }
+
+  build();
+  return Object.freeze({
+    setReduced(value) { reduced = Boolean(value); teardown(); build(); },
+    get active() { return context !== null; },
+  });
+}
