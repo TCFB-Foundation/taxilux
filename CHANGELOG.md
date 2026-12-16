@@ -28,6 +28,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 
 ### Documenti e test
 
+- Progetto chiuso dal Project Manager il 16/12/2026: tutte le schede completate, esecuzione 10 accettata, limiti noti nello SCRUM §6 (TL-29).
 - Documenti e test allineati al redesign, esecuzione 5 dei casi di test accettata: 19 PASS, 1 PARZIALE (TL-13).
 - File del repository aggiornati: README, AGENTS, CONTRIBUTING, ACCESSIBILITY, SECURITY, modelli di GitHub, `.nvmrc`; la CI usa `npm run check` (TL-RP).
 
