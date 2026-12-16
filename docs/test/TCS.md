@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.11.0 |
+| Riferimento | TL-TCS-ver1.12.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,7 @@
 | 16/12/2026 | 1.9.0 | Nuovo TC-TL-24 · Luce del cursore (TL-18). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Nuovo TC-TL-25 (TL-19). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Nuovo TC-TL-26 (TL-20). | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.0 | Nuovo TC-TL-27 (TL-21). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -78,6 +79,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-24 | Luce del cursore | TL-R08, TL-NF01 | — |
 | TC-TL-25 | Nuove sezioni dai fatti del RAD | TL-R01, TL-R03, TL-R04, TL-R05, TL-R07 | UC-TL-03 |
 | TC-TL-26 | Racconto a scorrimento | TL-NF01, TL-NF06 | UC-TL-03 |
+| TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -428,6 +430,25 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 6. Aprire la pagina a 390, 768 e 1024 px e scorrere fino in fondo.
 
 **Oracolo.** 1: ScrollTrigger presenti; 30, 2 e 1 partono da 0. 2: la sezione resta in cima (0 px), `--story` cresce, le fermate dei capitoli diventano gialle una dopo l'altra, testo sempre a opacità 1. 3: 2011, 24/7, 30, 2, 1. 4: tutte a 0. 5: spento: nessuno ScrollTrigger, cifre finali, capitoli a opacità 1, nessuna sezione fissata; acceso: di nuovo attivi. 6: sotto 900 px nessuna sezione fissata, cifre finali, nessuno scorrimento orizzontale; a 1024 px sezione fissata. Nessun errore in console.
+
+### TC-TL-27 · Cielo su GPU
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-27 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT a 1440 px; Chromium con WebGPU attivo, poi Chromium senza WebGPU.
+
+**Flusso di eventi**
+
+1. Aprire la pagina; leggere `renderer`, `moving` e l'opacità della tela.
+2. Disegnare lo stesso fotogramma (tempo 7,5 s, puntatore 0,6; 0,55) con WGSL e con GLSL in 256 × 144 pixel e confrontarli.
+3. Spegnere l'interruttore; confrontare due catture a 0,7 s di distanza.
+4. Aprire la pagina a 390 px.
+5. Misurare LCP e CLS come in TC-TL-13.
+
+**Oracolo.** 1: `webgpu` con WebGPU, `webgl2` senza; in movimento; tela visibile. 2: differenza media sotto 1 livello su 255, massimo di entrambi ≤ 41 (0,16). 3: fermo, catture identiche. 4: `webgl2` o `webgpu`, fermo. 5: LCP entro 800 ms, CLS invariato. Nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.3.7 |
+| Riferimento | TL-MT-ver1.3.8 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.7 |
+| Versione | 1.3.8 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.3.5 | TC-TL-24 e scheda TL-18. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.6 | TC-TL-25 e scheda TL-19. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.7 | TC-TL-26 e scheda TL-20. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.8 | TC-TL-27 e scheda TL-21. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -69,7 +70,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13, 19 | TL-05, TL-06, TL-10 |
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
-| TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js` (anche `setupMarquee`, `setupScrollStory`), GSAP locale, riserva CSS, interruttore «Animazioni» | 08, 20, 21, 22, 23, 26 | TL-12, TL-14, TL-15, TL-16, TL-17, TL-20 |
+| TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js` (anche `setupMarquee`, `setupScrollStory`), `sky.js`, GSAP locale, riserva CSS, interruttore «Animazioni» | 08, 20, 21, 22, 23, 26, 27 | TL-12, TL-14, TL-15, TL-16, TL-17, TL-20, TL-21 |
 
 ## Diagrammi
 

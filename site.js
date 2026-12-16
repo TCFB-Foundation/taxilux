@@ -28,6 +28,8 @@ const locale = english ? "en" : "it";
 let marquee = null;
 // Racconto a scorrimento (TL-20): sezioni nuove, cifre e schema delle città.
 const scrollStory = setupScrollStory(document, { reduced: document.documentElement.dataset.motion === "reduce" });
+// Cielo della prima schermata su GPU (TL-21).
+const sky = setupSky(document.querySelector(".hero-sky"), { reduced: document.documentElement.dataset.motion === "reduce" });
 // Luce del cursore (TL-18).
 const cursorGlow = setupCursorGlow(document.querySelector(".cursor-glow"), { reduced: document.documentElement.dataset.motion === "reduce" });
 
@@ -41,6 +43,7 @@ if (motionToggle) {
     marquee?.setReduced(reduce);
     cursorGlow.setReduced(reduce);
     scrollStory.setReduced(reduce);
+    sky.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {

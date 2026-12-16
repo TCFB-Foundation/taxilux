@@ -32,3 +32,6 @@ export const decodeEntities = value => value.replaceAll('&amp;', '&');
 export const setupMarquee = runInNewContext(`${read('motion.js')}\nsetupMarquee`);
 export const setupCursorGlow = runInNewContext(`${read('motion.js')}\nsetupCursorGlow`);
 export const setupScrollStory = runInNewContext(`${read('motion.js')}\nsetupScrollStory`);
+const skyContext = {};
+runInNewContext(`${read('sky.js')}\nthis.setupSky = setupSky; this.SKY_WGSL = SKY_WGSL; this.SKY_GLSL_FRAGMENT = SKY_GLSL_FRAGMENT; this.SKY = SKY;`, skyContext);
+export const { setupSky, SKY_WGSL, SKY_GLSL_FRAGMENT, SKY } = skyContext;
