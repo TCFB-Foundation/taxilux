@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.7.0 |
+| Riferimento | TL-DEC-ver1.8.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.5.0 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Pagina più lunga con soli fatti del RAD (TL-19). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | GSAP ScrollTrigger (TL-20). | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -59,5 +60,6 @@
 | Luce del cursore | Il 16/12/2026 il PM ha chiesto che il cursore sia illuminato. Scelta: un alone giallo tenue (al massimo 10 % di opacità al centro, 520 px) segue il puntatore sopra la pagina, come un faro di notte; il cursore di sistema resta. Solo con mouse o trackpad, non riceve clic, spento con l'interruttore «Animazioni» e senza JavaScript (TL-18). |
 | Pagina più lunga | Il 16/12/2026 il PM ha chiesto una pagina più lunga senza fornire nuovi materiali. Le nuove sezioni (TL-19) riordinano solo fatti già confermati nel RAD: «Dall'atterraggio alla meta» (TL-R04, TL-R05, TL-R03), «In numeri» (2011, 24/7, 30 min, 2 ore, 1 ora), «Torino e Milano» come schema di linea, non come carta in scala, e otto domande frequenti. Nessuna cifra, recensione o storia nuova. Motion escluso: le animazioni restano su GSAP. |
 | GSAP ScrollTrigger | Il 16/12/2026 il PM ha chiesto GSAP ScrollTrigger e ha escluso Motion. ScrollTrigger 3.15.1, stessa versione e stessa licenza «no charge» del nucleo già approvata, copiato senza modifiche in `vendor/gsap/` (44 683 byte). Usato solo per il racconto a scorrimento (TL-20); con l'interruttore spento tutti gli ScrollTrigger vengono rimossi. |
+| Cielo su GPU | Il 16/12/2026 il PM ha chiesto WebGPU e GLSL. `sky.js` disegna lo stesso cielo notturno con WebGPU (shader in WGSL, il linguaggio di WebGPU) e, dove WebGPU manca, con WebGL2 (shader in GLSL ES 3.0); senza nessuno dei due resta lo sfondo CSS. Nessuna libreria. Luminosità massima 0,16 (41/255) perché il testo sopra resti oltre 4,5:1. Movimento continuo solo da 900 px, fino a 30 fotogrammi al secondo, fermo fuori schermo, con la scheda nascosta e con l'interruttore spento: così WCAG 2.2.2 resta rispettato (TL-21). |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |

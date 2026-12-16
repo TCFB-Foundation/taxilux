@@ -14,9 +14,10 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 | `booking.js` | Facade e Adapter dei collegamenti di richiesta (telefono, WhatsApp, email) |
 | `images.js` | Proxy delle foto con una sorgente di riserva |
 | `request-flow.js` | Passi della richiesta (Meta → Auto → Invio), funzione pura |
-| `motion.js` | Disegno unico delle linee della mappa e risposta al filtro |
+| `motion.js` | Movimento: linee della mappa, risposte alle azioni, nastro della flotta, luce del cursore, racconto a scorrimento |
+| `sky.js` | Cielo della prima schermata su GPU: WebGPU (WGSL), riserva WebGL2 (GLSL) |
 | `site.js` | Collega dati e pagine: flotta, filtro, richiesta, movimento |
-| `vendor/gsap/` | GSAP 3.15.1, solo nucleo, materiale di terzi ([dettagli](vendor/gsap/README.md)) |
+| `vendor/gsap/` | GSAP 3.15.1, nucleo e ScrollTrigger, materiale di terzi ([dettagli](vendor/gsap/README.md)) |
 | `assets/` | Foto locali, caratteri Barlow (SIL OFL 1.1) |
 | `tests/`, `scripts/` | Test automatici e controlli ([tests](tests/README.md), [scripts](scripts/README.md)) |
 
