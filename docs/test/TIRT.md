@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.6.1 |
+| Riferimento | TL-TIRT-ver1.7.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.1 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 16/12/2026 | 1.5.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Esecuzione 7: pulsante «Riduci movimento» TL-15. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.1 | Esecuzione 7 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | Esecuzione 8: TL-16, TL-17, TL-18. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -46,7 +47,8 @@
 - [6. Esecuzione 5 · 16/12/2026 · redesign v2](#6-esecuzione-5--16122026--redesign-v2)
 - [7. Esecuzione 6 · 16/12/2026 · animazioni TL-14](#7-esecuzione-6--16122026--animazioni-tl-14)
 - [8. Esecuzione 7 · 16/12/2026 · pulsante «Riduci movimento» TL-15](#8-esecuzione-7--16122026--pulsante-riduci-movimento-tl-15)
-- [9. Riepilogo](#9-riepilogo)
+- [9. Esecuzione 8 · 16/12/2026 · levetta, nastro e luce TL-16…TL-18](#9-esecuzione-8--16122026--levetta-nastro-e-luce-tl-16tl-18)
+- [10. Riepilogo](#10-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -163,7 +165,25 @@ Casi toccati dalla scheda TL-15 e regressione, al commit `80e6b1d` (ramo `feat/t
 | TC-TL-21 | — | Claude | 16/12/2026 | PASS | Con il pulsante attivo: tratto fino a Sestriere subito completo, taxi nascosto; dopo aver tolto il pulsante il taxi è di nuovo animato. Schede della flotta a opacità 1 dopo 0,7 s dal filtro. `tests/motion.test.mjs` superato, compreso `setReduced`. |
 | TC-TL-22 | — | Claude | 16/12/2026 | PASS | IT ed EN a 1440 px con la preferenza di sistema attiva: animazioni in corso, pulsante con `aria-pressed="false"` e testo «Riduci movimento» / «Reduce motion». Invio: `aria-pressed="true"`, `data-motion="reduce"`, scelta salvata; ricarica: pulsante premuto, linee e fermate complete; secondo clic: scelta rimossa. Archivio del browser bloccato: nessun errore, il pulsante funziona. Senza JavaScript il pulsante non compare. |
 
-## 9. Riepilogo
+## 9. Esecuzione 8 · 16/12/2026 · levetta, nastro e luce TL-16…TL-18
+
+Casi toccati dalle schede TL-16, TL-17 e TL-18 e regressione, al commit `a16e8db` (ramo `feat/tl-18-luce-cursore`, che contiene anche TL-16 e TL-17), sul pacchetto di anteprima servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 7. Ambiente nel [TIR](TIR.md) §4.5, misure nel [Test Report](TEST_REPORT.md) §12.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi Van 6, Tutti 29, Signature 5, Business 8, SUV 10; email della Sprinter con il modello. Il conteggio legge solo le schede vere, non le copie del nastro. |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 62 fermate di tabulazione nell'ordine del DOM (due in più: le frecce del nastro; le copie sono inert); la levetta «Animazioni» è l'ottava, contorno giallo 3 px; Spazio la spegne e la scelta resta dopo la ricarica. Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN. Testata: una riga da 1024 px (84 px), due a 768–900 (116 px) e a 390 (109 px), tre a 320 (153 px, la levetta va a capo). |
+| TC-TL-10 | — | Claude | 16/12/2026 | PASS | 29 schede vere, tutte con il collegamento email; le copie del nastro sono create come le schede vere, con le stesse fonti di riserva delle foto. Foto esterne non raggiungibili dall'ambiente di prova, come nelle esecuzioni precedenti. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | LCP 660–684 ms (IT) e 652–680 ms (EN), elemento `H1#heading`; CLS 0,014 (IT) e 0,055 (EN). Dal clic su una fermata a due fotogrammi dopo: 220–269 ms con lo strumento, con il nastro in movimento. Non è un INP; nessun dato di campo. |
+| TC-TL-18 | — | Claude | 16/12/2026 | PASS | IT ed EN, solo tastiera: invariato rispetto all'esecuzione 7. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD, nessuna sovrapposizione; senza JavaScript tariffe, linee e fermate visibili, levetta, frecce e luce nascoste. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | Come nell'esecuzione 7: GSAP bloccato, preferenza di sistema ignorata, levetta spenta e 390 px; dopo il filtro le schede sono a opacità 1. Nessun errore in console. |
+| TC-TL-22 | — | Claude | 16/12/2026 | PASS | Levetta ultima voce del menu, `role="switch"`, `aria-checked="true"`; spenta: `aria-checked="false"`, `data-motion="reduce"`, binario grigio, scelta salvata e riletta dopo la ricarica (IT ed EN, 390 e 1440 px). Sotto 720 px solo la levetta. |
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | 1440 px: 39 px in 1 s; 29 copie inert e aria-hidden. Mouse sopra: fermo, scheda `scale(1.06)`; riparte all'uscita. Van: 6 schede e 6 copie, in movimento. › avanza di 282 px, ‹ torna. Anello: da 20 px prima della fine a 28 px dall'inizio. Fuoco su una scheda: fermo. Fuori schermo: fermo. Levetta spenta: nessuna copia, aggancio `x`, fermo; › sposta di 280 px. Barra: `scrollbar-width: none`, 0 px. Nessuno scorrimento della pagina da 320 a 1440 px. |
+| TC-TL-24 | — | Claude | 16/12/2026 | PASS | Alone visibile con il centro sotto il puntatore (700, 420), `pointer-events: none`; il clic su «Tariffe» passa (`#tariffe`); nessuno scorrimento orizzontale con il mouse nell'angolo; levetta spenta: `display: none`; iPhone 13: `display: none`. |
+
+## 10. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -174,6 +194,7 @@ Casi toccati dalla scheda TL-15 e regressione, al commit `80e6b1d` (ramo `feat/t
 | 5 (stato aggiornato dei 20 casi) | 19 | 1 | 0 | 0 |
 | 6 (stato aggiornato dei 21 casi) | 20 | 1 | 0 | 0 |
 | 7 (stato aggiornato dei 22 casi) | 21 | 1 | 0 | 0 |
+| 8 (stato aggiornato dei 24 casi) | 23 | 1 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
@@ -182,3 +203,5 @@ Casi toccati dalla scheda TL-15 e regressione, al commit `80e6b1d` (ramo `feat/t
 **Esecuzione 6 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 21 casi: 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
 
 **Esecuzione 7 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 22 casi: 21 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
+
+**Esecuzione 8 accettata:** in attesa del Project Manager. Stato dei 24 casi: 23 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).

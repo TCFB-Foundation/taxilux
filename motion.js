@@ -333,3 +333,36 @@ function setupMarquee(track, {
     get holds() { return [...holds]; },
   });
 }
+
+// Luce del cursore (TL-18): un alone giallo tenue segue il puntatore, come un faro sulla strada di notte.
+// Solo con mouse o trackpad (hover e puntatore preciso), mai sul telefono; spento con l'interruttore «Animazioni».
+// Non intercetta i clic (pointer-events: none) e si muove solo con transform, un aggiornamento per fotogramma.
+function setupCursorGlow(glow, {
+  reduced: startReduced = false,
+  fine = () => globalThis.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? false,
+  frame = globalThis.requestAnimationFrame?.bind(globalThis),
+  target = globalThis.document,
+} = {}) {
+  let reduced = Boolean(startReduced);
+  let point = null;
+  let queued = false;
+  const enabled = () => Boolean(glow) && !reduced && fine();
+  const paint = () => {
+    queued = false;
+    if (!point || !enabled()) return;
+    glow.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+    glow.style.opacity = "1";
+  };
+  const hide = () => { if (glow) glow.style.opacity = "0"; };
+  target?.addEventListener?.("pointermove", event => {
+    if (event.pointerType !== "mouse" || !enabled()) return;
+    point = { x: event.clientX, y: event.clientY };
+    if (!queued && frame) { queued = true; frame(paint); }
+  }, { passive: true });
+  target?.addEventListener?.("pointerleave", hide);
+  target?.documentElement?.addEventListener?.("mouseleave", hide);
+  return Object.freeze({
+    setReduced(value) { reduced = Boolean(value); if (reduced) hide(); },
+    get enabled() { return enabled(); },
+  });
+}

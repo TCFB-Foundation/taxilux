@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.4.0 |
+| Riferimento | TL-DEC-ver1.5.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 16/12/2026 | 1.3.0 | Decisione sul movimento: pulsante al posto della preferenza di sistema (TL-15). | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.1 | Interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Nastro della flotta (TL-17). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | Luce del cursore (TL-18). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -53,5 +54,6 @@
 | Movimento | Il PM ha deciso il 16/12/2026 che le animazioni sono attive per tutti e si spengono con il pulsante «Riduci movimento» nella testata; la preferenza di sistema «riduci movimento» non si applica da sola. Conseguenza: il criterio WCAG 2.3.3 (livello AAA) non è più soddisfatto; l'obiettivo WCAG 2.2 AA resta, e 2.2.2 è rispettato (momento d'apertura ≤ 3 s). Un visitatore sensibile al movimento vede l'apertura almeno una volta prima di trovare il pulsante. |
 | Interruttore del movimento | Il 16/12/2026 il PM ha chiesto un comando meno in vista e con lo stato leggibile: il pulsante «Riduci movimento» diventa l'interruttore «Animazioni» (`role="switch"`, acceso di serie), ultima voce del menu. Comportamento e conseguenze per l'accessibilità restano quelli della riga Movimento (TL-16). |
 | Nastro della flotta | Il 16/12/2026 il PM ha chiesto che le schede dei modelli scorrano da sole come un nastro e si fermino al passaggio del mouse, con la scheda sotto il mouse ingrandita, e che la barra di scorrimento grigia sparisca. Il nastro scorre a 40 px/s con `scrollLeft` (tastiera, rotella e dito restano nativi) e ricomincia senza stacco grazie a copie inert e aria-hidden. Si ferma con mouse sopra, fuoco, tocco (riparte dopo 3 s), fuori schermo, scheda del browser nascosta e interruttore spento: così WCAG 2.2.2 resta rispettato. Senza barra, due frecce sostituiscono lo scorrimento con il mouse (TL-17). |
+| Luce del cursore | Il 16/12/2026 il PM ha chiesto che il cursore sia illuminato. Scelta: un alone giallo tenue (al massimo 10 % di opacità al centro, 520 px) segue il puntatore sopra la pagina, come un faro di notte; il cursore di sistema resta. Solo con mouse o trackpad, non riceve clic, spento con l'interruttore «Animazioni» e senza JavaScript (TL-18). |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |
