@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Richiesta di viaggio o informazioni sul servizio
+    url: https://github.com/TCFB-Foundation/taxilux/blob/main/SUPPORT.md
+    about: Le prenotazioni non passano dalle issue. Contatta TaxiLux al +39 350 923 41 38 o a taxilux@gmail.com.
+  - name: Vulnerabilità di sicurezza
+    url: https://github.com/TCFB-Foundation/taxilux/security/advisories/new
+    about: Segnalazione privata. Non aprire issue pubbliche per una vulnerabilità.
+  - name: Barriera di accessibilità
+    url: https://github.com/TCFB-Foundation/taxilux/blob/main/ACCESSIBILITY.md
+    about: Come segnalare un problema di accessibilità, anche in privato.

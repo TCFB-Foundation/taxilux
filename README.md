@@ -1,27 +1,46 @@
 # TaxiLux Torino
 
-La [documentazione di progetto](docs/README.md) raccoglie requisiti, architettura, design, test e schede di lavoro.
+Sito statico in italiano e inglese per TaxiLux, servizio di taxi e transfer premium a Torino e Milano. Mostra le tariffe fisse dall'aeroporto di Torino su una mappa delle linee, la flotta e le condizioni, e prepara la richiesta via telefono, WhatsApp o email. Il sito non invia nulla da solo: l'operatore conferma disponibilità e prenotazione.
 
-Sito pubblico: https://tcfb-foundation.github.io/taxilux/
+Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di progetto: [docs/](docs/README.md) (requisiti, architettura, design, test, schede di lavoro).
 
-Sito statico per presentare la flotta di TaxiLux e avviare richieste di transfer via telefono, WhatsApp ed email. L'operatore conferma la disponibilità e la prenotazione.
+## Struttura
 
-Apri `index.html` in un browser. Le fotografie vengono caricate dalle fonti indicate in `fleet.js`. Per cambiare la flotta, modifica `fleet.js`. I recapiti sono in `index.html`, in `en/index.html` e in `booking.js`, che prepara i collegamenti di richiesta.
+| Percorso | Contenuto |
+|---|---|
+| `index.html`, `en/index.html` | Pagine IT ed EN, con gli stessi ID e le stesse sezioni |
+| `style.css` | Token del redesign v2 «Segnaletica», mappa, tabellone, sezioni |
+| `fleet.js` | Dati della flotta: 29 modelli, classi e fonti delle foto |
+| `booking.js` | Facade e Adapter dei collegamenti di richiesta (telefono, WhatsApp, email) |
+| `images.js` | Proxy delle foto con una sorgente di riserva |
+| `request-flow.js` | Passi della richiesta (Meta → Auto → Invio), funzione pura |
+| `motion.js` | Disegno unico delle linee della mappa e risposta al filtro |
+| `site.js` | Collega dati e pagine: flotta, filtro, richiesta, movimento |
+| `vendor/gsap/` | GSAP 3.15.1, solo nucleo, materiale di terzi ([dettagli](vendor/gsap/README.md)) |
+| `assets/` | Foto locali, caratteri Barlow (SIL OFL 1.1) |
+| `tests/`, `scripts/` | Test automatici e controlli ([tests](tests/README.md), [scripts](scripts/README.md)) |
 
-Eseguire con Node.js 24:
+Per cambiare la flotta modifica `fleet.js`. I recapiti sono in `index.html`, `en/index.html` e `booking.js`. Le tariffe sono testo delle pagine: si cambiano in entrambe le lingue e nel [RAD](docs/RAD.md) (requisito TL-R03), poi si aggiorna `tests/fares.test.mjs`.
+
+## Avvio e verifiche
+
+Apri `index.html` in un browser: non serve un server né un'installazione. Le foto della flotta arrivano dalle fonti indicate in `fleet.js`.
+
+Le verifiche richiedono Node.js 24 (versione in [`.nvmrc`](.nvmrc)) e, per la seconda esecuzione dei test, Deno 2:
 
 ```sh
-node --check fleet.js
-node --check site.js
-node scripts/check-site.mjs
-npm test
+npm run check                 # sintassi di tutti i moduli, pagine, richieste, foto, link Markdown
+npm test                      # test automatici con node:test
+deno test --allow-read tests/ # gli stessi test con Deno (anche: npm run test:deno)
 ```
 
-`npm test` esegue i test in `tests/` (`node:test`, nessuna dipendenza): tariffe, contatti, parità IT/EN, flotta, richieste, foto e pacchetto. Gli stessi test girano anche con Deno: `deno test --allow-read tests/` (o `npm run test:deno`); la CI li esegue con entrambi. Non esistono test pgTAP perché il sito non ha un database.
+Il progetto non ha dipendenze npm. I test coprono tariffe, contatti, parità IT/EN, flotta, richieste, foto, design, passi della richiesta, movimento e pacchetto. Non ci sono test pgTAP perché il sito non ha un database. I casi che richiedono un browser o una persona sono nel [TCS](docs/test/TCS.md).
 
-Il workflow CI esegue i controlli, `npm test` e `deno test` nei PR verso `main`. I casi che richiedono un browser o un operatore sono nel [TCS](docs/test/TCS.md). La pubblicazione è gestita separatamente secondo il [registro decisioni](docs/DECISIONI.md).
+La CI esegue `npm run check`, `npm test` e `deno test` su ogni PR e su `main`, e crea il pacchetto di anteprima. Ogni merge su `main` pubblica il sito su GitHub Pages ([registro decisioni](docs/DECISIONI.md)).
 
-Per contribuire, leggere [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e il [codice di condotta](CODE_OF_CONDUCT.md). Le segnalazioni riservate seguono [SECURITY](SECURITY.md).
+## Contribuire
+
+Leggi [CONTRIBUTING](CONTRIBUTING.md), [AGENTS](AGENTS.md) e il [codice di condotta](CODE_OF_CONDUCT.md). Le modifiche sono elencate nel [CHANGELOG](CHANGELOG.md). Per barriere di accessibilità vedi [ACCESSIBILITY](ACCESSIBILITY.md), per domande [SUPPORT](SUPPORT.md), per vulnerabilità [SECURITY](SECURITY.md).
 
 ## Licenza
 

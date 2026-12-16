@@ -45,5 +45,17 @@ test('CI: esegue npm test, deno test e i controlli del progetto', () => {
   assert.match(workflow, /run: npm test/);
   assert.match(workflow, /uses: denoland\/setup-deno@v2/);
   assert.match(workflow, /run: deno test --allow-read tests\//);
-  assert.match(workflow, /node scripts\/check-site\.mjs/);
+  assert.match(workflow, /run: npm run check/);
+  assert.match(workflow, /node-version-file: \.nvmrc/);
+  const check = JSON.parse(read('package.json')).scripts.check;
+  for (const module of ['fleet.js', 'site.js', 'images.js', 'booking.js', 'request-flow.js', 'motion.js']) {
+    assert.ok(check.includes(`node --check ${module}`), `npm run check senza ${module}`);
+  }
+  for (const script of ['check-site.mjs', 'check-booking.mjs', 'check-images.mjs']) assert.ok(check.includes(`node scripts/${script}`));
+});
+
+test('Node: .nvmrc, engines e CI indicano la stessa versione principale', () => {
+  const major = read('.nvmrc').trim();
+  assert.match(major, /^\d+$/);
+  assert.equal(JSON.parse(read('package.json')).engines.node, `>=${major}`);
 });

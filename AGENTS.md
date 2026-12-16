@@ -1,8 +1,42 @@
 # TaxiLux — istruzioni del repository
 
-- Prima di modificare il sito, leggere [README](README.md), [CONTRIBUTING](CONTRIBUTING.md) e la scheda nella [mappa](docs/MAPPA_CARD.md). Il [RAD](docs/RAD.md) governa i contenuti, il [TCS](docs/test/TCS.md) governa i risultati attesi.
-- Usare un ramo per issue a partire da `origin/main`: `feat/tl-01-home-bilingue`, `fix/tl-xx-descrizione` o `chore/tl-ci-qualita`. Aprire un PR verso `main`. Mai usare push diretti, force push, merge o chiusure manuali senza autorizzazione.
-- Nel PR indicare perimetro, requisito, test ed eventuali limiti. Se il PR completa l'issue, usare `Closes #N`. Se la copre in parte, usare `Refs #N`. Spuntare soltanto verifiche eseguite.
-- Mantenere HTML, CSS e JavaScript statici, percorsi relativi e parità IT/EN. Non introdurre dipendenze, tracker o script esterni senza conferma.
-- Eseguire `node --check fleet.js`, `node --check site.js`, `node scripts/check-site.mjs` e `npm test`, poi i casi TCS della scheda. Segnalare misure e test non eseguiti.
-- Conservare i dati verificati. Non includere credenziali, dati di clienti o documenti di viaggio. Usare [SECURITY](SECURITY.md) per vulnerabilità e dati sensibili. Non attivare il rilascio pubblico senza la relativa approvazione.
+Regole per chi lavora nel repository con un agente. Sono regole, non un riassunto della documentazione.
+
+## 1. Stack e versioni
+
+- HTML, CSS e JavaScript statici, senza build e senza dipendenze npm. Node.js 24 (versione in `.nvmrc`) e Deno 2 servono solo per controlli e test.
+- GSAP 3.15.1 è copiato in `vendor/gsap/`: si usa solo il nucleo, non si modifica il file e non si caricano versioni da CDN.
+- Non fidarti della memoria su versioni e API: leggi `package.json`, `.nvmrc`, `vendor/gsap/README.md` e la documentazione della versione indicata.
+
+## 2. Cosa leggere
+
+- Prima di modificare: [README](README.md), [CONTRIBUTING](CONTRIBUTING.md) e la scheda nella [mappa](docs/MAPPA_CARD.md).
+- Il [RAD](docs/RAD.md) governa i contenuti, l'[SDD](docs/SDD.md) e il [DPD](docs/DPD.md) i moduli, il [TCS](docs/test/TCS.md) i risultati attesi. I nomi di moduli, funzioni e sezioni vengono da questi documenti: non inventarne di nuovi.
+
+## 3. Rami e PR
+
+- Un'issue, un ramo da `origin/main` aggiornato, un PR verso `main`: `feat/tl-11-richiesta-tre-passi`, `fix/tl-xx-descrizione`, `docs/tl-xx-descrizione`, `chore/tl-xx-descrizione`.
+- Mai push diretti su `main`, force push, riscrittura della storia, merge o chiusure senza autorizzazione esplicita.
+- Nel PR: perimetro, requisito, documenti usati, test e limiti. `Closes #N` se la scheda è completa, `Refs #N` se è parziale. Spunta solo le verifiche eseguite.
+
+## 4. Piano prima del codice
+
+Proponi l'elenco di file e funzioni da toccare e attendi «approvato, procedi». Senza approvazione non si scrive codice.
+
+## 5. Limiti
+
+- Parità IT/EN, percorsi relativi, funzionamento senza JavaScript per i contenuti essenziali.
+- Nessuna dipendenza, tracker o script esterno senza conferma del Project Manager.
+- Documenti aggiornati nello stesso PR del codice.
+
+## 6. Verifiche
+
+Esegui solo i comandi del progetto: `npm run check`, `npm test`, `deno test --allow-read tests/`, poi i casi TCS della scheda. Nel PR indica cosa non hai potuto verificare (browser, lettori di schermo, sito pubblico, misure).
+
+## 7. Dati e segreti
+
+Conserva i dati verificati. Non includere credenziali, chiavi, `.env`, dati di clienti o documenti di viaggio. Per vulnerabilità e dati sensibili usa [SECURITY](SECURITY.md). Non inviare richieste reali come prova.
+
+## 8. Quando fermarsi
+
+Se due documenti sono in contrasto, se manca un'informazione o se un test esistente sembra sbagliato, fermati e chiedi. Non inventare dati, nomi o risultati.

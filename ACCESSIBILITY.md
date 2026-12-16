@@ -1,10 +1,17 @@
 # Accessibilità
 
-TaxiLux si impegna a rendere utilizzabili le pagine italiane e inglesi con tastiera, dispositivi e dimensioni dello schermo differenti, rispettando le preferenze di movimento ridotto.
+TaxiLux si impegna a rendere utilizzabili le pagine italiane e inglesi con tastiera, dispositivi e dimensioni dello schermo differenti, rispettando la preferenza di movimento ridotto. L'obiettivo è WCAG 2.2 livello AA.
+
+## Cosa fa il sito
+
+- Tutte le funzioni si usano da tastiera, con un anello di focus di 3 px: giallo sui fondi scuri, scuro sui cartelli gialli. Nella richiesta in tre passi il focus segue il passo ed Esc chiude il pannello.
+- Le tariffe sono testo della pagina: si leggono anche senza JavaScript. Le linee della mappa sono decorative e nascoste ai lettori di schermo.
+- Un solo movimento parte da solo: il disegno delle linee della mappa all'apertura, su schermi da 900 px in su, una volta e in meno di 3 secondi. Con «riduci movimento», senza JavaScript e sul telefono la pagina è statica.
+- Contrasti del testo ≥ 4,5:1 e dei bordi dei controlli ≥ 3:1, verificati da `tests/design.test.mjs`.
 
 ## Verifiche documentate
 
-Il [Test Report](docs/test/TEST_REPORT.md), sezione 7, registra le verifiche di tastiera, movimento ridotto, contrasto campionato e layout eseguite il 15 dicembre 2026 sul commit bdd39a0 con Chromium su Linux. Non costituiscono una valutazione completa di conformità WCAG. In quella prova non sono stati usati lettori di schermo né dispositivi mobili reali. Consultare il report per ambiente e limiti.
+Il [Test Report](docs/test/TEST_REPORT.md), sezione 9, e il [TIRT](docs/test/TIRT.md), esecuzione 5, registrano le verifiche del 16 dicembre 2026 sul commit `914407e` (redesign v2) con Chromium su Linux: tastiera, movimento ridotto, larghezze da 320 a 1440 px, richiesta in tre passi e movimento. Non costituiscono una valutazione completa di conformità WCAG: non sono stati usati lettori di schermo né dispositivi mobili reali.
 
 ## Segnalare una barriera
 

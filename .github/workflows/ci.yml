@@ -24,12 +24,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '24'
-      - run: node --check fleet.js
-      - run: node --check site.js
-      - run: node scripts/check-site.mjs
-      - run: node scripts/check-booking.mjs
-      - run: node scripts/check-images.mjs
+          node-version-file: .nvmrc
+      # Sintassi di tutti i moduli e controlli di pagine, richieste e foto (vedi package.json).
+      - run: npm run check
       - run: npm test
       - uses: denoland/setup-deno@v2
         with:
