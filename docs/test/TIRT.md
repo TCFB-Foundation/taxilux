@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.6.0 |
+| Riferimento | TL-TIRT-ver1.6.1 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.6.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.5.0 | Esecuzione 6: animazioni TL-14. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Esecuzione 7: pulsante «Riduci movimento» TL-15. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.1 | Esecuzione 7 accettata dal PM. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -180,4 +181,4 @@ Casi toccati dalla scheda TL-15 e regressione, al commit `80e6b1d` (ramo `feat/t
 
 **Esecuzione 6 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 21 casi: 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
 
-**Esecuzione 7 accettata:** in attesa del Project Manager. Stato dei 22 casi: 21 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
+**Esecuzione 7 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 22 casi: 21 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
