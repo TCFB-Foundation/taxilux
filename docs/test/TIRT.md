@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.5.1 |
+| Riferimento | TL-TIRT-ver1.6.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.1 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.4.1 | TC-TL-14 PASS dopo l'approvazione dei testi; esecuzione 5 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Esecuzione 6: animazioni TL-14. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Esecuzione 6 accettata dal PM. | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Esecuzione 7: pulsante «Riduci movimento» TL-15. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -43,7 +44,8 @@
 - [5. Esecuzione 4 · 15/12/2026 · revisione dei testi](#5-esecuzione-4--15122026--revisione-dei-testi)
 - [6. Esecuzione 5 · 16/12/2026 · redesign v2](#6-esecuzione-5--16122026--redesign-v2)
 - [7. Esecuzione 6 · 16/12/2026 · animazioni TL-14](#7-esecuzione-6--16122026--animazioni-tl-14)
-- [8. Riepilogo](#8-riepilogo)
+- [8. Esecuzione 7 · 16/12/2026 · pulsante «Riduci movimento» TL-15](#8-esecuzione-7--16122026--pulsante-riduci-movimento-tl-15)
+- [9. Riepilogo](#9-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -145,7 +147,22 @@ Casi toccati dalla scheda TL-14 e regressione, al commit `af6ef8e` (ramo `feat/t
 | TC-TL-20 | — | Claude | 16/12/2026 | PASS | GSAP bloccato: linee e fermate nascoste a 0,3 s, complete a 3,9 s. «Riduci movimento»: complete subito. 390 px: nessuna classe `motion`. Successo: a 0,4 s fermate spente, a 3,0 s tutte accese e linee complete; poi ferme. Nessun errore in console. |
 | TC-TL-21 | — | Claude | 16/12/2026 | PASS | IT ed EN a 1440 px: su Breuil-Cervinia linee 1 / 0,28 / 0,28; taxi visibile a 0,25 s e nascosto alla fine, tratto fino a Sestriere; tabellone «SESTRIERE€335»; biglietto «Da / A / Classe» («From / To / Class») con timbro; Email → matrice con opacità 0 e riga di stato nella lingua; aereo visibile dopo cinque clic. 390 px: taxi del tabellone sulla riga di Montgenèvre. «Riduci movimento»: tratto e tabellone subito finali, matrice nascosta, nessun aereo. `tests/motion.test.mjs` superato. |
 
-## 8. Riepilogo
+## 8. Esecuzione 7 · 16/12/2026 · pulsante «Riduci movimento» TL-15
+
+Casi toccati dalla scheda TL-15 e regressione, al commit `80e6b1d` (ramo `feat/tl-15-pulsante-movimento`), sul pacchetto di anteprima servito da `/taxilux/`. Da questa esecuzione la preferenza di sistema «riduci movimento» non spegne più le animazioni (decisione del PM del 16/12/2026): i casi che la usavano ora usano il pulsante. Gli altri casi conservano l'esito dell'esecuzione 6. Ambiente nel [TIR](TIR.md) §4.4, misure nel [Test Report](TEST_REPORT.md) §11.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 60 fermate di tabulazione nell'ordine del DOM; il pulsante «Riduci movimento» è l'ottava, subito dopo il menu, con contorno di 3 px. Invio lo attiva; con il pulsante attivo e la pagina ricaricata transizioni a 0 s, linee e fermate complete subito. Nessun lettore di schermo. |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN. Sotto 1100 px la testata va su due righe (120 px a 320–390, 116 px a 768–1024), da 1280 px su una (84 px). |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | Laboratorio come nell'esecuzione 5: LCP 616–664 ms (IT) e 632–672 ms (EN), elemento `H1#heading`; CLS 0,014 (IT) e 0,053 (EN), più basso dell'esecuzione 6. Il pulsante occupa il suo posto dal primo disegno. Dal clic su una fermata a due fotogrammi dopo: 231–316 ms con lo strumento, ora con il taxi animato anche sotto la preferenza di sistema. Non è un INP; nessun dato di campo. |
+| TC-TL-18 | — | Claude | 16/12/2026 | PASS | IT ed EN, solo tastiera: invariato rispetto all'esecuzione 6; destinatari TaxiLux. |
+| TC-TL-19 | — | Claude | 16/12/2026 | PASS | Sei fermate con gli importi del RAD, nessuna sovrapposizione; senza JavaScript tariffe, linee e fermate visibili, taxi, aereo e pulsante nascosti. |
+| TC-TL-20 | — | Claude | 16/12/2026 | PASS | GSAP bloccato: linee nascoste a 0,2 s, complete dopo. Preferenza di sistema (PRF3): classe `motion`, linee nascoste e fermate spente a 0,25 s, tutte accese dopo 3 s. Pulsante attivo (PRF2): linee e fermate complete subito. 390 px: nessuna classe `motion`. Nessun errore in console. |
+| TC-TL-21 | — | Claude | 16/12/2026 | PASS | Con il pulsante attivo: tratto fino a Sestriere subito completo, taxi nascosto; dopo aver tolto il pulsante il taxi è di nuovo animato. Schede della flotta a opacità 1 dopo 0,7 s dal filtro. `tests/motion.test.mjs` superato, compreso `setReduced`. |
+| TC-TL-22 | — | Claude | 16/12/2026 | PASS | IT ed EN a 1440 px con la preferenza di sistema attiva: animazioni in corso, pulsante con `aria-pressed="false"` e testo «Riduci movimento» / «Reduce motion». Invio: `aria-pressed="true"`, `data-motion="reduce"`, scelta salvata; ricarica: pulsante premuto, linee e fermate complete; secondo clic: scelta rimossa. Archivio del browser bloccato: nessun errore, il pulsante funziona. Senza JavaScript il pulsante non compare. |
+
+## 9. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -155,9 +172,12 @@ Casi toccati dalla scheda TL-14 e regressione, al commit `af6ef8e` (ramo `feat/t
 | 4 (stato aggiornato dei 17 casi) | 16 | 1 | 0 | 0 |
 | 5 (stato aggiornato dei 20 casi) | 19 | 1 | 0 | 0 |
 | 6 (stato aggiornato dei 21 casi) | 20 | 1 | 0 | 0 |
+| 7 (stato aggiornato dei 22 casi) | 21 | 1 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 
 **Esecuzione 5 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 20 casi: 19 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4, fonti tecniche dei mezzi non riaperte).
 
 **Esecuzione 6 accettata:** sì, dal Project Manager il 16/12/2026. Stato dei 21 casi: 20 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).
+
+**Esecuzione 7 accettata:** in attesa del Project Manager. Stato dei 22 casi: 21 PASS e 1 PARZIALE (TC-TL-07 dall'esecuzione 4).

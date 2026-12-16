@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.6.1 |
+| Riferimento | TL-TR-ver1.7.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.1 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 16/12/2026 | 1.5.1 | Esecuzione TL-13 accettata; TC-TL-14 chiuso. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Sezione 10: esecuzione TL-14. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.1 | Esecuzione TL-14 accettata. | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | Sezione 11: esecuzione TL-15. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -48,6 +49,7 @@
 - [8. Collaudo pubblico del 15/12/2026](#8-collaudo-pubblico-del-15122026)
 - [9. Esecuzione TL-13: redesign v2](#9-esecuzione-tl-13-redesign-v2)
 - [10. Esecuzione TL-14: animazioni in risposta](#10-esecuzione-tl-14-animazioni-in-risposta)
+- [11. Esecuzione TL-15: pulsante «Riduci movimento»](#11-esecuzione-tl-15-pulsante-riduci-movimento)
 
 | Attributo | Valore |
 |---|---|
@@ -194,3 +196,21 @@ Azione chiusa: i testi nuovi del redesign sono stati approvati da Denis7Kom (DK)
 | CLS di laboratorio | 0,015 / 0,055 | 0,015 / 0,061 | IT / EN, sotto 0,1. |
 | Dal clic su una fermata a due fotogrammi dopo | 157–167 ms | 171–263 ms | Misura che comprende lo strumento, non un INP. Il lavoro in più è taxi e tabellone. |
 | Apertura | Linee complete a 2,6 s | Linee e fermate complete a 3,0 s | Un solo momento ≤ 3 s; fermo dopo. |
+
+## 11. Esecuzione TL-15: pulsante «Riduci movimento»
+
+| Voce | Valore |
+|---|---|
+| Data e commit | 16/12/2026 · `80e6b1d` (ramo `feat/tl-15-pulsante-movimento`) |
+| Ambiente | Vedi [TIR](TIR.md) §4.4 |
+| Test automatici | 85 test con `npm test` e `deno test`, 85 passati |
+| Esito | Casi rieseguiti tutti PASS, nuovo TC-TL-22 PASS; stato dei 22 casi 21 PASS, 1 PARZIALE (TC-TL-07) ([TIRT](TIRT.md) §8); accettazione del Project Manager in attesa |
+
+| Misura | Esecuzione 6 | Esecuzione 7 | Nota |
+|---|---|---|---|
+| LCP di laboratorio, 390 px | 612–648 ms | 616–672 ms | Elemento `H1#heading`; differenza nel rumore della misura. |
+| CLS di laboratorio | 0,015 / 0,061 | 0,014 / 0,053 | IT / EN, sotto 0,1. Il pulsante è disegnato dal primo fotogramma (classe `js` dalla testata), quindi la testata non cresce dopo il caricamento. |
+| Dal clic su una fermata a due fotogrammi dopo | 171–263 ms | 231–316 ms | Misura con lo strumento, non un INP. Ora il taxi è animato anche quando il sistema chiede meno movimento. |
+| Testata | 84 px su una riga | 120 px a 320–390, 116 px a 768–1024, 84 px da 1280 | Il pulsante aggiunge una voce: sotto 1100 px il menu va sulla seconda riga. |
+
+**Conseguenza per l'accessibilità.** Con la decisione del PM la preferenza di sistema non spegne più il movimento: chi la usa vede il momento d'apertura (≤ 3 s) e le risposte alle azioni finché non preme il pulsante. Il criterio WCAG 2.2.2 resta rispettato; il criterio 2.3.3 (livello AAA) non è soddisfatto ([registro decisioni](../DECISIONI.md)).

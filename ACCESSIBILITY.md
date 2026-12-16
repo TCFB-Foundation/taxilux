@@ -12,7 +12,7 @@ TaxiLux si impegna a rendere utilizzabili le pagine italiane e inglesi con tasti
 
 ## Verifiche documentate
 
-Il [Test Report](docs/test/TEST_REPORT.md), sezione 9, e il [TIRT](docs/test/TIRT.md), esecuzione 5, registrano le verifiche del 16 dicembre 2026 sul commit `914407e` (redesign v2) con Chromium su Linux: tastiera, movimento ridotto, larghezze da 320 a 1440 px, richiesta in tre passi e movimento. Non costituiscono una valutazione completa di conformità WCAG: non sono stati usati lettori di schermo né dispositivi mobili reali.
+Il [Test Report](docs/test/TEST_REPORT.md), sezione 9, e il [TIRT](docs/test/TIRT.md), esecuzione 5, registrano le verifiche del 16 dicembre 2026 sul commit `914407e` (redesign v2) con Chromium su Linux: tastiera, movimento ridotto, larghezze da 320 a 1440 px, richiesta in tre passi e movimento. Il pulsante «Riduci movimento» è verificato nell'esecuzione 7 (Test Report, sezione 11). Non costituiscono una valutazione completa di conformità WCAG: non sono stati usati lettori di schermo né dispositivi mobili reali.
 
 ## Segnalare una barriera
 
