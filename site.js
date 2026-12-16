@@ -28,13 +28,13 @@ const motionToggle = document.querySelector("#motion-toggle");
 if (motionToggle) {
   const page = document.documentElement;
   const apply = reduce => {
-    motionToggle.setAttribute("aria-pressed", String(reduce));
+    motionToggle.setAttribute("aria-checked", String(!reduce));
     if (reduce) { page.dataset.motion = "reduce"; page.classList.remove("motion"); } else delete page.dataset.motion;
     motion.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {
-    const reduce = motionToggle.getAttribute("aria-pressed") !== "true";
+    const reduce = motionToggle.getAttribute("aria-checked") === "true";
     apply(reduce);
     try {
       if (reduce) localStorage.setItem("taxilux-motion", "reduce"); else localStorage.removeItem("taxilux-motion");

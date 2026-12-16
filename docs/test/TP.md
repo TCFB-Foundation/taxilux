@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.0 |
+| Riferimento | TL-TP-ver1.5.1 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.5.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.3.0 | Redesign v2: features richiesta e movimento, categorie DST, §11.4 passi della richiesta, §11.5 movimento, TC-TL-19 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | Categoria AZM e TC-TL-21 per le animazioni in risposta (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | PRF2 pulsante, PRF3 preferenza di sistema ignorata, TC-TL-22 (TL-15). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.1 | PRF2 con l'interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -72,7 +73,7 @@ Il [RAD](../RAD.md) definisce l'atteso, il [SDD](../SDD.md) divide i componenti,
 | Attesa | Entro due ore, oltre due ore | Attesa misurata dopo arrivo effettivo. Non si aggiunge una tariffa dopo il limite. |
 | Foto | Primaria valida, riserva valida, tutte indisponibili | La scheda non cambia altezza né perde l'azione quando la foto manca. |
 | Canale | Telefono, WhatsApp, email, non disponibile | Il canale alternativo rimane raggiungibile. |
-| Interfaccia | 320, 390, 768, 1440 px, tastiera, pulsante «Riduci movimento» | Scorrimento, focus e regole ridotte verificati a parte. |
+| Interfaccia | 320, 390, 768, 1440 px, tastiera, interruttore «Animazioni» | Scorrimento, focus e regole ridotte verificati a parte. |
 | Richiesta in tre passi | Meta, Auto, Invio, Indietro, Annulla | Il passo successivo richiede quello precedente; il prezzo nel messaggio è solo quello pubblicato. |
 | Movimento | Consentito, ridotto, senza GSAP, mappa nascosta, senza JavaScript | Un solo disegno ≤ 3 s; in ogni altro caso pagina statica e completa. |
 
@@ -184,7 +185,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | Parametro | Categoria | Scelte |
 |---|---|---|
 | Libreria | Presenza | MOV1 GSAP caricato `[property GSAP]` · MOV2 GSAP assente `[single]` |
-| Preferenza | Pulsante e sistema | PRF1 movimento consentito `[if GSAP]` · PRF2 pulsante «Riduci movimento» attivo `[single]` · PRF3 solo preferenza di sistema «riduci movimento», ignorata `[single]` |
+| Preferenza | Interruttore e sistema | PRF1 movimento consentito `[if GSAP]` · PRF2 interruttore «Animazioni» spento `[single]` · PRF3 solo preferenza di sistema «riduci movimento», ignorata `[single]` |
 | Mappa | Larghezza | MAP1 mappa visibile (≥ 900 px) `[if GSAP]` · MAP2 tabellone (< 900 px) `[single]` |
 
 | Test case | Test frame | Esito |
@@ -208,8 +209,8 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-05 | Consultare tariffe | — |
 | TC-TL-06 | Condizioni di attesa e cancellazione | — |
 | TC-TL-07 | Veicoli accessibili e capienza | — |
-| TC-TL-08 | Navigazione da tastiera e pulsante «Riduci movimento» | — |
-| TC-TL-22 | Pulsante «Riduci movimento» | — |
+| TC-TL-08 | Navigazione da tastiera e interruttore «Animazioni» | — |
+| TC-TL-22 | Interruttore «Animazioni» | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |
 | TC-TL-13 | Misure di prestazione | — |

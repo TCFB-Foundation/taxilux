@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.6.0 |
+| Riferimento | TL-TCS-ver1.7.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.4.0 | Nuovi TC-TL-19 e TC-TL-20; frame di TC-TL-18 secondo TP §11 (TL-13). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | TC-TL-20 aggiornato e nuovo TC-TL-21 (TL-14). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | TC-TL-08/20/21 con il pulsante; nuovo TC-TL-22 (TL-15). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | TC-TL-08 e TC-TL-22 con l'interruttore «Animazioni» (TL-16). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -54,7 +55,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-05 | Tariffe, acconto e saldo | TL-R03 | UC-TL-04 |
 | TC-TL-06 | Attesa e cancellazione | TL-R04 | UC-TL-04 |
 | TC-TL-07 | Veicoli accessibili e capienza | TL-R05, TL-R06 | UC-TL-02 |
-| TC-TL-08 | Tastiera e pulsante «Riduci movimento» | TL-R08, TL-NF01 | UC-TL-03 |
+| TC-TL-08 | Tastiera e interruttore «Animazioni» | TL-R08, TL-NF01 | UC-TL-03 |
 | TC-TL-09 | Larghezze di schermo | TL-R08, TL-NF03 | UC-TL-02 |
 | TC-TL-10 | Foto non disponibili | TL-R06, TL-NF02 | UC-TL-02 |
 | TC-TL-11 | Accesso pubblico | TL-NF04, TL-NF05 | UC-TL-03 |
@@ -68,7 +69,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-19 | Mappa delle tariffe e tabellone | TL-R03, TL-R08, TL-NF03 | UC-TL-04 |
 | TC-TL-20 | Movimento della mappa | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-21 | Animazioni in risposta alle azioni | TL-R08, TL-NF01, TL-NF06 | UC-TL-01, UC-TL-03 |
-| TC-TL-22 | Pulsante «Riduci movimento» | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
+| TC-TL-22 | Interruttore «Animazioni» | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
 
 ### 1.1 Presentazione e lingua
 
@@ -295,7 +296,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 **Flusso di eventi**
 
 1. Con GSAP bloccato (MOV2): leggere `stroke-dashoffset` delle linee a 0,3 s e dopo 3,5 s.
-2. Con il pulsante «Riduci movimento» attivo (PRF2): leggere le linee subito. Con la sola preferenza di sistema «riduci movimento» (PRF3): leggere le linee a 0,2 s e a 2,6 s.
+2. Con l'interruttore «Animazioni» spento (PRF2): leggere le linee subito. Con la sola preferenza di sistema «riduci movimento» (PRF3): leggere le linee a 0,2 s e a 2,6 s.
 3. A 390 px (MAP2): verificare che non ci sia la classe `motion` e che il tabellone sia statico.
 4. Nel caso di successo: leggere linee e opacità delle fermate a 0,2 s e a 2,6 s; filtrare la flotta per «Van».
 
@@ -308,7 +309,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | Test case ID | TC-TL-21 |
 | Test frame | Vedi TP §11.5, categoria AZM |
 
-**Pre-condizione.** Home IT ed EN aperte a 1440 px; poi a 390 px; poi con il pulsante «Riduci movimento» attivo.
+**Pre-condizione.** Home IT ed EN aperte a 1440 px; poi a 390 px; poi con l'interruttore «Animazioni» spento.
 
 **Flusso di eventi**
 
@@ -317,11 +318,11 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Scegliere SUV: leggere il biglietto.
 4. Attivare Email (senza aprire l'app): leggere matrice e riga di stato.
 5. Cinque clic su «Aeroporto di Torino» entro 2 s: leggere l'opacità dell'aereo.
-6. A 390 px scegliere Montgenèvre: leggere il taxi del tabellone. Con il pulsante «Riduci movimento» attivo ripetere 2, 4 e 5.
+6. A 390 px scegliere Montgenèvre: leggere il taxi del tabellone. Con l'interruttore «Animazioni» spento ripetere 2, 4 e 5.
 
-**Oracolo.** Linea di Breuil-Cervinia piena, le altre a 0,28. Taxi visibile durante il viaggio e nascosto alla fine; tratto fino a Sestriere. Tabellone «SESTRIERE €335». Biglietto con meta, classe e prezzo e timbro «Prezzo fisso» («Fixed fare»). Matrice strappata, riga «Richiesta preparata in Email: completala e inviala tu.» («Request prepared in Email: complete it and send it yourself.»). Aereo visibile. A 390 px taxi sulla riga scelta. Con il pulsante «Riduci movimento» attivo: tratto e tabellone subito finali, matrice nascosta senza animazione, nessun aereo. Testo del messaggio WhatsApp invariato (TC-TL-18). Nessun errore in console.
+**Oracolo.** Linea di Breuil-Cervinia piena, le altre a 0,28. Taxi visibile durante il viaggio e nascosto alla fine; tratto fino a Sestriere. Tabellone «SESTRIERE €335». Biglietto con meta, classe e prezzo e timbro «Prezzo fisso» («Fixed fare»). Matrice strappata, riga «Richiesta preparata in Email: completala e inviala tu.» («Request prepared in Email: complete it and send it yourself.»). Aereo visibile. A 390 px taxi sulla riga scelta. Con l'interruttore «Animazioni» spento: tratto e tabellone subito finali, matrice nascosta senza animazione, nessun aereo. Testo del messaggio WhatsApp invariato (TC-TL-18). Nessun errore in console.
 
-### TC-TL-22 · Pulsante «Riduci movimento»
+### TC-TL-22 · Interruttore «Animazioni»
 
 | Campo | Valore |
 |---|---|
@@ -332,14 +333,14 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. Leggere classe dell'elemento html, linee e fermate a 0,25 s e dopo 3 s; leggere il pulsante.
-2. Raggiungere il pulsante con Tab e premere Invio.
+1. Leggere classe dell'elemento html, linee e fermate a 0,25 s e dopo 3 s; leggere l'interruttore.
+2. Raggiungere l'interruttore con Tab e premere Spazio.
 3. Scegliere Sestriere; leggere taxi e tratto.
-4. Ricaricare la pagina; leggere pulsante, linee e fermate.
-5. Premere di nuovo il pulsante e scegliere Sestriere.
-6. Ripetere 2 con l'archivio del browser bloccato; aprire la pagina senza JavaScript e a 320, 390, 768 e 1024 px.
+4. Ricaricare la pagina; leggere interruttore, linee e fermate.
+5. Premere di nuovo l'interruttore e scegliere Sestriere.
+6. Ripetere 2 con l'archivio del browser bloccato; aprire la pagina senza JavaScript e a 320, 390, 768, 1024 e 1440 px.
 
-**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica), pulsante visibile con `aria-pressed="false"` e testo «Riduci movimento» («Reduce motion»). 2: `aria-pressed="true"`, `data-motion="reduce"`, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: pulsante premuto, linee e fermate complete subito. 5: scelta rimossa, taxi di nuovo animato. 6: con archivio bloccato il pulsante funziona senza errori; senza JavaScript il pulsante non compare; nessuno scorrimento orizzontale, testata su due righe sotto 1100 px.
+**Oracolo.** 1: classe `motion`, linee e fermate animate (la preferenza di sistema non si applica); interruttore ultima voce del menu, `role="switch"`, `aria-checked="true"`, nome «Animazioni» («Animations»), levetta gialla a destra. 2: `aria-checked="false"`, `data-motion="reduce"`, levetta grigia a sinistra con il segno piatto, transizioni a 0 s, scelta salvata. 3: tratto completo subito, taxi nascosto. 4: interruttore spento, linee e fermate complete subito. 5: scelta rimossa, levetta gialla, taxi di nuovo animato. 6: con archivio bloccato l'interruttore funziona senza errori; senza JavaScript non compare; nessuno scorrimento orizzontale; testata su una riga da 961 px; sotto 720 px solo la levetta, nome ancora presente per gli screen reader.
 
 ### 1.3 Tariffe e condizioni
 
@@ -404,7 +405,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 ### 1.4 Interfaccia e prestazioni
 
-### TC-TL-08 · Tastiera e pulsante «Riduci movimento»
+### TC-TL-08 · Tastiera e interruttore «Animazioni»
 
 | Campo | Valore |
 |---|---|
@@ -417,7 +418,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 1. Premere Tab fino a raggiungere navigazione, cambio lingua, filtri e contatti.
 2. Verificare il focus a ogni passo.
-3. Raggiungere con Tab il pulsante «Riduci movimento» («Reduce motion»), attivarlo con Invio e ricaricare.
+3. Raggiungere con Tab l'interruttore «Animazioni» («Animations»), spegnerlo con Spazio e ricaricare.
 
 **Oracolo.** Ordine coerente con la lettura, focus visibile (almeno 2 px), controlli raggiungibili e utilizzabili, transizioni decorative disattivate.
 
