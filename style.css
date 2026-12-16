@@ -282,6 +282,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .coverage-line { stroke: var(--giallo-segnale); stroke-width: 10; }
 .coverage-air { stroke: var(--bianco); stroke-width: 6; }
 .coverage-branch { stroke: var(--bordo-controllo); stroke-width: 6; stroke-dasharray: 2 14; }
+.coverage-branch-mask { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; }
 .coverage-stops circle { fill: var(--notte); stroke: var(--bianco); stroke-width: 5; }
 .coverage-labels text { fill: var(--grigio-cartello); font: 600 17px var(--font-testo); }
 .coverage-labels .big { fill: var(--bianco); font: 700 30px var(--font-insegna); }

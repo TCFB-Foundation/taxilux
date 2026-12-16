@@ -27,6 +27,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Test: escaping completo dei selettori CSS in `design.test.mjs`, come per l'alert CodeQL #2 (TL-28).
 - Il cartello IT/EN fa scorrere il riquadro bianco verso la lingua scelta; la pagina cambia con una dissolvenza nei browser che la supportano (TL-30).
 - «Chiama» nella testata diventa giallo pieno con l'icona del telefono, squilla e pulsa ogni 4 s; sul telefono resta come pulsante rotondo invece di sparire (TL-31).
+- Lo schema «Torino e Milano, giorno e notte» si compone in modo fluido: linea, fermate, rami, ramo tratteggiato e scritte in sequenza; anche le linee della mappa iniziale ora si disegnano gradualmente invece di comparire di colpo (TL-32).
 
 ### Documenti e test
 

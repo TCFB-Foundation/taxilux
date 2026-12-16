@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.24 |
+| Riferimento | TL-MAP-ver1.4.25 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.24 |
+| Versione | 1.4.25 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 16/12/2026 | 1.4.22 | TL-28 completata; TL-29 chiusura del progetto. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.23 | Scheda TL-30. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.24 | Scheda TL-31. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.25 | Scheda TL-32. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -98,6 +99,7 @@
 | TL-29 | — | Chiusura del progetto | Completata (#99) |
 | TL-30 | TL-R07, TL-NF06 | Cambio di lingua fluido | In revisione (#101) |
 | TL-31 | TL-R02, TL-NF06 | «Chiama» in evidenza e animato | In revisione (#102) |
+| TL-32 | TL-NF06 | Percorso «Torino e Milano» che appare in modo fluido | In revisione (#103) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

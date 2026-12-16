@@ -65,3 +65,24 @@ test('TL-27: il timbro ingrandito non fa scorrere la pagina di lato; le cifre di
   assert.match(css, /\.drivers \{ overflow-x: clip; \}/);
   assert.match(css, /\.figure dt \{[^}]*flex-wrap: nowrap;[^}]*white-space: nowrap;/);
 });
+
+test('TL-32: lo schema delle città si compone in sequenza ed entro 2,6 s', () => {
+  const motion = read('motion.js');
+  assert.match(motion, /const COVERAGE = Object\.freeze\(\{ line: 1\.1, air: 0\.7, airStagger: 0\.12, branchAt: 0\.35, branch: 0\.9, label: 0\.45 \}\);/);
+  assert.match(motion, /function buildCoverage\(map\)/);
+  // Ultima scritta: fine dell'ultimo ramo verso gli aeroporti + 0,05 s + dissolvenza.
+  assert.ok(1.1 + 2 * 0.12 + 0.7 + 0.05 + 0.45 <= 2.6 && 0.35 + 0.9 + 0.05 + 0.45 <= 2.6);
+  for (const page of Object.values(html)) {
+    assert.match(page, /<mask id="coverage-branch-mask"[^>]*><path class="coverage-branch-mask" pathLength="1" d="M210 150 C 280 150 300 250 380 250"\/><\/mask>/);
+    assert.match(page, /<path class="coverage-branch" mask="url\(#coverage-branch-mask\)"/);
+  }
+  // Senza JavaScript la maschera lascia vedere tutto il ramo.
+  assert.match(read('style.css'), /\.coverage-branch-mask \{ fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; \}/);
+});
+
+test('TL-32: i tratti disegnati non vengono arrotondati al pixel (altrimenti saltano da 1 a 0)', () => {
+  const motion = read('motion.js');
+  const draws = motion.match(/\{ strokeDashoffset: 0,[^}]*\}/g) ?? [];
+  assert.equal(draws.length, 4);
+  for (const draw of draws) assert.match(draw, /autoRound: false/);
+});
