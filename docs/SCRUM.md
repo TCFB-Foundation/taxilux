@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.20 |
+| Riferimento | TL-SCRUM-ver1.4.21 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.20 |
+| Versione | 1.4.21 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,7 +46,8 @@
 | 16/12/2026 | 1.4.17 | Scheda TL-26. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.18 | Scheda TL-27. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.19 | TL-19…TL-22 completate. | Denis7Kom (DK) |
-| 16/12/2026 | 1.4.20 | TL-23…TL-27 completate. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -140,6 +141,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-25 | Prima di partire interattivo (#87) | Sito | Media | DK | GF | Completata |
 | TL-26 | Ingressi di sezione (#88) | Sito | Media | DK | GF | Completata |
 | TL-27 | Nessun testo sovrapposto (#89) | Sito | Media | DK | GF | Completata |
+| TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

@@ -43,7 +43,7 @@ test('contrasto: bordi dei controlli ≥ 3:1 (WCAG 1.4.11)', () => {
     assert.ok(ratio >= 3, `bordo-controllo su ${bg}: ${ratio.toFixed(2)}:1`);
   }
   for (const selector of ['.button-outline', '.filters button']) {
-    const rule = css.match(new RegExp(`${selector.replace('.', '\\.')}\\s*\\{[^}]*\\}`))[0];
+    const rule = css.match(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{[^}]*\\}`))[0];
     assert.match(rule, /var\(--bordo-controllo\)/, `${selector} senza bordo-controllo`);
   }
   // Schede «targa» (TL-24): azioni su fondo bianco, bordo notte.
