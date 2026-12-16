@@ -54,10 +54,10 @@ test('percorsi relativi: nessun percorso assoluto e ogni risorsa locale esiste',
   }
 });
 
-test('script: fleet, booking, images, site in quest\'ordine e con defer', () => {
+test('script: fleet, booking, images, request-flow, site in quest\'ordine e con defer', () => {
   for (const language of ['it', 'en']) {
     const scripts = [...html[language].matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
-    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'booking.js', 'images.js', 'site.js']);
+    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'booking.js', 'images.js', 'request-flow.js', 'site.js']);
     for (const match of scripts) assert.match(match[0], /\bdefer\b/);
   }
 });
@@ -126,5 +126,16 @@ test('redesign v2 (TL-10): «Come si prenota» in tre passi e cartello «Inclusi
     const included = html[language].match(/<section class="included"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.equal((included.match(/class="need"/g) ?? []).length, 6, `${language}: voci incluse`);
     assert.equal((included.match(/<svg class="pictogram"[^>]*aria-hidden="true"/g) ?? []).length, 6, `${language}: pittogrammi`);
+  }
+});
+
+test('richiesta in tre passi (TL-11): pannello nascosto senza JavaScript, passi e canali uguali in IT ed EN', () => {
+  for (const language of ['it', 'en']) {
+    const panel = html[language].match(/<section class="request" id="request"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(panel, /^<section class="request" id="request" aria-labelledby="request-heading" hidden>/, `${language}: il pannello deve partire nascosto`);
+    assert.deepEqual([...panel.matchAll(/<li data-step="([a-z]+)">/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
+    assert.deepEqual([...panel.matchAll(/data-class="([a-z]+)"/g)].map(m => m[1]), ['signature', 'business', 'suv', 'van', 'any']);
+    assert.deepEqual([...panel.matchAll(/data-channel="([a-z]+)"/g)].map(m => m[1]), ['whatsapp', 'email', 'phone']);
+    assert.doesNotMatch(panel, /\bhref=/, `${language}: i collegamenti si compongono solo dopo la scelta`);
   }
 });

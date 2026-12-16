@@ -14,6 +14,7 @@
   <script defer src="fleet.js"></script>
   <script defer src="booking.js"></script>
   <script defer src="images.js"></script>
+  <script defer src="request-flow.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -46,6 +47,20 @@
           </div>
           <p class="route-note">Schema non in scala.</p>
         </div>
+        <section class="request" id="request" aria-labelledby="request-heading" hidden>
+          <h2 id="request-heading" tabindex="-1">La tua richiesta</h2>
+          <ol class="request-steps"><li data-step="meta">Meta</li><li data-step="auto">Auto</li><li data-step="invio">Invio</li></ol>
+          <p class="request-summary" id="request-summary" aria-live="polite"></p>
+          <div class="request-panel" data-step-panel="auto">
+            <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo resta lo stesso per qualsiasi modello entro la sua capienza.</p>
+            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="signature">Signature</button><button type="button" data-class="business">Business</button><button type="button" data-class="suv">SUV</button><button type="button" data-class="van">Van</button><button type="button" data-class="any">Indifferente</button></div>
+          </div>
+          <div class="request-panel" data-step-panel="invio">
+            <p>Il messaggio contiene già meta, prezzo e classe. Aggiungi data, orario e passeggeri, poi invialo tu: non parte nulla in automatico.</p>
+            <div class="request-send"><a class="button button-yellow" data-channel="whatsapp">WhatsApp</a><a class="button button-outline" data-channel="email">Email</a><a class="button button-outline" data-channel="phone">Chiama</a></div>
+          </div>
+          <div class="request-nav"><button type="button" class="request-back">Indietro</button><button type="button" class="request-reset">Annulla</button></div>
+        </section>
       </div>
     </section>
     <section class="wrap steps" aria-labelledby="steps-heading">
