@@ -67,6 +67,20 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 .plate-lang > * { display: inline-flex; align-items: center; padding: 0 10px; }
 .plate-lang [aria-current="true"] { background: var(--bianco); color: var(--notte); }
 .plate-lang a:hover { background: var(--asfalto-chiaro); color: var(--bianco); }
+/* TL-30: con JavaScript il fondo bianco è un cursore che scorre verso la lingua scelta. */
+.js .plate-lang { display: inline-grid; grid-template-columns: 1fr 1fr; position: relative; isolation: isolate; }
+.js .plate-lang > * { justify-content: center; transition: color .3s ease; }
+.js .plate-lang::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 50%; background: var(--bianco); transition: transform .32s cubic-bezier(.2, .8, .2, 1); }
+.js .plate-lang:has(> :last-child[aria-current="true"])::before { transform: translateX(100%); }
+.js .plate-lang [aria-current="true"] { background: none; }
+.js .plate-lang.is-switching[role="group"]::before { transform: translateX(var(--to, 100%)); }
+.js .plate-lang.is-switching > [aria-current="true"] { color: var(--bianco); }
+.js .plate-lang.is-switching > a { background: none; color: var(--notte); }
+:root[data-motion="reduce"] .plate-lang::before, :root[data-motion="reduce"] .plate-lang > * { transition: none; }
+/* Passaggio tra le due pagine: dissolvenza nei browser con View Transitions tra documenti. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+:root[data-motion="reduce"]::view-transition-old(root), :root[data-motion="reduce"]::view-transition-new(root) { animation: none; }
 .motion-switch { gap: 6px; align-items: center; padding: 0 10px; border-color: var(--giallo-segnale); background: none; color: var(--giallo-segnale); cursor: pointer; }
 :root:not(.js) .motion-switch { display: none; }
 .motion-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; overflow: visible; }

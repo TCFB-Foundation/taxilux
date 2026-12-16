@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.16.0 |
+| Riferimento | TL-TCS-ver1.17.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.16.0 |
+| Versione | 1.17.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.14.0 | Nuovo TC-TL-29 (TL-25). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Nuovo TC-TL-30 (TL-26). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Nuovo TC-TL-31 (TL-27). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.0 | Nuovo TC-TL-32 (TL-30). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -90,6 +91,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
 | TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
 | TC-TL-31 | Nessun testo sovrapposto | TL-NF01, TL-R08 | — |
+| TC-TL-32 | Cambio di lingua fluido | TL-R07, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -534,6 +536,23 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Controllo dello strumento: aggiungere a 1440 px una scritta sopra il ramo di Milano Linate e ripetere.
 
 **Oracolo.** 1–2: nessuna sovrapposizione in nessuna pagina e larghezza. 3: lo strumento segnala la scritta aggiunta (contro «Milano Linate» e contro la linea).
+
+### TC-TL-32 · Cambio di lingua fluido
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-32 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT a 1440 e 390 px.
+
+**Flusso di eventi**
+
+1. Con «Animazioni» acceso, cliccare EN e leggere la posizione del riquadro bianco a 150 ms e l'indirizzo dopo l'apertura.
+2. Tornare indietro con il browser.
+3. Spegnere «Animazioni» e cliccare EN.
+
+**Oracolo.** 1: il riquadro si sposta verso EN, si apre `/en/` con `lang="en"` e il riquadro su EN. 2: il cartello torna fermo su IT. 3: nessuna animazione e nessuna attesa aggiunta. Testata di 112 px a 320 e 390 px, nessuno scorrimento orizzontale, nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

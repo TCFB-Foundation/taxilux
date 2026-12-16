@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.0 |
+| Riferimento | TL-SCRUM-ver1.5.2 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.5.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -49,6 +49,8 @@
 | 16/12/2026 | 1.4.20 | Scheda TL-28. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.21 | TL-23…TL-27 completate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | TL-28 completata; chiusura del progetto (TL-29). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.1 | Scheda TL-30. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.2 | Riapertura del progetto (TL-30…). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -145,6 +147,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-27 | Nessun testo sovrapposto (#89) | Sito | Media | DK | GF | Completata |
 | TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | Completata |
 | TL-29 | Chiusura del progetto (#99) | Documenti | Bassa | DK | GF | Completata |
+| TL-30 | Cambio di lingua fluido (#101) | Sito | Bassa | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
@@ -191,3 +194,5 @@ Il Project Manager ha chiuso il progetto il 16/12/2026 (TL-29, #99).
 | Issue e pull request aperte | Nessuna |
 
 **Limiti noti alla chiusura.** Mai verificati: GPU reale, Safari, telefono vero, lettore di schermo, dati di campo (INP). Il sito non ha numeri di versione (`package.json` 0.0.0): le voci «Non rilasciato» del CHANGELOG sono già online. Chi riapre il progetto parte da questi punti.
+
+**Riapertura.** Il 16/12/2026 il Project Manager ha riaperto il progetto con nuove richieste: TL-30…TL-33 (lingua, «Chiama», percorso delle città, scorrimento orizzontale) e, dopo, la sezione «La flotta».
