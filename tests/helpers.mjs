@@ -35,3 +35,6 @@ export const setupScrollStory = runInNewContext(`${read('motion.js')}\nsetupScro
 const skyContext = {};
 runInNewContext(`${read('sky.js')}\nthis.setupSky = setupSky; this.SKY_WGSL = SKY_WGSL; this.SKY_GLSL_FRAGMENT = SKY_GLSL_FRAGMENT; this.SKY = SKY;`, skyContext);
 export const { setupSky, SKY_WGSL, SKY_GLSL_FRAGMENT, SKY } = skyContext;
+const trunkContext = {};
+runInNewContext(`${read('trunk.js')}\nthis.setupTrunk = setupTrunk; this.TRUNK_ITEMS = TRUNK_ITEMS;`, trunkContext);
+export const { setupTrunk, TRUNK_ITEMS } = trunkContext;

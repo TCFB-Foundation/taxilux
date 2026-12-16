@@ -265,6 +265,21 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .faq { padding-block: clamp(64px, 8vw, 112px) 0; }
 .faq-list { max-width: 900px; }
 
+/* Bagagliaio con la fisica (TL-22): tela in un riquadro scuro come il vano di carico; solo con JavaScript e
+   con l'interruttore acceso. Prima che Rapier sia pronto resta il riquadro vuoto. */
+.trunk { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: end; margin: 40px 0 0; }
+:root:not(.js) .trunk, :root[data-motion="reduce"] .trunk { display: none; }
+.trunk-canvas { width: 100%; height: 300px; border: 3px solid var(--notte); border-top-style: dashed; border-radius: 0 0 var(--raggio-cartello) var(--raggio-cartello); touch-action: pan-y; cursor: grab; }
+.trunk-canvas.is-grabbing { cursor: grabbing; }
+.trunk figcaption h3 { margin: 0; font: 700 1.75rem/1.1 var(--font-insegna); }
+.trunk figcaption p { margin: 10px 0 0; max-width: 42ch; }
+.trunk-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.button-dark { background: var(--notte); color: var(--giallo-segnale); }
+.button-dark:hover { background: var(--asfalto); }
+.button-dark-outline { border-color: var(--notte); color: var(--notte); background: transparent; }
+.button-dark-outline:hover { background: var(--notte); color: var(--giallo-segnale); }
+.included .button:focus-visible { outline-color: var(--notte); }
+
 .included { background: var(--giallo-segnale); color: var(--notte); padding-block: clamp(56px, 7vw, 96px); }
 .included h2 span { color: inherit; }
 .included .section-head > p { color: var(--notte); }
@@ -367,6 +382,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .coverage-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; }
 }
 @media (max-width: 720px) {
+  .trunk { grid-template-columns: minmax(0, 1fr); }
+  .trunk-canvas { height: 240px; }
   .journey-list { grid-template-columns: minmax(0, 1fr); }
   .figures-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .coverage-map { display: none; }

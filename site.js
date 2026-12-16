@@ -30,6 +30,10 @@ let marquee = null;
 const scrollStory = setupScrollStory(document, { reduced: document.documentElement.dataset.motion === "reduce" });
 // Cielo della prima schermata su GPU (TL-21).
 const sky = setupSky(document.querySelector(".hero-sky"), { reduced: document.documentElement.dataset.motion === "reduce" });
+// Bagagliaio con la fisica (TL-22): Rapier si carica solo quando la sezione è vicina.
+const trunk = setupTrunk(document.querySelector(".trunk-canvas"), { reduced: document.documentElement.dataset.motion === "reduce" });
+document.querySelector(".trunk-shake")?.addEventListener("click", () => trunk.shake());
+document.querySelector(".trunk-reset")?.addEventListener("click", () => trunk.reset());
 // Luce del cursore (TL-18).
 const cursorGlow = setupCursorGlow(document.querySelector(".cursor-glow"), { reduced: document.documentElement.dataset.motion === "reduce" });
 
@@ -44,6 +48,7 @@ if (motionToggle) {
     cursorGlow.setReduced(reduce);
     scrollStory.setReduced(reduce);
     sky.setReduced(reduce);
+    trunk.setReduced(reduce);
   };
   apply(reducedByChoice);
   motionToggle.addEventListener("click", () => {

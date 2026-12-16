@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.12.0 |
+| Riferimento | TL-DSN-ver1.13.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.10.0 | Nuove sezioni (TL-19). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | Cielo su GPU (TL-21). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.0 | Bagagliaio (TL-22). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -117,6 +118,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo sale di 16 px e la sua fermata diventa gialla; il testo resta sempre a piena opacità, per il contrasto (WCAG 1.4.3). Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
 
 **Cielo della prima schermata (TL-21).** Dietro mappa e titolo: gradiente notturno, cinque linee di strada che convergono verso un punto di fuga e tre corsie di luci lontane sull'orizzonte (fari bianchi verso sinistra; taxi gialli e fanali rossi verso destra). Il punto di fuga e un alone giallo seguono appena il mouse. Tutto è limitato a 0,16 di luminosità: è atmosfera, non figura. Compare in 0,8 s quando il primo fotogramma è pronto. Sotto 900 px e con l'interruttore spento è un fotogramma fermo.
+
+**Bagagliaio (TL-22).** In «Inclusi, senza supplemento», sotto i sei servizi: un vano con il bordo superiore tratteggiato (aperto) e gli angoli bassi arrotondati, tratto nero su giallo come i pittogrammi. Dentro cadono otto oggetti disegnati con lo stesso tratto (due valigie, seggiolino, due paia di sci, trasportino, bottiglia d'acqua, caricabatterie). Col mouse si prendono e si lanciano; sul telefono un tocco li fa saltare e lo scorrimento verticale resta libero (`touch-action: pan-y`). Accanto: titolo, avviso che è un gioco e i pulsanti «Scuoti» e «Ricomincia», usabili da tastiera.
 
 **Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 40 px/s e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.12 |
+| Riferimento | TL-MAP-ver1.4.13 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.12 |
+| Versione | 1.4.13 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.4.10 | Scheda TL-19. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.11 | Scheda TL-20. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.12 | Scheda TL-21. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.13 | Scheda TL-22. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -76,6 +77,7 @@
 | TL-19 | TL-R01, R03, R04, R05, R07 | Nuove sezioni dai fatti del RAD | In revisione (#76) |
 | TL-20 | TL-NF06 | Racconto a scorrimento con GSAP ScrollTrigger | In revisione (#77) |
 | TL-21 | TL-NF06 | Cielo della prima schermata su GPU | In revisione (#78) |
+| TL-22 | TL-R05, TL-NF06 | Bagagliaio con Rapier, esecuzione 9 | In revisione (#79) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
