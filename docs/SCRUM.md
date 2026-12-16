@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.2 |
+| Riferimento | TL-SCRUM-ver1.5.3 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.2 |
+| Versione | 1.5.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -51,6 +51,7 @@
 | 16/12/2026 | 1.5.0 | TL-28 completata; chiusura del progetto (TL-29). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.1 | Scheda TL-30. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.2 | Riapertura del progetto (TL-30…). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.3 | Scheda TL-31. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -148,6 +149,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-28 | Escaping dei selettori nei test (#96) | Test | Bassa | DK | GF | Completata |
 | TL-29 | Chiusura del progetto (#99) | Documenti | Bassa | DK | GF | Completata |
 | TL-30 | Cambio di lingua fluido (#101) | Sito | Bassa | DK | GF | In revisione |
+| TL-31 | «Chiama» in evidenza (#102) | Sito | Media | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

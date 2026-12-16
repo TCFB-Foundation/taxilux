@@ -99,6 +99,16 @@ h3 { font-family: var(--font-insegna); font-weight: 600; letter-spacing: 0; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: var(--raggio-piccolo); font-weight: 600; font-size: 1rem; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
 .button-outline { border-color: var(--bordo-controllo); }
 .button-outline:hover { color: var(--giallo-segnale); border-color: var(--giallo-segnale); }
+/* TL-31: «Chiama» della testata, giallo pieno con icona; squilla e pulsa ogni 4 s. Fermo con «Animazioni» spento e senza JavaScript. */
+.button-call { gap: 8px; padding-inline: 18px 20px; background: var(--giallo-segnale); color: var(--notte); border-color: var(--giallo-segnale); font-weight: 700; }
+.button-call:hover { background: #ffe066; border-color: #ffe066; }
+.call-icon { display: inline-flex; }
+.call-icon svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+:root.js:not([data-motion="reduce"]) .button-call { animation: call-pulse 4s ease-out infinite; }
+:root.js:not([data-motion="reduce"]) .button-call .call-icon { animation: call-ring 4s ease-in-out infinite; }
+:root.js:not([data-motion="reduce"]) .button-call:hover, :root.js:not([data-motion="reduce"]) .button-call:focus-visible { animation-play-state: paused; }
+@keyframes call-ring { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(-16deg); } 78% { transform: rotate(16deg); } 82% { transform: rotate(-12deg); } 86% { transform: rotate(12deg); } 90% { transform: rotate(-5deg); } 94% { transform: rotate(0); } }
+@keyframes call-pulse { 0%, 70% { box-shadow: 0 0 0 0 rgb(255 204 0 / .55); } 100% { box-shadow: 0 0 0 12px rgb(255 204 0 / 0); } }
 .button-yellow { background: var(--giallo-segnale); color: var(--notte); border-color: var(--giallo-segnale); }
 .button-yellow:hover { background: #ffe066; border-color: #ffe066; }
 
@@ -472,7 +482,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .coverage-map { display: none; }
   .top { min-height: 68px; gap: 12px; }
   .wordmark img { width: 130px; }
-  .top-cta { display: none; }
+  /* TL-31: sul telefono «Chiama» resta come pulsante rotondo con la sola icona; il nome è letto dagli screen reader. */
+  .top-cta { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .call-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .top nav { gap: 0 16px; font-size: .9rem; }
   /* Sul telefono il cartello mostra solo l'onda: il nome «Animazioni» è ancora letto dagli screen reader. */
   .motion-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -490,6 +502,13 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .ticket-stub b { font-size: 1.7rem; }
   .included .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need { padding: 18px; }
+}
+@media (max-width: 360px) {
+  /* TL-31: a 320 px marchio, cartelli e «Chiama» stanno ancora sulla prima riga. */
+  .top { gap: 8px; }
+  .top .wordmark img { width: 104px; }
+  .plates { gap: 6px; }
+  .plate-lang > *, .motion-switch { padding-inline: 8px; }
 }
 @media (max-width: 400px) {
   /* TL-27: «dal 2011» resta su una riga anche a 320 px. */

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.17.0 |
+| Riferimento | TL-TCS-ver1.18.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.0 |
+| Versione | 1.18.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.15.0 | Nuovo TC-TL-30 (TL-26). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Nuovo TC-TL-31 (TL-27). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.0 | Nuovo TC-TL-32 (TL-30). | Denis7Kom (DK) |
+| 16/12/2026 | 1.18.0 | Nuovo TC-TL-33 (TL-31). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -92,6 +93,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
 | TC-TL-31 | Nessun testo sovrapposto | TL-NF01, TL-R08 | — |
 | TC-TL-32 | Cambio di lingua fluido | TL-R07, TL-NF06 | — |
+| TC-TL-33 | «Chiama» in evidenza e animato | TL-R02, TL-NF06 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -553,6 +555,23 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Spegnere «Animazioni» e cliccare EN.
 
 **Oracolo.** 1: il riquadro si sposta verso EN, si apre `/en/` con `lang="en"` e il riquadro su EN. 2: il cartello torna fermo su IT. 3: nessuna animazione e nessuna attesa aggiunta. Testata di 112 px a 320 e 390 px, nessuno scorrimento orizzontale, nessun errore in console.
+
+### TC-TL-33 · «Chiama» in evidenza e animato
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-33 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 320, 360, 390, 1024 e 1440 px.
+
+**Flusso di eventi**
+
+1. Leggere colore, nome accessibile, collegamento e animazioni del pulsante «Chiama»/«Call» della testata.
+2. Spegnere «Animazioni».
+3. Misurare la testata e lo scorrimento orizzontale a ogni larghezza.
+
+**Oracolo.** 1: fondo giallo, `tel:+393509234138`, nome «Chiama»/«Call», animazioni `call-pulse` e `call-ring` attive. 2: nessuna animazione. 3: pulsante visibile anche sul telefono (44 × 44 px) e sulla prima riga della testata; nessuno scorrimento orizzontale.
 
 ### 1.3 Tariffe e condizioni
 

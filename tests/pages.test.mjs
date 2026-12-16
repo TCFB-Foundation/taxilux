@@ -202,3 +202,12 @@ test('TL-30: cambio di lingua fluido, immediato con «Animazioni» spento', () =
   assert.match(site, /if \(document\.documentElement\.dataset\.motion === "reduce"\) return;/);
   assert.match(site, /event\.metaKey \|\| event\.ctrlKey/);
 });
+
+test('TL-31: «Chiama» della testata in giallo con icona, animato solo con JavaScript e «Animazioni» acceso', () => {
+  for (const [language, label] of [['it', 'Chiama'], ['en', 'Call']]) {
+    assert.match(html[language], new RegExp(`<a class="button button-call top-cta" href="tel:\\+393509234138"><span class="call-icon" aria-hidden="true"><svg[^>]*>.*?</svg></span><span class="call-label">${label}</span></a>`), language);
+  }
+  const css = read('style.css');
+  assert.match(css, /:root\.js:not\(\[data-motion="reduce"\]\) \.button-call \{ animation: call-pulse 4s/);
+  assert.match(css, /@keyframes call-pulse \{[^}]*box-shadow/);
+});
