@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.7.0 |
+| Riferimento | TL-SDD-ver1.7.1 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.7.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.5.2 | Racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Ordine degli script e cielo su GPU (TL-20, TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Bagagliaio con Rapier (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.1 | Classi e passeggeri in fleet.js (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -192,7 +193,7 @@ Il flusso è guidato dagli eventi del visitatore.
 | Condizione | Comportamento |
 |---|---|
 | Foto del catalogo non caricata | `images.js` prova la sorgente alternativa una sola volta, poi nasconde la foto. Nome, capienza e collegamento restano. |
-| Foto del primo schermo non caricata | La foto è nascosta insieme al credito; il testo resta leggibile. |
+| Foto del primo schermo non caricata | La foto è nascosta; il testo resta leggibile. |
 | JavaScript disattivato | Compare "Attiva JavaScript per consultare i modelli della flotta." Servizi, tariffe, esigenze e contatti restano leggibili. |
 | App di contatto assente | I numeri e l'email sono scritti nella pagina; gli altri canali restano utilizzabili. |
 | Canale sconosciuto | `bookingLinks.build` restituisce `null`. |
@@ -210,7 +211,8 @@ Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del v
 | Attributo | Tipo |
 |---|---|
 | name | String |
-| category | String: `signature`, `business`, `suv`, `van` |
+| category | String: `first`, `business`, `comfort`, `lounge`, `special` (classi in `vehicleClasses`, TL-24) |
+| passengers | Array `[min, max]`: passeggeri ammessi dalla classe per quel veicolo |
 | image | URL |
 | page | URL (pagina della fonte) |
 | referenceSeats* | Integer (posti inclusa guida; assente per 3 modelli) |

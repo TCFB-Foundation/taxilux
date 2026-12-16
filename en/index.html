@@ -63,7 +63,7 @@
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Choose the vehicle class. The fare stays the same for any model within its passenger capacity.</p>
-            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="signature">Signature</button><button type="button" data-class="business">Business</button><button type="button" data-class="suv">SUV</button><button type="button" data-class="van">Van</button><button type="button" data-class="any">No preference</button></div>
+            <div class="request-classes" role="group" aria-labelledby="request-classes-label"><button type="button" data-class="first">First Class</button><button type="button" data-class="business">Business Class</button><button type="button" data-class="comfort">Comfort Class</button><button type="button" data-class="lounge">Lounge Class</button><button type="button" data-class="special">Special One</button><button type="button" data-class="any">No preference</button></div>
           </div>
           <div class="request-panel" data-step-panel="invio">
             <p>The message already includes destination, fare and class. Add date, time and passengers, then send it yourself: nothing is sent automatically.</p>
@@ -167,7 +167,7 @@
         <h2 id="fleet-heading">The fleet<span>.</span></h2>
         <p>Explore our saloons, SUVs and vans, and tell us your preferred model when requesting a transfer.</p>
       </div>
-      <figure class="fleet-photo"><img id="hero-photo" src="../assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a class="hero-credit" id="hero-credit" target="_blank" rel="noopener noreferrer">Mercedes-Benz S-Class <span aria-hidden="true">↗</span></a></figcaption></figure>
+      <figure class="fleet-photo"><img id="hero-photo" src="../assets/hero-s-class.jpg" width="1680" height="945" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <div class="filter-row">
         <div id="filters" class="filters" aria-label="Filter by class" role="group"></div>
         <p id="count" role="status"></p>
@@ -175,7 +175,6 @@
       </div>
       <div id="cars" class="cars"></div>
       <noscript><p>Enable JavaScript to browse the fleet.</p></noscript>
-      <p class="photo-note">Photos illustrate the models. TaxiLux will confirm the vehicle for your trip.</p>
     </section>
     <section class="wrap conditions" aria-labelledby="conditions-heading">
       <div class="section-head"><h2 id="conditions-heading">Before you travel<span>.</span></h2></div>
@@ -224,7 +223,12 @@
   <template id="car-card">
     <article class="car">
       <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-      <div class="car-info"><div><p class="car-class"></p><h3></h3></div><a class="car-link"><span aria-hidden="true">↗</span></a></div>
+      <div class="car-info">
+        <div class="car-head"><p class="car-class"></p><span class="car-seats" aria-hidden="true"></span></div>
+        <h3></h3>
+        <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span></p>
+        <div class="car-actions"><a class="car-request">Request</a><a class="car-whatsapp">WhatsApp</a></div>
+      </div>
     </article>
   </template>
 </body>

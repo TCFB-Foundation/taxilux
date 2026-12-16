@@ -5,7 +5,7 @@
 // Un'azione non valida restituisce lo stesso oggetto stato, così chi chiama sa che non è cambiato niente.
 const requestFlow = (() => {
   const steps = Object.freeze(["meta", "auto", "invio"]);
-  const classes = Object.freeze(["signature", "business", "suv", "van", "any"]);
+  const classes = Object.freeze(["first", "business", "comfort", "lounge", "special", "any"]);
   const initial = Object.freeze({ step: "meta", destination: "", price: "", vehicleClass: "" });
 
   const freeze = state => Object.freeze({ ...state });

@@ -30,26 +30,26 @@ test('Meta: meta vuota, troppo lunga o prezzo non pubblicato non cambiano lo sta
 
 test('Auto → Invio: solo le cinque classi previste, e mai prima della meta', () => {
   const auto = choose();
-  for (const vehicleClass of ['signature', 'business', 'suv', 'van', 'any']) {
+  for (const vehicleClass of ['first', 'business', 'comfort', 'lounge', 'special', 'any']) {
     const state = next(auto, { type: 'chooseClass', vehicleClass });
     assert.equal(state.step, 'invio');
     assert.equal(state.vehicleClass, vehicleClass);
   }
   assert.equal(next(auto, { type: 'chooseClass', vehicleClass: 'limousine' }), auto);
-  assert.equal(next(initial, { type: 'chooseClass', vehicleClass: 'van' }), initial);
+  assert.equal(next(initial, { type: 'chooseClass', vehicleClass: 'special' }), initial);
 });
 
 test('Indietro: Invio → Auto → Meta conservando le scelte; da Meta non cambia nulla', () => {
-  const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'suv' });
+  const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'comfort' });
   const auto = next(invio, { type: 'back' });
-  assert.deepEqual({ ...auto }, { step: 'auto', destination: 'Sestriere', price: '€335', vehicleClass: 'suv' });
+  assert.deepEqual({ ...auto }, { step: 'auto', destination: 'Sestriere', price: '€335', vehicleClass: 'comfort' });
   const meta = next(auto, { type: 'back' });
   assert.equal(meta.step, 'meta');
   assert.equal(next(meta, { type: 'back' }), meta);
 });
 
 test('Annulla: torna allo stato iniziale da ogni passo', () => {
-  const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'van' });
+  const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'special' });
   assert.equal(next(invio, { type: 'reset' }), initial);
   assert.equal(next(initial, { type: 'reset' }), initial);
 });

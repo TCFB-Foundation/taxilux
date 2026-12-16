@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.4.14 |
+| Riferimento | TL-SCRUM-ver1.4.15 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.14 |
+| Versione | 1.4.15 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 16/12/2026 | 1.4.12 | Scheda TL-21. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.13 | Scheda TL-22. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.14 | Scheda TL-23. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.15 | Scheda TL-24. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -130,6 +131,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-21 | Cielo su GPU (#78) | Sito | Alta | DK | GF | In revisione |
 | TL-22 | Bagagliaio con Rapier (#79) | Sito | Alta | DK | GF | In revisione |
 | TL-23 | Cartelli della testata (#85) | Sito | Bassa | DK | GF | In revisione |
+| TL-24 | Classi VIP e schede «targa» (#86) | Sito | Alta | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

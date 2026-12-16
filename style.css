@@ -306,8 +306,6 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 /* Flotta: binario orizzontale con filtro per classe */
 .fleet-photo { position: relative; margin: 0 0 28px; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); aspect-ratio: 16 / 6; }
 .fleet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%; }
-.hero-credit { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: var(--raggio-piccolo); background: #0f1115d9; font-size: .8rem; }
-.hero-credit:hover { color: var(--giallo-segnale); }
 .filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button { cursor: pointer; min-height: 44px; padding: 8px 18px; border-radius: var(--raggio-piccolo); background: transparent; color: var(--bianco); border: 2px solid var(--bordo-controllo); font-weight: 600; font-size: .95rem; }
@@ -332,15 +330,27 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .fleet-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bordo-controllo); background: transparent; color: var(--bianco); cursor: pointer; }
 .fleet-arrow:hover { border-color: var(--giallo-segnale); color: var(--giallo-segnale); }
 .fleet-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; background: var(--asfalto-chiaro); }
+/* Scheda «targa» (TL-24, variante C del PM): chiara come un cartello, foto incorniciata, classe come una targhetta,
+   posti come sedili, capienza su una riga, due azioni piene. */
+.car { display: flex; flex-direction: column; background: var(--bianco); color: var(--notte); border: 3px solid var(--bianco); }
+.car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; border-radius: 10px; background: var(--asfalto-chiaro); }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.car-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 18px; }
-.car-class { margin: 0; color: var(--grigio-cartello); font-size: .85rem; font-weight: 500; }
-.car h3 { margin: 2px 0 0; font-size: 1.35rem; line-height: 1.15; }
-.car-capacity { margin: 4px 0 0; color: var(--grigio-cartello); font-size: .85rem; }
-.car-link { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: var(--raggio-piccolo); border: 2px solid var(--bordo-controllo); color: var(--giallo-segnale); transition: background .2s, color .2s; }
-.car-link:hover { color: var(--notte); background: var(--giallo-segnale); border-color: var(--giallo-segnale); }
-.fleet .photo-note { margin-top: 14px; }
+.car-info { display: flex; flex: 1; flex-direction: column; padding: 14px 13px 15px; }
+.car-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.car-class { margin: 0; padding: 4px 7px; border: 2px solid var(--notte); border-radius: 4px; font: 700 .8rem/1 var(--font-insegna); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.car-seats { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 110px; }
+.car-seats i { width: 9px; height: 13px; border-radius: 3px 3px 2px 2px; background: var(--notte); }
+.car h3 { margin: 12px 0 0; font: 700 1.6rem/1.02 var(--font-insegna); }
+.car-capacity { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
+.car-capacity svg { flex: none; fill: currentColor; }
+.car-access { margin: 4px 0 0; color: #4b5058; font-size: .9rem; }
+.car-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 14px; }
+.car-actions a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--notte); border-radius: var(--raggio-piccolo); font-weight: 700; transition: background .2s, color .2s; }
+.car-request { background: var(--notte); color: var(--giallo-segnale); }
+.car-request:hover { background: var(--asfalto); }
+.car-whatsapp { color: var(--notte); }
+.car-whatsapp:hover { background: var(--notte); color: var(--bianco); }
+.car a:focus-visible { outline-color: var(--giallo-segnale); outline-offset: 2px; }
 
 /* Condizioni */
 .fare-details { border-top: 1px solid var(--asfalto-chiaro); }
@@ -388,6 +398,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 }
 @media (max-width: 720px) {
   .trunk { grid-template-columns: minmax(0, 1fr); }
+  /* Sul telefono la sfumatura dei bordi del nastro è più stretta: le schede restano leggibili. */
+  :root:not([data-motion="reduce"]) .cars { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
   .trunk-canvas { height: 240px; }
   .journey-list { grid-template-columns: minmax(0, 1fr); }
   .figures-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

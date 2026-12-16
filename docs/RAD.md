@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.6.3 |
+| Riferimento | TL-RAD-ver1.7.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.3 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,7 @@
 | 16/12/2026 | 1.6.1 | TL-NF06: racconto a scorrimento (TL-20). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.2 | TL-NF06: cielo su GPU (TL-21). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.3 | TL-NF06: bagagliaio con la fisica (TL-22). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | TL-R06 e UC-TL-02: classi di servizio e capienza per classe (TL-24). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -126,7 +127,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. | Alta | Facile |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
-| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). | Alta | Media |
+| TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). Classi di servizio scelte dal PM il 16/12/2026: First Class (1–2 passeggeri), Business Class (1–3), Comfort Class (1–4), Lounge Class (da 2 al massimo del veicolo), Special One · Group & Access (6–12); Express Explorer ed Econoline 3–6. Ogni scheda mostra «Capienza: min–max passeggeri». | Alta | Media |
 | TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
 | TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata che spegne le animazioni e flussi utilizzabili da telefono. Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
 
@@ -213,11 +214,11 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 
 *Flusso principale*
 
-1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (Signature, Business, SUV, Van) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **Signature**, **Business**, **SUV**, **Van** e il conteggio "29 modelli".
+1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
+2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** e il conteggio "29 modelli".
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi e aggiorna il conteggio ("1 modello" o "`<n>` modelli").
-5. Il Visitatore legge classe, nome e capienza della scheda: "Capienza indicativa: `<n>` passeggeri" oppure "Capienza da confermare con l’operatore". Per Crafter e Sprinter compare anche "Veicolo accessibile in sedia a rotelle".
+5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.
 6. Se vuole richiedere il modello, prosegue con UC-TL-01 (1.a1).
 
 *Flussi alternativi*

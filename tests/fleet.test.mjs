@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { fleet, read } from './helpers.mjs';
 
 // Elenco dei 29 modelli concordati con il referente (nomi del catalogo italiano).
@@ -21,10 +22,23 @@ test('flotta: i 29 modelli concordati, senza doppioni', () => {
   assert.deepEqual(fleet.map(car => car.name).sort(), [...MODELS].sort());
 });
 
-test('flotta: classi 5 signature, 8 business, 10 suv, 6 van', () => {
+test('flotta: classi del PM 5 First, 6 Business, 10 Comfort, 6 Lounge, 2 Special One (TL-24)', () => {
   const counts = {};
   for (const car of fleet) counts[car.category] = (counts[car.category] ?? 0) + 1;
-  assert.deepEqual(counts, { signature: 5, business: 8, suv: 10, van: 6 });
+  assert.deepEqual(counts, { first: 5, business: 6, comfort: 10, lounge: 6, special: 2 });
+  const classes = runInNewContext(`${read('fleet.js')}\nJSON.stringify(vehicleClasses)`);
+  const byId = Object.fromEntries(JSON.parse(classes).map(item => [item.id, item]));
+  assert.deepEqual(Object.values(byId).map(item => item.it), ['First Class', 'Business Class', 'Comfort Class', 'Lounge Class', 'Special One']);
+  for (const car of fleet) {
+    const [min, max] = car.passengers;
+    const rule = byId[car.category];
+    assert.ok(Number.isInteger(min) && Number.isInteger(max) && min >= 1 && min <= max, `${car.name}: ${min}–${max}`);
+    assert.ok(min >= rule.min, `${car.name}: sotto il minimo della classe`);
+    if (rule.max !== null) assert.ok(max <= rule.max, `${car.name}: oltre il massimo della classe`);
+    if (car.referenceSeats && car.category !== 'special') assert.ok(max <= car.referenceSeats - 1, `${car.name}: oltre i posti del veicolo`);
+  }
+  const fixed = Object.fromEntries(fleet.filter(car => ['Chevrolet Express Explorer Limited SE', 'Ford Econoline Conversion Van', 'Mercedes-Benz Sprinter', 'Volkswagen Crafter'].includes(car.name)).map(car => [car.name, car.passengers.join('–')]));
+  assert.deepEqual(fixed, { 'Mercedes-Benz Sprinter': '6–12', 'Chevrolet Express Explorer Limited SE': '3–6', 'Volkswagen Crafter': '6–12', 'Ford Econoline Conversion Van': '3–6' });
 });
 
 test('flotta: ogni modello ha foto e pagina fonte su https', () => {

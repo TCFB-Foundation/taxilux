@@ -220,12 +220,12 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
   });
 }
 
-// Nastro della flotta (TL-17): le schede scorrono da sole come un nastro e ricominciano senza stacco.
+// Nastro della flotta (TL-17): le schede scorrono da sole come un nastro (70 px/s da TL-24) e ricominciano senza stacco.
 // Si ferma con il mouse sopra, con il fuoco su una scheda, al tocco (riparte 3 s dopo), fuori dallo schermo,
 // con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
 // fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
 // Le copie in coda servono solo all'anello: sono inert e aria-hidden.
-const MARQUEE = Object.freeze({ speed: 40, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
+const MARQUEE = Object.freeze({ speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1 });
 
 function setupMarquee(track, {
   reduced: startReduced = false,

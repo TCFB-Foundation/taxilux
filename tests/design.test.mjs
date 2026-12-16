@@ -42,10 +42,13 @@ test('contrasto: bordi dei controlli ≥ 3:1 (WCAG 1.4.11)', () => {
     const ratio = contrast(token('bordo-controllo'), token(bg));
     assert.ok(ratio >= 3, `bordo-controllo su ${bg}: ${ratio.toFixed(2)}:1`);
   }
-  for (const selector of ['.button-outline', '.filters button', '.car-link']) {
+  for (const selector of ['.button-outline', '.filters button']) {
     const rule = css.match(new RegExp(`${selector.replace('.', '\\.')}\\s*\\{[^}]*\\}`))[0];
     assert.match(rule, /var\(--bordo-controllo\)/, `${selector} senza bordo-controllo`);
   }
+  // Schede «targa» (TL-24): azioni su fondo bianco, bordo notte.
+  assert.ok(contrast(token('notte'), token('bianco')) >= 3);
+  assert.match(css.match(/\.car-actions a \{[^}]*\}/)[0], /border: 2px solid var\(--notte\)/);
 });
 
 test('focus: anello giallo di almeno 2 px su collegamenti, pulsanti e riepiloghi', () => {
