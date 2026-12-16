@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.0.2 |
+| Riferimento | TL-TIR-ver1.1.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.2 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -18,6 +18,7 @@
 | 15/12/2026 | 1.0.0 | Prima versione: ambiente dell'esecuzione 1 e registro degli incidenti (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.1 | Ambiente dell'esecuzione 2 (TL-06). | Denis7Kom (DK) |
 | 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.1.0 | Ambiente dell'esecuzione 5 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -71,10 +72,23 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Foto della flotta | Richieste verso host esterni bloccate dall'ambiente; la foto di apertura e le foto degli autisti sono locali |
 | Prestazioni | Profilo mobile 390 × 844, DPR 2; rete limitata a 1,6 Mbit/s in discesa, 750 kbit/s in salita, 150 ms di latenza; CPU rallentata 4×; cache disattivata; tre ripetizioni per lingua |
 
+### 4.2 Esecuzione 5
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 5 · 16/12/2026 · scheda TL-13 (#50) |
+| Commit | `914407e` (main dopo TL-09…TL-12) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 75 test, 75 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; sito pubblico letto dal browser integrato dell'app Claude |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 26 file (557 870 byte), servito via HTTP da `/taxilux/` |
+| Foto della flotta | Host esterni bloccati dall'ambiente; foto di apertura e degli autisti locali |
+| Prestazioni | Come nell'esecuzione 2: 390 × 844, DPR 2, 1,6 Mbit/s / 750 kbit/s, 150 ms, CPU ×4, cache disattivata, tre ripetizioni per lingua |
+| Script di sistema | Script di prova esterno al repository, non committato |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nelle esecuzioni 1 e 2: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1, 2 e 5: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.

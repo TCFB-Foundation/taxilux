@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.2.2 |
+| Riferimento | TL-MT-ver1.3.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.2 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 15/12/2026 | 1.2.0 | Tabella dei diagrammi con tipo, riferimento e codice corrispondente (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Scheda TL-08 collegata a TL-R07 e TL-R08. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Redesign v2: TL-NF06, TC-TL-18…20, SD-TL-06, schede TL-09…TL-12 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -49,18 +50,19 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | Requisito | Scenario o caso d'uso | Componente o documento | Casi TC-TL | Scheda |
 |---|---|---|---|---|
 | TL-R01 | SC-TL-01, SC-TL-04, UC-TL-04 | Hero, servizi e condizioni | 01, 06, 14 | TL-01, TL-03 |
-| TL-R02 | SC-TL-01, SC-TL-02, UC-TL-01 | BookingFacade, ChannelAdapter, contatti | 03, 04, 12, 15, 17 | TL-02 |
-| TL-R03 | SC-TL-04, UC-TL-04 | Tariffe, acconto, extra e pagamenti | 05, 14, 17 | TL-03 |
+| TL-R02 | SC-TL-01, SC-TL-02, UC-TL-01 | BookingFacade, ChannelAdapter, requestFlow, contatti | 03, 04, 12, 15, 17, 18 | TL-02, TL-11 |
+| TL-R03 | SC-TL-04, UC-TL-04 | Mappa delle tariffe, acconto, extra e pagamenti | 05, 14, 17, 18, 19 | TL-03, TL-10, TL-11 |
 | TL-R04 | SC-TL-04, UC-TL-04 | Condizioni aeroporto e cancellazione | 06 | TL-03 |
 | TL-R05 | SC-TL-02, UC-TL-02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
 | TL-R06 | SC-TL-02, UC-TL-02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |
 | TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda, autisti | 01, 02, 12, 14, 16 | TL-01, TL-02, TL-03, TL-08 |
-| TL-R08 | Tutti | CSS, viste, navigazione | 08, 09, 10, 13, 14 | TL-01, TL-05, TL-06, TL-08 |
-| TL-NF01 | SC-TL-03, UC-TL-03 | Focus e preferenze di moto | 08, 09 | TL-01, TL-06 |
+| TL-R08 | Tutti | CSS, viste, navigazione | 08, 09, 10, 13, 14, 18, 19, 20 | TL-01, TL-05, TL-06, TL-08, TL-09, TL-10, TL-12 |
+| TL-NF01 | SC-TL-03, UC-TL-03 | Focus e preferenze di moto | 08, 09, 20 | TL-01, TL-06, TL-09, TL-12 |
 | TL-NF02 | SC-TL-01, SC-TL-02, UC-TL-01, UC-TL-02 | Fallback foto e canali | 03, 10, 12, 15 | TL-02, TL-05 |
-| TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13 | TL-05, TL-06 |
+| TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13, 19 | TL-05, TL-06, TL-10 |
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
+| TL-NF06 | UC-TL-03 | `motion.js`, GSAP locale, riserva CSS | 08, 20 | TL-12 |
 
 ## Diagrammi
 
@@ -77,6 +79,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | [SD-TL-03](diagrams/SD-TL-03.md) | Sequence, Proxy foto | UC-TL-02 | `images.js`, `site.js` |
 | [SD-TL-04](diagrams/SD-TL-04.md) | Sequence, filtro | UC-TL-02 | `site.js` |
 | [SD-TL-05](diagrams/SD-TL-05.md) | Sequence, tariffa e richiesta | UC-TL-04 | `index.html`, `en/index.html`, `booking.js`, `site.js` |
+| [SD-TL-06](diagrams/SD-TL-06.md) | Sequence, richiesta in tre passi | UC-TL-01, UC-TL-04 | `request-flow.js`, `site.js`, `booking.js` |
 | [SS-TL-01](diagrams/SS-TL-01.md) | Sottosistemi | SDD 3.2.1 | tutti i file del sito |
 | [AR-TL-01](diagrams/AR-TL-01.md) | Architettura | SDD 3.2.2 | tutti i file del sito |
 | [DD-TL-01](diagrams/DD-TL-01.md) | Deployment | SDD 3.3.1 | — |
@@ -87,7 +90,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 
 | Pattern | Diagramma | Evidenza prevista | Scheda |
 |---|---|---|---|
-| Facade | SD-TL-02 | TC-TL-03/04/12/15/16/17 | TL-02 |
+| Facade | SD-TL-02, SD-TL-06 | TC-TL-03/04/12/15/16/17/18 | TL-02, TL-11 |
 | Adapter | SD-TL-02 | TC-TL-03/04/12/15/16/17 | TL-02 |
 | Proxy | SD-TL-03 | TC-TL-10 | TL-05 |
 

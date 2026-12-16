@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DGM-ver1.2.1 |
+| Riferimento | TL-DGM-ver1.3.0 |
 | Documento | Diagrammi |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.1 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.1.1 | Team members aggiornato. | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.0 | Un file per diagramma con ID, versione e autori; indice (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Nuovo SD-TL-06; NP-TL-01 2.0, SD-TL-04 e SD-TL-05 1.1 per il redesign v2 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -51,6 +52,7 @@
 | [SD-TL-03](SD-TL-03.md) | Proxy foto e sorgente di riserva | Sequence diagram | UC-TL-02 · RAD 3.4.4 | `images.js`, `site.js` |
 | [SD-TL-04](SD-TL-04.md) | Filtro per classe | Sequence diagram | UC-TL-02 · RAD 3.4.4 | `site.js` |
 | [SD-TL-05](SD-TL-05.md) | Tariffa aeroportuale e richiesta | Sequence diagram | UC-TL-04 · RAD 3.4.4 | `index.html`, `en/index.html`, `booking.js`, `site.js` |
+| [SD-TL-06](SD-TL-06.md) | Richiesta in tre passi dalla mappa | Sequence diagram | UC-TL-01 (1.a4), UC-TL-04 · RAD 3.4.4 | `request-flow.js`, `site.js`, `booking.js` |
 | [SS-TL-01](SS-TL-01.md) | Sottosistemi | Diagramma dei sottosistemi | SDD 3.2.1 | `index.html`, `style.css`, `fleet.js`, `site.js`, `booking.js`, `images.js` |
 | [AR-TL-01](AR-TL-01.md) | Architettura a livelli | Diagramma architetturale | SDD 3.2.2 | tutti i file del sito |
 | [DD-TL-01](DD-TL-01.md) | Deployment | Deployment diagram | SDD 3.3.1 | — |

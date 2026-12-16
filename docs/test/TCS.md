@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.3.0 |
+| Riferimento | TL-TCS-ver1.4.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.0 | Ogni caso con test frame, pre-condizione, flusso di eventi e oracolo; nuovi TC-TL-15…17; corrispondenza con T01–T09 (TL-D5). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Nuovo TC-TL-18 per la richiesta in tre passi; TC-TL-17 aggiornato alla nuova sezione (TL-11). | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | Nuovi TC-TL-19 e TC-TL-20; frame di TC-TL-18 secondo TP §11 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -62,6 +63,8 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-16 | Lingua sconosciuta | TL-R07 | UC-TL-01 |
 | TC-TL-17 | Richiesta dalla tariffa | TL-R02, TL-R03 | UC-TL-04 |
 | TC-TL-18 | Richiesta in tre passi dalla mappa | TL-R02, TL-R03, TL-R08 | UC-TL-01, UC-TL-04 |
+| TC-TL-19 | Mappa delle tariffe e tabellone | TL-R03, TL-R08, TL-NF03 | UC-TL-04 |
+| TC-TL-20 | Movimento della mappa | TL-R08, TL-NF01, TL-NF06 | UC-TL-03 |
 
 ### 1.1 Presentazione e lingua
 
@@ -238,7 +241,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | Campo | Valore |
 |---|---|
 | Test case ID | TC-TL-18 |
-| Test frame | CNL1 LNG1 MOD1 PRT2 · CNL2 LNG1 MOD1 PRT2 · CNL1 LNG2 MOD1 PRT2 |
+| Test frame | Richiesta: CNL2 LNG1 MOD2 PRT2 DST2 · CNL3 LNG1 MOD2 PRT2 DST2 · CNL2 LNG2 MOD2 PRT2 DST2 · CNL2 LNG1 MOD1 PRT1 DST3. Passi: vedi TP §11.4 |
 
 **Pre-condizione.** Home aperta, JavaScript attivo. Il pannello «La tua richiesta» (EN «Your request») non è visibile.
 
@@ -257,6 +260,42 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | Lingue | it, en |
 
 **Oracolo.** Il testo di WhatsApp contiene «Destinazione: Sestriere — €335», «Partenza: Aeroporto di Torino» e «Modello preferito: Classe SUV» (EN «Destination: Sestriere — €335», «Pickup: Turin Airport», «Preferred vehicle: SUV class»); l'oggetto email termina con «Sestriere, Classe SUV»; destinatari di TaxiLux; nessun messaggio parte da solo. Senza JavaScript il pannello resta nascosto e le sei tariffe restano leggibili.
+
+### TC-TL-19 · Mappa delle tariffe e tabellone
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-19 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN aperte. Larghezze 320, 390, 768, 900, 1024, 1280 e 1440 px.
+
+**Flusso di eventi**
+
+1. A ogni larghezza, leggere le sei fermate e i prezzi nel primo schermo.
+2. Sotto 900 px verificare il tabellone verticale; da 900 px in su lo schema con le linee.
+3. Verificare che nomi e prezzi non si sovrappongano e che la pagina non scorra in orizzontale.
+4. Ripetere senza JavaScript.
+
+**Oracolo.** Sei fermate con gli importi del RAD (TL-R03), «Schema non in scala» (EN «Diagram not to scale») sullo schema, nessuna sovrapposizione né scorrimento orizzontale; senza JavaScript tariffe e linee restano visibili.
+
+### TC-TL-20 · Movimento della mappa
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-20 |
+| Test frame | MOV2 · PRF2 · MAP2 · MOV1 PRF1 MAP1 |
+
+**Pre-condizione.** Home IT aperta a 1440 px (MAP1) o a 390 px (MAP2).
+
+**Flusso di eventi**
+
+1. Con GSAP bloccato (MOV2): leggere `stroke-dashoffset` delle linee a 0,3 s e dopo 3,5 s.
+2. Con «riduci movimento» (PRF2): leggere le linee subito.
+3. A 390 px (MAP2): verificare che non ci sia la classe `motion` e che il tabellone sia statico.
+4. Nel caso di successo: leggere le linee a 0,2 s e a 2,6 s; filtrare la flotta per «Van».
+
+**Oracolo.** MOV2: linee nascoste all'inizio e complete entro 3,9 s. PRF2 e MAP2: nessuna animazione, contenuto completo. Successo: linee disegnate una sola volta entro 3 s, poi ferme; dopo il filtro le schede visibili hanno opacità 1. Nessun errore in console.
 
 ### 1.3 Tariffe e condizioni
 

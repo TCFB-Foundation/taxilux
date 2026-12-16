@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.2.3 |
+| Riferimento | TL-RAD-ver1.3.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.3 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.1 | Link ai file dei diagrammi, tolta la dicitura di proposta su priorità e difficoltà (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.2 | Frequenza stimata dei casi d'uso completata (TL-D8). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.3 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.0 | Redesign v2: TL-NF06 movimento, richiesta in tre passi (UC-TL-01 1.a4), UC-TL-04 e percorso aggiornati, mockup TL-MU-01…10 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -114,7 +115,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | ID | Descrizione | Priorità | Difficoltà |
 |---|---|---|---|
 | TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. | Alta | Facile |
-| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. | Alta | Media |
+| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. Dalla mappa delle tariffe il visitatore può comporre la richiesta in tre passi (meta, classe, canale) con meta e prezzo già nel messaggio. | Alta | Media |
 | TL-R03 | Sei tariffe fisse dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza. Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono gli importi pubblicati, arrotondati all’euro e confermati dal referente. Costituiscono l’elenco di riferimento dei test (TC-TL-05). Importo minimo €65,48. Acconto €65,48 alla prenotazione incluso nel prezzo, saldo dopo. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura anche ai privati. | Alta | Facile |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
@@ -132,6 +133,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF02 | Affidabilità | Il guasto di una risorsa esterna non blocca il sito. | Un'immagine o un'app esterna indisponibile non blocca la lettura del modello o gli altri contatti. Il sito non dichiara inviata una richiesta che non può osservare. |
 | TL-NF03 | Prestazioni | Il layout è stabile e i media hanno un budget. | Layout stabile da 320 px in su, budget e misure distinti nel TP. Le metriche di campo non si deducono dai controlli locali. |
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
+| TL-NF06 | Movimento | Il movimento non parte da solo per più di 5 secondi e non si ripete. | Un solo momento all’apertura: il disegno delle linee della mappa, ≤ 3 s, una volta. Così non serve un comando di pausa (WCAG 2.2.2). Le altre animazioni rispondono a un’azione e durano meno di 0,3 s. Con «riduci movimento», senza JavaScript o senza la libreria la pagina è statica e completa. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
 
 ### 3.4 Modelli del sistema
@@ -163,7 +165,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Exit condition (insuccesso) | Nessuna app si apre. Numero scritto, email e altri canali restano visibili. |
 | Priorità · Frequenza | Alta · Alta (ogni richiesta di transfer) |
 | Generalization of | — |
-| Rimandi | TL-R02, TL-R07, TL-MU-01, TL-MU-06, SD-TL-02 |
+| Rimandi | TL-R02, TL-R07, TL-MU-01, TL-MU-06, TL-MU-08, TL-MU-09, SD-TL-02, SD-TL-06 |
 
 *Flusso principale*
 
@@ -177,8 +179,9 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flussi alternativi*
 
 - **1.a1 · Richiesta con modello.** Il Visitatore attiva il collegamento di una scheda della flotta. Il Sistema apre l'email con oggetto "Richiesta transfer TaxiLux — `<modello>`" (EN: "TaxiLux transfer request — `<model>`") e il modello nel campo "Modello preferito".
-- **1.a2 · Richiesta dalle tariffe.** Il Visitatore attiva **Richiedi un transfer** nella sezione Tariffe. Il Sistema apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
+- **1.a2 · Richiesta dalle tariffe.** Il Visitatore attiva **Richiedi un transfer** nella sezione «Prima di partire» (EN «Before you travel»). Il Sistema apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
 - **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo. Il Sistema porta alla sezione Contatti.
+- **1.a4 · Richiesta in tre passi dalla mappa.** Il Visitatore sceglie una fermata sulla mappa delle tariffe (sul telefono, una riga del tabellone), poi la classe dell'auto, poi il canale. Il Sistema compone il messaggio con "Destinazione: `<meta>` — `<prezzo>`", "Partenza: Aeroporto di Torino" e la classe nel campo "Modello preferito" (EN: "Destination", "Pickup: Turin Airport", "Preferred vehicle"). **Indietro**, **Annulla** ed Esc riportano al passo precedente o chiudono il pannello. Senza JavaScript il pannello non compare e restano gli altri canali. Sequenza in [SD-TL-06](diagrams/SD-TL-06.md).
 
 *Errori*
 
@@ -251,15 +254,15 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Exit condition (successo) | Il visitatore conosce prezzo, acconto e saldo e può avviare la richiesta. |
 | Exit condition (insuccesso) | Per una destinazione senza tariffa pubblicata il sito non indica prezzo: serve una quotazione dell'operatore. |
 | Priorità · Frequenza | Alta · Alta (ogni richiesta con tariffa) |
-| Rimandi | TL-R01, TL-R03, TL-R04, TL-MU-04, TL-MU-05 |
+| Rimandi | TL-R01, TL-R03, TL-R04, TL-MU-04, TL-MU-05, TL-MU-09, TL-MU-10 |
 
 *Flusso principale*
 
-1. Il Visitatore apre **Le tariffe** dalla navigazione.
+1. Il Visitatore legge la mappa delle tariffe nel primo schermo, oppure la raggiunge con **Tariffe** dalla navigazione.
 2. Il Sistema mostra le sei tariffe (Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier La Salle-les-Alpes €481), l'importo minimo €65,48, l'acconto €65,48 detratto dal totale e, per €100, il saldo di €34,52.
-3. Il Visitatore legge pedaggi, spese e metodi di pagamento.
-4. Il Visitatore legge in **Ogni esigenza** attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi inclusi.
-5. Il Visitatore attiva **Richiedi un transfer** e prosegue con UC-TL-01 (1.a2).
+3. Il Visitatore legge in **Prima di partire** pedaggi, spese e metodi di pagamento.
+4. Il Visitatore legge in **Inclusi, senza supplemento** attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi inclusi.
+5. Il Visitatore sceglie una fermata e prosegue con UC-TL-01 (1.a4), oppure attiva **Richiedi un transfer** e prosegue con UC-TL-01 (1.a2).
 
 *Flussi alternativi*
 
@@ -292,19 +295,22 @@ Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 
 #### 3.4.5 Interfaccia utente
 
-**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo) → Servizi → Flotta (filtri, schede) → Tariffe → Ogni esigenza → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua.
+**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo con la mappa delle tariffe) → Come si prenota → Inclusi, senza supplemento → Servizi → Flotta (filtri, binario di schede) → Prima di partire → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua. Dalla mappa parte la richiesta in tre passi.
 
-**Mockup.** Le immagini sono catture della pagina esistente a 390 × 844 px. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva.
+**Mockup.** Le immagini sono catture del sito dopo il redesign v2 (TL-10…TL-12), a 390 × 844 px salvo TL-MU-09 (1440 × 900 px), con «riduci movimento» attivo. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva. Il disegno di partenza è nel file Figma «TaxiLux — Redesign 2026» (variante A «Segnaletica 2.0»).
 
 | ID | Immagine | Descrizione | Versione |
 |---|---|---|---|
-| TL-MU-01 | ![TL-MU-01](img/TL-MU-01.png) | Visitatore: primo schermo IT con area servita, 24/7, tempo di arrivo e azioni **Richiedi un transfer** e **Scopri la flotta**. | 1.0 |
-| TL-MU-02 | ![TL-MU-02](img/TL-MU-02.png) | Visitatore: sezione Servizi con taxi in città, transfer aeroportuali, lunghe percorrenze, gruppi e VIP. | 1.0 |
-| TL-MU-03 | ![TL-MU-03](img/TL-MU-03.png) | Visitatore: flotta con filtri di classe, conteggio e scheda con capienza indicativa. | 1.0 |
-| TL-MU-04 | ![TL-MU-04](img/TL-MU-04.png) | Visitatore: sezione Tariffe con acconto e saldo. | 1.0 |
-| TL-MU-05 | ![TL-MU-05](img/TL-MU-05.png) | Visitatore: sezione Ogni esigenza con servizi inclusi, attesa e cancellazione. | 1.0 |
-| TL-MU-06 | ![TL-MU-06](img/TL-MU-06.png) | Visitatore: sezione Contatti con telefono, WhatsApp ed email. | 1.0 |
-| TL-MU-07 | ![TL-MU-07](img/TL-MU-07.png) | Visitatore: primo schermo EN, equivalente di TL-MU-01. | 1.0 |
+| TL-MU-01 | ![TL-MU-01](img/TL-MU-01.png) | Visitatore: primo schermo IT del redesign v2 con titolo, servizio 24/7, tempo di arrivo, tariffe fisse e azioni **Richiedi un transfer** e **Scopri la flotta**. | 2.0 |
+| TL-MU-02 | ![TL-MU-02](img/TL-MU-02.png) | Visitatore: sezione Servizi con taxi in città, transfer aeroportuali, lunghe percorrenze, gruppi e VIP. | 2.0 |
+| TL-MU-03 | ![TL-MU-03](img/TL-MU-03.png) | Visitatore: flotta con foto della Classe S, filtri di classe, conteggio e binario orizzontale di schede. | 2.0 |
+| TL-MU-04 | ![TL-MU-04](img/TL-MU-04.png) | Visitatore: tabellone delle tariffe sul telefono, dall'aeroporto di Torino alle sei mete, con la linea gialla. | 2.0 |
+| TL-MU-05 | ![TL-MU-05](img/TL-MU-05.png) | Visitatore: cartello giallo «Inclusi, senza supplemento» con attesa, seggiolini, bagagli, attrezzatura, accessibilità e cancellazione. | 2.0 |
+| TL-MU-06 | ![TL-MU-06](img/TL-MU-06.png) | Visitatore: cartello contatti con telefono, WhatsApp ed email. | 2.0 |
+| TL-MU-07 | ![TL-MU-07](img/TL-MU-07.png) | Visitatore: primo schermo EN, equivalente di TL-MU-01. | 2.0 |
+| TL-MU-08 | ![TL-MU-08](img/TL-MU-08.png) | Visitatore: pannello «La tua richiesta» al passo Invio, con meta Sestriere €335, classe SUV e i tre canali. | 2.0 |
+| TL-MU-09 | ![TL-MU-09](img/TL-MU-09.png) | Visitatore (1440 × 900 px): mappa delle linee con la fermata Sestriere scelta e il pannello della richiesta accanto al testo. | 2.0 |
+| TL-MU-10 | ![TL-MU-10](img/TL-MU-10.png) | Visitatore: sezione «Come si prenota» in tre passi. | 2.0 |
 
 ## 4. Glossario
 

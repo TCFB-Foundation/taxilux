@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DPD-FAC-ver1.3.0 |
+| Riferimento | TL-DPD-FAC-ver1.3.1 |
 | Documento | Design pattern Facade |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.3.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -21,6 +21,7 @@
 | 15/12/2026 | 1.2.0 | Struttura del pattern (definizione, nel progetto, passi, vantaggi, conclusione), diagramma PD e allineamento al codice (TL-D4). | Denis7Kom (DK) |
 | 15/12/2026 | 1.2.1 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.0 | Richiesta in tre passi e Facade con meta e prezzo (TL-11). | Denis7Kom (DK) |
+| 16/12/2026 | 1.3.1 | Nome della sezione aggiornato al redesign v2 (TL-13). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -47,7 +48,7 @@ La **Facade** (facciata) è un oggetto che offre un solo punto d'ingresso a un i
 
 ## Nel progetto
 
-Le schede della flotta, la sezione Tariffe, la sezione Contatti e la richiesta in tre passi hanno bisogno di un collegamento di contatto in lingua italiana o inglese. `bookingLinks.build(channel, { locale, model, pickup, destination, price })` in `booking.js` è la Facade: riceve il canale e i pochi dati disponibili e restituisce il collegamento pronto, oppure `null` se il canale è sconosciuto. Non invia nulla e non calcola prezzi o disponibilità.
+Le schede della flotta, la sezione «Prima di partire», la sezione Contatti e la richiesta in tre passi hanno bisogno di un collegamento di contatto in lingua italiana o inglese. `bookingLinks.build(channel, { locale, model, pickup, destination, price })` in `booking.js` è la Facade: riceve il canale e i pochi dati disponibili e restituisce il collegamento pronto, oppure `null` se il canale è sconosciuto. Non invia nulla e non calcola prezzi o disponibilità.
 
 Esempio: la scheda del Mercedes-Benz Sprinter chiama `build("email", { locale: "it", model: "Mercedes-Benz Sprinter" })` e ottiene un `mailto:` con oggetto «Richiesta transfer TaxiLux — Mercedes-Benz Sprinter» e il modello nel campo «Modello preferito». Gli altri campi restano vuoti perché li compila il visitatore.
 
