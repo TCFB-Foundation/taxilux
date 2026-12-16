@@ -3,7 +3,6 @@
 // Classi di servizio (TL-24): nomi e limiti di passeggeri in fleet.js.
 const classes = Object.fromEntries(vehicleClasses.map(item => [item.id, document.documentElement.lang === "en" ? item.en : item.it]));
 const filters = document.querySelector("#filters");
-const count = document.querySelector("#count");
 const grid = document.querySelector("#cars");
 const template = document.querySelector("#car-card");
 const hero = document.querySelector("#hero-photo");
@@ -78,7 +77,8 @@ function createCar(car, index) {
   article.dataset.class = car.category;
   article.dataset.index = String(index);
   const image = article.querySelector("img");
-  image.alt = car.name + (english ? " in black" : " in nero");
+  // TL-40: le foto non sono tutte di auto nere, quindi il testo alternativo dice solo il modello.
+  image.alt = car.name;
   article.querySelector(".car-class").textContent = classes[car.category];
   const [min, max] = car.passengers;
   const seats = article.querySelector(".car-seats");
@@ -100,6 +100,16 @@ function createCar(car, index) {
   // TL-39: le foto fornite dal PM stanno in assets/fleet/; dalla pagina inglese il percorso parte da «../».
   const local = source => source && !/^https:/.test(source.image) ? { ...source, image: (english ? "../" : "") + source.image } : source;
   mountFleetImage(image, local(car), local(car.alternate));
+  // TL-40: con una seconda foto le due si alternano in dissolvenza (3 s ciascuna, style.css). La seconda è
+  // decorativa: se non si carica sparisce e resta la prima.
+  if (car.second) {
+    const second = image.cloneNode();
+    second.alt = "";
+    second.className = "car-photo-second";
+    image.after(second);
+    article.classList.add("has-second");
+    mountFleetImage(second, local(car.second));
+  }
   return article;
 }
 
@@ -107,13 +117,10 @@ function selectClass(category, { animate = true } = {}) {
   for (const button of filters.children) {
     button.setAttribute("aria-pressed", String(button.dataset.class === category));
   }
-  let visible = 0;
+  // TL-40: nessun conteggio dei modelli a schermo; il filtro scelto si legge da aria-pressed.
   for (const card of grid.querySelectorAll(".car:not([data-copy])")) {
     card.hidden = category !== "all" && card.dataset.class !== category;
-    if (!card.hidden) visible++;
   }
-  const unit = english ? (visible === 1 ? "model" : "models") : (visible === 1 ? "modello" : "modelli");
-  count.textContent = visible + " " + unit;
   marquee?.refresh();
   if (animate) motion.reveal([...grid.children].filter(card => !card.hidden && !card.hasAttribute("data-copy")));
 }
@@ -126,13 +133,8 @@ for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti",
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.class = category;
-  // TL-36: segnaletica a terra con il numero di modelli della classe.
-  const name = document.createElement("span");
-  name.textContent = label;
-  const total = document.createElement("b");
-  total.className = "filter-count";
-  total.textContent = String(category === "all" ? fleet.length : fleet.filter(car => car.category === category).length);
-  button.append(name, " ", total);
+  // TL-40: la segnaletica dei filtri mostra solo la classe, senza il numero di modelli.
+  button.textContent = label;
   button.addEventListener("click", () => selectClass(category));
   filters.append(button);
 }

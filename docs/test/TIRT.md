@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.12.2 |
+| Riferimento | TL-TIRT-ver1.13.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.2 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.12.0 | Esecuzione 13 (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.1 | Esecuzioni 11–13 accettate dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.2 | TC-TL-35: conferma del PM sul dispositivo reale (TL-38). | Denis7Kom (DK) |
+| 16/12/2026 | 1.13.0 | Esecuzione 14: TC-TL-39 e regressione della flotta (TL-40). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -297,7 +298,17 @@ Caso nuovo di TL-36 e regressione della flotta, sul ramo `feat/tl-36-rimessa` (c
 | TC-TL-37 | — | Claude | 16/12/2026 | PASS | Prezzi per classe invariati; 0 scorrimento orizzontale a 1440, 390 e 320 px. |
 | TC-TL-38 | — | Claude | 16/12/2026 | PASS | `scrollLeft` 0 → 304 px (1440) e 0 → 274 px (390, 320), sosta, ripartenza; filtri «Tutti 28 … Special One 2»; P01–P03, copia P01; uscita `#contatti` / `#contact`; spento: fermo, 0 copie; nessun errore. |
 
-## 15. Riepilogo
+## 15. Esecuzione 14 · 16/12/2026 · foto scelte, doppia foto e fine della rimessa TL-40
+
+Caso nuovo di TL-40 e regressione della flotta, sul ramo `feat/tl-40-foto-commons`. Gli altri casi conservano l'esito dell'esecuzione 13.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Schede visibili 2, 28, 6, 6, 8, 6; nessun numero scritto nei filtri né «n modelli». |
+| TC-TL-38 | — | Claude | 16/12/2026 | PASS | Filtri «Tutti … Special One» senza numeri; in fondo la fascia zebrata, nessun collegamento; 0 scorrimento orizzontale a 1440 e 390 px, IT ed EN. |
+| TC-TL-39 | — | Claude | 16/12/2026 | PASS | I 22 file Commons a 1280 px si caricano nel browser del PM (tutti larghi 1280 px). Nel sandbox, con Commons sostituito da due immagini di prova: opacità della seconda foto di Li Auto L7 ogni 0,5 s 1 → 0 → 1 con circa 3 s per foto; con «Animazioni» spento opacità 0 e nessuna animazione; testo alternativo senza «nero»; nessun errore. Limite: la dissolvenza con le foto vere non è stata cronometrata. |
+
+## 16. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -314,8 +325,11 @@ Caso nuovo di TL-36 e regressione della flotta, sul ramo `feat/tl-36-rimessa` (c
 | 11 (stato aggiornato dei 35 casi) | 33 | 2 | 0 | 0 |
 | 12 (stato aggiornato dei 37 casi) | 35 | 2 | 0 | 0 |
 | 13 (stato aggiornato dei 38 casi) | 36 | 2 | 0 | 0 |
+| 14 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
+
+**Esecuzione 14 accettata:** in attesa del Project Manager.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.8.1 |
+| Riferimento | TL-RAD-ver1.9.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.1 |
+| Versione | 1.9.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.7.2 | TL-34: 28 modelli, classi mescolate in «Tutti». | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | TL-R03 e UC-TL-04: tariffe per meta e classe, prezzo «da», acconto e saldo (TL-35); approvazione del PO in attesa. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.1 | TL-R03 approvato dal PO (TL-38). | Denis7Kom (DK) |
+| 16/12/2026 | 1.9.0 | TL-40: niente conteggio dei modelli nel filtro. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -211,7 +212,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | Attore principale | Visitatore |
 | Attori secondari | Operatore |
 | Entry condition | La pagina è aperta e JavaScript è attivo. |
-| Exit condition (successo) | Il visitatore vede i modelli della classe scelta e il relativo conteggio. |
+| Exit condition (successo) | Il visitatore vede i modelli della classe scelta. |
 | Exit condition (insuccesso) | Senza JavaScript compare "Attiva JavaScript per consultare i modelli della flotta." |
 | Priorità · Frequenza | Alta · Alta (ogni visita) |
 | Rimandi | TL-R05, TL-R06, TL-MU-03, SD-TL-03 |
@@ -219,9 +220,9 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flusso principale*
 
 1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 29 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** e il conteggio "28 modelli", con le classi mescolate in **Tutti** (TL-34).
+2. Il Sistema mostra 28 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34); i filtri non mostrano il numero di modelli (TL-40).
 3. Il Visitatore sceglie un pulsante.
-4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi e aggiorna il conteggio ("1 modello" o "`<n>` modelli").
+4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi.
 5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.
 6. Se vuole richiedere il modello, prosegue con UC-TL-01 (1.a1).
 
@@ -289,7 +290,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 |---|---|---|---|
 | PaginaBoundary | Boundary | Mostra sezioni, navigazione e cambio lingua. | `index.html`, `en/index.html`, `style.css` |
 | SchedaVeicoloBoundary | Boundary | Mostra classe, nome, capienza, foto e collegamento di una scheda. | `<template id="car-card">` e `createCar` in `site.js` |
-| FiltroClasseBoundary | Boundary | Mostra i pulsanti di classe e il conteggio. | `#filters`, `#count`, `selectClass` in `site.js` |
+| FiltroClasseBoundary | Boundary | Mostra i pulsanti di classe. | `#filters`, `selectClass` in `site.js` |
 | BookingFacade | Control | Compone il collegamento per canale e lingua. | `bookingLinks.build` in `booking.js` |
 | ChannelAdapter | Control | Traduce una richiesta neutrale in `tel:`, `wa.me` o `mailto:`. | `adapters` in `booking.js` |
 | FotoProxy | Control | Monta una foto con una sola riserva e un esito finale nascosto. | `mountFleetImage` in `images.js` |

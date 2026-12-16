@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.10.7 |
+| Riferimento | TL-DEC-ver1.11.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.7 |
+| Versione | 1.11.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 16/12/2026 | 1.10.5 | BMW 7 Series confermata in First Class; nessun credito fotografico sul sito (TL-37). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.6 | Tariffe per classe approvate dal PO (TL-38). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.7 | Foto fornite dal PM (TL-39). | Denis7Kom (DK) |
+| 16/12/2026 | 1.11.0 | Foto da Wikimedia Commons scelte dal PM, con licenze (TL-40). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -75,6 +76,7 @@
 | Cartelli della testata | Il 16/12/2026 il PM ha scelto la variante C: «IT | EN» e «Animazioni» come due cartelli stradali fuori dal menu, perché «EN» si confondeva con le voci del menu e con la levetta (TL-23). |
 | Classi di servizio | Il 16/12/2026 il PM ha sostituito Signature, Business, SUV e Van con cinque classi: First Class (Classe S, Flying Spur, Mulsanne, Hongqi H9, Audi S8), Business Class (Hongqi H5, Audi A7, Cadillac CTS, Impala, Chrysler 300C, Ford Fusion), Comfort Class (Audi Q7, EXEED VX, Changan CS95, Traverse, Bestune T99, Captiva, BYD Han, BYD Destroyer 05, BMW iX, Li Auto L7), Lounge Class (Classe V, Zeekr 009, Li Auto L9, Cadillac Escalade, Express Explorer, Econoline) e Special One · Group & Access (Sprinter, Crafter). Motion e classe «Elettrica» esclusi (TL-24). |
 | Foto fornite dal PM | Il 16/12/2026 il PM ha fornito le foto di Volkswagen Crafter, Mercedes-Benz Sprinter, Chevrolet Traverse e BYD Han: sono nel repository (`assets/fleet/`), la foto di prima resta come riserva. Diritti d'uso a cura del PM, che le ha scelte; la foto della Sprinter mostra il marchio di un allestitore sullo sfondo. Le altre foto «di lato» le sceglie il PM (TL-39). |
+| Foto da Wikimedia Commons (TL-40) | Il 16/12/2026 il PM ha scelto in una galleria di prova le foto di 20 modelli su Wikimedia Commons (elenco sotto), cercando auto nere e scatti europei dove c'erano. Li Auto L7 e L9 hanno due foto che si alternano. Il sito usa la miniatura di 1280 px di Commons; la foto di prima resta come riserva. 6 file su 22 sono CC0, gli altri CC BY o CC BY-SA, che chiedono di citare autore e licenza. Per la decisione del PM (TL-37) sul sito non c'è credito: lo stesso rischio della foto BMW vale per tutti i file CC BY e CC BY-SA. Non scelte nuove foto: BYD Destroyer 05, Changan CS95, FAW Bestune T99, Ford Econoline. |
 | Flotta come rimessa | Il 16/12/2026 il PM ha scelto la direzione A «Rimessa notturna» tra tre proposte (pagina «La flotta, tre direzioni»): stalli numerati, segnaletica a terra, nastro a scatti tra gli stalli (TL-36). |
 | Tariffe per classe | Il 16/12/2026 il PM ha chiesto tariffe per meta e classe (TL-35): Business Class base (le sei tariffe di prima), Comfort 0,90, First 1,40, Signature 1,90, Lounge 1,35, Special One 1,70; arrotondamento all'euro con 0,5 verso l'alto, minimo e acconto €65,48, calcolo in centesimi in `pricing.js`. La mappa mostra «da» con la classe prenotabile più economica. Signature Class è configurata ma non ha modelli: non si offre finché `fleet.js` non gliene assegna. «Indifferente» resta, con prezzo «da» indicativo e senza saldo. Il biglietto dice «Richiesta», non conferma la prenotazione. Approvata dal Product Owner (TT) il 16/12/2026 (TL-38). Rischio: il calcolo è nel browser, quindi informativo; vale il prezzo confermato dall'operatore. |
 | Catalogo e classi rivisti | Il 16/12/2026 il PM ha tolto Chevrolet Captiva e Chevrolet Impala, ha chiesto «Ford Fusion» invece di «Ford Fusion (Nord America)», ha aggiunto BMW 7 Series e ha spostato i modelli: Comfort Class ora comprende Ford Fusion, Chrysler 300C, Cadillac CTS e Audi A7; Business Class Li Auto L7, BMW iX, Audi Q7, BYD Han ed EXEED VX con Hongqi H5. BMW 7 Series in First Class: proposta del team confermata dal PM il 16/12/2026. In «Tutti» le classi sono mescolate a ogni apertura. Foto di Classe V e BMW 7 Series da Wikimedia Commons: Classe V CC0; BMW 7 Series CC BY-SA 4.0 (Alexander-93, ritocco NearEMPTiness), che chiede di citare autore e licenza: il credito è in `fleet.js` e qui. Il 16/12/2026 il PM ha deciso: sul sito nessuna didascalia e nessun collegamento di credito (TL-37). Rischio: la licenza CC BY-SA chiede l'attribuzione dove si usa la foto; se serve, la foto BMW si sostituisce con una CC0 o con una foto propria. |
@@ -83,3 +85,30 @@
 | Prima di partire interattivo | Il 16/12/2026 il PM ha chiesto «Prima di partire» più interattivo e meno simile a un elenco. Calcolo di acconto e saldo per le sei mete con `splitFare` (centesimi, acconto €65,48, RAD TL-R03), condizioni come cartelli apribili, modi di pagamento come scelte. Nessun testo nuovo oltre ai fatti del RAD (TL-25). |
 | Licenze di terzi | GSAP 3.15.1 (`vendor/gsap/`, licenza GreenSock Standard «no charge») resta nel progetto accanto al codice in GNU AGPL v3: il Project Manager ha valutato le licenze compatibili per l'uso nel progetto e ha deciso di mantenere la libreria (16/12/2026). |
 | Hosting | GitHub Pages dal ramo `main`; il repository è pubblico. Indirizzo https://tcfb-foundation.github.io/taxilux/, senza dominio personalizzato. Pubblicazione automatica a ogni merge (decisione del 15/12/2026). Secondo la documentazione di GitHub, Pages non è destinato a ospitare gratuitamente un'attività commerciale online: rischio noto, da rivalutare prima di promuovere il sito. |
+
+### Foto da Wikimedia Commons (TL-40)
+
+| Modello | File | Licenza | Autore |
+|---|---|---|---|
+| Mercedes-Benz Classe S | [MERCEDES-BENZ S-CLASS (W223) China (28).jpg](https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_S-CLASS_(W223)_China_(28).jpg) | CC BY-SA 4.0 | Dinkun Chen |
+| Bentley Flying Spur | [Bentley Flying Spur (Mk III) Washington DC Metro Area, USA.jpg](https://commons.wikimedia.org/wiki/File:Bentley_Flying_Spur_(Mk_III)_Washington_DC_Metro_Area,_USA.jpg) | CC BY 4.0 | OWS Photography |
+| Bentley Mulsanne | [BENTLEY MULSANNE (2010) China.jpg](https://commons.wikimedia.org/wiki/File:BENTLEY_MULSANNE_(2010)_China.jpg) | CC BY-SA 4.0 | Dinkun Chen |
+| Hongqi H9 | [Hongqi H9 011.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H9_011.jpg) | CC BY-SA 4.0 | Jengtingchen |
+| Audi S8 | [Audi S8 (D5) Washington DC Metro Area, USA (1).jpg](https://commons.wikimedia.org/wiki/File:Audi_S8_(D5)_Washington_DC_Metro_Area,_USA_(1).jpg) | CC BY 4.0 | OWS Photography |
+| BMW 7 Series | [BMW 7-Series (G70) 750e 1X7A1895 (Hintergrund retuschiert).jpg](https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_1X7A1895_(Hintergrund_retuschiert).jpg) | CC BY-SA 4.0 | Alexander-93, ritocco NearEMPTiness |
+| Hongqi H5 | [Hongqi H5 II 003.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H5_II_003.jpg) | CC BY-SA 4.0 | Quzhouliulian |
+| Audi Q7 | [Audi Q7 55 TFSI quattro S Line 4M FL Mythos Black Metallic (3).jpg](https://commons.wikimedia.org/wiki/File:Audi_Q7_55_TFSI_quattro_S_Line_4M_FL_Mythos_Black_Metallic_(3).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| BMW iX | [2022 BMW iX xDrive 40 CRI 12 2021 2729.jpg](https://commons.wikimedia.org/wiki/File:2022_BMW_iX_xDrive_40_CRI_12_2021_2729.jpg) | CC BY-SA 4.0 | Mariordo (Mario Roberto Durán Ortiz) |
+| Li Auto L7 | [Li Auto L7 008.jpg](https://commons.wikimedia.org/wiki/File:Li_Auto_L7_008.jpg) | CC0 | Quzhouliulian |
+| Li Auto L7 (seconda foto) | [Li Auto L7 005.jpg](https://commons.wikimedia.org/wiki/File:Li_Auto_L7_005.jpg) | CC BY-SA 4.0 | JustAnotherCarDesigner |
+| EXEED VX | [Moscow, Exeed VX, Aug 2025 01.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_Exeed_VX,_Aug_2025_01.jpg) | CC0 | Retired electrician |
+| Audi A7 | [Audi A7 55 TFSI Quattro S Line 4K8 Mythos Black Metallic (6).jpg](https://commons.wikimedia.org/wiki/File:Audi_A7_55_TFSI_Quattro_S_Line_4K8_Mythos_Black_Metallic_(6).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Cadillac CTS | [Cadillac CTS III FL Black Raven (27).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_CTS_III_FL_Black_Raven_(27).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chrysler 300C | [CHRYSLER 300C (LD) China (2).jpg](https://commons.wikimedia.org/wiki/File:CHRYSLER_300C_(LD)_China_(2).jpg) | CC BY-SA 4.0 | Dinkun Chen |
+| Ford Fusion | [Ford Fusion (2nd generation) IMG 5310.jpg](https://commons.wikimedia.org/wiki/File:Ford_Fusion_(2nd_generation)_IMG_5310.jpg) | CC BY-SA 4.0 | Alexander Migl |
+| Mercedes-Benz Classe V | [2023 Mercedes-Benz V-Class 300d (W447) IMG 9812.jpg](https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_V-Class_300d_(W447)_IMG_9812.jpg) | CC BY-SA 4.0 | Alexander-93 |
+| Zeekr 009 | [Zeekr 009 020.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_009_020.jpg) | CC0 | JustAnotherCarDesigner |
+| Li Auto L9 | [Moscow, LiXiang L9, April 2025 01.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_LiXiang_L9,_April_2025_01.jpg) | CC0 | Retired electrician |
+| Li Auto L9 (seconda foto) | [Moscow, LiXiang L9, April 2025 03.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_LiXiang_L9,_April_2025_03.jpg) | CC0 | Retired electrician |
+| Cadillac Escalade | [Cadillac Escalade GMT K2XX black (1).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_GMT_K2XX_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chevrolet Express Explorer Limited SE | [Black Chevrolet Express Explorer conversion van at the 2020 Washington DC auto show (3).jpg](https://commons.wikimedia.org/wiki/File:Black_Chevrolet_Express_Explorer_conversion_van_at_the_2020_Washington_DC_auto_show_(3).jpg) | CC0 | John Sulu |

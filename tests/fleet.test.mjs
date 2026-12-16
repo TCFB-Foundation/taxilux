@@ -65,6 +65,32 @@ test('flotta: ogni modello ha foto e pagina fonte su https, o una foto del PM ne
   for (const file of Object.values(PM_PHOTOS)) assert.ok(packaged.includes(`'assets/fleet/${file}.jpg'`), `${file} nel pacchetto`);
 });
 
+// TL-40: foto scelte dal PM su Wikimedia Commons (licenze in DECISIONI.md); la foto di prima resta come riserva.
+const COMMONS_PHOTOS = ['Mercedes-Benz Classe S', 'Bentley Flying Spur', 'Bentley Mulsanne', 'Hongqi H9', 'Audi S8', 'BMW 7 Series', 'Hongqi H5', 'Audi Q7', 'BMW iX', 'Li Auto L7', 'EXEED VX', 'Audi A7', 'Cadillac CTS', 'Chrysler 300C', 'Ford Fusion', 'Mercedes-Benz Classe V', 'Zeekr 009', 'Li Auto L9', 'Cadillac Escalade', 'Chevrolet Express Explorer Limited SE'];
+
+test('TL-40: venti modelli con foto da Wikimedia Commons, due con una seconda foto', () => {
+  const commons = source => {
+    assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+\/1280px-[^/?]+$/, source.image);
+    assert.match(source.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, source.page);
+  };
+  for (const name of COMMONS_PHOTOS) {
+    const car = fleet.find(item => item.name === name);
+    assert.ok(car, name);
+    commons(car);
+    assert.ok(car.alternate && car.alternate.image !== car.image, `${name}: riserva diversa`);
+  }
+  const doubles = fleet.filter(car => car.second).map(car => car.name).sort();
+  assert.deepEqual(doubles, ['Li Auto L7', 'Li Auto L9']);
+  for (const car of fleet.filter(item => item.second)) {
+    commons(car.second);
+    assert.notEqual(car.second.image, car.image);
+  }
+  const decisions = read('docs/DECISIONI.md');
+  for (const car of fleet.filter(item => COMMONS_PHOTOS.includes(item.name))) {
+    for (const source of [car, car.second].filter(Boolean)) assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
+  }
+});
+
 test('capienza: 25 valori di riferimento e 3 da confermare con l\'operatore', () => {
   const missing = fleet.filter(car => !car.referenceSeats).map(car => car.name).sort();
   assert.deepEqual(missing, [...SEATS_TO_CONFIRM].sort());
