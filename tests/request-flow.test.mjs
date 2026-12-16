@@ -1,35 +1,37 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildLink, requestFlow } from './helpers.mjs';
+import { buildLink, pricing, requestFlow } from './helpers.mjs';
 
 const { initial, next } = requestFlow;
-const choose = (state = initial) => next(state, { type: 'chooseDestination', destination: 'Sestriere', price: '€335' });
+// TL-35: la meta si sceglie con l'id stabile; il prezzo non sta nello stato, si ricalcola da pricing.js.
+const choose = (state = initial) => next(state, { type: 'chooseDestination', route: 'sestriere' });
 
 test('stato iniziale: passo Meta, nessuna scelta, immutabile', () => {
-  assert.deepEqual({ ...initial }, { step: 'meta', destination: '', price: '', vehicleClass: '' });
+  assert.deepEqual({ ...initial }, { step: 'meta', route: '', vehicleClass: '' });
   assert.ok(Object.isFrozen(initial));
   assert.deepEqual([...requestFlow.steps], ['meta', 'auto', 'invio']);
 });
 
-test('Meta → Auto: la meta e il prezzo pubblicato passano nello stato', () => {
+test('Meta → Auto: la meta passa nello stato con il suo id, senza prezzo', () => {
   const state = choose();
-  assert.deepEqual({ ...state }, { step: 'auto', destination: 'Sestriere', price: '€335', vehicleClass: '' });
+  assert.deepEqual({ ...state }, { step: 'auto', route: 'sestriere', vehicleClass: '' });
   assert.ok(Object.isFrozen(state));
   assert.equal(initial.step, 'meta', 'lo stato precedente non cambia');
 });
 
-test('Meta: meta vuota, troppo lunga o prezzo non pubblicato non cambiano lo stato', () => {
+test('Meta: meta sconosciuta, nome tradotto o valore non valido non cambiano lo stato', () => {
   for (const action of [
-    { type: 'chooseDestination', destination: '   ', price: '€335' },
-    { type: 'chooseDestination', destination: 'x'.repeat(81), price: '€335' },
-    { type: 'chooseDestination', destination: 'Sestriere', price: '335' },
-    { type: 'chooseDestination', destination: 'Sestriere', price: '€33,5' },
-    { type: 'chooseDestination', destination: 42, price: '€335' },
+    { type: 'chooseDestination', route: '   ' },
+    { type: 'chooseDestination', route: 'Sestriere' },
+    { type: 'chooseDestination', route: 'milano' },
+    { type: 'chooseDestination', route: 42 },
+    { type: 'chooseDestination', destination: 'Sestriere', price: '€335' },
   ]) assert.equal(next(initial, action), initial, JSON.stringify(action));
 });
 
-test('Auto → Invio: solo le cinque classi previste, e mai prima della meta', () => {
+test('Auto → Invio: solo le classi del sistema tariffario o «any», e mai prima della meta', () => {
   const auto = choose();
+  assert.deepEqual([...requestFlow.classes], ['comfort', 'business', 'first', 'signature', 'lounge', 'special', 'any']);
   for (const vehicleClass of ['first', 'business', 'comfort', 'lounge', 'special', 'any']) {
     const state = next(auto, { type: 'chooseClass', vehicleClass });
     assert.equal(state.step, 'invio');
@@ -42,7 +44,7 @@ test('Auto → Invio: solo le cinque classi previste, e mai prima della meta', (
 test('Indietro: Invio → Auto → Meta conservando le scelte; da Meta non cambia nulla', () => {
   const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'comfort' });
   const auto = next(invio, { type: 'back' });
-  assert.deepEqual({ ...auto }, { step: 'auto', destination: 'Sestriere', price: '€335', vehicleClass: 'comfort' });
+  assert.deepEqual({ ...auto }, { step: 'auto', route: 'sestriere', vehicleClass: 'comfort' });
   const meta = next(auto, { type: 'back' });
   assert.equal(meta.step, 'meta');
   assert.equal(next(meta, { type: 'back' }), meta);
@@ -56,10 +58,12 @@ test('Annulla: torna allo stato iniziale da ogni passo', () => {
 
 test('nuova meta dal passo Invio: si torna ad Auto con la nuova meta', () => {
   const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'business' });
-  const state = next(invio, { type: 'chooseDestination', destination: 'Torino', price: '€100' });
+  const state = next(invio, { type: 'chooseDestination', route: 'torino' });
   assert.equal(state.step, 'auto');
-  assert.equal(state.destination, 'Torino');
-  assert.equal(state.price, '€100');
+  assert.equal(state.route, 'torino');
+  // La classe resta, il prezzo segue la nuova meta: nessun importo vecchio nello stato.
+  assert.equal(state.vehicleClass, 'business');
+  assert.equal(pricing.getRouteFare(state.route, state.vehicleClass), 10000);
 });
 
 test('azioni sconosciute o malformate: stesso stato', () => {
@@ -83,4 +87,38 @@ test('Facade: un prezzo non pubblicato non entra nel messaggio', () => {
   const text = new URL(buildLink('whatsapp', { destination: 'Sestriere', price: '€9 & x' })).searchParams.get('text');
   assert.match(text, /Destinazione: Sestriere\n/);
   assert.doesNotMatch(text, /€9/);
+});
+
+// TL-35: messaggio con classe e prezzo calcolato, mai la tariffa base Business Class.
+const SESTRIERE_FIRST = { total: 46900, deposit: 6548, balance: 40352 };
+
+test('Facade TL-35: WhatsApp ed email con meta, classe, prezzo, acconto e saldo (IT)', () => {
+  const options = { locale: 'it', pickup: 'Aeroporto di Torino', destination: 'Sestriere', vehicleClass: 'First Class', fare: SESTRIERE_FIRST };
+  const text = new URL(buildLink('whatsapp', options)).searchParams.get('text');
+  assert.equal(text, 'Buongiorno,\n\nvorrei richiedere un transfer.\n\nPartenza: Aeroporto di Torino\nDestinazione: Sestriere\nClasse: First Class\n\nPrezzo del transfer: €469\nAcconto: €65,48\nSaldo: €403,52\n\nData e orario:\nNumero di passeggeri:\n\nGrazie.');
+  const email = new URL(buildLink('email', options));
+  assert.equal(email.searchParams.get('subject'), 'Richiesta transfer TaxiLux — Sestriere, First Class');
+  assert.equal(email.searchParams.get('body'), text);
+  assert.doesNotMatch(text, /€335/, 'mai la tariffa base Business Class');
+});
+
+test('Facade TL-35: messaggio inglese con importi in formato inglese', () => {
+  const options = { locale: 'en', pickup: 'Turin Airport', destination: 'Sestriere', vehicleClass: 'First Class', fare: SESTRIERE_FIRST };
+  const text = new URL(buildLink('whatsapp', options)).searchParams.get('text');
+  assert.equal(text, 'Hello,\n\nI would like to request a transfer.\n\nPickup: Turin Airport\nDestination: Sestriere\nClass: First Class\n\nTransfer price: €469\nDeposit: €65.48\nRemaining balance: €403.52\n\nDate and time:\nNumber of passengers:\n\nThank you.');
+});
+
+test('Facade TL-35: classe indifferente → prezzo «da», indicativo, senza saldo', () => {
+  const text = new URL(buildLink('whatsapp', { locale: 'it', pickup: 'Aeroporto di Torino', destination: 'Sestriere', vehicleClass: 'Indifferente (da confermare)', fare: { total: 30200, deposit: 6548, balance: 23652 }, estimate: true })).searchParams.get('text');
+  assert.match(text, /Prezzo del transfer: da €302 \(indicativo, classe, auto e prezzo confermati dall’operatore\)/);
+  assert.match(text, /Acconto: €65,48/);
+  assert.doesNotMatch(text, /Saldo/);
+});
+
+test('Facade TL-35: caratteri speciali codificati; telefono invariato', () => {
+  const link = buildLink('whatsapp', { locale: 'it', pickup: 'A & B', destination: 'Sauze d’Oulx #1', vehicleClass: 'Comfort Class', fare: { total: 24900, deposit: 6548, balance: 18352 } });
+  const url = new URL(link);
+  assert.deepEqual([...url.searchParams.keys()], ['text']);
+  assert.match(url.searchParams.get('text'), /Destinazione: Sauze d’Oulx #1\nClasse: Comfort Class/);
+  assert.equal(buildLink('phone', { locale: 'it', fare: SESTRIERE_FIRST, destination: 'Sestriere' }), 'tel:+393509234138');
 });

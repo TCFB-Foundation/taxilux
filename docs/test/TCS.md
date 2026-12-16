@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.20.1 |
+| Riferimento | TL-TCS-ver1.22.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.20.1 |
+| Versione | 1.22.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,8 @@
 | 16/12/2026 | 1.19.0 | Nuovo TC-TL-34 (TL-32). | Denis7Kom (DK) |
 | 16/12/2026 | 1.20.0 | Nuovo TC-TL-35 (TL-33). | Denis7Kom (DK) |
 | 16/12/2026 | 1.20.1 | TC-TL-04 e TC-TL-23 con 28 modelli e classi mescolate (TL-34). | Denis7Kom (DK) |
+| 16/12/2026 | 1.21.0 | Nuovo TC-TL-36 (TL-35). | Denis7Kom (DK) |
+| 16/12/2026 | 1.22.0 | Nuovo TC-TL-37; TC-TL-05, 17 e 29 con prezzi per classe (TL-35). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -99,6 +101,8 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-33 | «Chiama» in evidenza e animato | TL-R02, TL-NF06 | — |
 | TC-TL-34 | Percorso delle città fluido | TL-NF06 | — |
 | TC-TL-35 | Nessuna barra di scorrimento orizzontale | TL-NF01 | — |
+| TC-TL-36 | Matrice delle tariffe per classe | TL-R03 | — |
+| TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
 
 ### 1.1 Presentazione e lingua
 
@@ -289,11 +293,11 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 | Input | Valore |
 |---|---|
-| Meta | Sestriere (€335) |
-| Classe | SUV |
+| Meta | Sestriere (da €302) |
+| Classe | First Class (TL-35; prima SUV) |
 | Lingue | it, en |
 
-**Oracolo.** Il testo di WhatsApp contiene «Destinazione: Sestriere — €335», «Partenza: Aeroporto di Torino» e «Modello preferito: Classe SUV» (EN «Destination: Sestriere — €335», «Pickup: Turin Airport», «Preferred vehicle: SUV class»); l'oggetto email termina con «Sestriere, Classe SUV»; destinatari di TaxiLux; nessun messaggio parte da solo. Senza JavaScript il pannello resta nascosto e le sei tariffe restano leggibili.
+**Oracolo.** Dal TL-35 il testo di WhatsApp contiene «Partenza: Aeroporto di Torino», «Destinazione: Sestriere», «Classe: First Class», «Prezzo del transfer: €469», «Acconto: €65,48», «Saldo: €403,52» (EN «Transfer price: €469», «Deposit: €65.48», «Remaining balance: €403.52»). Fino al TL-34: «Destinazione: Sestriere — €335», «Partenza: Aeroporto di Torino» e «Modello preferito: Classe SUV» (EN «Destination: Sestriere — €335», «Pickup: Turin Airport», «Preferred vehicle: SUV class»); l'oggetto email termina con «Sestriere, Classe SUV»; destinatari di TaxiLux; nessun messaggio parte da solo. Senza JavaScript il pannello resta nascosto e le sei tariffe restano leggibili.
 
 ### TC-TL-19 · Mappa delle tariffe e tabellone
 
@@ -506,7 +510,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Scegliere «Fattura».
 5. Aprire la pagina senza JavaScript.
 
-**Oracolo.** 1: €65,48 / €34,52 / €100 (EN €65.48 / €34.52), barra al 65,48 %, «Richiedi un transfer per Torino». 2: Serre Chevalier €65,48 / €415,52 / €481, barra 13,61 %, email con «Serre Chevalier» nell'oggetto; Montgenèvre €286,52 / €352. 3: pannello aperto, l'altro chiuso. 4: solo «Fattura» premuta. 5: cifre di Torino, pannelli visibili, pulsante con l'email generica. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: €65,48 / €34,52 / €100 (EN €65.48 / €34.52), barra al 65,48 %, «Richiedi un transfer per Torino» (Torino e Business Class di serie, TL-35). Con Sestriere e First Class: €65,48 / €403,52 / €469, barra 13,96 %. 2: Serre Chevalier €65,48 / €415,52 / €481, barra 13,61 %, email con «Serre Chevalier» nell'oggetto; Montgenèvre €286,52 / €352. 3: pannello aperto, l'altro chiuso. 4: solo «Fattura» premuta. 5: cifre di Torino, pannelli visibili, pulsante con l'email generica. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-30 · Ingressi di sezione
 
@@ -611,6 +615,44 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Oracolo.** 1: 0 a ogni passo e a ogni larghezza. 2: la finestra non scorre di lato (`scrollX` resta 0) e non compare la barra orizzontale.
 
+### TC-TL-36 · Matrice delle tariffe per classe
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-36 |
+| Test frame | — |
+
+**Pre-condizione.** `npm test` (node:test) e `deno test --allow-read tests/`.
+
+**Flusso di eventi**
+
+1. Confrontare le 36 combinazioni meta × classe di `pricing.getRouteFare` con la matrice del PM scritta a mano in `tests/pricing.test.mjs`.
+2. Provare arrotondamenti (636,50 → 637; 100,49 → 100; 100,50 → 101), minimo (€65,48), acconto e saldo.
+3. Provare classi e mete sconosciute, importi negativi, `null`, `undefined`, `NaN`, `Infinity`, non interi.
+4. Formattare €469, €65,48 (IT) e €65.48 (EN).
+
+**Oracolo.** 1: 36 su 36 uguali (Sestriere First Class €469, Signature €637). 2: come indicato; acconto sempre €65,48, saldo mai negativo, acconto + saldo = prezzo. 3: errore `RangeError` per ognuno. 4: come indicato. Nessun coefficiente o importo scritto a mano in `site.js`, `booking.js`, `request-flow.js`.
+
+### TC-TL-37 · Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire»
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-37 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440, 390 e 320 px; nessun messaggio viene inviato.
+
+**Flusso di eventi**
+
+1. Leggere i prezzi delle sei fermate della mappa.
+2. Scegliere Sestriere: leggere le classi offerte, la loro capienza e il prezzo.
+3. Scegliere First Class: leggere riepilogo, prezzo, acconto, saldo, biglietto, collegamenti WhatsApp, email e telefono.
+4. Indietro, scegliere Comfort Class; Indietro due volte, scegliere Torino, poi Comfort Class; poi «Indifferente».
+5. In «Prima di partire» scegliere Sestriere e First Class.
+6. Ripetere da tastiera (Invio sulla fermata, Tab, Invio) e misurare lo scorrimento orizzontale.
+
+**Oracolo.** 1: «da €90», «da €249», «da €302», «da €302», «da €317», «da €433» (EN «from»). 2: Comfort €302 (1–4), Business €335 (1–3), First €469 (1–2), Lounge €452 (2–6), Special One €570 (Group & Access, 6–12), «Indifferente» da €302; Signature Class assente (nessun modello). 3: «Aeroporto di Torino → Sestriere · First Class · €469»; €469 / €65,48 / €403,52 (EN €65.48 / €403.52); biglietto «Sestriere | First Class | €469» con timbro «Richiesta»; messaggio come TC-TL-17; telefono `tel:+393509234138`. 4: Comfort €302 / €236,52; Torino: €90, €100, €140, €135, €170, da €90; Comfort €90 / €24,52; Indifferente «da €90», saldo «da confermare», messaggio «indicativo» senza saldo. 5: €65,48 / €403,52 / €469, barra 13,96 %, mete €140, €388, €469, €469, €493, €673, classi €302, €335, €469, €452, €570, email con «Classe: First Class» e «Prezzo del transfer: €469». 6: dalla fermata Serre Chevalier il focus va a Comfort, Tab + Invio sceglie Business (€481) e porta il focus su WhatsApp; scorrimento orizzontale 0. Nessun errore in console.
+
 ### 1.3 Tariffe e condizioni
 
 ### TC-TL-05 · Tariffe, acconto e saldo
@@ -630,9 +672,9 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 | Input | Valore |
 |---|---|
-| Elenco di riferimento (RAD TL-R03) | Torino 100, Sauze d’Oulx 277, Sestriere 335, Breuil-Cervinia 335, Montgenèvre 352, Serre Chevalier 481 euro |
+| Elenco di riferimento (RAD TL-R03) | Prezzi «da» (TL-35): Torino 90, Sauze d’Oulx 249, Sestriere 302, Breuil-Cervinia 302, Montgenèvre 317, Serre Chevalier 433 euro; tariffe base Business Class 100, 277, 335, 335, 352, 481 |
 
-**Oracolo.** Gli importi coincidono con l'elenco fisso del RAD in entrambe le lingue, non soltanto tra IT ed EN. L'importo minimo e l'acconto sono €65,48 (EN: €65.48) e il saldo su €100 è €34,52 (EN: €34.52). Gli extra da concordare sono espliciti.
+**Oracolo.** Sulla mappa ogni meta ha «da»/«from» davanti al prezzo. Gli importi coincidono con l'elenco fisso del RAD in entrambe le lingue, non soltanto tra IT ed EN. L'importo minimo e l'acconto sono €65,48 (EN: €65.48) e il saldo su €100 è €34,52 (EN: €34.52). Gli extra da concordare sono espliciti.
 
 ### TC-TL-06 · Attesa e cancellazione
 

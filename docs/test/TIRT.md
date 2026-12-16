@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.10.0 |
+| Riferimento | TL-TIRT-ver1.11.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.10.0 |
+| Versione | 1.11.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.9.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | Esecuzione 11 (TL-30…TL-33). | Denis7Kom (DK) |
+| 16/12/2026 | 1.11.0 | Esecuzione 12 (TL-34, TL-35). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -257,7 +258,29 @@ Casi nuovi delle schede TL-30…TL-33 e regressione, sul ramo `fix/tl-33-scorrim
 | TC-TL-34 | — | Claude | 16/12/2026 | PASS | Linea dello schema 1 → 0,91 → 0,69 → 0,36 → 0,12 → 0 ogni 200 ms; mappa iniziale da 0,92 a 0 in 1,6 s; senza JavaScript schema completo. |
 | TC-TL-35 | — | Claude | 16/12/2026 | PASS | 0 a ogni passo (3 larghezze × levetta accesa/spenta); con un elemento largo 3000 px `scrollX` resta 0. La barra vista dal PM non è stata riprodotta: browser e sistema del PM non noti. |
 
-## 13. Riepilogo
+## 13. Esecuzione 12 · 16/12/2026 · catalogo TL-34 e tariffe per classe TL-35
+
+Casi nuovi di TL-35, casi toccati da TL-34 e TL-35 e regressione, sul ramo `feat/tl-35-tariffe-per-classe` (che contiene TL-34), pacchetto servito da `/taxilux/`. Gli altri casi conservano l'esito dell'esecuzione 11. Ambiente nel [TIR](TIR.md) §4.9, misure nel [Test Report](TEST_REPORT.md) §16.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-04 | — | Claude | 16/12/2026 | PASS | Conteggi Special One 2, Tutti 28, First 6, Business 6, Comfort 8, Lounge 6; email della Sprinter con il modello; in «Tutti» classi alternate. |
+| TC-TL-05 | — | Claude | 16/12/2026 | PASS | Mappa: da €90, €249, €302, €302, €317, €433 (EN «from»); minimo e acconto €65,48; saldo €34,52 su €100 (Torino, Business). |
+| TC-TL-08 | — | Claude | 16/12/2026 | PASS | 80 fermate di tabulazione; la prima fermata si annuncia «Scegli Torino, da €90». |
+| TC-TL-09 | — | Claude | 16/12/2026 | PASS | Nessuno scorrimento orizzontale da 320 a 1440 px in IT ed EN, anche con il pannello della richiesta aperto. |
+| TC-TL-10 | — | Claude | 16/12/2026 | PASS | 28 schede, 28 email e 28 WhatsApp; le foto non raggiungibili dall'ambiente di prova sono nascoste senza rompere la scheda. |
+| TC-TL-13 | — | Claude | 16/12/2026 | PASS | 18 misure a 390 px: LCP 772–824 ms, `H1#heading`; CLS 0,014 / 0,049. Sotto i 2,5 s del caso. |
+| TC-TL-17 | — | Claude | 16/12/2026 | PASS | Messaggio Sestriere First Class: «Prezzo del transfer: €469», «Acconto: €65,48», «Saldo: €403,52» (EN in formato inglese); oggetto «… — Sestriere, First Class». |
+| TC-TL-23 | — | Claude | 16/12/2026 | PASS | Nastro a 71 px/s, 28 copie nascoste, pause e frecce come prima. |
+| TC-TL-27 | — | Claude | 16/12/2026 | PARZIALE | LCP oltre gli 800 ms del caso in 12 misure su 18 (mediana circa 800 ms). |
+| TC-TL-28 | — | Claude | 16/12/2026 | PASS | Rapier pronto in 539 ms, fermo dopo 2,75 s; comandi come prima. |
+| TC-TL-29 | — | Claude | 16/12/2026 | PASS | Torino e Business di serie €65,48 / €34,52 / €100; Sestriere e First €65,48 / €403,52 / €469, barra 13,96 %. |
+| TC-TL-30 | — | Claude | 16/12/2026 | PASS | Ingressi di autisti, servizi e inclusi invariati. |
+| TC-TL-31 | — | Claude | 16/12/2026 | PASS | 14 pagine, 0 sovrapposizioni. |
+| TC-TL-36 | — | Claude | 16/12/2026 | PASS | 128 test con `npm test` e con `deno test`: 36 combinazioni su 36, arrotondamenti, minimo, acconto, saldo, valori non validi, formato. |
+| TC-TL-37 | — | Claude | 16/12/2026 | PASS | Tutti i punti dell'oracolo in IT ed EN a 1440, 390 e 320 px; tastiera; nessun errore in console. Nessun messaggio inviato. |
+
+## 14. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -272,6 +295,7 @@ Casi nuovi delle schede TL-30…TL-33 e regressione, sul ramo `fix/tl-33-scorrim
 | 9 (stato aggiornato dei 28 casi) | 27 | 1 | 0 | 0 |
 | 10 (stato aggiornato dei 31 casi) | 29 | 2 | 0 | 0 |
 | 11 (stato aggiornato dei 35 casi) | 33 | 2 | 0 | 0 |
+| 12 (stato aggiornato dei 37 casi) | 35 | 2 | 0 | 0 |
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

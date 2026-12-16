@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.0.4 |
+| Riferimento | TL-MM-ver1.0.5 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.4 |
+| Versione | 1.0.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -20,6 +20,7 @@
 | 15/12/2026 | 1.0.2 | Ruolo di DK aggiornato secondo il Team Contract firmato. | Denis7Kom (DK) |
 | 16/12/2026 | 1.0.3 | Classi e passeggeri (TL-24). | Denis7Kom (DK) |
 | 16/12/2026 | 1.0.4 | TL-34: conteggi del catalogo. | Denis7Kom (DK) |
+| 16/12/2026 | 1.0.5 | Cambiare tariffe e coefficienti in pricing.js (TL-35). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -49,6 +50,8 @@ Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](
 ## 2. Funzioni
 
 ### 2.1. Cambiare una tariffa
+
+Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in `pricing.js` (`routes`, `multipliers`, `MINIMUM_FARE_CENTS`, `DEPOSIT_CENTS`). Cambi lì un valore e si aggiornano mappa, richiesta, biglietto, «Prima di partire» e messaggi. Poi aggiorna nelle due pagine i prezzi «da» e gli esempi di «Prima di partire» scritti per chi non ha JavaScript: `node scripts/check-site.mjs` segnala quelli che non coincidono. Aggiorna anche la matrice in `tests/pricing.test.mjs` (scritta a mano, non calcolata) e TL-R03 nel RAD. I passi sotto valgono per le versioni precedenti al TL-35.
 
 | Passi | Riferimento |
 |---|---|

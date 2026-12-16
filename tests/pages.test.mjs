@@ -54,10 +54,10 @@ test('percorsi relativi: nessun percorso assoluto e ogni risorsa locale esiste',
   }
 });
 
-test('script: fleet, booking, images, request-flow, gsap, motion, site in quest\'ordine e con defer', () => {
+test('script: fleet, pricing, booking, images, request-flow, gsap, motion, site in quest\'ordine e con defer', () => {
   for (const language of ['it', 'en']) {
     const scripts = [...html[language].matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
-    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'booking.js', 'images.js', 'request-flow.js', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'motion.js', 'sky.js', 'trunk.js', 'site.js']);
+    assert.deepEqual(scripts.map(match => match[1].replace(/^\.\.\//, '')), ['fleet.js', 'pricing.js', 'booking.js', 'images.js', 'request-flow.js', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'motion.js', 'sky.js', 'trunk.js', 'site.js']);
     for (const match of scripts) assert.match(match[0], /\bdefer\b/);
   }
 });
@@ -111,7 +111,7 @@ test('redesign v2 (TL-10): apertura con mappa delle linee, tariffe sulle fermate
     assert.ok(route, `${language}: mappa delle linee mancante`);
     assert.equal(route[1], note);
     assert.match(route[0], /<svg class="route-lines"[^>]*aria-hidden="true"/, `${language}: linee non decorative`);
-    assert.equal((route[0].match(/<article class="tariff">/g) ?? []).length, 6, `${language}: tariffe fuori dalla mappa`);
+    assert.equal((route[0].match(/<article class="tariff" data-route="[a-z]+">/g) ?? []).length, 6, `${language}: tariffe fuori dalla mappa`);
   }
   const css = read('style.css');
   for (let stop = 1; stop <= 6; stop++) {
@@ -134,7 +134,10 @@ test('richiesta in tre passi (TL-11): pannello nascosto senza JavaScript, passi 
     const panel = html[language].match(/<section class="request" id="request"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(panel, /^<section class="request" id="request" aria-labelledby="request-heading" hidden>/, `${language}: il pannello deve partire nascosto`);
     assert.deepEqual([...panel.matchAll(/<li data-step="([a-z]+)">/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
-    assert.deepEqual([...panel.matchAll(/data-class="([a-z]+)"/g)].map(m => m[1]), ['first', 'business', 'comfort', 'lounge', 'special', 'any']);
+    // TL-35: i pulsanti delle classi (con prezzo) li crea site.js da pricing.js e fleet.js.
+    assert.match(panel, /<div class="request-classes" role="group" aria-labelledby="request-classes-label"><\/div>/);
+    assert.deepEqual([...panel.matchAll(/data-fare="([a-z]+)"/g)].map(m => m[1]), ['total', 'deposit', 'balance']);
+    assert.match(panel, /<p class="request-confirm">/, `${language}: conferma dell'operatore`);
     assert.deepEqual([...panel.matchAll(/data-channel="([a-z]+)"/g)].map(m => m[1]), ['whatsapp', 'email', 'phone']);
     assert.doesNotMatch(panel, /\bhref=/, `${language}: i collegamenti si compongono solo dopo la scelta`);
   }

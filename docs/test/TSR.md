@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.9.0 |
+| Riferimento | TL-TSR-ver1.10.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.8.1 | Esecuzione 9 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.2 | Esecuzione 10 accettata dal PM. | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Esecuzione 11. | Denis7Kom (DK) |
+| 16/12/2026 | 1.10.0 | Esecuzione 12. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -73,6 +74,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 **Esecuzione 11 (16/12/2026):** 114 test, 114 passati, con `npm test` e con `deno test`.
 
+**Esecuzione 12 (16/12/2026):** 128 test, 128 passati, con `npm test` e con `deno test`.
+
 **Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
 
 Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
@@ -102,7 +105,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
 | Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
-| Tariffe e condizioni | TC-TL-05, 06, 29 | 3 PASS (29 nell'esecuzione 10; 06 PASS dall'esecuzione 5) |
+| Tariffe e condizioni | TC-TL-05, 06, 29, 36, 37 | 5 PASS (05, 29, 36, 37 nell'esecuzione 12) |
 | Contenuti | TC-TL-14 | 1 PASS (testi del redesign approvati da DK il 16/12/2026) |
 | Rilascio e prestazioni | TC-TL-11, 13 | 2 PASS (esecuzione 5, 11 sul sito pubblico) |
 
@@ -141,3 +144,5 @@ Dopo l'esecuzione 9 (pagina più lunga, racconto a scorrimento, cielo su GPU e b
 Dopo l'esecuzione 10 (cartelli, classi di servizio, «Prima di partire», ingressi di sezione e testi senza sovrapposizioni TL-23…TL-27, 31 casi): 29 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per una misura LCP a 808 ms su 18). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 Dopo l'esecuzione 11 (lingua, «Chiama», percorso delle città e scorrimento orizzontale TL-30…TL-33, 35 casi): 33 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per 10 misure LCP su 36 oltre 800 ms). Nessun incidente. Accettazione del Project Manager in attesa.
+
+Dopo l'esecuzione 12 (catalogo TL-34 e tariffe per classe TL-35, 37 casi): 35 PASS e 2 PARZIALE (TC-TL-07; TC-TL-27 per 12 misure LCP su 18 oltre 800 ms). Nessun incidente. Accettazione del Project Manager in attesa.

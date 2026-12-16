@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.7.0 |
+| Riferimento | TL-TIR-ver1.8.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 16/12/2026 | 1.5.0 | Ambiente dell'esecuzione 9. | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Esecuzione 10. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Esecuzione 11. | Denis7Kom (DK) |
+| 16/12/2026 | 1.8.0 | Esecuzione 12. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -157,6 +158,17 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux, anche con barre di scorrimento classiche (15 px); 320–1440 px; levetta spenta, senza JavaScript |
 | Pacchetto | Output di `node scripts/package-site.mjs`, 32 file (4 131 175 byte) |
 | Limite | Il browser e il sistema in cui il PM ha visto la barra orizzontale non sono noti; foto dei modelli da siti esterni non raggiungibili dall'ambiente di prova |
+
+### 4.9 Esecuzione 12
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 12 · 16/12/2026 · schede TL-34 (#109), TL-35 (#111) |
+| Codice | Ramo `feat/tl-35-tariffe-per-classe` (con TL-34) su `main` dopo TL-33 |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 128 test, 128 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN a 320, 390 e 1440 px; tastiera |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 33 file (4 148 236 byte) |
+| Limite | Foto dei modelli da siti esterni e da Wikimedia Commons non raggiungibili dall'ambiente di prova (le due foto di Commons sono state caricate nel browser del PM); nessun messaggio inviato |
 
 ## 5. Test Incident Report
 

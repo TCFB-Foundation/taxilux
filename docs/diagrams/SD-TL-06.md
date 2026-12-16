@@ -4,7 +4,7 @@
 |---|---|
 | ID | SD-TL-06 |
 | Tipo | Sequence diagram |
-| Versione | 1.0 |
+| Versione | 1.1 |
 | Data | 16/12/2026 |
 | Autori | Denis7Kom (DK) |
 | In riferimento a | UC-TL-01 (1.a4), UC-TL-04 · RAD 3.4.4 |
@@ -18,7 +18,7 @@ sequenceDiagram
   participant R as requestFlow.next
   participant F as BookingFacade
   participant X as App di contatto
-  U->>M: Attiva la fermata Sestriere (€335)
+  U->>M: Attiva la fermata Sestriere (da €302; con First Class €469, TL-35)
   M->>R: next(stato, chooseDestination)
   R-->>P: passo Auto, meta e prezzo
   P-->>U: Pannello visibile, focus sulla prima classe
