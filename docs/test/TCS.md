@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.26.0 |
+| Riferimento | TL-TCS-ver1.27.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.26.0 |
+| Versione | 1.27.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -49,6 +49,7 @@
 | 16/12/2026 | 1.24.0 | Nuovo TC-TL-39 (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.25.0 | Nuovo TC-TL-40 (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.26.0 | Nuovo TC-TL-41 (TL-43). | Denis7Kom (DK) |
+| 16/12/2026 | 1.27.0 | Nuovo TC-TL-42 (TL-44). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -113,6 +114,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
 | TC-TL-40 | App installabile e uso senza rete | TL-NF07 | — |
 | TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
+| TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -733,6 +735,23 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Aprire un collegamento email della politica senza inviare.
 
 **Oracolo.** 1: «© 2026 TaxiLux Torino. Tutti i diritti riservati.» (EN «All rights reserved.») e collegamento a `#politica` (EN `#policy`). 2: la pagina scende alla sezione; 13 capitoli, ognuno si apre e si chiude, fuoco visibile. 3: due ore dall’arrivo effettivo del volo e cancellazione gratuita fino a un’ora prima, come nelle FAQ. 4: destinatario taxilux@gmail.com, oggetto «Politica aziendale TaxiLux» (EN «TaxiLux company policy»). Nessuno scorrimento orizzontale, nessun errore JS.
+
+### TC-TL-42 · Recensioni d’esempio
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-42 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440, 820 e 390 px.
+
+**Flusso di eventi**
+
+1. Aprire `#recensioni` (EN `#reviews`).
+2. Leggere cartello, numero di schede, stelle e didascalie.
+3. Con lo screen reader leggere una valutazione.
+
+**Oracolo.** 1: la sezione sta tra «I nostri autisti» e le domande frequenti. 2: cartello «Esempi» (EN «Examples»); 6 schede, valutazioni 5, 5, 5, 5, 4, 5; tratte, classi e autisti sono quelli del sito; 3 colonne a 1440, 2 a 820, 1 a 390. 3: «5 stelle su 5» (EN «5 out of 5 stars»). Nessuno scorrimento orizzontale, nessun errore JS.
 
 ### 1.3 Tariffe e condizioni
 
