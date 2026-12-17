@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.15.0 |
+| Riferimento | TL-TIRT-ver1.16.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -40,6 +40,7 @@
 | 16/12/2026 | 1.13.0 | Esecuzione 14: TC-TL-39 e regressione della flotta (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Esecuzione 14 accettata, progetto concluso per il PM; esecuzione 15 (TL-41). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Esecuzione 16: TC-TL-40 (TL-42). | Denis7Kom (DK) |
+| 16/12/2026 | 1.16.0 | Esecuzione 17: TC-TL-41 (TL-43). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -328,7 +329,15 @@ Caso nuovo di TL-42 sul ramo `feat/tl-42-pwa`, con il pacchetto servito su `loca
 |---|---|---|---|---|---|
 | TC-TL-40 | — | Claude | 17/12/2026 | PASS | IT ed EN registrano lo stesso service worker (`/taxilux/sw.js`, ambito `/taxilux/`); manifest IT apre `/taxilux/`, EN `/taxilux/en/`. Cache `taxilux-v1` con 38 voci. Senza rete `/`, `/en/` e `/en/#fleet` si aprono con stile, 5 caratteri caricati e 28 schede; nessun errore JS. Limite: installazione reale su Android, iPhone e computer non provata; punto 4 (versione nuova con la rete) coperto dal test automatico di `tests/pwa.test.mjs`. |
 
-## 18. Riepilogo
+## 18. Esecuzione 17 · 17/12/2026 · copyright e politica aziendale TL-43
+
+Caso nuovo di TL-43 sul ramo `feat/tl-43-politica`. Gli altri casi conservano l'esito dell'esecuzione 16.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-41 | — | Claude | 17/12/2026 | PASS | Piè di pagina IT ed EN con copyright e collegamento; il clic porta a `#politica`; 13 capitoli per lingua; Invio apre e Spazio chiude un capitolo, contorno di fuoco visibile; testo a 17 px; attesa e cancellazione uguali alle FAQ (test automatico); 0 px di scorrimento orizzontale a 1440 (IT) e 390 px (EN); nessun errore JS. Limite: contenuto giuridico non verificato da un legale. |
+
+## 19. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -348,6 +357,7 @@ Caso nuovo di TL-42 sul ramo `feat/tl-42-pwa`, con il pacchetto servito su `loca
 | 14 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 | 15 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 | 16 (stato aggiornato dei 40 casi) | 38 | 2 | 0 | 0 |
+| 17 (stato aggiornato dei 41 casi) | 39 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
@@ -356,6 +366,8 @@ Caso nuovo di TL-42 sul ramo `feat/tl-42-pwa`, con il pacchetto servito su `loca
 **Esecuzione 15 accettata:** non dichiarata in forma esplicita; il Project Manager ha unito TL-41 (#124) il 16/12/2026.
 
 **Esecuzione 16 accettata:** in attesa del Project Manager.
+
+**Esecuzione 17 accettata:** in attesa del Project Manager.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

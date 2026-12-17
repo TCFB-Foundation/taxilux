@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.12 |
+| Riferimento | TL-DSN-ver1.17.13 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.12 |
+| Versione | 1.17.13 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -48,6 +48,7 @@
 | 16/12/2026 | 1.17.10 | Foto scelte e fine della rimessa (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.11 | Montgenèvre e nastro continuo (TL-41). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.12 | Icona dell'app (TL-42). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.13 | Politica aziendale e piè di pagina (TL-43). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -150,6 +151,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
 
 **Icona dell'app (TL-42).** Le icone dell'app nascono da `favicon.svg`: la sagoma dorata #c19b51 della Mole su fondo #111110. Versione 192 e 512 con angoli arrotondati; versione maskable a fondo pieno con la sagoma al 62 % (resta dentro la zona sicura del cerchio); icona Apple 180 a fondo pieno con la sagoma all'82 %. L'app si apre a schermo intero con barra e fondo #111110, lo stesso nero della pagina.
+
+**Politica aziendale e piè di pagina (TL-43).** La politica usa lo stesso schema delle domande frequenti: titolo grande con punto giallo e sommario a destra, poi 13 capitoli apribili con il triangolo (summary in Barlow Condensed 1,5 rem), testo a 17 px in grigio cartello con righe di 62 caratteri al massimo, elenchi puntati per l’informativa privacy, collegamenti in giallo segnale. Il piè di pagina va a capo su schermi stretti: logo, «TaxiLux · Torino, Italia» e una riga con copyright e collegamento sottolineato.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

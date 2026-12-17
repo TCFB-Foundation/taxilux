@@ -321,6 +321,16 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .faq { padding-block: clamp(64px, 8vw, 112px) 0; }
 .faq-list { max-width: 900px; }
 
+/* Politica aziendale e note legali (TL-43): capitoli apribili come le domande frequenti, testo a misura di lettura. */
+.policy { padding-block: clamp(64px, 8vw, 112px); }
+.policy .section-head p { max-width: 62ch; color: var(--grigio-cartello); }
+.policy-list { max-width: 900px; }
+.policy-list ul { max-width: 62ch; margin: 0 0 18px; padding-inline-start: 1.2em; color: var(--grigio-cartello); }
+.policy-list li { margin-block: 0 10px; }
+.policy-list strong { color: var(--bianco); font-weight: 600; }
+.policy-list a { color: var(--giallo-segnale); }
+.policy-list code { font-size: .9em; }
+
 /* Bagagliaio con la fisica (TL-22): tela in un riquadro scuro come il vano di carico; solo con JavaScript e
    con l'interruttore acceso. Prima che Rapier sia pronto resta il riquadro vuoto. */
 .trunk { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: end; margin: 40px 0 0; }
@@ -504,6 +514,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 
 .footer { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--asfalto-chiaro); color: var(--grigio-cartello); font-size: .875rem; }
 .footer .wordmark img { width: 140px; }
+.footer { flex-wrap: wrap; padding-block: 16px; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1180px) { .included .needs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .drivers-grid, .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
