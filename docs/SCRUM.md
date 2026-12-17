@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.16 |
+| Riferimento | TL-SCRUM-ver1.5.17 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.16 |
+| Versione | 1.5.17 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -65,6 +65,7 @@
 | 16/12/2026 | 1.5.14 | Scheda TL-42. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.15 | Scheda TL-43. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.16 | Scheda TL-44. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.17 | Scheda TL-45. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -175,7 +176,8 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-41 | Montgenèvre e nastro continuo (#123) | Sito | Media | DK | GF | Completata |
 | TL-42 | PWA installabile e senza rete (#126) | Sito | Media | DK | GF | Completata |
 | TL-43 | Copyright e politica aziendale (#128) | Sito | Media | DK | GF | Completata |
-| TL-44 | Recensioni d’esempio (#130) | Sito | Media | DK | GF | In revisione |
+| TL-44 | Recensioni d’esempio (#130) | Sito | Media | DK | GF | Completata |
+| TL-45 | Piè di pagina centrato (#132) | Sito | Media | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

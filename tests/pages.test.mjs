@@ -292,3 +292,9 @@ test('TL-44: sei recensioni d’esempio per lingua, etichettate, con stelle legg
   }
   assert.ok(html.it.indexOf('id="recensioni"') < html.it.indexOf('id="domande"'), 'prima delle domande frequenti');
 });
+
+test('TL-45: piè di pagina centrato su una colonna', () => {
+  const css = read('style.css');
+  assert.match(css, /\.footer \{ flex-direction: column; justify-content: center; gap: 8px; padding-block: 28px 32px; text-align: center; \}/);
+  assert.match(css, /\.footer-legal \{ display: flex; flex-wrap: wrap; justify-content: center;/);
+});
