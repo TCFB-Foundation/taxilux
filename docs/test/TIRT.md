@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.16.0 |
+| Riferimento | TL-TIRT-ver1.17.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.16.0 |
+| Versione | 1.17.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 16/12/2026 | 1.14.0 | Esecuzione 14 accettata, progetto concluso per il PM; esecuzione 15 (TL-41). | Denis7Kom (DK) |
 | 16/12/2026 | 1.15.0 | Esecuzione 16: TC-TL-40 (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Esecuzione 17: TC-TL-41 (TL-43). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.0 | Esecuzione 18: TC-TL-42 (TL-44). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -337,7 +338,15 @@ Caso nuovo di TL-43 sul ramo `feat/tl-43-politica`. Gli altri casi conservano l'
 |---|---|---|---|---|---|
 | TC-TL-41 | — | Claude | 17/12/2026 | PASS | Piè di pagina IT ed EN con copyright e collegamento; il clic porta a `#politica`; 13 capitoli per lingua; Invio apre e Spazio chiude un capitolo, contorno di fuoco visibile; testo a 17 px; attesa e cancellazione uguali alle FAQ (test automatico); 0 px di scorrimento orizzontale a 1440 (IT) e 390 px (EN); nessun errore JS. Limite: contenuto giuridico non verificato da un legale. |
 
-## 19. Riepilogo
+## 19. Esecuzione 18 · 17/12/2026 · recensioni TL-44
+
+Caso nuovo di TL-44 sul ramo `feat/tl-44-recensioni`. Gli altri casi conservano l'esito dell'esecuzione 17.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-42 | — | Claude | 17/12/2026 | PASS | Cartello «Esempi» / «Examples»; 6 schede per lingua con valutazioni 5, 5, 5, 5, 4, 5 ed etichette «n stelle su 5» (test automatico); 3 colonne a 1440, 2 a 820, 1 a 390 px; 0 px di scorrimento orizzontale; nessun errore JS. Limite: lettura con screen reader reale non provata. |
+
+## 20. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -358,6 +367,7 @@ Caso nuovo di TL-43 sul ramo `feat/tl-43-politica`. Gli altri casi conservano l'
 | 15 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 | 16 (stato aggiornato dei 40 casi) | 38 | 2 | 0 | 0 |
 | 17 (stato aggiornato dei 41 casi) | 39 | 2 | 0 | 0 |
+| 18 (stato aggiornato dei 42 casi) | 40 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
@@ -368,6 +378,8 @@ Caso nuovo di TL-43 sul ramo `feat/tl-43-politica`. Gli altri casi conservano l'
 **Esecuzione 16 accettata:** in attesa del Project Manager.
 
 **Esecuzione 17 accettata:** in attesa del Project Manager.
+
+**Esecuzione 18 accettata:** in attesa del Project Manager.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

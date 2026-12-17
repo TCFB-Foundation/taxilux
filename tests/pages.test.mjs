@@ -11,9 +11,9 @@ test('lang: it per index.html e en per en/index.html', () => {
 });
 
 // Le ancore delle sezioni sono localizzate di proposito: il resto degli ID è identico.
-const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq', politica: 'policy' };
+const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq', politica: 'policy', recensioni: 'reviews' };
 
-test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le otto ancore localizzate', () => {
+test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le nove ancore localizzate', () => {
   for (const language of ['it', 'en']) {
     const values = ids(html[language]);
     assert.equal(new Set(values).size, values.length, `${language}: ID duplicati`);
@@ -275,4 +275,20 @@ test('TL-43: copyright nel piè di pagina e politica aziendale con note legali, 
   const keys = new Set(['site.js', 'motion.js', 'index.html'].flatMap(file => [...read(file).matchAll(/localStorage\.(?:get|set|remove)Item\("([^"]+)"/g)].map(match => match[1])));
   assert.deepEqual([...keys], ['taxilux-motion']);
   assert.doesNotMatch(read('site.js') + read('index.html'), /document\.cookie/);
+});
+
+test('TL-44: sei recensioni d’esempio per lingua, etichettate, con stelle leggibili e solo mete, classi e autisti del sito', () => {
+  const routes = ['Sestriere', 'Breuil-Cervinia', 'Sauze d’Oulx', 'Serre Chevalier', 'Montgenèvre'];
+  for (const [language, anchor, tag] of [['it', 'recensioni', 'Esempi'], ['en', 'reviews', 'Examples']]) {
+    const section = html[language].match(new RegExp(`<section id="${anchor}" class="wrap reviews"[\\s\\S]*?</section>`))?.[0] ?? '';
+    assert.ok(section.includes(`<span class="review-tag">${tag}</span>`), `${language}: etichetta`);
+    assert.equal((section.match(/<figure class="review">/g) ?? []).length, 6, `${language}: sei schede`);
+    const ratings = [...section.matchAll(/role="img" aria-label="(\d) (?:stelle su 5|out of 5 stars)"/g)].map(match => Number(match[1]));
+    assert.deepEqual(ratings, [5, 5, 5, 5, 4, 5]);
+    for (const route of routes) assert.ok(section.includes(route), `${language}: ${route}`);
+    for (const driver of ['Marco', 'Antonio']) assert.ok(html[language].includes(`${driver} `) && section.includes(driver), `${language}: ${driver} è un autista del sito`);
+    for (const cls of section.match(/(?:First|Business|Comfort|Lounge) Class/g)) assert.ok(['First Class', 'Business Class', 'Comfort Class', 'Lounge Class'].includes(cls));
+    assert.doesNotMatch(section, /itemprop|itemtype|application\/ld\+json/, `${language}: nessun dato strutturato di recensione`);
+  }
+  assert.ok(html.it.indexOf('id="recensioni"') < html.it.indexOf('id="domande"'), 'prima delle domande frequenti');
 });

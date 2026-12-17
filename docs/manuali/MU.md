@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.6.0 |
+| Riferimento | TL-MU-ver1.7.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.6.0 |
+| Versione | 1.7.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -32,6 +32,7 @@
 | 16/12/2026 | 1.4.6 | Nastro continuo (TL-41). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Installare l'app e usarla senza rete (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Politica aziendale e note legali (TL-43). | Denis7Kom (DK) |
+| 16/12/2026 | 1.7.0 | Recensioni (TL-44). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -131,6 +132,12 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 | 1. Su Android con Chrome apri il sito e scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
 | 2. L'app si apre a schermo intero con l'icona TaxiLux, nella lingua da cui l'hai installata. | TC-TL-40 |
 | 3. Dopo la prima visita il sito si apre anche senza rete: tariffe, flotta e condizioni restano leggibili. Le foto di alcuni modelli arrivano da siti esterni e senza rete possono mancare. Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
+
+### 2.8bis. Leggere le recensioni
+
+| Passi | Riferimento |
+|---|---|
+| 1. Prima delle domande frequenti trovi «Cosa dicono i passeggeri» (What passengers say): sei schede con stelle, commento, tratta, classe e mese del viaggio. Il cartello «Esempi» indica che sono recensioni d’esempio. | TL-R10, TC-TL-42 |
 
 ### 2.9. Leggere la politica aziendale e le note legali
 

@@ -488,6 +488,22 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .about-copy { max-width: 68ch; margin: 0 0 28px; color: var(--grigio-cartello); }
 /* TL-27: il timbro parte al 135 % e quasi trasparente; senza taglio la pagina scorreva di lato.
    TL-33: i browser senza overflow: clip (Safari prima della 16) tagliano con hidden. */
+/* Recensioni (TL-44): sei schede scure come biglietti, stelle giallo segnale, citazione grande e in fondo chi,
+   tratta, classe e mese. Un piccolo cartello «Esempi» accanto al sommario. */
+.reviews { padding-block: clamp(64px, 8vw, 112px) 0; }
+.review-tag { display: inline-block; margin-inline-end: 8px; padding: 2px 8px; border: 2px solid var(--giallo-segnale); border-radius: 6px; color: var(--giallo-segnale); font: 700 .8rem/1.4 var(--font-insegna); letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.review { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 24px; border-radius: var(--raggio-medio); border-top: 4px solid var(--giallo-segnale); background: var(--asfalto); }
+.review-stars { display: flex; gap: 4px; margin: 0; }
+.review-stars svg { width: 20px; height: 20px; display: block; }
+.review-stars .on { fill: var(--giallo-segnale); }
+.review-stars .off { fill: var(--asfalto-chiaro); }
+.review blockquote { margin: 0; flex: 1; }
+.review blockquote p { margin: 0; font: 500 1.25rem/1.35 var(--font-insegna); color: var(--bianco); }
+.review figcaption { display: grid; gap: 2px; padding-top: 14px; border-top: 1px dashed var(--asfalto-chiaro); color: var(--grigio-cartello); font-size: .9rem; }
+.review figcaption strong { color: var(--bianco); font-weight: 600; font-size: 1rem; }
+@media (max-width: 960px) { .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .reviews-grid { grid-template-columns: minmax(0, 1fr); } }
 .drivers { overflow-x: clip; }
 @supports not (overflow: clip) { .drivers { overflow: hidden; } }
 .drivers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

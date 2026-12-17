@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.11.0 |
+| Riferimento | TL-RAD-ver1.12.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.9.0 | TL-40: niente conteggio dei modelli nel filtro. | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.0 | TL-NF07: installazione e uso senza rete (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | TL-R09: copyright e politica aziendale (TL-43). | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.0 | TL-R10: recensioni d’esempio (TL-44). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -138,6 +139,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
 | TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata che spegne le animazioni e flussi utilizzabili da telefono. Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
 | TL-R09 | In fondo a ogni pagina il copyright («© 2026 TaxiLux Torino. Tutti i diritti riservati.») e un collegamento alla politica aziendale con note legali: prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, informativa privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche (TL-43). | Testo scritto su richiesta del PM, da rivedere con un legale; i dati societari obbligatori non sono ancora noti. |
+| TL-R10 | Una sezione di recensioni prima delle domande frequenti: sei schede con valutazione in stelle, citazione, nome abbreviato, tratta, classe e mese, con il cartello «Esempi» (TL-44). | Le recensioni sono d’esempio; nessun dato strutturato di recensione per i motori di ricerca. |
 
 ### 3.3 Requisiti non funzionali
 

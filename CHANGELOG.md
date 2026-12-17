@@ -37,6 +37,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Nella mappa il prezzo di Montgenèvre si sposta di 16 px a destra e non tocca più la linea verso Serre Chevalier; il nastro della flotta scorre continuo a 70 px/s e si ferma solo al passaggio del mouse, al tocco o con il fuoco (TL-41).
 - Il sito diventa una PWA: manifest IT ed EN con icone (192, 512, maskable, Apple 180), service worker unico nella radice con cache dei file del sito, rete prima e copia salvata senza rete; le richieste verso altri siti restano fuori dalla cache (TL-42).
 - Piè di pagina con «© 2026 TaxiLux Torino. Tutti i diritti riservati.» e collegamento alla nuova sezione «Politica aziendale e note legali» (IT `#politica`, EN `#policy`): 13 capitoli apribili su prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche; testo approvato dal PM, da rivedere con un legale (TL-43).
+- Nuova sezione «Cosa dicono i passeggeri» (EN «What passengers say», ancore `#recensioni` / `#reviews`) prima delle domande frequenti: sei recensioni d’esempio con stelle, citazione, nome, tratta, classe e mese, cartello «Esempi» / «Examples» (TL-44).
 
 ### Documenti e test
 
