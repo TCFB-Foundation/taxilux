@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.17.0 |
+| Riferimento | TL-TIRT-ver1.18.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.0 |
+| Versione | 1.18.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -42,6 +42,7 @@
 | 16/12/2026 | 1.15.0 | Esecuzione 16: TC-TL-40 (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.16.0 | Esecuzione 17: TC-TL-41 (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.0 | Esecuzione 18: TC-TL-42 (TL-44). | Denis7Kom (DK) |
+| 17/12/2026 | 1.18.0 | Esecuzione 19 (TL-45); tutte le esecuzioni accettate dal PM; Sommario completo. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -56,7 +57,7 @@
 
 - [1. Come leggere il log](#1-come-leggere-il-log)
 - [2. Esecuzione 1 · 15/12/2026 · commit `eab9220`](#2-esecuzione-1--15122026--commit-eab9220)
-- [3. Esecuzione 2 · 15/12/2026 · commit bdd39a0](#3-esecuzione-2--15122026--commit-bdd39a0)
+- [3. Esecuzione 2 · 15/12/2026 · commit `bdd39a0`](#3-esecuzione-2--15122026--commit-bdd39a0)
 - [4. Esecuzione 3 · 15/12/2026 · sito pubblico](#4-esecuzione-3--15122026--sito-pubblico)
 - [5. Esecuzione 4 · 15/12/2026 · revisione dei testi](#5-esecuzione-4--15122026--revisione-dei-testi)
 - [6. Esecuzione 5 · 16/12/2026 · redesign v2](#6-esecuzione-5--16122026--redesign-v2)
@@ -64,7 +65,17 @@
 - [8. Esecuzione 7 · 16/12/2026 · pulsante «Riduci movimento» TL-15](#8-esecuzione-7--16122026--pulsante-riduci-movimento-tl-15)
 - [9. Esecuzione 8 · 16/12/2026 · levetta, nastro e luce TL-16…TL-18](#9-esecuzione-8--16122026--levetta-nastro-e-luce-tl-16tl-18)
 - [10. Esecuzione 9 · 16/12/2026 · pagina più lunga, scorrimento, GPU e fisica TL-19…TL-22](#10-esecuzione-9--16122026--pagina-più-lunga-scorrimento-gpu-e-fisica-tl-19tl-22)
-- [11. Riepilogo](#11-riepilogo)
+- [11. Esecuzione 10 · 16/12/2026 · cartelli, classi, «Prima di partire», ingressi e testi TL-23…TL-27](#11-esecuzione-10--16122026--cartelli-classi-prima-di-partire-ingressi-e-testi-tl-23tl-27)
+- [12. Esecuzione 11 · 16/12/2026 · lingua, «Chiama», percorso delle città, scorrimento orizzontale TL-30…TL-33](#12-esecuzione-11--16122026--lingua-chiama-percorso-delle-città-scorrimento-orizzontale-tl-30tl-33)
+- [13. Esecuzione 12 · 16/12/2026 · catalogo TL-34 e tariffe per classe TL-35](#13-esecuzione-12--16122026--catalogo-tl-34-e-tariffe-per-classe-tl-35)
+- [14. Esecuzione 13 · 16/12/2026 · rimessa notturna TL-36](#14-esecuzione-13--16122026--rimessa-notturna-tl-36)
+- [15. Esecuzione 14 · 16/12/2026 · foto scelte, doppia foto e fine della rimessa TL-40](#15-esecuzione-14--16122026--foto-scelte-doppia-foto-e-fine-della-rimessa-tl-40)
+- [16. Esecuzione 15 · 16/12/2026 · Montgenèvre e nastro continuo TL-41](#16-esecuzione-15--16122026--montgenèvre-e-nastro-continuo-tl-41)
+- [17. Esecuzione 16 · 17/12/2026 · app installabile TL-42](#17-esecuzione-16--17122026--app-installabile-tl-42)
+- [18. Esecuzione 17 · 17/12/2026 · copyright e politica aziendale TL-43](#18-esecuzione-17--17122026--copyright-e-politica-aziendale-tl-43)
+- [19. Esecuzione 18 · 17/12/2026 · recensioni TL-44](#19-esecuzione-18--17122026--recensioni-tl-44)
+- [20. Esecuzione 19 · 17/12/2026 · piè di pagina centrato TL-45](#20-esecuzione-19--17122026--piè-di-pagina-centrato-tl-45)
+- [21. Riepilogo](#21-riepilogo)
 
 ## 1. Come leggere il log
 
@@ -346,7 +357,15 @@ Caso nuovo di TL-44 sul ramo `feat/tl-44-recensioni`. Gli altri casi conservano 
 |---|---|---|---|---|---|
 | TC-TL-42 | — | Claude | 17/12/2026 | PASS | Cartello «Esempi» / «Examples»; 6 schede per lingua con valutazioni 5, 5, 5, 5, 4, 5 ed etichette «n stelle su 5» (test automatico); 3 colonne a 1440, 2 a 820, 1 a 390 px; 0 px di scorrimento orizzontale; nessun errore JS. Limite: lettura con screen reader reale non provata. |
 
-## 20. Riepilogo
+## 20. Esecuzione 19 · 17/12/2026 · piè di pagina centrato TL-45
+
+Nessun caso nuovo: TL-45 cambia solo la disposizione del piè di pagina descritto da TC-TL-41. Pacchetto servito su `localhost` in Chromium, IT ed EN; gli altri casi conservano l'esito dell'esecuzione 18.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-41 | — | Claude | 17/12/2026 | PASS | Piè di pagina in colonna (`flex-direction: column`, testo centrato); logo, luogo e riga copyright con collegamento hanno il centro a 0 px dall'asse della pagina a 1440, 390 e 320 px, in IT ed EN; 0 px di scorrimento orizzontale; nessun errore JS. Automatici: `npm test` e `deno test`, 140 su 140. Limite: Safari e telefono reale non provati. |
+
+## 21. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -368,18 +387,21 @@ Caso nuovo di TL-44 sul ramo `feat/tl-44-recensioni`. Gli altri casi conservano 
 | 16 (stato aggiornato dei 40 casi) | 38 | 2 | 0 | 0 |
 | 17 (stato aggiornato dei 41 casi) | 39 | 2 | 0 | 0 |
 | 18 (stato aggiornato dei 42 casi) | 40 | 2 | 0 | 0 |
+| 19 (stato aggiornato dei 42 casi) | 40 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
 **Esecuzione 14 accettata:** sì, dal Project Manager il 16/12/2026, che ha eseguito anche gli altri test e considera il progetto concluso.
 
-**Esecuzione 15 accettata:** non dichiarata in forma esplicita; il Project Manager ha unito TL-41 (#124) il 16/12/2026.
+**Esecuzione 15 accettata:** sì, dal Project Manager il 17/12/2026, che ha dichiarato accettate tutte le esecuzioni.
 
-**Esecuzione 16 accettata:** in attesa del Project Manager.
+**Esecuzione 16 accettata:** sì, dal Project Manager il 17/12/2026, che ha dichiarato accettate tutte le esecuzioni.
 
-**Esecuzione 17 accettata:** in attesa del Project Manager.
+**Esecuzione 17 accettata:** sì, dal Project Manager il 17/12/2026, che ha dichiarato accettate tutte le esecuzioni.
 
-**Esecuzione 18 accettata:** in attesa del Project Manager.
+**Esecuzione 18 accettata:** sì, dal Project Manager il 17/12/2026, che ha dichiarato accettate tutte le esecuzioni.
+
+**Esecuzione 19 accettata:** sì, dal Project Manager il 17/12/2026, che ha dichiarato accettate tutte le esecuzioni.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIR-ver1.8.0 |
+| Riferimento | TL-TIR-ver1.9.0 |
 | Documento | Test Incident Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.0 |
+| Versione | 1.9.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 16/12/2026 | 1.6.0 | Esecuzione 10. | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Esecuzione 11. | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.0 | Esecuzione 12. | Denis7Kom (DK) |
+| 17/12/2026 | 1.9.0 | Ambiente delle esecuzioni 13…19 e nessun incidente fino alla 19. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -170,10 +171,87 @@ Permettere di riprodurre e correggere i difetti. Quando un test fallisce si port
 | Pacchetto | Output di `node scripts/package-site.mjs`, 33 file (4 148 236 byte) |
 | Limite | Foto dei modelli da siti esterni e da Wikimedia Commons non raggiungibili dall'ambiente di prova (le due foto di Commons sono state caricate nel browser del PM); nessun messaggio inviato |
 
+### 4.10 Esecuzione 13
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 13 · 16/12/2026 · scheda TL-36 (#113) |
+| Codice | `main` al commit `6177721` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 130 test, 130 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 33 file (4 152 955 byte) |
+| Limite | Foto dei modelli da siti esterni non raggiungibili dall'ambiente di prova; nessun messaggio inviato |
+
+### 4.11 Esecuzione 14
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 14 · 16/12/2026 · schede TL-39 (#119) e TL-40 (#121) |
+| Codice | `main` al commit `e5cd61c` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 132 test, 132 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 37 file (4 707 634 byte) |
+| Limite | Commons e altri siti di foto non raggiungibili dall'ambiente di prova: la prova delle foto scelte è nel browser del PM |
+
+### 4.12 Esecuzione 15
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 15 · 16/12/2026 · scheda TL-41 (#123) |
+| Codice | `main` al commit `a65dca9` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 133 test, 133 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 37 file (4 708 091 byte) |
+| Limite | Foto dei modelli da siti esterni non raggiungibili dall'ambiente di prova |
+
+### 4.13 Esecuzione 16
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 16 · 17/12/2026 · scheda TL-42 (#126) |
+| Codice | `main` al commit `b24d37a` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 137 test, 137 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 44 file (4 739 763 byte) |
+| Limite | Installazione reale su Android, iPhone e computer non provata; il browser integrato non registra service worker |
+
+### 4.14 Esecuzione 17
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 17 · 17/12/2026 · scheda TL-43 (#128) |
+| Codice | `main` al commit `240e7c0` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 138 test, 138 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 44 file (4 758 155 byte) |
+| Limite | Contenuto giuridico della politica non verificato da un legale |
+
+### 4.15 Esecuzione 18
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 18 · 17/12/2026 · scheda TL-44 (#130) |
+| Codice | `main` al commit `f9c008c` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 139 test, 139 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 44 file (4 775 771 byte) |
+| Limite | Lettura con screen reader reale non provata |
+
+### 4.16 Esecuzione 19
+
+| Voce | Valore |
+|---|---|
+| Esecuzione | 19 · 17/12/2026 · scheda TL-45 (#132) |
+| Codice | `main` al commit `4e60a3d` (merge della scheda) |
+| Test automatici | `npm test` e `deno test --allow-read tests/`: 140 test, 140 passati; `npm run check` superato |
+| Browser | Chromium 158.0.8127.107 headless (Playwright) su Linux; IT ed EN |
+| Pacchetto | Output di `node scripts/package-site.mjs`, 44 file (4 775 973 byte) |
+| Limite | Safari e telefono reale non provati |
+
 ## 5. Test Incident Report
 
 | ID | Test case | Descrizione | Stato |
 |---|---|---|---|
-| — | — | Nessun incidente nelle esecuzioni 1, 2, 5, 6, 7, 8 e 9: tutti i test eseguiti hanno dato l'esito atteso. | — |
+| — | — | Nessun incidente nelle esecuzioni 1…19: tutti i test eseguiti hanno dato l'esito atteso. | — |
 
 I casi parziali o non eseguiti non sono incidenti: sono elencati nel [TIRT](TIRT.md) con il limite.

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.11.1 |
+| Riferimento | TL-TSR-ver1.12.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.1 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 16/12/2026 | 1.10.0 | Esecuzione 12. | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Esecuzione 13. | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.1 | Esecuzioni 11, 12 e 13 accettate dal PM. | Denis7Kom (DK) |
+| 17/12/2026 | 1.12.0 | Esecuzioni 14…19, tutte accettate; elenco completo dei file di test; 28 modelli. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -64,6 +65,8 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 ## 3. Testing unitario e di integrazione
 
+**Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
+
 **Esecuzione 6 (16/12/2026, commit `af6ef8e`):** 83 test, 83 passati, con `npm test` e con `deno test`.
 
 **Esecuzione 7 (16/12/2026, commit `80e6b1d`):** 85 test, 85 passati, con `npm test` e con `deno test`.
@@ -80,7 +83,19 @@ Il TSR (Test Summary Report) riassume i test eseguiti. Riporta solo ciò che è 
 
 **Esecuzione 13 (16/12/2026):** 130 test, 130 passati, con `npm test` e con `deno test`.
 
-**Esecuzione 5 (16/12/2026, commit `914407e`):** 75 test, 75 passati, con `npm test` e con `deno test`; la CI esegue entrambi.
+**Esecuzione 14 (16/12/2026, TL-40, commit `e5cd61c`):** 132 test, 132 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 15 (16/12/2026, TL-41, commit `a65dca9`):** 133 test, 133 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 16 (17/12/2026, TL-42, commit `b24d37a`):** 137 test, 137 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 17 (17/12/2026, TL-43, commit `240e7c0`):** 138 test, 138 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 18 (17/12/2026, TL-44, commit `f9c008c`):** 139 test, 139 passati, con `npm test` e con `deno test`.
+
+**Esecuzione 19 (17/12/2026, TL-45, commit `4e60a3d`):** 140 test, 140 passati, con `npm test` e con `deno test`.
+
+Le esecuzioni 6…13 sono rimaste a 130 test fino a TL-39 (TL-37, TL-38 e TL-39 non hanno aggiunto test).
 
 Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (Deno 2.9.9) al commit `eab9220`: 51 test, 51 passati, 0 falliti, su entrambi i motori. La CI esegue `npm test` con Node 24; `deno test` non è in CI.
 
@@ -89,13 +104,20 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/fares.test.mjs` | Sei tariffe, acconto e saldo, condizioni, riga TL-R03 del RAD | TC-TL-05, TC-TL-06 |
 | `tests/contacts.test.mjs` | Telefono, WhatsApp, email, nessun modulo né script esterno | TC-TL-03, TC-TL-14 |
 | `tests/booking.test.mjs` | Canali, lingue, modello, caratteri speciali, iniezione | TC-TL-03, 04, 12, 15, 16 |
-| `tests/fleet.test.mjs` | 29 modelli, classi, capienze, accessibilità, FLOTTA | TC-TL-04, TC-TL-07 |
+| `tests/fleet.test.mjs` | 28 modelli, classi, capienze, accessibilità, FLOTTA, foto PM e seconda foto | TC-TL-04, TC-TL-07, TC-TL-39 |
 | `tests/images.test.mjs` | Foto primaria, riserva, fallimenti | TC-TL-10 |
-| `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19 |
+| `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19, TC-TL-41, TC-TL-42 |
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
 | `tests/design.test.mjs` | Token, contrasti, caratteri locali, focus | TC-TL-08, TC-TL-09 |
 | `tests/request-flow.test.mjs` | Passi della richiesta e messaggio con meta e prezzo | TC-TL-12, TC-TL-18 |
 | `tests/motion.test.mjs` | Movimento con GSAP finto: apertura, linea evidenziata, taxi, tabellone, biglietto, aereo; adattatore nullo, riserva CSS, integrità di GSAP | TC-TL-20, TC-TL-21 |
+| `tests/pricing.test.mjs` | Tariffe base, coefficienti di classe, 36 combinazioni meta × classe, arrotondamento in centesimi | TC-TL-05, TC-TL-36, TC-TL-37 |
+| `tests/marquee.test.mjs` | Nastro della flotta: copie inert, 70 px/s, pausa con mouse, fuoco e tocco, anello ricostruito dopo il filtro | TC-TL-23, TC-TL-38 |
+| `tests/cursor-glow.test.mjs` | Luce del cursore: un aggiornamento per fotogramma, spenta su tocco e con l'interruttore | TC-TL-24 |
+| `tests/scroll-story.test.mjs` | Racconto a scorrimento con ScrollTrigger 3.15.1 e ingressi di sezione | TC-TL-26, TC-TL-30 |
+| `tests/sky.test.mjs` | Cielo su GPU: ripiego senza WebGPU e WebGL2, costanti uguali in WGSL e GLSL | TC-TL-27 |
+| `tests/trunk.test.mjs` | Bagagliaio con Rapier caricato solo vicino alla sezione, fisica, interruttore spento | TC-TL-28 |
+| `tests/pwa.test.mjs` | Manifest IT ed EN, icone, un solo service worker, cache uguale al pacchetto, rete prima e senza rete | TC-TL-40 |
 
 Struttura dei test: importazioni, inizializzazione (contesto `node:vm` o lettura delle pagine), esecuzione, nessuna pulizia. Non ci sono mock di persistenza perché il sito non ha un database. pgTAP non è applicabile.
 
@@ -105,7 +127,7 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 
 | Sottosistema | Test case | Esiti |
 |---|---|---|
-| Presentazione | TC-TL-01, 02, 08, 09, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35 | 19 PASS, 1 PARZIALE (TC-TL-27); 02, 08, 09, 20–23, 27, 28, 30–35 nell'esecuzione 11 |
+| Presentazione | TC-TL-01, 02, 08, 09, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 38, 39, 40, 41, 42 | 24 PASS, 1 PARZIALE (TC-TL-27); 02, 08, 09, 20–23, 27, 28, 30–35 nell'esecuzione 11; 38 nelle esecuzioni 13…15; 39 nella 14; 40 nella 16; 41 nelle 17 e 19; 42 nella 18 |
 | Catalogo | TC-TL-04, 07 | 1 PASS, 1 PARZIALE |
 | Richiesta | TC-TL-03, 12, 15, 16, 17, 18 | 6 PASS (esecuzione 5) |
 | Foto | TC-TL-10 | 1 PASS |
@@ -124,6 +146,16 @@ Eseguito su Chromium 158 headless, su una copia del pacchetto di anteprima servi
 | 7 (stato aggiornato, 22 casi) | 0 | 21 | 1 | 0 |
 | 8 (stato aggiornato, 24 casi) | 0 | 23 | 1 | 0 |
 | 9 (stato aggiornato, 28 casi) | 0 | 27 | 1 | 0 |
+| 10 (stato aggiornato, 31 casi) | 0 | 29 | 2 | 0 |
+| 11 (stato aggiornato, 35 casi) | 0 | 33 | 2 | 0 |
+| 12 (stato aggiornato, 37 casi) | 0 | 35 | 2 | 0 |
+| 13 (stato aggiornato, 38 casi) | 0 | 36 | 2 | 0 |
+| 14 (stato aggiornato, 39 casi) | 0 | 37 | 2 | 0 |
+| 15 (stato aggiornato, 39 casi) | 0 | 37 | 2 | 0 |
+| 16 (stato aggiornato, 40 casi) | 0 | 38 | 2 | 0 |
+| 17 (stato aggiornato, 41 casi) | 0 | 39 | 2 | 0 |
+| 18 (stato aggiornato, 42 casi) | 0 | 40 | 2 | 0 |
+| 19 (stato aggiornato, 42 casi) | 0 | 40 | 2 | 0 |
 
 Dopo l'esecuzione 4: 16 PASS e 1 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte). I testi sono stati rivisti da Denis7Kom (DK). Esecuzione accettata dal Project Manager. Nessun incidente.
 
@@ -134,6 +166,8 @@ Dopo l'esecuzione 6 (animazioni TL-14, 21 casi): 20 PASS e 1 PARZIALE (TC-TL-07)
 Dopo l'esecuzione 7 (pulsante «Riduci movimento» TL-15, 22 casi): 21 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-18, 24 casi): 23 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
+
+Dopo l'esecuzione 19 (piè di pagina centrato TL-45, 42 casi): 40 PASS e 2 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte; TC-TL-27, una misura LCP su 18 a 808 ms). Nessun incidente. Tutte le esecuzioni, fino alla 19, sono state accettate dal Project Manager il 17/12/2026 ([TIRT](TIRT.md) §21).
 
 ## 5. Limiti
 

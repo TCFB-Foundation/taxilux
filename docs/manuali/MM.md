@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.1.0 |
+| Riferimento | TL-MM-ver1.1.1 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.0 |
+| Versione | 1.1.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.0.5 | Cambiare tariffe e coefficienti in pricing.js (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.0.6 | Foto Commons e seconda foto nel catalogo (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.1.0 | Aggiornare l'app installabile (TL-42). | Denis7Kom (DK) |
+| 17/12/2026 | 1.1.1 | Numero di test aggiornato a 140 (TL-46). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -103,7 +104,7 @@ Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in 
 | Passi | Riferimento |
 |---|---|
 | 1. Esegui `npm run check`: controlli di sintassi, pagine, richieste e foto. | Esito osservato: tre messaggi di conferma |
-| 2. Esegui `npm test`: 137 test. | TSR |
+| 2. Esegui `npm test`: 140 test. | TSR |
 | 3. Opzionale in locale: `npm run test:deno` se Deno è installato. | Eseguito anche dalla CI |
 | 4. Per modifiche visive prova desktop e mobile in entrambe le lingue e riporta i limiti nel PR. | CONTRIBUTING |
 

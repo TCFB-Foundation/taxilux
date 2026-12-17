@@ -42,6 +42,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 
 ### Documenti e test
 
+- Documenti allineati a `main` dopo TL-45: esecuzioni 14…19 in TSR, TIR, TEST_REPORT e TIRT, tutte accettate dal PM; 140 test; schede TL-45 e TL-46 in MAPPA_CARD e SCRUM; manuali, RELEASE e VERIFICA_FINALE aggiornati; screenshot TL-MU-03 rifatto (TL-46).
 - Tariffe per classe approvate dal Product Owner; barra orizzontale confermata assente dal PM su dispositivo reale (TL-38).
 - Esecuzioni 11, 12 e 13 accettate dal PM; BMW 7 Series confermata in First Class; nessun credito fotografico sul sito per decisione del PM (TL-37).
 - Progetto chiuso dal Project Manager il 16/12/2026: tutte le schede completate, esecuzione 10 accettata, limiti noti nello SCRUM §6 (TL-29).

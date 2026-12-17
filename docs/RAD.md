@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.12.0 |
+| Riferimento | TL-RAD-ver1.12.1 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.12.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.10.0 | TL-NF07: installazione e uso senza rete (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | TL-R09: copyright e politica aziendale (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.0 | TL-R10: recensioni d’esempio (TL-44). | Denis7Kom (DK) |
+| 17/12/2026 | 1.12.1 | Didascalia e immagine di TL-MU-03 senza conteggio dei modelli (TL-46). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -323,7 +324,7 @@ Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 |---|---|---|---|
 | TL-MU-01 | ![TL-MU-01](img/TL-MU-01.png) | Visitatore: primo schermo IT del redesign v2 con titolo, servizio 24/7, tempo di arrivo, tariffe fisse e azioni **Richiedi un transfer** e **Scopri la flotta**. | 2.0 |
 | TL-MU-02 | ![TL-MU-02](img/TL-MU-02.png) | Visitatore: sezione Servizi con taxi in città, transfer aeroportuali, lunghe percorrenze, gruppi e VIP. | 2.0 |
-| TL-MU-03 | ![TL-MU-03](img/TL-MU-03.png) | Visitatore: flotta con foto della Classe S, filtri di classe, conteggio e binario orizzontale di schede. | 2.0 |
+| TL-MU-03 | ![TL-MU-03](img/TL-MU-03.png) | Visitatore: flotta con foto della Classe S, filtri di classe senza conteggio (qui «Special One») e binario orizzontale di schede con le foto di Sprinter e Crafter. | 2.0 |
 | TL-MU-04 | ![TL-MU-04](img/TL-MU-04.png) | Visitatore: tabellone delle tariffe sul telefono, dall'aeroporto di Torino alle sei mete, con la linea gialla. | 2.0 |
 | TL-MU-05 | ![TL-MU-05](img/TL-MU-05.png) | Visitatore: cartello giallo «Inclusi, senza supplemento» con attesa, seggiolini, bagagli, attrezzatura, accessibilità e cancellazione. | 2.0 |
 | TL-MU-06 | ![TL-MU-06](img/TL-MU-06.png) | Visitatore: cartello contatti con telefono, WhatsApp ed email. | 2.0 |
