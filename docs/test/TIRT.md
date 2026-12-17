@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TIRT-ver1.14.0 |
+| Riferimento | TL-TIRT-ver1.15.0 |
 | Documento | Test Incident Report Tracker (log) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -39,6 +39,7 @@
 | 16/12/2026 | 1.12.2 | TC-TL-35: conferma del PM sul dispositivo reale (TL-38). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Esecuzione 14: TC-TL-39 e regressione della flotta (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Esecuzione 14 accettata, progetto concluso per il PM; esecuzione 15 (TL-41). | Denis7Kom (DK) |
+| 16/12/2026 | 1.15.0 | Esecuzione 16: TC-TL-40 (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -319,7 +320,15 @@ Casi toccati da TL-41, sul ramo `fix/tl-41-mappa-nastro`. Gli altri casi conserv
 | TC-TL-38 | — | Claude | 16/12/2026 | PASS | Nastro continuo; filtri senza numeri; fascia zebrata in fondo; nessun errore. |
 | TC-TL-19 | — | Claude | 16/12/2026 | PASS | Distanza tra il prezzo di Montgenèvre e la linea verticale: EN 18/19/18 px, IT 29/30/29 px a 1440/1024/900 px (prima EN 2 px a 1440). |
 
-## 17. Riepilogo
+## 17. Esecuzione 16 · 17/12/2026 · app installabile TL-42
+
+Caso nuovo di TL-42 sul ramo `feat/tl-42-pwa`, con il pacchetto servito su `localhost` (contesto sicuro) in Chromium. Gli altri casi conservano l'esito dell'esecuzione 15.
+
+| Test case | Test Incident ID | Tester | Data | Esito | Evidenza e limite |
+|---|---|---|---|---|---|
+| TC-TL-40 | — | Claude | 17/12/2026 | PASS | IT ed EN registrano lo stesso service worker (`/taxilux/sw.js`, ambito `/taxilux/`); manifest IT apre `/taxilux/`, EN `/taxilux/en/`. Cache `taxilux-v1` con 38 voci. Senza rete `/`, `/en/` e `/en/#fleet` si aprono con stile, 5 caratteri caricati e 28 schede; nessun errore JS. Limite: installazione reale su Android, iPhone e computer non provata; punto 4 (versione nuova con la rete) coperto dal test automatico di `tests/pwa.test.mjs`. |
+
+## 18. Riepilogo
 
 | Esecuzione | Test passati | Test parziali | Non eseguiti | Incidenti |
 |---|---|---|---|---|
@@ -338,12 +347,15 @@ Casi toccati da TL-41, sul ramo `fix/tl-41-mappa-nastro`. Gli altri casi conserv
 | 13 (stato aggiornato dei 38 casi) | 36 | 2 | 0 | 0 |
 | 14 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
 | 15 (stato aggiornato dei 39 casi) | 37 | 2 | 0 | 0 |
+| 16 (stato aggiornato dei 40 casi) | 38 | 2 | 0 | 0 |
 
 **Esecuzioni 11, 12 e 13 accettate:** sì, dal Project Manager il 16/12/2026.
 
 **Esecuzione 14 accettata:** sì, dal Project Manager il 16/12/2026, che ha eseguito anche gli altri test e considera il progetto concluso.
 
-**Esecuzione 15 accettata:** in attesa del Project Manager (modifiche richieste nella stessa occasione: TL-41).
+**Esecuzione 15 accettata:** non dichiarata in forma esplicita; il Project Manager ha unito TL-41 (#124) il 16/12/2026.
+
+**Esecuzione 16 accettata:** in attesa del Project Manager.
 
 **Esecuzione 4 accettata:** sì, dal Project Manager il 15/12/2026, con TC-TL-07 parziale (fonti tecniche dei mezzi non riaperte).
 

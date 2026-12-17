@@ -386,3 +386,11 @@ if (planner) {
   for (const pay of pays) pay.addEventListener("click", () => { for (const other of pays) other.setAttribute("aria-pressed", String(other === pay)); });
   showFare();
 }
+
+// TL-42: app installabile e consultabile senza rete. Un solo service worker per IT ed EN, nella radice del sito;
+// se il browser non lo supporta o la registrazione fallisce, il sito funziona come prima.
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => {
+    navigator.serviceWorker.register(english ? "../sw.js" : "sw.js", { scope: english ? "../" : "./" }).catch(() => {});
+  });
+}

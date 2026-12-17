@@ -18,7 +18,9 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 | `motion.js` | Movimento: linee della mappa, risposte alle azioni, nastro della flotta, luce del cursore, racconto a scorrimento |
 | `sky.js` | Cielo della prima schermata su GPU: WebGPU (WGSL), riserva WebGL2 (GLSL) |
 | `trunk.js` | Bagagliaio con la fisica in «Inclusi», con Rapier 2D caricato solo quando serve |
-| `site.js` | Collega dati e pagine: flotta, filtro, richiesta, movimento |
+| `site.js` | Collega dati e pagine: flotta, filtro, richiesta, movimento; registra il service worker |
+| `manifest.webmanifest`, `en/manifest.webmanifest` | Manifest dell'app IT ed EN (TL-42) |
+| `sw.js` | Service worker: cache dei file del sito, rete prima e copia salvata senza rete (TL-42) |
 | `vendor/gsap/` | GSAP 3.15.1, nucleo e ScrollTrigger, materiale di terzi ([dettagli](vendor/gsap/README.md)) |
 | `vendor/rapier/` | Rapier 2D 0.21.0, Apache 2.0, materiale di terzi ([dettagli](vendor/rapier/README.md)) |
 | `assets/` | Foto locali, caratteri Barlow (SIL OFL 1.1) |

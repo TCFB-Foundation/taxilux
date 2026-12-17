@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.24.0 |
+| Riferimento | TL-TCS-ver1.25.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.24.0 |
+| Versione | 1.25.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 16/12/2026 | 1.23.1 | TC-TL-23 con la rimessa (TL-36). | Denis7Kom (DK) |
 | 16/12/2026 | 1.23.2 | TC-TL-19, 23 e 38 dopo TL-39. | Denis7Kom (DK) |
 | 16/12/2026 | 1.24.0 | Nuovo TC-TL-39 (TL-40). | Denis7Kom (DK) |
+| 16/12/2026 | 1.25.0 | Nuovo TC-TL-40 (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -109,6 +110,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
 | TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
+| TC-TL-40 | App installabile e uso senza rete | TL-NF07 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -693,6 +695,24 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Spegnere «Animazioni» e guardare di nuovo Li Auto L7.
 
 **Oracolo.** 1: le due foto si alternano in dissolvenza, ognuna visibile circa 3 s; stesso comportamento per Li Auto L9. 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (la seconda foto sparisce e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-40 · App installabile e uso senza rete
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-40 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP su localhost o HTTPS; browser con service worker; prima visita con la rete.
+
+**Flusso di eventi**
+
+1. Aprire IT ed EN e leggere la registrazione del service worker e il manifest collegato.
+2. Leggere la cache `taxilux-v1`.
+3. Togliere la rete e aprire `/`, `/en/` e `/en/#fleet`.
+4. Con la rete, cambiare un file pubblicato e ricaricare.
+
+**Oracolo.** 1: un solo service worker con ambito `/taxilux/` (script `/taxilux/sw.js`) da entrambe le lingue; il manifest IT apre `/taxilux/`, quello EN `/taxilux/en/`, stesso ambito. 2: i file di `PRECACHE` (pagine, CSS, script, vendor, icone, caratteri, foto locali). 3: le pagine si aprono con stile, caratteri e 28 schede; nessun errore JS; le foto esterne possono mancare. 4: compare la versione nuova (rete prima). Installazione su dispositivo: dal menu del browser, verifica manuale.
 
 ### 1.3 Tariffe e condizioni
 

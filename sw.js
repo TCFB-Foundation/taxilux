@@ -1,0 +1,45 @@
+// TaxiLux service worker (TL-42). Rende il sito installabile e consultabile senza rete.
+// Strategia: rete prima, cache come riserva. Ogni risposta riuscita dello stesso sito aggiorna la cache, quindi una
+// pubblicazione su GitHub Pages si vede alla prima visita online, senza cambiare CACHE. Le richieste verso altri siti
+// (foto della flotta, WhatsApp) non passano dalla cache. Cambia CACHE solo quando cambia l'elenco PRECACHE.
+const CACHE = "taxilux-v1";
+const PRECACHE = [
+  "./", "en/", "manifest.webmanifest", "en/manifest.webmanifest",
+  "style.css", "fleet.js", "pricing.js", "booking.js", "images.js", "request-flow.js", "motion.js", "sky.js", "trunk.js", "site.js",
+  "vendor/gsap/gsap.min.js", "vendor/gsap/ScrollTrigger.min.js", "vendor/rapier/rapier2d-compat.mjs",
+  "favicon.svg", "logo-torino-dark.svg", "logo-torino-light.svg", "assets/hero-s-class.jpg",
+  "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable-512.png", "assets/icons/apple-touch-icon.png",
+  "assets/fleet/byd-han.jpg", "assets/fleet/chevrolet-traverse.jpg", "assets/fleet/mercedes-sprinter.jpg", "assets/fleet/volkswagen-crafter.jpg",
+  "assets/fonts/barlow-latin-400-normal.woff2", "assets/fonts/barlow-latin-500-normal.woff2", "assets/fonts/barlow-latin-600-normal.woff2",
+  "assets/fonts/barlow-condensed-latin-600-normal.woff2", "assets/fonts/barlow-condensed-latin-700-normal.woff2",
+  "assets/drivers/driver-1.jpg", "assets/drivers/driver-2.jpg", "assets/drivers/driver-3.jpg", "assets/drivers/driver-4.jpg",
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(key => key.startsWith("taxilux-") && key !== CACHE).map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  event.respondWith(fetch(request).then(response => {
+    if (response.ok && response.type === "basic") {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
+    }
+    return response;
+  }).catch(async () => {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    // Pagina non in cache senza rete: si apre la home nella lingua della richiesta.
+    if (request.mode === "navigate") return caches.match(url.pathname.includes("/en/") ? "en/" : "./");
+    return Response.error();
+  }));
+});

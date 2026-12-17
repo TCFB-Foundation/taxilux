@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.11.0 |
+| Riferimento | TL-DEC-ver1.12.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -42,6 +42,7 @@
 | 16/12/2026 | 1.10.6 | Tariffe per classe approvate dal PO (TL-38). | Denis7Kom (DK) |
 | 16/12/2026 | 1.10.7 | Foto fornite dal PM (TL-39). | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.0 | Foto da Wikimedia Commons scelte dal PM, con licenze (TL-40). | Denis7Kom (DK) |
+| 16/12/2026 | 1.12.0 | App installabile: strategia del service worker (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -77,6 +78,7 @@
 | Classi di servizio | Il 16/12/2026 il PM ha sostituito Signature, Business, SUV e Van con cinque classi: First Class (Classe S, Flying Spur, Mulsanne, Hongqi H9, Audi S8), Business Class (Hongqi H5, Audi A7, Cadillac CTS, Impala, Chrysler 300C, Ford Fusion), Comfort Class (Audi Q7, EXEED VX, Changan CS95, Traverse, Bestune T99, Captiva, BYD Han, BYD Destroyer 05, BMW iX, Li Auto L7), Lounge Class (Classe V, Zeekr 009, Li Auto L9, Cadillac Escalade, Express Explorer, Econoline) e Special One · Group & Access (Sprinter, Crafter). Motion e classe «Elettrica» esclusi (TL-24). |
 | Foto fornite dal PM | Il 16/12/2026 il PM ha fornito le foto di Volkswagen Crafter, Mercedes-Benz Sprinter, Chevrolet Traverse e BYD Han: sono nel repository (`assets/fleet/`), la foto di prima resta come riserva. Diritti d'uso a cura del PM, che le ha scelte; la foto della Sprinter mostra il marchio di un allestitore sullo sfondo. Le altre foto «di lato» le sceglie il PM (TL-39). |
 | Foto da Wikimedia Commons (TL-40) | Il 16/12/2026 il PM ha scelto in una galleria di prova le foto di 20 modelli su Wikimedia Commons (elenco sotto), cercando auto nere e scatti europei dove c'erano. Li Auto L7 e L9 hanno due foto che si alternano. Il sito usa la miniatura di 1280 px di Commons; la foto di prima resta come riserva. 6 file su 22 sono CC0, gli altri CC BY o CC BY-SA, che chiedono di citare autore e licenza. Per la decisione del PM (TL-37) sul sito non c'è credito: lo stesso rischio della foto BMW vale per tutti i file CC BY e CC BY-SA. Non scelte nuove foto: BYD Destroyer 05, Changan CS95, FAW Bestune T99, Ford Econoline. |
+| App installabile (TL-42) | Richiesta del PM del 17/12/2026. Un solo service worker nella radice per IT ed EN, due manifest (uno per lingua, stesso ambito). Strategia **rete prima, cache come riserva** invece di «cache prima»: il sito è pubblicato da `main` senza passo di build, quindi non c'è un'impronta per file; con la rete il visitatore vede sempre la versione pubblicata e la copia salvata serve solo senza rete. Le richieste verso altri siti (foto, WhatsApp) non passano dal service worker: niente risposte opache in cache e nessuna quota occupata da foto esterne. Nessuna dipendenza nuova (niente Workbox). Nessun pulsante «Installa» nel sito: lo offre il browser. |
 | Flotta come rimessa | Il 16/12/2026 il PM ha scelto la direzione A «Rimessa notturna» tra tre proposte (pagina «La flotta, tre direzioni»): stalli numerati, segnaletica a terra, nastro a scatti tra gli stalli (TL-36). |
 | Tariffe per classe | Il 16/12/2026 il PM ha chiesto tariffe per meta e classe (TL-35): Business Class base (le sei tariffe di prima), Comfort 0,90, First 1,40, Signature 1,90, Lounge 1,35, Special One 1,70; arrotondamento all'euro con 0,5 verso l'alto, minimo e acconto €65,48, calcolo in centesimi in `pricing.js`. La mappa mostra «da» con la classe prenotabile più economica. Signature Class è configurata ma non ha modelli: non si offre finché `fleet.js` non gliene assegna. «Indifferente» resta, con prezzo «da» indicativo e senza saldo. Il biglietto dice «Richiesta», non conferma la prenotazione. Approvata dal Product Owner (TT) il 16/12/2026 (TL-38). Rischio: il calcolo è nel browser, quindi informativo; vale il prezzo confermato dall'operatore. |
 | Catalogo e classi rivisti | Il 16/12/2026 il PM ha tolto Chevrolet Captiva e Chevrolet Impala, ha chiesto «Ford Fusion» invece di «Ford Fusion (Nord America)», ha aggiunto BMW 7 Series e ha spostato i modelli: Comfort Class ora comprende Ford Fusion, Chrysler 300C, Cadillac CTS e Audi A7; Business Class Li Auto L7, BMW iX, Audi Q7, BYD Han ed EXEED VX con Hongqi H5. BMW 7 Series in First Class: proposta del team confermata dal PM il 16/12/2026. In «Tutti» le classi sono mescolate a ogni apertura. Foto di Classe V e BMW 7 Series da Wikimedia Commons: Classe V CC0; BMW 7 Series CC BY-SA 4.0 (Alexander-93, ritocco NearEMPTiness), che chiede di citare autore e licenza: il credito è in `fleet.js` e qui. Il 16/12/2026 il PM ha deciso: sul sito nessuna didascalia e nessun collegamento di credito (TL-37). Rischio: la licenza CC BY-SA chiede l'attribuzione dove si usa la foto; se serve, la foto BMW si sostituisce con una CC0 o con una foto propria. |
