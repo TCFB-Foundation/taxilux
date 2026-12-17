@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.5.0 |
+| Riferimento | TL-MU-ver1.6.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -31,6 +31,7 @@
 | 16/12/2026 | 1.4.5 | Filtri senza conteggio, fine della rimessa, doppia foto (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.6 | Nastro continuo (TL-41). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.0 | Installare l'app e usarla senza rete (TL-42). | Denis7Kom (DK) |
+| 16/12/2026 | 1.6.0 | Politica aziendale e note legali (TL-43). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -130,6 +131,14 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 | 1. Su Android con Chrome apri il sito e scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
 | 2. L'app si apre a schermo intero con l'icona TaxiLux, nella lingua da cui l'hai installata. | TC-TL-40 |
 | 3. Dopo la prima visita il sito si apre anche senza rete: tariffe, flotta e condizioni restano leggibili. Le foto di alcuni modelli arrivano da siti esterni e senza rete possono mancare. Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
+
+### 2.9. Leggere la politica aziendale e le note legali
+
+| Passi | Riferimento |
+|---|---|
+| 1. In fondo alla pagina premi **Politica aziendale e note legali** (Company policy and legal notes), accanto al copyright. | TL-R09 |
+| 2. Apri il capitolo che ti interessa: prenotazione, pagamenti, cancellazione, attesa, sicurezza, a bordo, privacy, cookie, accessibilità, proprietà intellettuale, reclami, modifiche. | TC-TL-41 |
+| 3. Per esercitare i diritti sui tuoi dati o fare un reclamo scrivi all’email indicata nel capitolo: l’oggetto è già compilato. | TC-TL-41 |
 
 ## 3. Glossario
 

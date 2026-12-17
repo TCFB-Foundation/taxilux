@@ -11,9 +11,9 @@ test('lang: it per index.html e en per en/index.html', () => {
 });
 
 // Le ancore delle sezioni sono localizzate di proposito: il resto degli ID è identico.
-const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq' };
+const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq', politica: 'policy' };
 
-test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le sette ancore localizzate', () => {
+test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le otto ancore localizzate', () => {
   for (const language of ['it', 'en']) {
     const values = ids(html[language]);
     assert.equal(new Set(values).size, values.length, `${language}: ID duplicati`);
@@ -255,4 +255,24 @@ test('TL-41: prezzo di Montgenèvre staccato dalla linea verso Serre Chevalier',
   assert.match(css, /\.tariff:nth-child\(5\) \{ --x: 19\.51%; --y: 60\.71%; \}/);
   assert.match(css, /\.tariff:nth-child\(5\) p \{ translate: 16px 0; \}/);
   assert.equal(read('index.html').match(/data-route="[a-z]+"/g)[4], 'data-route="montgenevre"', 'la quinta fermata è Montgenèvre');
+});
+
+test('TL-43: copyright nel piè di pagina e politica aziendale con note legali, IT ed EN allineate', () => {
+  const footer = { it: '© 2026 TaxiLux Torino. Tutti i diritti riservati.', en: '© 2026 TaxiLux Torino. All rights reserved.' };
+  for (const [language, anchor] of [['it', 'politica'], ['en', 'policy']]) {
+    const page = html[language];
+    assert.ok(page.includes(`<p class="footer-legal"><span>${footer[language]}</span> <a href="#${anchor}">`), `${language}: piè di pagina`);
+    const section = page.match(new RegExp(`<section id="${anchor}" class="wrap policy"[\\s\\S]*?</section>`))?.[0] ?? '';
+    assert.equal((section.match(/<details>/g) ?? []).length, 13, `${language}: 13 capitoli`);
+    // Le regole già pubblicate nelle FAQ restano le stesse nella politica.
+    assert.match(section, language === 'it' ? /fino a un’ora prima del viaggio/ : /up to one hour before the trip/);
+    assert.match(section, language === 'it' ? /due ore dall’arrivo effettivo del volo/ : /two hours from the actual arrival of your flight/);
+    for (const law of ['2016/679', '196/2003', '206/2005', '1681', '2220', '633/1941', '593/2008']) assert.ok(section.includes(law), `${language}: ${law}`);
+    assert.match(section, /taxilux-motion/, `${language}: unica chiave salvata nel browser`);
+    assert.doesNotMatch(section, /ODR/, `${language}: piattaforma ODR chiusa dal 20/07/2025`);
+  }
+  // La politica dice che il sito salva una sola preferenza: nessun'altra chiave nel codice.
+  const keys = new Set(['site.js', 'motion.js', 'index.html'].flatMap(file => [...read(file).matchAll(/localStorage\.(?:get|set|remove)Item\("([^"]+)"/g)].map(match => match[1])));
+  assert.deepEqual([...keys], ['taxilux-motion']);
+  assert.doesNotMatch(read('site.js') + read('index.html'), /document\.cookie/);
 });

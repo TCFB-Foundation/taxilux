@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.4.0 |
+| Riferimento | TL-MT-ver1.5.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.0 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -35,6 +35,7 @@
 | 16/12/2026 | 1.3.9 | TC-TL-28 e scheda TL-22. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.10 | TL-R03 con TC-TL-36, TC-TL-37 e TL-35. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.0 | TL-NF07 → TC-TL-40, TL-42. | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | TL-R09 → TC-TL-41, TL-43. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -68,6 +69,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-R06 | SC-TL-02, UC-TL-02 | Catalogo e proxy foto | 04, 07, 10 | TL-04, TL-05 |
 | TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda, autisti | 01, 02, 12, 14, 16, 25 | TL-01, TL-02, TL-03, TL-08, TL-19 |
 | TL-R08 | Tutti | CSS, viste, navigazione, luce del cursore | 08, 09, 10, 13, 14, 18, 19, 20, 22, 24 | TL-01, TL-05, TL-06, TL-08, TL-09, TL-10, TL-12, TL-16, TL-18 |
+| TL-R09 | UC-TL-03 | Sezione `#politica` / `#policy` e piè di pagina in `index.html`, `en/index.html`; stile in `style.css` | 41 | TL-43 |
 | TL-NF01 | SC-TL-03, UC-TL-03 | Focus e preferenze di moto | 08, 09, 20 | TL-01, TL-06, TL-09, TL-12 |
 | TL-NF02 | SC-TL-01, SC-TL-02, UC-TL-01, UC-TL-02 | Fallback foto e canali | 03, 10, 12, 15 | TL-02, TL-05 |
 | TL-NF03 | Tutti | Budget media e stabilità del layout | 09, 13, 19 | TL-05, TL-06, TL-10 |

@@ -27,7 +27,7 @@ for (const language of ['it', 'en']) {
       .filter(link => link.startsWith('mailto:'))
       .map(link => new URL(link).searchParams.get('subject'));
     for (const subject of subjects) {
-      assert.match(subject, language === 'it' ? /^Richiesta transfer/ : /^(TaxiLux transfer request|Turin Airport transfer request)/);
+      assert.match(subject, language === 'it' ? /^(Richiesta transfer|Politica aziendale TaxiLux$)/ : /^(TaxiLux transfer request|Turin Airport transfer request|TaxiLux company policy$)/);
     }
   });
 }

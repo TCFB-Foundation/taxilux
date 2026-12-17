@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.25.0 |
+| Riferimento | TL-TCS-ver1.26.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.25.0 |
+| Versione | 1.26.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -48,6 +48,7 @@
 | 16/12/2026 | 1.23.2 | TC-TL-19, 23 e 38 dopo TL-39. | Denis7Kom (DK) |
 | 16/12/2026 | 1.24.0 | Nuovo TC-TL-39 (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.25.0 | Nuovo TC-TL-40 (TL-42). | Denis7Kom (DK) |
+| 16/12/2026 | 1.26.0 | Nuovo TC-TL-41 (TL-43). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -111,6 +112,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
 | TC-TL-40 | App installabile e uso senza rete | TL-NF07 | — |
+| TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
 
 ### 1.1 Presentazione e lingua
 
@@ -713,6 +715,24 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Con la rete, cambiare un file pubblicato e ricaricare.
 
 **Oracolo.** 1: un solo service worker con ambito `/taxilux/` (script `/taxilux/sw.js`) da entrambe le lingue; il manifest IT apre `/taxilux/`, quello EN `/taxilux/en/`, stesso ambito. 2: i file di `PRECACHE` (pagine, CSS, script, vendor, icone, caratteri, foto locali). 3: le pagine si aprono con stile, caratteri e 28 schede; nessun errore JS; le foto esterne possono mancare. 4: compare la versione nuova (rete prima). Installazione su dispositivo: dal menu del browser, verifica manuale.
+
+### TC-TL-41 · Copyright e politica aziendale
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-41 |
+| Test frame | — |
+
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440 e 390 px.
+
+**Flusso di eventi**
+
+1. Scorrere fino al piè di pagina e leggere copyright e collegamento.
+2. Premere il collegamento e aprire ogni capitolo con mouse e tastiera (Invio, Spazio).
+3. Confrontare attesa e cancellazione con le domande frequenti.
+4. Aprire un collegamento email della politica senza inviare.
+
+**Oracolo.** 1: «© 2026 TaxiLux Torino. Tutti i diritti riservati.» (EN «All rights reserved.») e collegamento a `#politica` (EN `#policy`). 2: la pagina scende alla sezione; 13 capitoli, ognuno si apre e si chiude, fuoco visibile. 3: due ore dall’arrivo effettivo del volo e cancellazione gratuita fino a un’ora prima, come nelle FAQ. 4: destinatario taxilux@gmail.com, oggetto «Politica aziendale TaxiLux» (EN «TaxiLux company policy»). Nessuno scorrimento orizzontale, nessun errore JS.
 
 ### 1.3 Tariffe e condizioni
 
