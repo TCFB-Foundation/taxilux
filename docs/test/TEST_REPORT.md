@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TR-ver1.12.2 |
+| Riferimento | TL-TR-ver1.13.0 |
 | Documento | Test Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.2 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.12.0 | Esecuzione 12. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.1 | Esecuzioni 11 e 12 accettate. | Denis7Kom (DK) |
 | 16/12/2026 | 1.12.2 | Conferma del PM sulla barra orizzontale (TL-38). | Denis7Kom (DK) |
+| 17/12/2026 | 1.13.0 | Sezioni 17…23: esecuzioni TL-36…TL-45, tutte accettate dal PM; Sommario completo. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -63,14 +64,16 @@
 - [11. Esecuzione TL-15: pulsante «Riduci movimento»](#11-esecuzione-tl-15-pulsante-riduci-movimento)
 - [12. Esecuzione TL-16…TL-18: levetta, nastro e luce](#12-esecuzione-tl-16tl-18-levetta-nastro-e-luce)
 - [13. Esecuzione TL-19…TL-22: pagina più lunga, scorrimento, GPU e fisica](#13-esecuzione-tl-19tl-22-pagina-più-lunga-scorrimento-gpu-e-fisica)
-
-| Attributo | Valore |
-|---|---|
-| Revisione | 1.0, verifica della baseline |
-| Sistema osservato | Sito italiano locale, schede di flotta e condizioni esistenti |
-| Ambiente | Microsoft Edge su Windows, pagina statica aperta da file locale |
-| Comando | `node work/check-browser.cjs --layout-only` dalla workspace di verifica. Lo script è esterno al repository del sito. |
-| Esito del comando | Exit code 0; Edge ha riportato 29 schede, 6 van, 3 collegamenti aggiornati e nessun overflow a 390 px. |
+- [14. Esecuzione TL-23…TL-27: cartelli, classi, «Prima di partire», ingressi e testi](#14-esecuzione-tl-23tl-27-cartelli-classi-prima-di-partire-ingressi-e-testi)
+- [15. Esecuzione TL-30…TL-33: lingua, «Chiama», percorso delle città, scorrimento orizzontale](#15-esecuzione-tl-30tl-33-lingua-chiama-percorso-delle-città-scorrimento-orizzontale)
+- [16. Esecuzione TL-34 e TL-35: catalogo e tariffe per classe](#16-esecuzione-tl-34-e-tl-35-catalogo-e-tariffe-per-classe)
+- [17. Esecuzione TL-36: rimessa notturna](#17-esecuzione-tl-36-rimessa-notturna)
+- [18. Esecuzione TL-39 e TL-40: foto scelte, doppia foto, fine della rimessa](#18-esecuzione-tl-39-e-tl-40-foto-scelte-doppia-foto-fine-della-rimessa)
+- [19. Esecuzione TL-41: prezzo di Montgenèvre e nastro continuo](#19-esecuzione-tl-41-prezzo-di-montgenèvre-e-nastro-continuo)
+- [20. Esecuzione TL-42: app installabile](#20-esecuzione-tl-42-app-installabile)
+- [21. Esecuzione TL-43: copyright e politica aziendale](#21-esecuzione-tl-43-copyright-e-politica-aziendale)
+- [22. Esecuzione TL-44: recensioni d'esempio](#22-esecuzione-tl-44-recensioni-desempio)
+- [23. Esecuzione TL-45: piè di pagina centrato](#23-esecuzione-tl-45-piè-di-pagina-centrato)
 
 ## 1. Scopo e perimetro
 
@@ -336,3 +339,80 @@ Signature Class è calcolata e testata ma non si offre: nessun modello le appart
 | Pacchetto | 4 131 175 byte | 4 148 236 byte | `pricing.js` in più. |
 
 **Limiti.** Nessuna GPU reale, nessun Safari o Firefox, nessun telefono vero, nessun lettore di schermo; WhatsApp ed email verificati solo nei collegamenti, senza invio.
+
+## 17. Esecuzione TL-36: rimessa notturna
+
+| Voce | Valore |
+|---|---|
+| Data | 16/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.10 |
+| Test automatici | 130 test con `npm test` e `deno test`, 130 passati |
+| Esito | Stato dei 38 casi: 36 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §14); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-38 PASS: `scrollLeft` da 0 a 304 px a 1440 px e da 0 a 274 px a 390 e 320 px, con sosta e ripartenza; stalli numerati e filtri come segnaletica a terra; nessun errore JS.
+
+## 18. Esecuzione TL-39 e TL-40: foto scelte, doppia foto, fine della rimessa
+
+| Voce | Valore |
+|---|---|
+| Data | 16/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.11 |
+| Test automatici | 132 test con `npm test` e `deno test`, 132 passati |
+| Esito | Stato dei 39 casi: 37 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §15); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-39 PASS: i 22 file Commons a 1280 px si caricano nel browser del PM; Li Auto L7 e L9 alternano due foto; filtri senza numero di modelli; in fondo la fascia zebrata, senza collegamenti; 0 px di scorrimento orizzontale.
+
+## 19. Esecuzione TL-41: prezzo di Montgenèvre e nastro continuo
+
+| Voce | Valore |
+|---|---|
+| Data | 16/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.12 |
+| Test automatici | 133 test con `npm test` e `deno test`, 133 passati |
+| Esito | Stato dei 39 casi: 37 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §16); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-23 PASS: nastro a circa 70 px/s senza soste; con il mouse sopra resta fermo; all'uscita riparte; filtri senza numeri e fascia zebrata in fondo, nessun errore.
+
+## 20. Esecuzione TL-42: app installabile
+
+| Voce | Valore |
+|---|---|
+| Data | 17/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.13 |
+| Test automatici | 137 test con `npm test` e `deno test`, 137 passati |
+| Esito | Stato dei 40 casi: 38 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §17); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-40 PASS: IT ed EN registrano lo stesso service worker con ambito `/taxilux/`; cache `taxilux-v1` con 38 voci; senza rete `/`, `/en/` e `/en/#fleet` si aprono con stile, caratteri e 28 schede. Limite: installazione reale su Android, iPhone e computer non provata.
+
+## 21. Esecuzione TL-43: copyright e politica aziendale
+
+| Voce | Valore |
+|---|---|
+| Data | 17/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.14 |
+| Test automatici | 138 test con `npm test` e `deno test`, 138 passati |
+| Esito | Stato dei 41 casi: 39 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §18); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-41 PASS: copyright e collegamento nel piè di pagina IT ed EN; 13 capitoli apribili da tastiera; 0 px di scorrimento orizzontale. Limite: il testo giuridico non è stato verificato da un legale.
+
+## 22. Esecuzione TL-44: recensioni d'esempio
+
+| Voce | Valore |
+|---|---|
+| Data | 17/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.15 |
+| Test automatici | 139 test con `npm test` e `deno test`, 139 passati |
+| Esito | Stato dei 42 casi: 40 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §19); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-42 PASS: cartello «Esempi» / «Examples», sei schede per lingua, 3 colonne a 1440, 2 a 820 e 1 a 390 px, 0 px di scorrimento orizzontale. Limite: lettura con screen reader reale non provata.
+
+## 23. Esecuzione TL-45: piè di pagina centrato
+
+| Voce | Valore |
+|---|---|
+| Data | 17/12/2026 |
+| Ambiente | Vedi [TIR](TIR.md) §4.16 |
+| Test automatici | 140 test con `npm test` e `deno test`, 140 passati |
+| Esito | Stato dei 42 casi: 40 PASS, 2 PARZIALE (TC-TL-07, TC-TL-27) ([TIRT](TIRT.md) §20); esecuzione accettata dal Project Manager il 17/12/2026 |
+
+TC-TL-41 PASS in regressione: logo, luogo e riga copyright centrati a 1440, 390 e 320 px in IT ed EN; 0 px di scorrimento orizzontale; nessun errore JS. Limite: Safari e telefono reale non provati.

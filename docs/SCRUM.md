@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.17 |
+| Riferimento | TL-SCRUM-ver1.5.18 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.17 |
+| Versione | 1.5.18 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -66,6 +66,7 @@
 | 16/12/2026 | 1.5.15 | Scheda TL-43. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.16 | Scheda TL-44. | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.17 | Scheda TL-45. | Denis7Kom (DK) |
+| 17/12/2026 | 1.5.18 | Stato finale aggiornato; schede TL-45 e TL-46. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -177,7 +178,8 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-42 | PWA installabile e senza rete (#126) | Sito | Media | DK | GF | Completata |
 | TL-43 | Copyright e politica aziendale (#128) | Sito | Media | DK | GF | Completata |
 | TL-44 | Recensioni d’esempio (#130) | Sito | Media | DK | GF | Completata |
-| TL-45 | Piè di pagina centrato (#132) | Sito | Media | DK | GF | In revisione |
+| TL-45 | Piè di pagina centrato (#132) | Sito | Media | DK | GF | Completata |
+| TL-46 | Allineamento dei documenti (#134) | Documenti | Media | DK | GF | Completata |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
@@ -216,12 +218,12 @@ Il Project Manager ha chiuso il progetto il 16/12/2026 (TL-29, #99).
 
 | Voce | Stato finale |
 |---|---|
-| Schede | Tutte «Completata» nella [Mappa delle schede](MAPPA_CARD.md), fino a TL-29 |
-| Esecuzioni dei casi di test | Ultima: esecuzione 10, accettata il 16/12/2026; 31 casi: 29 PASS, 2 PARZIALE ([TIRT](test/TIRT.md)) |
+| Schede | Tutte «Completata» nella [Mappa delle schede](MAPPA_CARD.md), fino a TL-46 |
+| Esecuzioni dei casi di test | Ultima: esecuzione 19, tutte le esecuzioni accettate dal PM il 17/12/2026; 42 casi: 40 PASS, 2 PARZIALE ([TIRT](test/TIRT.md)) |
 | Casi parziali | TC-TL-07: fonti tecniche dei mezzi non riaperte. TC-TL-27: una misura LCP su 18 a 808 ms, oltre gli 800 ms del caso |
-| Test automatici | 109 test con `npm test` e `deno test`, tutti passati; `npm run check` superato; CI verde su `main` |
+| Test automatici | 140 test con `npm test` e `deno test`, tutti passati; `npm run check` superato; CI verde su `main` |
 | Pubblicazione | Sito su GitHub Pages da `main`: https://tcfb-foundation.github.io/taxilux/ |
-| Issue e pull request aperte | Nessuna |
+| Issue e pull request aperte | Nessun pull request aperto. Le issue #121, #123, #125, #126, #128, #130 e #132 restano aperte anche se le schede sono unite: i PR usano `Refs`, la chiusura attende il PM |
 
 **Limiti noti alla chiusura.** Mai verificati: GPU reale, Safari, telefono vero, lettore di schermo, dati di campo (INP). Il sito non ha numeri di versione (`package.json` 0.0.0): le voci «Non rilasciato» del CHANGELOG sono già online. Chi riapre il progetto parte da questi punti.
 

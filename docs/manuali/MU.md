@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.7.0 |
+| Riferimento | TL-MU-ver1.7.1 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.0 |
+| Versione | 1.7.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -33,6 +33,7 @@
 | 16/12/2026 | 1.5.0 | Installare l'app e usarla senza rete (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.6.0 | Politica aziendale e note legali (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Recensioni (TL-44). | Denis7Kom (DK) |
+| 17/12/2026 | 1.7.1 | Tolte le frecce ‹ › e il numero dei modelli dal passo 2 (TL-46). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -104,7 +105,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 |---|---|
 | 1. Il modo più rapido: tocca una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio vedi prezzo, acconto e saldo. Poi poi WhatsApp, email o telefono. Il messaggio contiene già meta, prezzo, partenza «Aeroporto di Torino» e classe. **Indietro** torna al passo precedente, **Annulla** o Esc chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
 | 1a. In alternativa premi **Richiedi un transfer** (Request a transfer). In **Prima di partire** lo stesso pulsante prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
-| 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa le frecce ‹ › accanto al numero dei modelli, la rotella o il dito. Oppure, su una scheda della flotta, premi la freccia ↗ per preparare una email con il modello scelto nell'oggetto e nel messaggio. | UC-TL-01 |
+| 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa la rotella o il dito. Oppure, su una scheda della flotta, premi la freccia ↗ per preparare una email con il modello scelto nell'oggetto e nel messaggio. | UC-TL-01 |
 | 3. Si apre il tuo programma di posta con destinatario e testo già compilati. **Il messaggio non parte da solo**: controlla, completa percorso, orario e passeggeri, poi invia. | Requisito TL-R02 |
 | 4. Se non si apre alcun programma, copia l'indirizzo `taxilux@gmail.com` e scrivi dal tuo account. | Caso alternativo |
 
