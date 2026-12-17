@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.3.10 |
+| Riferimento | TL-MT-ver1.4.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.10 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.3.8 | TC-TL-27 e scheda TL-21. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.9 | TC-TL-28 e scheda TL-22. | Denis7Kom (DK) |
 | 16/12/2026 | 1.3.10 | TL-R03 con TC-TL-36, TC-TL-37 e TL-35. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.0 | TL-NF07 → TC-TL-40, TL-42. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -73,6 +74,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
 | TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js` (anche `setupMarquee`, `setupScrollStory`), `sky.js`, `trunk.js` con Rapier, GSAP locale, riserva CSS, interruttore «Animazioni» | 08, 20, 21, 22, 23, 26, 27, 28 | TL-12, TL-14, TL-15, TL-16, TL-17, TL-20, TL-21, TL-22 |
+| TL-NF07 | UC-TL-03 | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, registrazione in `site.js`, `assets/icons/` | 40 | TL-42 |
 
 ## Diagrammi
 

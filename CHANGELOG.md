@@ -35,6 +35,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Mappa delle mete con più spazio tra nome, fermata e prezzo e senza la nota «non in scala»; foto fornite dal PM per Volkswagen Crafter, Mercedes-Benz Sprinter, Chevrolet Traverse e BYD Han; rimessa senza frecce e con l'uscita «Contattaci» / «Contact us» (TL-39).
 - Foto di 20 modelli da Wikimedia Commons scelte dal PM, con la foto di prima come riserva; Li Auto L7 e L9 alternano due foto in dissolvenza, 3 s ciascuna; i filtri della flotta non mostrano più il numero di modelli e «Contattaci» in fondo alla rimessa diventa una fascia zebrata decorativa; testo alternativo delle foto senza colore (TL-40).
 - Nella mappa il prezzo di Montgenèvre si sposta di 16 px a destra e non tocca più la linea verso Serre Chevalier; il nastro della flotta scorre continuo a 70 px/s e si ferma solo al passaggio del mouse, al tocco o con il fuoco (TL-41).
+- Il sito diventa una PWA: manifest IT ed EN con icone (192, 512, maskable, Apple 180), service worker unico nella radice con cache dei file del sito, rete prima e copia salvata senza rete; le richieste verso altri siti restano fuori dalla cache (TL-42).
 
 ### Documenti e test
 

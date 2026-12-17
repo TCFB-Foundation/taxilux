@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.0.6 |
+| Riferimento | TL-MM-ver1.1.0 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.0.6 |
+| Versione | 1.1.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -22,6 +22,7 @@
 | 16/12/2026 | 1.0.4 | TL-34: conteggi del catalogo. | Denis7Kom (DK) |
 | 16/12/2026 | 1.0.5 | Cambiare tariffe e coefficienti in pricing.js (TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.0.6 | Foto Commons e seconda foto nel catalogo (TL-40). | Denis7Kom (DK) |
+| 16/12/2026 | 1.1.0 | Aggiornare l'app installabile (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -84,17 +85,25 @@ Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in 
 
 | Passi | Riferimento |
 |---|---|
-| 1. Con Node 22 o 24 esegui `node scripts/package-site.mjs <cartella-nuova>`. Il comando crea la cartella con 12 voci: pagine, script, CSS, logo e `assets`. | Esito osservato |
+| 1. Con Node 22 o 24 esegui `node scripts/package-site.mjs <cartella-nuova>`. Il comando crea la cartella con 19 voci: pagine, script, CSS, logo, manifest, `sw.js`, `vendor` e `assets`. | Esito osservato |
 | 2. Se la cartella esiste già, il comando termina con errore: usa un nome nuovo. | Esito osservato |
 | 3. Servi la cartella via HTTP, ad esempio con `python3 -m http.server` dentro la cartella. Le pagine `index.html` e `en/index.html` rispondono 200. | Esito osservato |
 | 4. Le foto della flotta dipendono dalle fonti esterne: se non sono raggiungibili compare la scheda senza foto. | TC-TL-10 |
+
+### 2.4bis. Aggiornare l'app installabile
+
+| Passi | Riferimento |
+|---|---|
+| 1. Un file nuovo del sito va in `scripts/package-site.mjs` **e** in `PRECACHE` di `sw.js`; il test `tests/pwa.test.mjs` fallisce se i due elenchi divergono. | TL-NF07 |
+| 2. Se cambi l'elenco `PRECACHE`, cambia anche `CACHE` (`taxilux-v1` → `taxilux-v2`): all'attivazione il service worker cancella le cache vecchie. Per una semplice modifica di contenuto non serve: con la rete risponde sempre la versione pubblicata. | TC-TL-40 |
+| 3. Icone in `assets/icons/`, ricavate da `favicon.svg` (192, 512, maskable 512 con margine, Apple 180). | DESIGN |
 
 ### 2.5. Verificare prima del PR
 
 | Passi | Riferimento |
 |---|---|
 | 1. Esegui `npm run check`: controlli di sintassi, pagine, richieste e foto. | Esito osservato: tre messaggi di conferma |
-| 2. Esegui `npm test`: 51 test. | TSR |
+| 2. Esegui `npm test`: 137 test. | TSR |
 | 3. Opzionale in locale: `npm run test:deno` se Deno è installato. | Eseguito anche dalla CI |
 | 4. Per modifiche visive prova desktop e mobile in entrambe le lingue e riporta i limiti nel PR. | CONTRIBUTING |
 

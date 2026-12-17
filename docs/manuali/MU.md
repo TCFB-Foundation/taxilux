@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.4.6 |
+| Riferimento | TL-MU-ver1.5.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.6 |
+| Versione | 1.5.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -30,6 +30,7 @@
 | 16/12/2026 | 1.4.4 | Rimessa senza frecce (TL-39). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.5 | Filtri senza conteggio, fine della rimessa, doppia foto (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.6 | Nastro continuo (TL-41). | Denis7Kom (DK) |
+| 16/12/2026 | 1.5.0 | Installare l'app e usarla senza rete (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -121,6 +122,14 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 | 1. Premi **Tab** per spostarti tra menu, mete della mappa, filtri, schede e contatti. Il contorno attorno all'elemento mostra dove sei. Dopo la scelta di una meta il cursore passa da solo al passo successivo; Esc chiude la richiesta. | TC-TL-08, TC-TL-18 |
 | 2. Premi **Invio** per attivare un collegamento o un filtro. | Requisito TL-R08 |
 | 3. All'apertura, su schermi larghi, le linee della mappa si disegnano una sola volta e le fermate si accendono al passaggio della linea, in circa due secondi e mezzo; poi tutto resta fermo. Le altre animazioni partono solo quando agisci: il taxi verso la meta, il tabellone con meta e prezzo, il biglietto con il timbro. Per spegnere le animazioni premi il cartello giallo **Animazioni** (Animations), accanto al cartello **IT | EN**: diventa grigio e il sito lo ricorda alla visita successiva. Premilo di nuovo per riaccenderle. Per cambiare lingua premi **EN** o **IT** sul cartello bianco. | TL-NF01, TL-NF06, TC-TL-22 |
+
+### 2.8. Installare l'app e usarla senza rete
+
+| Passi | Riferimento |
+|---|---|
+| 1. Su Android con Chrome apri il sito e scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
+| 2. L'app si apre a schermo intero con l'icona TaxiLux, nella lingua da cui l'hai installata. | TC-TL-40 |
+| 3. Dopo la prima visita il sito si apre anche senza rete: tariffe, flotta e condizioni restano leggibili. Le foto di alcuni modelli arrivano da siti esterni e senza rete possono mancare. Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
 
 ## 3. Glossario
 

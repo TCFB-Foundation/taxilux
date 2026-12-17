@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "TaxiLux Torino — Premium transfers",
+  "short_name": "TaxiLux",
+  "description": "Fixed-price transfers from Turin Airport to the mountains: fleet, fares and requests by phone, WhatsApp or email.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#111110",
+  "theme_color": "#111110",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "../assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

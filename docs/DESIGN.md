@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.11 |
+| Riferimento | TL-DSN-ver1.17.12 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.11 |
+| Versione | 1.17.12 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 16/12/2026 | 1.17.9 | Mappa e rimessa più pulite (TL-39). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.10 | Foto scelte e fine della rimessa (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.11 | Montgenèvre e nastro continuo (TL-41). | Denis7Kom (DK) |
+| 16/12/2026 | 1.17.12 | Icona dell'app (TL-42). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -147,6 +148,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Foto scelte e fine della rimessa (TL-40).** Venti modelli hanno una foto da Wikimedia Commons scelta dal PM, preferendo auto nere e scatti europei; la foto di prima resta come riserva. Li Auto L7 e L9 hanno due foto nella stessa cella: la seconda compare e scompare in dissolvenza (ciclo 6 s, 3 s per foto, dissolvenza 0,8 s); con «Animazioni» spento resta la prima. Il testo alternativo è solo il nome del modello, perché non tutte le auto in foto sono nere. I filtri della rimessa mostrano solo la classe, senza numeri; a destra non c'è più «n modelli». In fondo, al posto di «Contattaci», una fascia zebrata gialla sfumata ai lati chiude la rimessa come la fine di una corsia; è decorativa (aria-hidden).
 
 **Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
+
+**Icona dell'app (TL-42).** Le icone dell'app nascono da `favicon.svg`: la sagoma dorata #c19b51 della Mole su fondo #111110. Versione 192 e 512 con angoli arrotondati; versione maskable a fondo pieno con la sagoma al 62 % (resta dentro la zona sicura del cerchio); icona Apple 180 a fondo pieno con la sagoma all'82 %. L'app si apre a schermo intero con barra e fondo #111110, lo stesso nero della pagina.
 
 **Nessun testo sovrapposto (TL-27).** Regola: nessuna scritta tocca un'altra scritta o una linea, neppure quelle grigie delle mappe. Si verifica con TC-TL-31 a sette larghezze. Correzione trovata: a 320 px «dal 2011» andava a capo e le due righe si toccavano; ora le cifre di «In numeri» non vanno mai a capo e sotto 400 px sono a 2,7 rem. Il timbro degli autisti parte al 135 % quasi trasparente: la sezione taglia ciò che esce di lato (`overflow-x: clip`), altrimenti la pagina scorreva di lato fino a 41 px con le animazioni accese.
 

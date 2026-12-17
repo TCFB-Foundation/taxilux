@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.34 |
+| Riferimento | TL-MAP-ver1.4.35 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.34 |
+| Versione | 1.4.35 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -60,6 +60,7 @@
 | 16/12/2026 | 1.4.32 | Scheda TL-39. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.33 | Scheda TL-40. | Denis7Kom (DK) |
 | 16/12/2026 | 1.4.34 | Scheda TL-41. | Denis7Kom (DK) |
+| 16/12/2026 | 1.4.35 | Scheda TL-42. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -117,7 +118,8 @@
 | TL-38 | TL-R03, TL-NF01 | Tariffe approvate dal PO e barra orizzontale confermata | Completata (#117) |
 | TL-39 | TL-R03, TL-R06 | Mappa più ariosa, foto dei modelli e rimessa senza frecce | Completata (#120) |
 | TL-40 | TL-R06 | Foto Commons scelte dal PM, doppia foto in dissolvenza, rimessa senza conteggi né «Contattaci»; TL-39 completata | Completata (#122) |
-| TL-41 | TL-R03, TL-R06 | Prezzo di Montgenèvre staccato dalla linea e nastro della flotta continuo | In revisione (#123) |
+| TL-41 | TL-R03, TL-R06 | Prezzo di Montgenèvre staccato dalla linea e nastro della flotta continuo | Completata (#124) |
+| TL-42 | TL-NF07 | PWA: sito installabile e consultabile senza rete | In revisione (#126) |
 
 ## TL-01 · Prima versione visuale e bilingue
 
