@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.7.1 |
+| Riferimento | TL-MU-ver1.7.2 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.1 |
+| Versione | 1.7.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -34,6 +34,7 @@
 | 16/12/2026 | 1.6.0 | Politica aziendale e note legali (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.7.0 | Recensioni (TL-44). | Denis7Kom (DK) |
 | 17/12/2026 | 1.7.1 | Tolte le frecce ‹ › e il numero dei modelli dal passo 2 (TL-46). | Denis7Kom (DK) |
+| 21/12/2026 | 1.7.2 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -87,7 +88,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | 4. Per i mezzi accessibili in sedia a rotelle cerca l'avviso sulla scheda. Sono indicati solo Mercedes-Benz Sprinter e Volkswagen Crafter, con conferma dell'allestimento da parte dell'operatore. | Requisito TL-R05 |
 | 5. Se una foto non si carica, la scheda resta utilizzabile con nome, capienza e collegamento. | Caso alternativo |
 
-Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere usa rotella o dito. In fondo una fascia zebrata chiude la rimessa: è solo decorazione. Su Li Auto L7 e L9 due foto si alternano ogni 3 secondi; con «Animazioni» spento resta la prima (TL-40).
+Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere usa rotella o dito. In fondo una fascia zebrata chiude la rimessa: è solo decorazione. In ogni scheda tre foto del modello si alternano ogni 3 secondi; con «Animazioni» spento resta la prima. In «Tutti» trovi prima First Class e Business Class, poi le altre classi (TL-47).
 
 ### 2.4. Conoscere tariffe e condizioni
 

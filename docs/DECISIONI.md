@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.14.0 |
+| Riferimento | TL-DEC-ver1.15.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -45,6 +45,7 @@
 | 16/12/2026 | 1.12.0 | App installabile: strategia del service worker (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.13.0 | Politica aziendale e note legali (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.14.0 | Recensioni d’esempio (TL-44). | Denis7Kom (DK) |
+| 21/12/2026 | 1.15.0 | Tre foto per modello, fonti e licenze (TL-47). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -80,6 +81,7 @@
 | Classi di servizio | Il 16/12/2026 il PM ha sostituito Signature, Business, SUV e Van con cinque classi: First Class (Classe S, Flying Spur, Mulsanne, Hongqi H9, Audi S8), Business Class (Hongqi H5, Audi A7, Cadillac CTS, Impala, Chrysler 300C, Ford Fusion), Comfort Class (Audi Q7, EXEED VX, Changan CS95, Traverse, Bestune T99, Captiva, BYD Han, BYD Destroyer 05, BMW iX, Li Auto L7), Lounge Class (Classe V, Zeekr 009, Li Auto L9, Cadillac Escalade, Express Explorer, Econoline) e Special One · Group & Access (Sprinter, Crafter). Motion e classe «Elettrica» esclusi (TL-24). |
 | Foto fornite dal PM | Il 16/12/2026 il PM ha fornito le foto di Volkswagen Crafter, Mercedes-Benz Sprinter, Chevrolet Traverse e BYD Han: sono nel repository (`assets/fleet/`), la foto di prima resta come riserva. Diritti d'uso a cura del PM, che le ha scelte; la foto della Sprinter mostra il marchio di un allestitore sullo sfondo. Le altre foto «di lato» le sceglie il PM (TL-39). |
 | Foto da Wikimedia Commons (TL-40) | Il 16/12/2026 il PM ha scelto in una galleria di prova le foto di 20 modelli su Wikimedia Commons (elenco sotto), cercando auto nere e scatti europei dove c'erano. Li Auto L7 e L9 hanno due foto che si alternano. Il sito usa la miniatura di 1280 px di Commons; la foto di prima resta come riserva. 6 file su 22 sono CC0, gli altri CC BY o CC BY-SA, che chiedono di citare autore e licenza. Per la decisione del PM (TL-37) sul sito non c'è credito: lo stesso rischio della foto BMW vale per tutti i file CC BY e CC BY-SA. Non scelte nuove foto: BYD Destroyer 05, Changan CS95, FAW Bestune T99, Ford Econoline. |
+| Tre foto per modello e classi premium in testa (TL-47) | Il 21/12/2026 il PM ha chiesto tre foto per ogni modello, cercate in rete, che si alternano come quelle di Li Auto, con l'auto al centro, e in «Tutti» prima le classi più alte. Le 55 foto nuove vengono da Wikimedia Commons (elenco sotto): hanno una licenza scritta che ne permette l'uso, mentre quelle trovate con Google e Yandex di solito no. Preferite auto nere e della stessa generazione. Per la decisione del PM (TL-37) sul sito non c'è credito: per i file CC BY e CC BY-SA resta il rischio noto di TL-40. Express Explorer: la foto a porte aperte di TL-40 è sostituita da una con l'auto intera. «Classi più alte» sono First Class e Business Class. |
 | App installabile (TL-42) | Richiesta del PM del 17/12/2026. Un solo service worker nella radice per IT ed EN, due manifest (uno per lingua, stesso ambito). Strategia **rete prima, cache come riserva** invece di «cache prima»: il sito è pubblicato da `main` senza passo di build, quindi non c'è un'impronta per file; con la rete il visitatore vede sempre la versione pubblicata e la copia salvata serve solo senza rete. Le richieste verso altri siti (foto, WhatsApp) non passano dal service worker: niente risposte opache in cache e nessuna quota occupata da foto esterne. Nessuna dipendenza nuova (niente Workbox). Nessun pulsante «Installa» nel sito: lo offre il browser. |
 | Politica aziendale e note legali (TL-43) | Il PM ha chiesto il 17/12/2026 copyright e una politica «inventata» con riferimenti alle leggi italiane e UE, e ne ha approvato la bozza. Il testo riprende senza cambiarle le regole già pubblicate (attesa di due ore, cancellazione gratuita fino a un’ora prima, pagamenti, seggiolini senza supplemento) e aggiunge impegni nuovi scelti da Claude: restituzione dell’acconto, conservazione delle richieste per 12 mesi, risposta ai reclami entro 30 giorni, animali nel trasportino. Norme citate: GDPR (artt. 6, 9, 13, 15–22, 77), D.Lgs. 196/2003 (art. 122), Linee guida cookie del Garante 10/06/2021, Codice del consumo (artt. 33, 47 c.1 lett. m, 62, 141 ss.), Codice civile (artt. 927, 1681, 2220), Codice della strada (art. 172), L. 37/1974, L. 633/1941, Reg. (CE) 593/2008 (art. 6). Nessun riferimento alla piattaforma ODR, chiusa il 20/07/2025 dal Reg. (UE) 2024/3228. Il sito non mostra partita IVA, sede legale né numero REA (informazioni generali previste dall’art. 7 del D.Lgs. 70/2003): non sono note e non si inventano. **Rischio:** il testo non è consulenza legale; prima di un uso reale va rivisto da un legale e completato con i dati societari. |
 | Recensioni d’esempio (TL-44) | Il PM ha chiesto il 17/12/2026 un blocco di recensioni compilato. Sei recensioni scritte da Claude, coerenti con il sito: solo mete, classi e autisti presenti (Marco, Antonio), attesa di due ore e seggiolini senza supplemento come nelle FAQ; una valutazione da 4 stelle con un piccolo appunto per non sembrare tutte uguali. Il cartello «Esempi» / «Examples» accanto al sommario dice che non sono recensioni di passeggeri reali: recensioni inventate presentate come vere rientrerebbero tra le pratiche commerciali considerate in ogni caso ingannevoli (art. 23 del Codice del consumo, ampliato dal D.Lgs. 26/2023 che recepisce la Direttiva (UE) 2019/2161). Per lo stesso motivo nessun dato strutturato `Review` / `AggregateRating`. Quando arriveranno recensioni reali si sostituiscono le schede e si toglie il cartello. |
@@ -118,3 +120,63 @@
 | Li Auto L9 (seconda foto) | [Moscow, LiXiang L9, April 2025 03.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_LiXiang_L9,_April_2025_03.jpg) | CC0 | Retired electrician |
 | Cadillac Escalade | [Cadillac Escalade GMT K2XX black (1).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_GMT_K2XX_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
 | Chevrolet Express Explorer Limited SE | [Black Chevrolet Express Explorer conversion van at the 2020 Washington DC auto show (3).jpg](https://commons.wikimedia.org/wiki/File:Black_Chevrolet_Express_Explorer_conversion_van_at_the_2020_Washington_DC_auto_show_(3).jpg) | CC0 | John Sulu |
+
+### Foto aggiunte da Wikimedia Commons (TL-47)
+
+| Modello | File | Licenza | Autore |
+|---|---|---|---|
+| Mercedes-Benz Classe S | [Mercedes-Benz S580 W223 black (1).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_S580_W223_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Classe S | [0 Mercedes-Benz W223 4.jpg](https://commons.wikimedia.org/wiki/File:0_Mercedes-Benz_W223_4.jpg) | CC BY-SA 4.0 | Benespit |
+| Bentley Flying Spur | [Bentley Flying Spur V8 Azure III Meteor (5).jpg](https://commons.wikimedia.org/wiki/File:Bentley_Flying_Spur_V8_Azure_III_Meteor_(5).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Bentley Flying Spur | [Bentley Flying Spur V8 Azure III Meteor (6).jpg](https://commons.wikimedia.org/wiki/File:Bentley_Flying_Spur_V8_Azure_III_Meteor_(6).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Bentley Mulsanne | [BENTLEY MULSANNE (2010) China (2).jpg](https://commons.wikimedia.org/wiki/File:BENTLEY_MULSANNE_(2010)_China_(2).jpg) | CC BY-SA 4.0 | Dinkun Chen |
+| Bentley Mulsanne | [2010 Bentley Mulsanne V8 Auto.jpg](https://commons.wikimedia.org/wiki/File:2010_Bentley_Mulsanne_V8_Auto.jpg) | CC BY-SA 4.0 | Calreyn88 |
+| Hongqi H9 | [Hongqi H9 012.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H9_012.jpg) | CC BY-SA 4.0 | Jengtingchen |
+| Hongqi H9 | [Hongqi H9 013.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H9_013.jpg) | CC BY-SA 4.0 | Jengtingchen |
+| Audi S8 | [Audi S8 D5 black (1).jpg](https://commons.wikimedia.org/wiki/File:Audi_S8_D5_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Audi S8 | [Audi S8 D5 black (2).jpg](https://commons.wikimedia.org/wiki/File:Audi_S8_D5_black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| BMW 7 Series | [BMW 7-Series (G70) 750e 1X7A1893.jpg](https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_1X7A1893.jpg) | CC BY-SA 4.0 | Alexander-93 |
+| BMW 7 Series | [BMW 7-Series (G70) 750e 1X7A1899.jpg](https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_1X7A1899.jpg) | CC BY-SA 4.0 | Alexander-93 |
+| Hongqi H5 | [Hongqi H5 II 006.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H5_II_006.jpg) | CC BY-SA 4.0 | Quzhouliulian |
+| Hongqi H5 | [Hongqi H5 II 011.jpg](https://commons.wikimedia.org/wiki/File:Hongqi_H5_II_011.jpg) | CC0 | JustAnotherCarDesigner |
+| BYD Han | [2024 BYD Han EV, front left, 07-19-2024.jpg](https://commons.wikimedia.org/wiki/File:2024_BYD_Han_EV,_front_left,_07-19-2024.jpg) | CC BY-SA 4.0 | Ethan Llamas |
+| BYD Han | [2024 BYD Han EV, rear left, 07-19-2024.jpg](https://commons.wikimedia.org/wiki/File:2024_BYD_Han_EV,_rear_left,_07-19-2024.jpg) | CC BY-SA 4.0 | Ethan Llamas |
+| BMW iX | [BMW iX xDrive 40 CRI 12 2021 2739.jpg](https://commons.wikimedia.org/wiki/File:BMW_iX_xDrive_40_CRI_12_2021_2739.jpg) | CC BY-SA 4.0 | Mariordo (Mario Roberto Durán Ortiz) |
+| BMW iX | [2022 BMW iX xDrive 40 CRI 12 2021 2747.jpg](https://commons.wikimedia.org/wiki/File:2022_BMW_iX_xDrive_40_CRI_12_2021_2747.jpg) | CC BY-SA 4.0 | Mariordo (Mario Roberto Durán Ortiz) |
+| Audi Q7 | [Audi Q7 55 TFSI quattro S Line 4M FL Mythos Black Metallic (4).jpg](https://commons.wikimedia.org/wiki/File:Audi_Q7_55_TFSI_quattro_S_Line_4M_FL_Mythos_Black_Metallic_(4).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Audi Q7 | [Audi Q7 55 TFSI quattro S Line 4M FL Mythos Black Metallic (5).jpg](https://commons.wikimedia.org/wiki/File:Audi_Q7_55_TFSI_quattro_S_Line_4M_FL_Mythos_Black_Metallic_(5).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Li Auto L7 | [Li Auto L7 009.jpg](https://commons.wikimedia.org/wiki/File:Li_Auto_L7_009.jpg) | CC0 | Quzhouliulian |
+| EXEED VX | [Exeed VX 003.jpg](https://commons.wikimedia.org/wiki/File:Exeed_VX_003.jpg) | CC BY-SA 4.0 | Jengtingchen |
+| EXEED VX | [Exeed VX 005.jpg](https://commons.wikimedia.org/wiki/File:Exeed_VX_005.jpg) | CC BY-SA 4.0 | Jengtingchen |
+| Audi A7 | [Audi A7 50 TDI S Line 4K8 black (1).jpg](https://commons.wikimedia.org/wiki/File:Audi_A7_50_TDI_S_Line_4K8_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Audi A7 | [Audi A7 50 TDI S Line 4K8 black (2).jpg](https://commons.wikimedia.org/wiki/File:Audi_A7_50_TDI_S_Line_4K8_black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Cadillac CTS | [Cadillac CTS III FL Black Raven (43).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_CTS_III_FL_Black_Raven_(43).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Cadillac CTS | [Cadillac CTS III FL Black Raven (52).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_CTS_III_FL_Black_Raven_(52).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chrysler 300C | [Chrysler 300 C LD FL Gloss Black (3).jpg](https://commons.wikimedia.org/wiki/File:Chrysler_300_C_LD_FL_Gloss_Black_(3).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chrysler 300C | [Chrysler 300 C LD FL Gloss Black (25).jpg](https://commons.wikimedia.org/wiki/File:Chrysler_300_C_LD_FL_Gloss_Black_(25).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Ford Fusion | [Ford Fusion (CD391) Washington DC Metro Area, USA (2).jpg](https://commons.wikimedia.org/wiki/File:Ford_Fusion_(CD391)_Washington_DC_Metro_Area,_USA_(2).jpg) | CC BY 4.0 | OWS Photography |
+| Ford Fusion | [Ford Fusion (2nd generation) IMG 5311.jpg](https://commons.wikimedia.org/wiki/File:Ford_Fusion_(2nd_generation)_IMG_5311.jpg) | CC BY-SA 4.0 | Alexander Migl |
+| BYD Destroyer 05 | [BYD Destroyer 05 02.jpg](https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_02.jpg) | CC BY-SA 4.0 | Make Chiffon great again |
+| BYD Destroyer 05 | [BYD Destroyer 05 in the park (cropped).jpg](https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_in_the_park_(cropped).jpg) | CC BY-SA 4.0 | GZrex |
+| Changan CS95 | [Changan CS95 04.jpg](https://commons.wikimedia.org/wiki/File:Changan_CS95_04.jpg) | CC BY-SA 4.0 | Make Chiffon great again |
+| Changan CS95 | [Changan CS95 05.jpg](https://commons.wikimedia.org/wiki/File:Changan_CS95_05.jpg) | CC BY-SA 4.0 | Make Chiffon great again |
+| Chevrolet Traverse | [2018 Chevrolet Traverse LT, front 8.11.18.jpg](https://commons.wikimedia.org/wiki/File:2018_Chevrolet_Traverse_LT,_front_8.11.18.jpg) | CC BY-SA 4.0 | Kevauto |
+| Chevrolet Traverse | [2018 Chevrolet Traverse LT rear 4.20.19.jpg](https://commons.wikimedia.org/wiki/File:2018_Chevrolet_Traverse_LT_rear_4.20.19.jpg) | CC BY-SA 4.0 | Kevauto |
+| FAW Bestune T99 | [Bestune T99 facelift IMG001.jpg](https://commons.wikimedia.org/wiki/File:Bestune_T99_facelift_IMG001.jpg) | CC BY-SA 4.0 | Zotyefan |
+| FAW Bestune T99 | [Bestune T99 facelift IMG002.jpg](https://commons.wikimedia.org/wiki/File:Bestune_T99_facelift_IMG002.jpg) | CC BY-SA 4.0 | Zotyefan |
+| Cadillac Escalade | [Cadillac Escalade GMT K2XX black (2).jpg](https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_GMT_K2XX_black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Cadillac Escalade | [Cadillac Escalade Washington DC Metro Area, USA.jpg](https://commons.wikimedia.org/wiki/File:Cadillac_Escalade_Washington_DC_Metro_Area,_USA.jpg) | CC BY 4.0 | OWS Photography |
+| Li Auto L9 | [Lixiang L9 Sanming 01 2023-01-21.jpg](https://commons.wikimedia.org/wiki/File:Lixiang_L9_Sanming_01_2023-01-21.jpg) | CC BY-SA 4.0 | JamesYoung8167 |
+| Mercedes-Benz Classe V | [2023 Mercedes-Benz V-Class 300d (W447) IMG 9814.jpg](https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_V-Class_300d_(W447)_IMG_9814.jpg) | CC BY-SA 4.0 | Alexander-93 |
+| Mercedes-Benz Classe V | [MERCEDES BENZ V-CLASS (W447) China (7).jpg](https://commons.wikimedia.org/wiki/File:MERCEDES_BENZ_V-CLASS_(W447)_China_(7).jpg) | CC BY-SA 4.0 | Dinkun Chen |
+| Chevrolet Express Explorer Limited SE | [Chevrolet Express Explorer Limited SE GMT610 Black (3).jpg](https://commons.wikimedia.org/wiki/File:Chevrolet_Express_Explorer_Limited_SE_GMT610_Black_(3).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chevrolet Express Explorer Limited SE | [Chevrolet Express Explorer Limited SE GMT610 Black (7).jpg](https://commons.wikimedia.org/wiki/File:Chevrolet_Express_Explorer_Limited_SE_GMT610_Black_(7).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Chevrolet Express Explorer Limited SE | [Chevrolet Express GMT610 2500 Flex-Fuel Explorer Limited SE conversion van black 01.jpg](https://commons.wikimedia.org/wiki/File:Chevrolet_Express_GMT610_2500_Flex-Fuel_Explorer_Limited_SE_conversion_van_black_01.jpg) | CC BY-SA 4.0 | Ethan Llamas |
+| Ford Econoline Conversion Van | [1997 Ford Econoline E-150 Explorer Limited conversion van by Explorer Van Company, front right, 05-16-2023.jpg](https://commons.wikimedia.org/wiki/File:1997_Ford_Econoline_E-150_Explorer_Limited_conversion_van_by_Explorer_Van_Company,_front_right,_05-16-2023.jpg) | CC BY-SA 4.0 | MercurySable99 |
+| Ford Econoline Conversion Van | [1997 Ford Econoline E-150 Explorer Limited conversion van by Explorer Van Company, rear right, 05-16-2023.jpg](https://commons.wikimedia.org/wiki/File:1997_Ford_Econoline_E-150_Explorer_Limited_conversion_van_by_Explorer_Van_Company,_rear_right,_05-16-2023.jpg) | CC BY-SA 4.0 | MercurySable99 |
+| Zeekr 009 | [Zeekr 009 019.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_009_019.jpg) | CC BY-SA 4.0 | JustAnotherCarDesigner |
+| Zeekr 009 | [Zeekr 009 017.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_009_017.jpg) | CC BY-SA 4.0 | JustAnotherCarDesigner |
+| Mercedes-Benz Sprinter | [Mercedes-Benz Sprinter Tourer VS30 Black (1) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_Tourer_VS30_Black_(1)_(cropped).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Sprinter | [Mercedes-Benz Sprinter Tourer VS30 Black (4).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_Tourer_VS30_Black_(4).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Volkswagen Crafter | [2017 Volkswagen Crafter CR35 Trendline TD 2.0 Front.jpg](https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Crafter_CR35_Trendline_TD_2.0_Front.jpg) | CC BY-SA 4.0 | Vauxford |
+| Volkswagen Crafter | [2017 Volkswagen Crafter CR35 Trendline TD 2.0 Rear.jpg](https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Crafter_CR35_Trendline_TD_2.0_Rear.jpg) | CC BY-SA 4.0 | Vauxford |

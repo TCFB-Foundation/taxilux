@@ -68,7 +68,7 @@ test('flotta: ogni modello ha foto e pagina fonte su https, o una foto del PM ne
 // TL-40: foto scelte dal PM su Wikimedia Commons (licenze in DECISIONI.md); la foto di prima resta come riserva.
 const COMMONS_PHOTOS = ['Mercedes-Benz Classe S', 'Bentley Flying Spur', 'Bentley Mulsanne', 'Hongqi H9', 'Audi S8', 'BMW 7 Series', 'Hongqi H5', 'Audi Q7', 'BMW iX', 'Li Auto L7', 'EXEED VX', 'Audi A7', 'Cadillac CTS', 'Chrysler 300C', 'Ford Fusion', 'Mercedes-Benz Classe V', 'Zeekr 009', 'Li Auto L9', 'Cadillac Escalade', 'Chevrolet Express Explorer Limited SE'];
 
-test('TL-40: venti modelli con foto da Wikimedia Commons, due con una seconda foto', () => {
+test('TL-40: venti modelli con foto da Wikimedia Commons e licenza registrata', () => {
   const commons = source => {
     assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+\/1280px-[^/?]+$/, source.image);
     assert.match(source.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, source.page);
@@ -79,15 +79,26 @@ test('TL-40: venti modelli con foto da Wikimedia Commons, due con una seconda fo
     commons(car);
     assert.ok(car.alternate && car.alternate.image !== car.image, `${name}: riserva diversa`);
   }
-  const doubles = fleet.filter(car => car.second).map(car => car.name).sort();
-  assert.deepEqual(doubles, ['Li Auto L7', 'Li Auto L9']);
-  for (const car of fleet.filter(item => item.second)) {
-    commons(car.second);
-    assert.notEqual(car.second.image, car.image);
-  }
   const decisions = read('docs/DECISIONI.md');
   for (const car of fleet.filter(item => COMMONS_PHOTOS.includes(item.name))) {
-    for (const source of [car, car.second].filter(Boolean)) assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
+    assert.ok(decisions.includes(car.page), `${car.name}: licenza registrata`);
+  }
+});
+
+test('TL-47: ogni modello ha tre foto diverse; le aggiunte vengono da Commons, con licenza registrata e inquadratura valida (TC-TL-43)', () => {
+  const decisions = read('docs/DECISIONI.md');
+  const all = fleet.flatMap(car => [car.image, ...car.photos.map(source => source.image)]);
+  assert.equal(all.length, 28 * 3);
+  assert.equal(new Set(all).size, all.length, 'nessuna foto usata due volte');
+  for (const car of fleet) {
+    for (const source of car.photos) {
+      assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
+      assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
+    }
+    for (const { focus, zoom } of [car, ...car.photos]) {
+      if (focus !== undefined) assert.match(focus, /^(100|\d{1,2})% (100|\d{1,2})%$/, car.name);
+      if (zoom !== undefined) assert.ok(zoom > 1 && zoom <= 1.7, `${car.name}: zoom ${zoom}`);
+    }
   }
 });
 
@@ -125,6 +136,9 @@ test('TL-34: in «Tutti» le classi sono mescolate e ogni modello compare una vo
   for (const order of JSON.parse(mixed)) {
     assert.deepEqual([...order].sort((a, b) => a - b), fleet.map((_, index) => index));
     const classes = order.map(index => fleet[index].category);
+    // TL-47: prima First e Business, poi le altre classi (TC-TL-43).
+    assert.ok(classes.slice(0, 12).every(category => ['first', 'business'].includes(category)), classes.join(','));
+    assert.ok(classes.slice(12).every(category => !['first', 'business'].includes(category)), classes.join(','));
     const repeats = classes.filter((category, i) => i > 0 && category === classes[i - 1]).length;
     assert.equal(repeats, 0, `classi uguali vicine: ${classes.join(',')}`);
   }

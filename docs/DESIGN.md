@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.17.15 |
+| Riferimento | TL-DSN-ver1.18.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.15 |
+| Versione | 1.18.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -51,6 +51,7 @@
 | 16/12/2026 | 1.17.13 | Politica aziendale e piè di pagina (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.14 | Recensioni (TL-44). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.15 | Piè di pagina centrato (TL-45). | Denis7Kom (DK) |
+| 21/12/2026 | 1.18.0 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -140,7 +141,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Nessuno scorrimento orizzontale (TL-33).** Il PM vedeva una barra di scorrimento orizzontale in fondo alla pagina con le animazioni accese. In Chromium su Linux non si riproduce, nemmeno con le barre di scorrimento classiche: la causa più probabile è il timbro degli autisti (TL-26) in un browser senza `overflow: clip` o con la versione precedente in cache. Due difese: `overflow-x: hidden` su `html` (il valore passa alla finestra, quindi scorrimento verticale, pin di ScrollTrigger e sticky non cambiano) e `overflow: hidden` sulla sezione autisti dove `clip` non esiste.
 
-**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato.
+**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-47 le prime 12 schede sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
 
 **Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 
@@ -149,6 +150,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Mappa e rimessa più pulite (TL-39).** Su schermi larghi nome, fermata e prezzo della mappa distano 12 px (prima 6): con «from» in inglese le scritte non si toccano più. La nota «Schema non in scala» è tolta. Nella rimessa niente frecce ‹ ›: si scorre con rotella, dito o Tab e il nastro si ferma; l'uscita è solo «Contattaci» / «Contact us», senza frecce disegnate. Le foto fornite dal PM (Crafter, Sprinter, Traverse, BYD Han) sono nel repository in `assets/fleet/`, ridotte a 1280 px al massimo; la foto di prima resta come riserva.
 
 **Foto scelte e fine della rimessa (TL-40).** Venti modelli hanno una foto da Wikimedia Commons scelta dal PM, preferendo auto nere e scatti europei; la foto di prima resta come riserva. Li Auto L7 e L9 hanno due foto nella stessa cella: la seconda compare e scompare in dissolvenza (ciclo 6 s, 3 s per foto, dissolvenza 0,8 s); con «Animazioni» spento resta la prima. Il testo alternativo è solo il nome del modello, perché non tutte le auto in foto sono nere. I filtri della rimessa mostrano solo la classe, senza numeri; a destra non c'è più «n modelli». In fondo, al posto di «Contattaci», una fascia zebrata gialla sfumata ai lati chiude la rimessa come la fine di una corsia; è decorativa (aria-hidden).
+
+**Tre foto per modello (TL-47).** Ogni scheda alterna tre foto dello stesso modello: ciclo 9 s, 3 s per foto, dissolvenza 0,8 s. Ogni foto compare sopra la precedente, che sparisce solo quando è coperta: il fondo non lampeggia. Se una foto aggiuntiva manca, le altre due tornano al ciclo di 6 s. L'inquadratura (`focus` e `zoom` in `fleet.js`) porta l'auto al centro della cella e avvicina gli scatti lontani.
 
 **Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
 

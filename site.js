@@ -99,17 +99,30 @@ function createCar(car, index) {
   whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
   // TL-39: le foto fornite dal PM stanno in assets/fleet/; dalla pagina inglese il percorso parte da «../».
   const local = source => source && !/^https:/.test(source.image) ? { ...source, image: (english ? "../" : "") + source.image } : source;
+  // TL-47: `focus` e `zoom` di ogni foto portano l'auto al centro della cella; la riserva ha un'altra inquadratura.
+  const aim = (photo, { focus = "", zoom = "" } = {}) => {
+    photo.style.objectPosition = focus;
+    photo.style.transformOrigin = focus;
+    photo.style.scale = String(zoom);
+  };
+  aim(image, car);
+  image.addEventListener("error", () => aim(image), { once: true });
   mountFleetImage(image, local(car), local(car.alternate));
-  // TL-40: con una seconda foto le due si alternano in dissolvenza (3 s ciascuna, style.css). La seconda è
-  // decorativa: se non si carica sparisce e resta la prima.
-  if (car.second) {
-    const second = image.cloneNode();
-    second.alt = "";
-    second.className = "car-photo-second";
-    image.after(second);
-    article.classList.add("has-second");
-    mountFleetImage(second, local(car.second));
-  }
+  // TL-47: le foto in più stanno nella stessa cella e si alternano in dissolvenza (3 s ciascuna, style.css). Sono
+  // decorative: se una non si carica esce dal giro e data-photos dice quante ne restano.
+  const frame = image.parentElement;
+  const extras = (car.photos ?? []).map(source => {
+    const photo = image.cloneNode();
+    photo.alt = "";
+    photo.className = "car-photo-more";
+    aim(photo, source);
+    photo.addEventListener("error", () => { photo.remove(); countPhotos(); });
+    frame.append(photo);
+    return [photo, source];
+  });
+  const countPhotos = () => { frame.dataset.photos = String(frame.querySelectorAll("img").length); };
+  countPhotos();
+  for (const [photo, source] of extras) mountFleetImage(photo, local(source));
   return article;
 }
 
