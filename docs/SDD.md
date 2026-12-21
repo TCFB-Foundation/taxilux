@@ -226,7 +226,7 @@ Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del v
 | referenceSeats* | Integer (posti inclusa guida; assente per 3 modelli) |
 | wheelchairAvailable* | Boolean (solo Crafter e Sprinter) |
 | alternate* | Oggetto `{image, page}`: foto di riserva |
-| photos | Array di due oggetti `{image, page, focus*, zoom*}`: foto che si alternano con `image` (TL-47) |
+| photos | Array di due oggetti `{image, page, focus*, zoom*}`: foto che si alternano con `image`; vuoto se il modello ha una sola foto (TL-47) |
 | focus* | String `x% y%`: punto dell'inquadratura di `image` (TL-47) |
 | zoom* | Number ≥ 1: ingrandimento di `image` (TL-47) |
 

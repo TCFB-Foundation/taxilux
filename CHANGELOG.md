@@ -39,7 +39,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Piè di pagina con «© 2026 TaxiLux Torino. Tutti i diritti riservati.» e collegamento alla nuova sezione «Politica aziendale e note legali» (IT `#politica`, EN `#policy`): 13 capitoli apribili su prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche; testo approvato dal PM, da rivedere con un legale (TL-43).
 - Nuova sezione «Cosa dicono i passeggeri» (EN «What passengers say», ancore `#recensioni` / `#reviews`) prima delle domande frequenti: sei recensioni d’esempio con stelle, citazione, nome, tratta, classe e mese, cartello «Esempi» / «Examples» (TL-44).
 - Il piè di pagina è centrato su una colonna (logo, luogo, copyright e collegamento alla politica) invece di distribuire gli elementi ai bordi (TL-45).
-- Ogni modello della flotta ha tre foto che si alternano in dissolvenza, 3 s ciascuna, con l'auto al centro della scheda; in «Tutti» compaiono prima First Class e Business Class mescolate, poi le altre classi (TL-47).
+- Nelle foto della flotta le auto sono tutte nere; ogni modello ha tre foto che si alternano in dissolvenza, 3 s ciascuna, con l'auto al centro della scheda (BYD Destroyer 05 e Volkswagen Crafter ne hanno una); in «Tutti» compaiono prima First Class e Business Class mescolate, poi le altre classi (TL-47).
 
 ### Documenti e test
 

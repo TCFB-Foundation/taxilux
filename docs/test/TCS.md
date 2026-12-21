@@ -700,7 +700,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Leggere i filtri e la fine della rimessa.
 4. Spegnere «Animazioni» e guardare di nuovo Li Auto L7.
 
-**Oracolo.** 1: le foto si alternano in dissolvenza, ognuna visibile circa 3 s, come in ogni scheda (dal TL-47 le foto sono tre per ogni modello, vedi TC-TL-43). 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (le foto aggiuntive spariscono e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: le foto si alternano in dissolvenza, ognuna visibile circa 3 s, come in ogni scheda (dal TL-47 le foto sono tre per modello, vedi TC-TL-43). 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (le foto aggiuntive spariscono e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-43 · Tre foto per modello e classi premium in testa
 
@@ -715,11 +715,11 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 1. In «Tutti» leggere la classe delle 28 schede; ricaricare e rileggere.
 2. Guardare la scheda Mercedes-Benz Classe S per 10 s.
-3. Contare le foto di ogni scheda e controllare l'inquadratura.
+3. Contare le foto di ogni scheda, controllare il colore dell'auto e l'inquadratura.
 4. Bloccare una foto aggiuntiva e ricaricare.
 5. Spegnere «Animazioni».
 
-**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda; l'auto è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è sempre nera, è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-40 · App installabile e uso senza rete
 

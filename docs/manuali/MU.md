@@ -88,7 +88,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | 4. Per i mezzi accessibili in sedia a rotelle cerca l'avviso sulla scheda. Sono indicati solo Mercedes-Benz Sprinter e Volkswagen Crafter, con conferma dell'allestimento da parte dell'operatore. | Requisito TL-R05 |
 | 5. Se una foto non si carica, la scheda resta utilizzabile con nome, capienza e collegamento. | Caso alternativo |
 
-Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere usa rotella o dito. In fondo una fascia zebrata chiude la rimessa: è solo decorazione. In ogni scheda tre foto del modello si alternano ogni 3 secondi; con «Animazioni» spento resta la prima. In «Tutti» trovi prima First Class e Business Class, poi le altre classi (TL-47).
+Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere usa rotella o dito. In fondo una fascia zebrata chiude la rimessa: è solo decorazione. Le auto sono tutte nere. In ogni scheda tre foto del modello si alternano ogni 3 secondi (BYD Destroyer 05 e Volkswagen Crafter ne hanno una); con «Animazioni» spento resta la prima. In «Tutti» trovi prima First Class e Business Class, poi le altre classi (TL-47).
 
 ### 2.4. Conoscere tariffe e condizioni
 

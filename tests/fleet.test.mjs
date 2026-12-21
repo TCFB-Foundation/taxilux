@@ -85,14 +85,21 @@ test('TL-40: venti modelli con foto da Wikimedia Commons e licenza registrata', 
   }
 });
 
-test('TL-47: ogni modello ha tre foto diverse; le aggiunte vengono da Commons, con licenza registrata e inquadratura valida (TC-TL-43)', () => {
+// TL-47: solo auto nere (decisione del PM). Questi modelli hanno una sola foto nera; CS95 usa la pagina del venditore.
+const SINGLE_PHOTO = ['BYD Destroyer 05', 'Volkswagen Crafter'];
+const NOT_BLACK = /IMG_981[24]|Meteor|Mk_III|CS95_0|Destroyer_05_|2018_Chevrolet_Traverse|1997_Ford|CR35|frontview_of_Mercedes/;
+
+test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto nere; fonte registrata e inquadratura valida (TC-TL-43)', () => {
   const decisions = read('docs/DECISIONI.md');
   const all = fleet.flatMap(car => [car.image, ...car.photos.map(source => source.image)]);
-  assert.equal(all.length, 28 * 3);
+  assert.equal(all.length, 26 * 3 + 2);
   assert.equal(new Set(all).size, all.length, 'nessuna foto usata due volte');
   for (const car of fleet) {
+    assert.equal(car.photos.length, SINGLE_PHOTO.includes(car.name) ? 0 : 2, `${car.name}: foto aggiunte`);
+    for (const source of [car, ...car.photos, car.alternate ?? car]) assert.doesNotMatch(source.image, NOT_BLACK, `${car.name}: auto non nera`);
     for (const source of car.photos) {
-      assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
+      if (car.name === 'Changan CS95') assert.equal(source.page, car.page);
+      else assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
       assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
     }
     for (const { focus, zoom } of [car, ...car.photos]) {

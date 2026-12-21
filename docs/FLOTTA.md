@@ -77,4 +77,4 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Dal TL-47 ogni modello ha tre foto che si alternano: le aggiunte vengono tutte da Wikimedia Commons.
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Dal TL-47 tutte le auto nelle foto sono nere e ogni modello ha tre foto che si alternano, tranne BYD Destroyer 05 e Volkswagen Crafter, che ne hanno una. Le aggiunte vengono da Wikimedia Commons; quelle di Changan CS95 dalla pagina del venditore.
