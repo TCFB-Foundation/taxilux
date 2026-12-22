@@ -100,7 +100,7 @@ Regola (TL-59): valigia di circa 66 × 41 × 28 cm (75 l), bagaglio a mano di 55
 1. Dove c'è una prova reale di carico vale la prova. In Mercedes-Benz Classe C, E, S e Range Rover Sport sono entrate due valigie da 66 cm, tre trolley da 58–61 cm e una borsa; in Chevrolet Traverse sei valigie dietro la terza fila.
 2. Altrimenti i bagagli occupano al massimo il 75 % del volume dichiarato, il più basso tra le versioni note. Nelle berline le valigie sono due, il resto è a mano. Le berline provate hanno superato questa soglia: la regola è prudente.
 3. Cadillac Escalade resta sotto la regola (2 + 2): dietro la terza fila il vano è poco profondo e in Audi Q7, con un volume simile (14,1 ft³), sono entrati [solo quattro bagagli](https://autoblog.com/article/audi-q7-luggage-test/).
-4. Per Chevrolet Express Explorer e Ford Econoline il volume dietro il divano non si trova: 2 + 2 è un'ipotesi da confermare con l'operatore.
+4. Per Chevrolet Express Explorer e Ford Econoline il volume dietro il divano non si trova: 4 + 2 è indicato dal PM il 22/12/2026.
 
 Il sito mostra le valigie, non i litri. L'operatore conferma il veicolo.
 
@@ -137,8 +137,8 @@ Un contrassegno compare solo se vale per tutte le versioni del modello in foto. 
 | Cadillac Escalade | 2 + 2 | 430 l (15,2 ft³) dietro la terza fila | — | [Cars.com](https://www.cars.com/articles/2015-cadillac-escalade-esv-real-world-cargo-space-1420668872140) |
 | Li Auto L9 | 2 + 1 | 332 l con tutti i sedili | trazione integrale | [CarNewsChina](https://data.carnewschina.com/database/ideal-vehicle/li-auto-l9/2024/params), anche per la trazione; carico: [Autohome](https://www.autohome.com.cn/ask/22572173.html) |
 | Mercedes-Benz Classe V | 5 + 5 | 1030 l (Long) | — | [Parkers](https://www.parkers.co.uk/mercedes-benz/v-class/review/practicality); limite di un servizio NCC: [Blacklane](https://partner-help.blacklane.com/en/articles/8658475-how-much-luggage-can-i-transport-safely-for-a-guest) |
-| Chevrolet Express Explorer Limited SE | 2 + 2 | Non trovato | — | — |
-| Ford Econoline Conversion Van | 2 + 2 | Non trovato | — | — |
+| Chevrolet Express Explorer Limited SE | 4 + 2 | Non trovato | — | Indicazione del PM (22/12/2026) |
+| Ford Econoline Conversion Van | 4 + 2 | Non trovato | — | Indicazione del PM (22/12/2026) |
 | Zeekr 009 | 3 + 3 | 574 l con tutti i sedili | elettrica | [NRMA](https://www.mynrma.com.au/open-road/car-reviews/car-comparisons/zeekr-009-vs-vw-id-buzz-vs-merc-eqv-people-movers-comparison-review) |
 | Mercedes-Benz Sprinter | 8 + 12 | 1700–1980 l (60–70 ft³) | sedia a rotelle | [London Airport Taxi](https://londonairport-taxi.com/12-seater-minibus-hire): minibus da 12 con 8 valigie grandi e 12 bagagli a mano |
 | Volkswagen Crafter | 8 + 12 | 1700–1980 l (60–70 ft³) | sedia a rotelle | [London Airport Taxi](https://londonairport-taxi.com/12-seater-minibus-hire): minibus da 12 con 8 valigie grandi e 12 bagagli a mano |
