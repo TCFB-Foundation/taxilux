@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.19 |
+| Riferimento | TL-SCRUM-ver1.5.20 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.19 |
+| Versione | 1.5.20 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -68,6 +68,7 @@
 | 16/12/2026 | 1.5.17 | Scheda TL-45. | Denis7Kom (DK) |
 | 17/12/2026 | 1.5.18 | Stato finale aggiornato; schede TL-45 e TL-46. | Denis7Kom (DK) |
 | 21/12/2026 | 1.5.19 | Scheda TL-47. | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.20 | TL-47 completata; scheda TL-48. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -181,7 +182,8 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-44 | Recensioni d’esempio (#130) | Sito | Media | DK | GF | Completata |
 | TL-45 | Piè di pagina centrato (#132) | Sito | Media | DK | GF | Completata |
 | TL-46 | Allineamento dei documenti (#134) | Documenti | Media | DK | GF | Completata |
-| TL-47 | Tre foto per modello, classi premium in testa (#137) | Sito | Media | DK | GF | In revisione |
+| TL-47 | Tre foto per modello, classi premium in testa (#137) | Sito | Media | DK | GF | Completata |
+| TL-48 | Auto bianche in First e Business Class (#139) | Sito | Media | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

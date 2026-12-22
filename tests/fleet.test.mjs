@@ -87,14 +87,20 @@ test('TL-40: venti modelli con foto da Wikimedia Commons e licenza registrata', 
 
 // TL-47: solo auto nere (decisione del PM). Questi modelli hanno una sola foto nera; CS95 usa la pagina del venditore.
 const SINGLE_PHOTO = ['BYD Destroyer 05', 'Volkswagen Crafter'];
-const NOT_BLACK = /IMG_981[24]|Meteor|Mk_III|CS95_0|Destroyer_05_|2018_Chevrolet_Traverse|1997_Ford|CR35|frontview_of_Mercedes/;
+const NOT_BLACK = /IMG_981[24]|Meteor|CS95_0|Destroyer_05_|2018_Chevrolet_Traverse|1997_Ford|CR35|frontview_of_Mercedes/;
 
 test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto nere; fonte registrata e inquadratura valida (TC-TL-43)', () => {
   const decisions = read('docs/DECISIONI.md');
   const all = fleet.flatMap(car => [car.image, ...car.photos.map(source => source.image)]);
   assert.equal(all.length, 26 * 3 + 2);
   assert.equal(new Set(all).size, all.length, 'nessuna foto usata due volte');
+  // TL-48: auto tutte bianche solo in First e Business Class, con un solo colore per scheda.
+  const WHITE = /Mk_III|Glacier_White/;
   for (const car of fleet) {
+    const white = [car, ...car.photos].filter(source => WHITE.test(source.image)).length;
+    assert.ok(white === 0 || white === 1 + car.photos.length, `${car.name}: un solo colore per scheda`);
+    if (white) assert.ok(['first', 'business'].includes(car.category), `${car.name}: bianca solo in First e Business`);
+    assert.equal(white > 0, car.name === 'Bentley Flying Spur', `${car.name}: colore`);
     assert.equal(car.photos.length, SINGLE_PHOTO.includes(car.name) ? 0 : 2, `${car.name}: foto aggiunte`);
     for (const source of [car, ...car.photos, car.alternate ?? car]) assert.doesNotMatch(source.image, NOT_BLACK, `${car.name}: auto non nera`);
     for (const source of car.photos) {

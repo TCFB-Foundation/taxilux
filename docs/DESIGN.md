@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.18.0 |
+| Riferimento | TL-DSN-ver1.18.1 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.18.0 |
+| Versione | 1.18.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -52,6 +52,7 @@
 | 16/12/2026 | 1.17.14 | Recensioni (TL-44). | Denis7Kom (DK) |
 | 16/12/2026 | 1.17.15 | Piè di pagina centrato (TL-45). | Denis7Kom (DK) |
 | 21/12/2026 | 1.18.0 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
+| 22/12/2026 | 1.18.1 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -151,7 +152,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Foto scelte e fine della rimessa (TL-40).** Venti modelli hanno una foto da Wikimedia Commons scelta dal PM, preferendo auto nere e scatti europei; la foto di prima resta come riserva. Li Auto L7 e L9 hanno due foto nella stessa cella: la seconda compare e scompare in dissolvenza (ciclo 6 s, 3 s per foto, dissolvenza 0,8 s); con «Animazioni» spento resta la prima. Il testo alternativo è solo il nome del modello, perché non tutte le auto in foto sono nere. I filtri della rimessa mostrano solo la classe, senza numeri; a destra non c'è più «n modelli». In fondo, al posto di «Contattaci», una fascia zebrata gialla sfumata ai lati chiude la rimessa come la fine di una corsia; è decorativa (aria-hidden).
 
-**Tre foto per modello (TL-47).** Le auto sono tutte nere (decisione del PM). Ogni scheda alterna tre foto dello stesso modello: ciclo 9 s, 3 s per foto, dissolvenza 0,8 s. Ogni foto compare sopra la precedente, che sparisce solo quando è coperta: il fondo non lampeggia. Se una foto aggiuntiva manca, le altre due tornano al ciclo di 6 s; con una sola foto (BYD Destroyer 05, Volkswagen Crafter) la scheda è ferma. L'inquadratura (`focus` e `zoom` in `fleet.js`) porta l'auto al centro della cella e avvicina gli scatti lontani.
+**Tre foto per modello (TL-47).** Le auto sono nere; in First Class e Business Class sono ammesse anche tutte bianche (TL-48, oggi Bentley Flying Spur). Una scheda ha un solo colore. Ogni scheda alterna tre foto dello stesso modello: ciclo 9 s, 3 s per foto, dissolvenza 0,8 s. Ogni foto compare sopra la precedente, che sparisce solo quando è coperta: il fondo non lampeggia. Se una foto aggiuntiva manca, le altre due tornano al ciclo di 6 s; con una sola foto (BYD Destroyer 05, Volkswagen Crafter) la scheda è ferma. L'inquadratura (`focus` e `zoom` in `fleet.js`) porta l'auto al centro della cella e avvicina gli scatti lontani.
 
 **Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
 

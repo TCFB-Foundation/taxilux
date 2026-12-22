@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.13.0 |
+| Riferimento | TL-RAD-ver1.14.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.14.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -40,6 +40,7 @@
 | 16/12/2026 | 1.12.0 | TL-R10: recensioni d’esempio (TL-44). | Denis7Kom (DK) |
 | 17/12/2026 | 1.12.1 | Didascalia e immagine di TL-MU-03 senza conteggio dei modelli (TL-46). | Denis7Kom (DK) |
 | 21/12/2026 | 1.13.0 | TL-47: SC-TL-05; UC-TL-02 con tre foto e classi premium in testa. | Denis7Kom (DK) |
+| 22/12/2026 | 1.14.0 | TL-48: SC-TL-05 e UC-TL-02 con auto bianche in First e Business Class. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -167,7 +168,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-02 · Viaggio con esigenze | Passeggero con esigenze particolari, Operatore. | Il Passeggero cerca un veicolo accessibile e comunica numero di persone e necessità. Filtra il catalogo. Il sistema mostra Crafter e Sprinter come accessibili. Il Passeggero indica il mezzo e aspetta la conferma. | Se il veicolo disponibile ha una configurazione differente, l'operatore indica l'alternativa. Nessuna capienza stimata è promessa al cliente. |
 | SC-TL-03 · Cliente internazionale | Visitatore straniero. | Il Visitatore atterra sulla pagina italiana e seleziona English. Il sistema mostra le stesse condizioni in inglese. Il Visitatore apre un messaggio in inglese. | Se entra direttamente in EN, può tornare in IT. I dati e i prezzi sono equivalenti in entrambe le versioni. |
 | SC-TL-04 · Volo in ritardo | Passeggero in arrivo, Operatore. | Il Passeggero sceglie la tariffa aeroporto–Torino e fornisce l'orario. Il sistema mostra €100, acconto incluso e attesa calcolata dall'arrivo effettivo. L'Operatore conferma volo e punto d'incontro. | Se supera due ore dopo l'arrivo il conducente lascia l'aeroporto. Per destinazioni senza tariffa si richiede quotazione. |
-| SC-TL-05 · Scelta dell'auto di rappresentanza | Giulia, assistente di direzione; Operatore. | Giulia prenota per un dirigente da Torino a Sestriere e apre la flotta in «Tutti». Il sistema mostra per primi i modelli First Class e Business Class mescolati. Giulia guarda la scheda della Mercedes-Benz Classe S: tre foto dello stesso modello, sempre nero, si alternano da sole, con l'auto al centro. Preme «Richiedi». Il sistema apre l'email con «Mercedes-Benz Classe S». | Se una foto non si carica, il sistema alterna le altre. Con «Animazioni» spento Giulia vede solo la prima foto. (TL-47) |
+| SC-TL-05 · Scelta dell'auto di rappresentanza | Giulia, assistente di direzione; Operatore. | Giulia prenota per un dirigente da Torino a Sestriere e apre la flotta in «Tutti». Il sistema mostra per primi i modelli First Class e Business Class mescolati. Giulia guarda la scheda della Mercedes-Benz Classe S: tre foto dello stesso modello, sempre nero, si alternano da sole, con l'auto al centro. La Bentley Flying Spur, accanto, è bianca in tutte e tre le foto (TL-48). Preme «Richiedi». Il sistema apre l'email con «Mercedes-Benz Classe S». | Se una foto non si carica, il sistema alterna le altre. Con «Animazioni» spento Giulia vede solo la prima foto. (TL-47) |
 
 #### 3.4.2 Casi d'uso
 
@@ -229,7 +230,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flusso principale*
 
 1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 28 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34): prima First Class e Business Class, poi le altre (TL-47). Ogni scheda alterna in dissolvenza tre foto del modello, centrate sull'auto; le auto sono tutte nere e un modello senza altre foto nere ne mostra una sola, ferma (TL-47, scenario SC-TL-05); i filtri non mostrano il numero di modelli (TL-40).
+2. Il Sistema mostra 28 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34): prima First Class e Business Class, poi le altre (TL-47). Ogni scheda alterna in dissolvenza tre foto del modello, centrate sull'auto; le auto sono nere oppure, solo in First Class e Business Class, tutte bianche (TL-48), con un solo colore per scheda; un modello senza altre foto adatte ne mostra una sola, ferma (TL-47, scenario SC-TL-05); i filtri non mostrano il numero di modelli (TL-40).
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi.
 5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.

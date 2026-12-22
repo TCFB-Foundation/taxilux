@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.28.0 |
+| Riferimento | TL-TCS-ver1.28.1 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.28.0 |
+| Versione | 1.28.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -51,6 +51,7 @@
 | 16/12/2026 | 1.26.0 | Nuovo TC-TL-41 (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.27.0 | Nuovo TC-TL-42 (TL-44). | Denis7Kom (DK) |
 | 21/12/2026 | 1.28.0 | Nuovo TC-TL-43; TC-TL-04 e TC-TL-39 aggiornati (TL-47). | Denis7Kom (DK) |
+| 22/12/2026 | 1.28.1 | TC-TL-43: auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -719,7 +720,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Bloccare una foto aggiuntiva e ricaricare.
 5. Spegnere «Animazioni».
 
-**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è sempre nera, è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è nera, oppure tutta bianca solo in First e Business Class (Bentley Flying Spur, TL-48), con lo stesso colore nelle tre foto; è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-40 · App installabile e uso senza rete
 

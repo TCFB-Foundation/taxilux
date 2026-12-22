@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.2.2 |
+| Riferimento | TL-FLT-ver1.2.3 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.2 |
+| Versione | 1.2.3 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -23,6 +23,7 @@
 | 16/12/2026 | 1.2.0 | TL-34: tolti Chevrolet Captiva e Impala, aggiunta BMW 7 Series, «Ford Fusion». | Denis7Kom (DK) |
 | 16/12/2026 | 1.2.1 | Origine delle foto delle schede (TL-40). | Denis7Kom (DK) |
 | 21/12/2026 | 1.2.2 | Tre foto per modello (TL-47). | Denis7Kom (DK) |
+| 22/12/2026 | 1.2.3 | Bentley Flying Spur bianca (TL-48). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -77,4 +78,4 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Dal TL-47 tutte le auto nelle foto sono nere e ogni modello ha tre foto che si alternano, tranne BYD Destroyer 05 e Volkswagen Crafter, che ne hanno una. Le aggiunte vengono da Wikimedia Commons; quelle di Changan CS95 dalla pagina del venditore.
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne BYD Destroyer 05 e Volkswagen Crafter, che ne hanno una. Le aggiunte vengono da Wikimedia Commons; quelle di Changan CS95 dalla pagina del venditore.
