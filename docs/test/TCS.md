@@ -416,7 +416,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento (dal TL-39 non ci sono più le frecce ‹ ›).
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 70 px/s senza soste (dal TL-36 al TL-40 a scatti, 220 px/s e 1,4 s di sosta; continuo dal TL-41); 26 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s senza soste (dal TL-36 al TL-40 a scatti, 220 px/s e 1,4 s di sosta; continuo dal TL-41); 26 copie, tutte aria-hidden e fuori dal giro di Tab (TL-51). 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 
@@ -744,8 +744,9 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Iniziare il trascinamento sopra «Richiedi» e rilasciare; poi fare un clic normale su «Richiedi».
 4. Togliere il mouse.
 5. Spegnere «Animazioni» e trascinare.
+6. Trascinare fino alle schede copiate dopo l'ultima, premere «Richiedi», chiudere; provare Tab.
 
-**Oracolo.** 1: le schede vicine cambiano foto in momenti diversi. 2: il nastro è fermo, segue il puntatore nei due sensi senza fine né salti visibili; nessun testo selezionato. 3: il trascinamento non apre la richiesta, il clic sì. 4: il nastro riparte da dove è stato lasciato. 5: si trascina, senza scorrere da solo. Nessun errore.
+**Oracolo.** 1: le schede vicine cambiano foto in momenti diversi. 2: il nastro è fermo, segue il puntatore nei due sensi senza fine né salti visibili; nessun testo selezionato. 3: il trascinamento non apre la richiesta, il clic sì. 4: il nastro riparte da dove è stato lasciato. 5: si trascina, senza scorrere da solo. 6: si apre la richiesta con quel modello; Tab passa solo dalle schede vere. Una scheda e la sua copia mostrano la stessa foto, anche dopo un filtro. Nessun errore.
 
 ### TC-TL-44 · Richiesta rapida dal telefono
 

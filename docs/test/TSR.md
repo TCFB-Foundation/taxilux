@@ -107,7 +107,7 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/fares.test.mjs` | Sei tariffe, acconto e saldo, condizioni, riga TL-R03 del RAD | TC-TL-05, TC-TL-06 |
 | `tests/contacts.test.mjs` | Telefono, WhatsApp, email, nessun modulo né script esterno | TC-TL-03, TC-TL-14 |
 | `tests/booking.test.mjs` | Canali, lingue, modello, caratteri speciali, iniezione | TC-TL-03, 04, 12, 15, 16 |
-| `tests/fleet.test.mjs` | 28 modelli, classi, capienze, accessibilità, FLOTTA, foto PM e seconda foto | TC-TL-04, TC-TL-07, TC-TL-39 |
+| `tests/fleet.test.mjs` | 26 modelli, classi, capienze, accessibilità, FLOTTA, foto PM e seconda foto | TC-TL-04, TC-TL-07, TC-TL-39 |
 | `tests/images.test.mjs` | Foto primaria, riserva, fallimenti | TC-TL-10 |
 | `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19, TC-TL-41, TC-TL-42 |
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |

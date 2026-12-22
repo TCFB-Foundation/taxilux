@@ -224,7 +224,8 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
 // Si ferma con il mouse sopra, con il fuoco su una scheda, al tocco (riparte 3 s dopo), fuori dallo schermo,
 // con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
 // fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
-// Le copie in coda servono solo all'anello: sono inert e aria-hidden.
+// Le copie in coda servono solo all'anello: aria-hidden e fuori dal giro di Tab, ma con il mouse e il dito i loro
+// pulsanti funzionano come quelli delle schede vere (TL-51).
 const MARQUEE = Object.freeze({
   // TL-51: sotto questa soglia il movimento è un clic, non un trascinamento.
   dragThreshold: 5, speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1, bays: Object.freeze({ speed: 220, dwell: 1400 }) });
@@ -272,7 +273,9 @@ function setupMarquee(track, {
       const copy = makeCopy(card);
       copy.setAttribute("data-copy", "");
       copy.setAttribute("aria-hidden", "true");
-      copy.inert = true;
+      for (const control of copy.querySelectorAll?.("a, button") ?? []) control.tabIndex = -1;
+      // Il clic non porta il fuoco dentro una copia nascosta ai lettori di schermo.
+      copy.addEventListener?.("mousedown", event => event.preventDefault());
       copy.removeAttribute("id");
       track.append(copy);
     }

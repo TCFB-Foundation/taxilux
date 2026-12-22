@@ -48,13 +48,13 @@ function clock() {
   };
 }
 
-test('nastro (TL-17): copie inert e aria-hidden in coda, anello pari a una serie di schede', () => {
+test('nastro (TL-17): copie aria-hidden in coda, anello pari a una serie di schede', () => {
   const track = fakeTrack();
   const c = clock();
   const marquee = setupMarquee(track, c);
   const copies = track.children.filter(card => card.hasAttribute('data-copy'));
   assert.equal(copies.length, 6);
-  assert.ok(copies.every(copy => copy.inert && copy.attrs['aria-hidden'] === 'true'));
+  assert.ok(copies.every(copy => !copy.inert && copy.attrs['aria-hidden'] === 'true'));
   assert.equal(marquee.loop, 6 * 320);
   assert.ok(marquee.running);
 });
@@ -174,4 +174,18 @@ test('TL-51: le schede hanno fasi diverse per la dissolvenza, copie comprese', (
   assert.match(read('site.js'), /setProperty\("--photo-delay", `-\$\{\(\(position \* 0\.7\) % 9 \+ 0\.8\)/);
   assert.match(read('site.js'), /copy\.style\.setProperty\("--photo-delay"/);
   assert.equal(read('style.css').match(/ease-in-out var\(--photo-delay, -\.8s\) infinite/g).length, 2);
+});
+
+test('TL-51: i pulsanti delle copie funzionano con il puntatore e restano fuori dal giro di Tab', () => {
+  const track = fakeTrack();
+  const controls = [];
+  setupMarquee(track, { ...clock(), copy: card => {
+    const copy = card.cloneNode();
+    const control = { tabIndex: 0 };
+    controls.push(control);
+    copy.querySelectorAll = () => [control];
+    return copy;
+  } });
+  assert.equal(controls.length, 6);
+  assert.ok(controls.every(control => control.tabIndex === -1));
 });

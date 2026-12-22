@@ -116,7 +116,7 @@ La sezione 2 descrive il sito esistente. La sezione 3 riporta requisiti, scenari
 
 ## 2. Sistema corrente
 
-Il sito in italiano presenta 28 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 26 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
+Il sito in italiano presenta 26 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 23 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
 
 ### 2.1 Activity diagram
 

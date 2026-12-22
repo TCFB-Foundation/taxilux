@@ -97,7 +97,11 @@ function createCar(car, index) {
   // TL-49: «Richiedi» apre la richiesta guidata con questo modello già scelto.
   const start = article.querySelector(".car-request");
   start.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name);
-  start.addEventListener("click", () => startRequest(start, { model: car.name, vehicleClass: car.category }));
+  start.addEventListener("click", () => {
+    // TL-51: da una copia dell'anello il fuoco, alla chiusura, torna alla scheda vera.
+    const real = grid.querySelector(`.car:not([data-copy])[data-index="${index}"] .car-request`);
+    startRequest(real ?? start, { model: car.name, vehicleClass: car.category });
+  });
   const whatsapp = article.querySelector(".car-whatsapp");
   whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });
   whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
@@ -141,6 +145,13 @@ function selectClass(category, { animate = true } = {}) {
   marquee?.refresh();
   if (animate) motion.reveal([...grid.children].filter(card => !card.hidden && !card.hasAttribute("data-copy")));
 }
+
+// TL-51: le dissolvenze partono tutte dall'inizio della pagina, così scheda e copia mostrano la stessa foto quando
+// l'anello ricomincia, anche dopo un filtro o una foto mancante; la fase di ogni stallo resta in --photo-delay.
+grid.addEventListener("animationstart", event => {
+  if (!event.animationName.startsWith("photo-")) return;
+  for (const animation of event.target.getAnimations()) if (animation.animationName === event.animationName) animation.startTime = 0;
+});
 
 // TL-34: ordine mescolato tra le classi, nuovo a ogni apertura della pagina (fleet.js, mixedOrder).
 grid.append(...mixedOrder(fleet).map(index => createCar(fleet[index], index)));
