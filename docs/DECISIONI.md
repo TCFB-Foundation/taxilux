@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.29.1 |
+| Riferimento | TL-DEC-ver1.29.2 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.29.1 |
+| Versione | 1.29.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -61,6 +61,7 @@
 | 22/12/2026 | 1.28.0 | Contrassegni come simboli (TL-60). | Denis7Kom (DK) |
 | 22/12/2026 | 1.29.0 | Scheda con una riga di icone (TL-61). | Denis7Kom (DK) |
 | 22/12/2026 | 1.29.1 | TL-61: disposizione separata per telefono e computer. | Denis7Kom (DK) |
+| 22/12/2026 | 1.29.2 | Aggiornamento immediato dell’app (TL-62). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -111,6 +112,7 @@
 | Interfaccia per il telefono (TL-57) | Il PM ha approvato i mockup il 22/12/2026 («Tutto come nei mockup»). Barra in fondo a cinque voci al posto della barra a due pulsanti (TL-49); testata con logo e lingua. Tolti solo i doppioni: «Scopri la flotta» e il pulsante sotto «Come si prenota», coperti dalla barra. Pagamento, note sui servizi inclusi e testo sugli autisti si aprono con un tocco; il resto scorre di lato. Un solo HTML per telefono e computer: cambia il foglio di stile. |
 | Domande corte e foto più leggere (TL-58) | Richiesta del PM del 22/12/2026: domande in un solo blocco, più corte. Restano le cinque che decidono la richiesta. Le 94 foto di Wikimedia passano dalla miniatura di 1280 px a quella di 960 px: tutte esistono, il peso totale scende da 33,5 a 16,0 MB (misurato dal browser del PM) e la scheda, larga al massimo 300 px, resta nitida. |
 | Auto bianche in First e Business Class (TL-48) | Il 22/12/2026 il PM ha precisato la decisione di TL-47: le auto tutte bianche sono ammesse nelle foto di First Class e Business Class, nelle altre classi restano solo nere. Bentley Flying Spur, indicata dal PM, torna bianca con tre foto bianche; le foto di una scheda hanno lo stesso colore, così l'auto non cambia tinta in dissolvenza. Gli altri modelli restano neri. |
+| Aggiornamento immediato dell'app (TL-62) | Richiesta del PM del 22/12/2026: l'app deve essere aggiornata. GitHub Pages dice al browser di tenere ogni file 10 minuti, quindi dopo una pubblicazione l'app poteva aprire ancora la versione vecchia. Ora il service worker chiede ogni volta se il file è cambiato: se non lo è, la risposta è vuota (304) e il file non si riscarica. |
 | App installabile (TL-42) | Richiesta del PM del 17/12/2026. Un solo service worker nella radice per IT ed EN, due manifest (uno per lingua, stesso ambito). Strategia **rete prima, cache come riserva** invece di «cache prima»: il sito è pubblicato da `main` senza passo di build, quindi non c'è un'impronta per file; con la rete il visitatore vede sempre la versione pubblicata e la copia salvata serve solo senza rete. Le richieste verso altri siti (foto, WhatsApp) non passano dal service worker: niente risposte opache in cache e nessuna quota occupata da foto esterne. Nessuna dipendenza nuova (niente Workbox). Nessun pulsante «Installa» nel sito: lo offre il browser (superato da TL-50). |
 | Politica aziendale e note legali (TL-43) | Il PM ha chiesto il 17/12/2026 copyright e una politica «inventata» con riferimenti alle leggi italiane e UE, e ne ha approvato la bozza. Il testo riprende senza cambiarle le regole già pubblicate (attesa di due ore, cancellazione gratuita fino a un’ora prima, pagamenti, seggiolini senza supplemento) e aggiunge impegni nuovi scelti da Claude: restituzione dell’acconto, conservazione delle richieste per 12 mesi, risposta ai reclami entro 30 giorni, animali nel trasportino. Norme citate: GDPR (artt. 6, 9, 13, 15–22, 77), D.Lgs. 196/2003 (art. 122), Linee guida cookie del Garante 10/06/2021, Codice del consumo (artt. 33, 47 c.1 lett. m, 62, 141 ss.), Codice civile (artt. 927, 1681, 2220), Codice della strada (art. 172), L. 37/1974, L. 633/1941, Reg. (CE) 593/2008 (art. 6). Nessun riferimento alla piattaforma ODR, chiusa il 20/07/2025 dal Reg. (UE) 2024/3228. Il sito non mostra partita IVA, sede legale né numero REA (informazioni generali previste dall’art. 7 del D.Lgs. 70/2003): non sono note e non si inventano. **Rischio:** il testo non è consulenza legale; prima di un uso reale va rivisto da un legale e completato con i dati societari. |
 | Recensioni d’esempio (TL-44) | Il PM ha chiesto il 17/12/2026 un blocco di recensioni compilato. Sei recensioni scritte da Claude, coerenti con il sito: solo mete, classi e autisti presenti (Marco, Antonio), attesa di due ore e seggiolini senza supplemento come nelle FAQ; una valutazione da 4 stelle con un piccolo appunto per non sembrare tutte uguali. Il cartello «Esempi» / «Examples» accanto al sommario dice che non sono recensioni di passeggeri reali: recensioni inventate presentate come vere rientrerebbero tra le pratiche commerciali considerate in ogni caso ingannevoli (art. 23 del Codice del consumo, ampliato dal D.Lgs. 26/2023 che recepisce la Direttiva (UE) 2019/2161). Per lo stesso motivo nessun dato strutturato `Review` / `AggregateRating`. Quando arriveranno recensioni reali si sostituiscono le schede e si toglie il cartello. |

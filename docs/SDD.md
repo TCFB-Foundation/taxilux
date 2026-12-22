@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.21.0 |
+| Riferimento | TL-SDD-ver1.21.1 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.21.0 |
+| Versione | 1.21.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 22/12/2026 | 1.19.0 | Foto d’apertura caricata per prima sul telefono (TL-58). | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | `badgeSymbol`: simboli dei contrassegni (TL-60). | Denis7Kom (DK) |
 | 22/12/2026 | 1.21.0 | `car-spec` e `badgeSymbol` con icone a linee (TL-61). | Denis7Kom (DK) |
+| 22/12/2026 | 1.21.1 | `sw.js` chiede conferma alla rete per ogni file (TL-62). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -147,7 +148,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
 | Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro, lo stato tiene `open`, meta (id), classe, modello, data (`AAAA-MM-GG`), orario (`HH:MM`) e passeggeri; il prezzo si ricalcola da `pricing.js` (TL-35). Azioni: `start` (apre, con o senza modello), `chooseDestination`, `chooseClass`, `setDetails`, `back`, `reset` (TL-49). Il pannello è un `<dialog>`: modale sotto 900 px e dalle schede, accanto alla mappa altrimenti; compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
 | Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), trascinamento con il mouse in `setupMarquee` (TL-51), racconto a scorrimento e ingressi di autisti, servizi e inclusi (`setupScrollStory` con GSAP ScrollTrigger, TL-20, TL-26), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21), bagagliaio con la fisica (`setupTrunk` in `trunk.js` con Rapier 2D, TL-22) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
-| App installabile | Manifest IT ed EN con icone; service worker unico nella radice: cache iniziale dei file del sito, rete prima e cache come riserva, con attesa massima di 3 secondi; foto di Wikimedia in `taxilux-photos-v1`, prima la copia (TL-56); altri siti esclusi; registrazione in `site.js` (TL-42). Riquadro `#app` con l'evento `beforeinstallprompt` o i passi per iOS, avviso `.offline-note` con gli eventi `online` e `offline`, scorciatoia `#request` che apre la richiesta, schermate del manifest fuori dalla cache (TL-50). | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, `assets/icons/`, `assets/screenshots/`, `site.js` | UC-TL-05 |
+| App installabile | Manifest IT ed EN con icone; service worker unico nella radice: cache iniziale dei file del sito, rete prima e cache come riserva, con attesa massima di 3 secondi; ogni file è richiesto con `cache: "no-cache"`, così la copia di 10 minuti del browser non copre una pubblicazione nuova (TL-62); foto di Wikimedia in `taxilux-photos-v1`, prima la copia (TL-56); altri siti esclusi; registrazione in `site.js` (TL-42). Riquadro `#app` con l'evento `beforeinstallprompt` o i passi per iOS, avviso `.offline-note` con gli eventi `online` e `offline`, scorciatoia `#request` che apre la richiesta, schermate del manifest fuori dalla cache (TL-50). | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, `assets/icons/`, `assets/screenshots/`, `site.js` | UC-TL-05 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
 
 Ogni caso d'uso è associato a un sottosistema nella tabella sopra e ogni oggetto del RAD (3.4.3) in quella seguente.

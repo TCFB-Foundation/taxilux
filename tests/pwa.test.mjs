@@ -107,7 +107,8 @@ function worker({ online, slow = false }) {
   };
   let arrive;
   const arrival = new Promise(resolve => { arrive = resolve; });
-  const fetch = async request => {
+  const fetch = async (request, options) => {
+    log.push(`fetch ${request.url ?? request} ${options?.cache}`);
     if (!online) throw new TypeError('offline');
     if (slow) await arrival;
     return { ok: true, type: 'basic', body: `net:${request.url ?? request}`, clone() { return { body: this.body }; } };
@@ -144,6 +145,7 @@ test('TL-42: installazione, rete prima, cache senza rete, altri siti ignorati', 
   const online = await sw.run('fetch', get('https://x.test/taxilux/style.css'));
   assert.equal(online.body, 'net:https://x.test/taxilux/style.css', 'online risponde la rete');
   assert.ok(sw.log.includes('put https://x.test/taxilux/style.css'), 'e la cache si aggiorna');
+  assert.ok(sw.log.includes('fetch https://x.test/taxilux/style.css no-cache'), 'TL-62: la copia di 10 minuti del browser non copre una pubblicazione');
 
   assert.equal(await sw.run('fetch', get('https://altro.test/a.jpg')), undefined, 'altri siti: nessuna risposta del service worker');
   assert.equal(await sw.run('fetch', { request: { url: 'https://x.test/taxilux/', method: 'POST', mode: 'cors' } }), undefined);
