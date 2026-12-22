@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.39.0 |
+| Riferimento | TL-TCS-ver1.40.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.39.0 |
+| Versione | 1.40.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -63,6 +63,7 @@
 | 22/12/2026 | 1.37.0 | Nuovo TC-TL-50 (TL-57). | Denis7Kom (DK) |
 | 22/12/2026 | 1.38.0 | TL-58: TC-TL-25 con cinque domande; TC-TL-50 con tastiera e nomi accessibili. | Denis7Kom (DK) |
 | 22/12/2026 | 1.39.0 | TL-59: TC-TL-48 con i bagagli corretti. | Denis7Kom (DK) |
+| 22/12/2026 | 1.40.0 | TL-60: TC-TL-48 con i simboli. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -878,7 +879,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Chiudere con Esc, poi riaprire e chiudere con × e con un clic fuori.
 4. Riaprire e premere «Richiedi».
 
-**Oracolo.** 1: a 1440 px Audi Q7 «3 valigie + 3 a mano» e «Trazione integrale»; Tesla Model X «Elettrica» e «Trazione integrale»; BYD Han «2 valigie + 3 a mano» e nessun contrassegno; Sprinter «8 valigie + 12 a mano» e «Accessibile in sedia a rotelle»; nessun prezzo sulla scheda; «Dettagli» è testo sottolineato, senza fondo né bordo. A 390 e 320 px niente bagagli né contrassegni, tranne l'accessibilità, e la scheda è alta come prima di TL-55. 2: Business Class, uso consigliato, 1–3 passeggeri, 3 valigie + 3 a mano, acqua, salviette e caricabatterie, «da €100 per veicolo (aeroporto → Torino)», trazione integrale spiegata, nota sulla stima con le misure di valigia e bagaglio a mano. 3: la finestra si chiude e il fuoco torna a «Dettagli» di Audi Q7. 4: la richiesta si apre con Audi Q7 già scelta. Nessuno scorrimento orizzontale.
+**Oracolo.** 1: a 1440 px Audi Q7 «3 valigie + 3 a mano» e, sull'angolo della foto, il simbolo «Trazione integrale»; Tesla Model X i simboli «Elettrica» e «Trazione integrale»; BYD Han «2 valigie + 3 a mano» e nessun contrassegno; Sprinter «8 valigie + 12 a mano» e il simbolo «Accessibile in sedia a rotelle»; il nome del simbolo appare con il mouse e lo legge il lettore di schermo; nessun prezzo sulla scheda; «Dettagli» è testo sottolineato, senza fondo né bordo. A 390 e 320 px niente bagagli, gli stessi simboli, e la scheda è alta come prima di TL-55. 2: Business Class, uso consigliato, 1–3 passeggeri, 3 valigie + 3 a mano, acqua, salviette e caricabatterie, «da €100 per veicolo (aeroporto → Torino)», trazione integrale con simbolo e spiegazione, nota sulla stima con le misure di valigia e bagaglio a mano. 3: la finestra si chiude e il fuoco torna a «Dettagli» di Audi Q7. 4: la richiesta si apre con Audi Q7 già scelta. Nessuno scorrimento orizzontale.
 
 ### TC-TL-49 · Flotta senza rete e rete lenta
 
