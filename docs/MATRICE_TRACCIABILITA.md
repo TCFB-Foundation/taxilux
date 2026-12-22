@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.15.0 |
+| Riferimento | TL-MT-ver1.16.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 22/12/2026 | 1.13.0 | TL-R09 → SC-TL-12; TL-R02, TL-R03 → SC-TL-11, TC-TL-47, TL-54. | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | TL-R05, TL-R06 → SC-TL-13, TC-TL-48, TL-55. | Denis7Kom (DK) |
 | 22/12/2026 | 1.15.0 | TL-NF07 → SC-TL-14, TC-TL-49, TL-56. | Denis7Kom (DK) |
+| 22/12/2026 | 1.16.0 | TL-R08 → SC-TL-15, TC-TL-50, TL-57. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -79,7 +80,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-R05 | SC-TL-02, UC-TL-02 | Accessibilità e necessità di viaggio | 07, 14 | TL-03, TL-04 |
 | TL-R06 | SC-TL-02, SC-TL-05, SC-TL-08, SC-TL-09, SC-TL-10, UC-TL-02 | Catalogo, proxy foto, `mixedOrder`, `photos`, `setupMarquee` | 04, 07, 10, 43, 46 | TL-04, TL-05, TL-47, TL-48, TL-51, TL-52, TL-53 |
 | TL-R07 | SC-TL-03, UC-TL-03 | HTML bilingue, messaggi, azienda, autisti | 01, 02, 12, 14, 16, 25 | TL-01, TL-02, TL-03, TL-08, TL-19 |
-| TL-R08 | Tutti | CSS, viste, navigazione, luce del cursore | 08, 09, 10, 13, 14, 18, 19, 20, 22, 24 | TL-01, TL-05, TL-06, TL-08, TL-09, TL-10, TL-12, TL-16, TL-18 |
+| TL-R08 | Tutti, SC-TL-15 | CSS, viste, navigazione, barra e menu del telefono, luce del cursore | 08, 09, 10, 13, 14, 18, 19, 20, 22, 24, 50 | TL-01, TL-05, TL-06, TL-08, TL-09, TL-10, TL-12, TL-16, TL-18, TL-57 |
 | TL-R09 | SC-TL-12, UC-TL-03 | `politica.html`, `en/policy.html` e piè di pagina in `index.html`, `en/index.html`; stile in `style.css` | 41 | TL-43, TL-54 |
 | TL-R02, TL-R03 | SC-TL-11, UC-TL-01, UC-TL-04 | Ordine della home, «Quanto costa» e richiesta già compilata (`site.js`, `request-flow.js`) | 47 | TL-54 |
 | TL-R05, TL-R06 | SC-TL-13, UC-TL-02 | Bagagli, contrassegni e finestra «Dettagli» (`fleet.js`, `site.js`, `index.html`, `en/index.html`, `style.css`) | 48 | TL-55 |
