@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.53 |
+| Riferimento | TL-MAP-ver1.4.54 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.53 |
+| Versione | 1.4.54 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -79,6 +79,7 @@
 | 22/12/2026 | 1.4.51 | Scheda TL-58. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.52 | Scheda TL-59. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.53 | Scheda TL-60. | Denis7Kom (DK) |
+| 22/12/2026 | 1.4.54 | Scheda TL-61. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -156,6 +157,7 @@
 | TL-58 | TL-R08, TL-NF07 | Verifica completa e domande frequenti in un solo blocco | In revisione (#160) |
 | TL-59 | TL-R06 | Bagagli corretti per ogni auto | In revisione (#162) |
 | TL-60 | TL-R06 | Simboli delle dotazioni sulle schede | In revisione (#164) |
+| TL-61 | TL-R06 | Scheda con una riga di icone e «Dettagli» in fondo | In revisione (#166) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

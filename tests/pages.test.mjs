@@ -347,7 +347,7 @@ test('TL-49: richiesta guidata, foto d’apertura e barra in fondo uguali in IT 
   }
 });
 
-test('TL-55: finestra «Dettagli» in IT ed EN, collegamento discreto e scheda corta sul telefono', () => {
+test('TL-55: finestra «Dettagli» in IT ed EN, pulsante discreto e prezzo solo nella finestra', () => {
   const css = read('style.css');
   for (const [language, more, price] of [['it', 'Dettagli', 'Prezzo'], ['en', 'Details', 'Price']]) {
     const page = html[language];
@@ -358,17 +358,23 @@ test('TL-55: finestra «Dettagli» in IT ed EN, collegamento discreto e scheda c
     // Il prezzo sta solo nella finestra, non sulla scheda.
     assert.doesNotMatch(page.match(/<template id="car-card">[\s\S]*?<\/template>/)[0], /price|€/);
   }
-  assert.match(css.match(/\.car-more \{[^}]*\}/)[0], /border: 0; background: none;/);
-  assert.match(css, /@media \(max-width: 560px\) \{\s*\.car-luggage \{ display: none; \}/);
+  assert.match(css.match(/\.car-more \{[^}]*\}/)[0], /min-height: 44px; .*border: 0; .*background: none;/);
 });
 
-test('TL-60: contrassegni come simboli sulla foto, con il nome per i lettori di schermo', () => {
-  const css = read('style.css');
+test('TL-61: una riga di icone con il testo per i lettori di schermo, «Dettagli» in fondo alla scheda', () => {
   const site = read('site.js');
-  assert.equal((site.match(/\{ id: "(?:electric|awd|access)", fill: "M/g) ?? []).length, 3);
-  assert.match(css.match(/\.car-badges \{[^}]*\}/)[0], /position: absolute; .*top: 8px; right: 8px;/);
-  assert.match(site, /name\.className = "visually-hidden";\s*name\.textContent = badge\.label;/);
+  for (const page of [html.it, html.en]) {
+    const card = page.match(/<template id="car-card">[\s\S]*?<\/template>/)[0];
+    assert.match(card, /<\/h3>\s*<ul class="car-spec">\s*<li class="car-capacity">[\s\S]*?<li class="car-luggage">[\s\S]*?<\/ul>\s*<div class="car-actions">[\s\S]*?<\/div>\s*<button type="button" class="car-more">/);
+  }
+  assert.equal((site.match(/\{ id: "(?:electric|awd|access)", (?:line|word): "/g) ?? []).length, 3);
+  assert.match(site, /full\.className = "visually-hidden";\s*full\.textContent = name;/);
   assert.match(site, /item\.append\(badgeSymbol\(badge\), text\);/);
+  const css = read('style.css');
+  const phone = css.slice(css.indexOf('/* Sul telefono «Dettagli»')).split('\n}')[0];
+  assert.match(phone, /\.car-seats \{ display: none; \}/);
+  assert.match(phone, /\.car-more \{ position: absolute; top: 3px; right: 0;/);
+  assert.match(site, /car\.name\.length > 25/);
 });
 
 test('TL-57: barra, menu e testi apribili del telefono in IT ed EN', () => {

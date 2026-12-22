@@ -542,22 +542,28 @@ body { padding-top: env(safe-area-inset-top); }
 .car-seats { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 110px; }
 .car-seats i { width: 9px; height: 13px; border-radius: 3px 3px 2px 2px; background: var(--notte); }
 .car h3 { margin: 12px 0 0; font: 700 1.6rem/1.02 var(--font-insegna); }
-.car-capacity { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
-.car-capacity svg { flex: none; fill: currentColor; }
-/* TL-55: «Dettagli» è un collegamento discreto; l'area da toccare arriva a 44 px senza alzare la riga. */
-.car-more { position: relative; margin-left: auto; padding: 0; border: 0; background: none; color: #4b5058; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-.car-more::after { content: ""; position: absolute; inset: -12px -8px; }
-.car-more:hover { color: var(--notte); }
-.car-luggage { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
-.car-luggage svg { flex: none; fill: currentColor; }
-.car-badges:empty, .car-details-badges:empty { display: none; }
-/* TL-60: simboli sull'angolo della foto; la scheda non si allunga, neanche sul telefono. */
-.car-badges { position: absolute; z-index: 1; top: 8px; right: 8px; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.car-badges li, .car-details-badges svg { display: grid; place-items: center; box-sizing: border-box; border-radius: 50%; background: var(--notte); color: var(--giallo-segnale); }
-.car-badges li { width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / .28); }
+.line-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* TL-61: passeggeri, bagagli e contrassegni in una sola riga di icone; la foto resta libera. */
+.car-spec { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 15px; margin: 11px 0 0; padding: 0; color: var(--notte); font-weight: 600; white-space: nowrap; list-style: none; }
+.car-spec li { position: relative; display: flex; align-items: center; gap: 6px; min-height: 22px; }
+.badge-word { font: 700 1.18rem/1 var(--font-insegna); letter-spacing: .02em; }
+/* «Dettagli» è l'ultima riga della scheda, larga quanto la scheda: discreta ma facile da toccare. */
+.car-more { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 12px -13px -15px; padding: 0; border: 0; border-top: 1px solid #d5d8dd; border-radius: 0 0 11px 11px; background: none; color: var(--notte); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+.car-more::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.car-more:hover { background: #e6e7e3; }
+/* Ogni nome sta su una riga: un solo nome su due righe allungherebbe tutte le schede del nastro. */
+.car h3[data-name="long"] { font-size: 1.35rem; line-height: 26px; }
+.car h3[data-name="longest"] { font-size: 1.1rem; line-height: 26px; }
 @media (max-width: 560px) {
-  .car-luggage { display: none; }
+  /* Sul telefono «Dettagli» sale accanto alla classe, al posto dei sedili disegnati (il numero è già nella riga di icone). */
+  .car-seats { display: none; }
+  .car-info { position: relative; }
+  .car-more { position: absolute; top: 3px; right: 0; margin: 0; padding: 0 13px; border: 0; }
+  .car h3 { font-size: 1.5rem; }
+  .car h3[data-name="long"] { font-size: 1.2rem; }
+  .car h3[data-name="longest"] { font-size: .98rem; }
 }
+.car-details-badges:empty { display: none; }
 .car-details { width: min(520px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: var(--raggio-cartello); background: var(--bianco); color: var(--notte); }
 .car-details::backdrop { background: rgb(8 9 11 / .78); }
 .car-details .request-close { display: grid; }
@@ -571,7 +577,7 @@ body { padding-top: env(safe-area-inset-top); }
 .car-details dd { margin: 0; font-weight: 600; }
 .car-details-badges { display: grid; gap: 10px; margin: 0; padding: 12px 0; border-top: 1px solid #d5d8dd; list-style: none; }
 .car-details-badges li { display: flex; align-items: center; gap: 12px; }
-.car-details-badges svg { flex: none; width: 36px; height: 36px; padding: 8px; }
+.car-details-badges li > :first-child { flex: none; width: 32px; }
 .car-details-note { margin: 0; padding-top: 10px; border-top: 1px solid #d5d8dd; color: #4b5058; font-size: .92rem; }
 .car-details :is(a, button):focus-visible { outline-color: var(--notte); outline-offset: 2px; }
 :root:has(.car-details:modal) { overflow: hidden; }
@@ -582,6 +588,7 @@ body { padding-top: env(safe-area-inset-top); }
 .car-whatsapp { color: var(--notte); }
 .car-whatsapp:hover { background: var(--notte); color: var(--bianco); }
 .car :is(a, button):focus-visible { outline-color: var(--giallo-segnale); outline-offset: 2px; }
+.car .car-more:focus-visible { outline-color: var(--notte); outline-offset: -4px; }
 
 /* Condizioni */
 /* Pannelli apribili delle domande frequenti. */

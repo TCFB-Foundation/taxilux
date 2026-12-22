@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.28.0 |
+| Riferimento | TL-DSN-ver1.29.1 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.28.0 |
+| Versione | 1.29.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -63,6 +63,8 @@
 | 22/12/2026 | 1.26.0 | Interfaccia per il telefono (TL-57). | Denis7Kom (DK) |
 | 22/12/2026 | 1.27.0 | Domande frequenti in un solo cartello (TL-58). | Denis7Kom (DK) |
 | 22/12/2026 | 1.28.0 | Simboli dei contrassegni (TL-60). | Denis7Kom (DK) |
+| 22/12/2026 | 1.29.0 | Scheda con una riga di icone (TL-61). | Denis7Kom (DK) |
+| 22/12/2026 | 1.29.1 | Scheda diversa su telefono e computer, nomi su una riga (TL-61). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -184,7 +186,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, dal TL-49 apre la richiesta guidata) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
 
-**Dettagli della scheda (TL-55).** A destra dei passeggeri «Dettagli», grigio e sottolineato, con area da toccare di 44 px. Sotto, i bagagli con l'icona di una valigia. I contrassegni sono simboli gialli in un cerchio nero di 36 px, nell'angolo in alto a destra della foto: fulmine (elettrica), telaio con quattro ruote (trazione integrale), sedia a rotelle (TL-60). Nella finestra lo stesso simbolo sta accanto alla spiegazione. Fino a 560 px restano simboli, passeggeri e «Dettagli». La finestra è chiara come la scheda, larga al massimo 520 px, con righe separate da filetti e le stesse due azioni in fondo.
+**Dettagli della scheda (TL-55).** Sotto il nome una riga di icone a linee dello stesso spessore (1,9 su 24): persona, valigia, fulmine, sedia a rotelle; la trazione integrale è la sigla «4×4» nel carattere delle insegne (TL-61). La foto resta libera. Su computer «Dettagli» chiude la scheda: riga larga, alta 44 px, separata da un filetto, con una freccia. Su telefono (fino a 560 px) sale accanto alla classe, sempre alto 44 px, al posto dei sedili disegnati: il numero è già nella riga di icone e la scheda resta corta. I nomi oltre 25 lettere si stringono per stare su una riga. Nella finestra lo stesso simbolo sta accanto alla spiegazione. La finestra è chiara come la scheda, larga al massimo 520 px, con righe separate da filetti e le stesse due azioni in fondo.
 
 **Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
 
