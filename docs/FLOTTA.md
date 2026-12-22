@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.5.0 |
+| Riferimento | TL-FLT-ver1.6.0 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.0 |
+| Versione | 1.6.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 22/12/2026 | 1.3.0 | Nove modelli nuovi con posti e fonti (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.0 | Tolta BMW iX; Traverse fino a 6 passeggeri in Comfort Class (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.0 | Bagagli e contrassegni per modello, con volume del bagagliaio e fonti (TL-55). | Denis7Kom (DK) |
+| 22/12/2026 | 1.6.0 | Bagagli ricalcolati con una sola regola e prove reali (TL-59). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -92,43 +93,52 @@ Le foto delle schede: 19 modelli da Wikimedia Commons scelti dal PM (TL-40, file
 
 ## Bagagli e contrassegni
 
-Valori di `luggage`, `electric` e `awd` in `fleet.js` (TL-55, letti il 22/12/2026). «2 + 1» vuol dire due valigie grandi e un bagaglio a mano, con tutti i posti passeggeri della scheda occupati. È una stima prudente ricavata dal volume del bagagliaio, non una prova con valigie vere: dove il volume cambia con la motorizzazione si resta sul valore basso, dove manca si usa il valore più basso della categoria. Il sito mostra le valigie, non i litri. L'operatore conferma il veicolo.
+Valori di `luggage`, `electric` e `awd` in `fleet.js` (TL-55, letti il 22/12/2026). «2 + 3» vuol dire due valigie e tre bagagli a mano, con tutti i posti passeggeri della scheda occupati.
+
+Regola (TL-59): valigia di circa 66 × 41 × 28 cm (75 l), bagaglio a mano di 55 × 40 × 20 cm (44 l), al massimo uno e uno a testa.
+
+1. Dove c'è una prova reale di carico vale la prova. In Mercedes-Benz Classe C, E, S e Range Rover Sport sono entrate due valigie da 66 cm, tre trolley da 58–61 cm e una borsa; in Chevrolet Traverse sei valigie dietro la terza fila.
+2. Altrimenti i bagagli occupano al massimo il 75 % del volume dichiarato, il più basso tra le versioni note. Nelle berline le valigie sono due, il resto è a mano. Le berline provate hanno superato questa soglia: la regola è prudente.
+3. Cadillac Escalade resta sotto la regola (2 + 2): dietro la terza fila il vano è poco profondo e in Audi Q7, con un volume simile (14,1 ft³), sono entrati [solo quattro bagagli](https://autoblog.com/article/audi-q7-luggage-test/).
+4. Per Chevrolet Express Explorer e Ford Econoline il volume dietro il divano non si trova: 2 + 2 è un'ipotesi da confermare con l'operatore.
+
+Il sito mostra le valigie, non i litri. L'operatore conferma il veicolo.
 
 Un contrassegno compare solo se vale per tutte le versioni del modello in foto. Per questo BYD Han (venduta anche ibrida plug-in), Mercedes-Benz Classe E, Audi A7 e Zeekr 009 (trazione posteriore o integrale) non hanno il contrassegno che dipende dalla versione. Li Auto L7 e L9 hanno anche un motore a benzina che ricarica la batteria: non sono indicate come elettriche.
 
 | Modello | Valigie + a mano | Bagagliaio | Contrassegni | Fonte |
 |---|---|---|---|---|
-| Mercedes-Benz Classe S | 2 + 2 | 550 l (350 l ibrida plug-in) | — | [Carbuyer](https://www.carbuyer.co.uk/mercedes/s-class/practicality), [Auto Express](https://www.autoexpress.co.uk/car-group-tests/361074/bmw-7-series-vs-mercedes-s-class-2023-twin-test-review) |
-| Bentley Flying Spur | 2 + 1 | 420 l | trazione integrale | [Parkers](https://parkers.co.uk/bentley/flying-spur/review/practicality); trazione: [Carsales](https://www.carsales.com.au/editorial/details/bentley-to-stay-all-wheel-drive-137958) |
-| Bentley Mulsanne | 2 + 1 | 443 l | — | [Parkers](https://parkers.co.uk/bentley/mulsanne/review/practicality) |
-| Hongqi H9 | 2 + 1 | Non trovato | — | — |
+| Mercedes-Benz Classe S | 2 + 2 | 550 l (350 l ibrida plug-in) | — | [Carbuyer](https://www.carbuyer.co.uk/mercedes/s-class/practicality), [Auto Express](https://www.autoexpress.co.uk/car-group-tests/361074/bmw-7-series-vs-mercedes-s-class-2023-twin-test-review); prova: [Autoblog](https://autos.yahoo.com/mercedes-benz-class-luggage-test-100000250.html) |
+| Bentley Flying Spur | 2 + 2 | 420 l | trazione integrale | [Parkers](https://parkers.co.uk/bentley/flying-spur/review/practicality); trazione: [Carsales](https://www.carsales.com.au/editorial/details/bentley-to-stay-all-wheel-drive-137958) |
+| Bentley Mulsanne | 2 + 2 | 443 l | — | [Parkers](https://parkers.co.uk/bentley/mulsanne/review/practicality) |
+| Hongqi H9 | 2 + 2 | 506 l | — | [Autohome](https://www.autohome.com.cn/ask/24437085.html) |
 | Audi S8 | 2 + 2 | 505 l | trazione integrale | [ADAC](https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a8/d5-facelift/329247/), anche per la trazione |
 | BMW 7 Series | 2 + 2 | 525 l | — | [Auto Express](https://www.autoexpress.co.uk/car-group-tests/361074/bmw-7-series-vs-mercedes-s-class-2023-twin-test-review) |
-| BYD Han | 2 + 1 | 410 l | — | [DriveDuel](https://uk.driveduel.de/compare/byd/han/vs/byd/seal) |
+| BYD Han | 2 + 3 | 410 l | — | [DriveDuel](https://uk.driveduel.de/compare/byd/han/vs/byd/seal) |
 | Audi Q7 | 3 + 3 | 865 l a 5 posti | trazione integrale | [Audi](https://audi-mediacenter.com/en/spacious-powerful-highly-comfortable-audi-q7-in-new-top-form-12059/interior-and-controls-12065); trazione: [Audi](https://audi-mediacenter.com/en/spacious-powerful-highly-comfortable-audi-q7-in-new-top-form-12059/drive-12064) |
-| Li Auto L7 | 3 + 2 | Non trovato | trazione integrale | Trazione: [Wikipedia](https://en.wikipedia.org/wiki/Li_L7) |
-| Audi A7 | 2 + 2 | 535 l | — | [Auto Express](https://www.autoexpress.co.uk/audi/a7/practicality) |
-| Mercedes-Benz Classe E | 2 + 2 | 540 l (da 370 l le ibride plug-in) | — | [Auto Express](https://www.autoexpress.co.uk/mercedes/e-class/364005/mercedes-e-class-boot-space-comfort-practicality) |
-| Genesis G80 | 2 + 1 | 424 l | — | [Auto Express](https://www.autoexpress.co.uk/genesis/g80/356052/genesis-g80-vs-mercedes-e-class-vs-lexus-es) |
-| Range Rover Sport | 3 + 2 | 647 l | trazione integrale | [Parkers](https://parkers.co.uk/land-rover/range-rover-sport/review/practicality); trazione: [Wikipedia](https://en.wikipedia.org/wiki/Range_Rover_Sport) |
+| Li Auto L7 | 3 + 3 | 801 l | trazione integrale | [Autohome](https://www.autohome.com.cn/ask/25613602.html); trazione: [Wikipedia](https://en.wikipedia.org/wiki/Li_L7) |
+| Audi A7 | 2 + 3 | 535 l | — | [Auto Express](https://www.autoexpress.co.uk/audi/a7/practicality) |
+| Mercedes-Benz Classe E | 2 + 3 | 540 l (da 370 l le ibride plug-in) | — | [Auto Express](https://www.autoexpress.co.uk/mercedes/e-class/364005/mercedes-e-class-boot-space-comfort-practicality); prova: [Autoblog](https://www.autoblog.com/2024/04/01/mercedes-e-class-luggage-test/) |
+| Genesis G80 | 2 + 3 | 424 l | — | [Auto Express](https://www.autoexpress.co.uk/genesis/g80/356052/genesis-g80-vs-mercedes-e-class-vs-lexus-es) |
+| Range Rover Sport | 3 + 3 | 647 l | trazione integrale | [Parkers](https://parkers.co.uk/land-rover/range-rover-sport/review/practicality); trazione: [Wikipedia](https://en.wikipedia.org/wiki/Range_Rover_Sport); prova: [Autoblog](https://autos.yahoo.com/2020-range-rover-sport-luggage-160000070.html) |
 | Tesla Model X | 3 + 3 | 1050 l a 5 posti, più 183 l davanti | elettrica, trazione integrale | [Tesla](https://www.tesla.com/ownersmanual/modelx/en_mo/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html); trazione: [Wikipedia](https://en.wikipedia.org/wiki/Tesla_Model_X) |
-| Lexus ES | 2 + 1 | 454 l | — | [Auto Express](https://www.autoexpress.co.uk/genesis/g80/356052/genesis-g80-vs-mercedes-e-class-vs-lexus-es) |
-| Cadillac CTS | 2 + 1 | 388 l (13,7 ft³) | — | [iSeeCars](https://www.iseecars.com/car/2014-cadillac-cts-dimensions) |
-| Chrysler 300C | 2 + 1 | 462 l | — | [TrueDelta](https://www.truedelta.com/Ford-Fusion-vs-Chrysler-300-specs-comparison,98-65,2015-2017&r=3) |
-| Ford Fusion | 2 + 1 | 453 l | — | [TrueDelta](https://www.truedelta.com/Ford-Fusion-vs-Chrysler-300-specs-comparison,98-65,2015-2017&r=3) |
-| Chevrolet Traverse | 2 + 2 | 651 l (23 ft³) dietro la terza fila | — | [iSeeCars](https://www.iseecars.com/car/2022-chevrolet-traverse-dimensions) |
-| FAW Bestune T99 | 2 + 1 | 377 l fino ai finestrini | — | [Drom](https://www.drom.ru/catalog/faw/bestune_t99/g_2019_16762/) |
-| Mercedes-Benz Classe C | 2 + 1 | 455 l (315 l ibrida plug-in) | — | [Auto Express](https://autoexpress.co.uk/mercedes/c-class/practicality) |
-| Škoda Superb | 3 + 2 | 645 l | — | [Carbuyer](https://www.carbuyer.co.uk/skoda/superb/305734/skoda-superb-review-boot-space-practicality-dimensions) |
-| Tesla Model 3 | 2 + 2 | 561 l, più 88 l davanti | elettrica | [Cinch](https://www.cinch.co.uk/guides/choosing-a-car/tesla-model-3-boot-space) |
-| BYD Seal | 2 + 1 | Fino a 485 l | elettrica | [DriveDuel](https://uk.driveduel.de/compare/byd/han/vs/byd/seal) |
-| Hongqi H5 | 2 + 1 | Non trovato | — | — |
-| EXEED VX | 3 + 2 | 784 l | — | [Autospot](https://autospot.ru/brands/cheryexeed/vx_i/suv/spec/trunk-volumes/) |
+| Lexus ES | 2 + 3 | 454 l | — | [Auto Express](https://www.autoexpress.co.uk/genesis/g80/356052/genesis-g80-vs-mercedes-e-class-vs-lexus-es) |
+| Cadillac CTS | 2 + 3 | 388 l (13,7 ft³) | — | [iSeeCars](https://www.iseecars.com/car/2014-cadillac-cts-dimensions) |
+| Chrysler 300C | 2 + 4 | 462 l | — | [TrueDelta](https://www.truedelta.com/Ford-Fusion-vs-Chrysler-300-specs-comparison,98-65,2015-2017&r=3) |
+| Ford Fusion | 2 + 4 | 453 l | — | [TrueDelta](https://www.truedelta.com/Ford-Fusion-vs-Chrysler-300-specs-comparison,98-65,2015-2017&r=3) |
+| Chevrolet Traverse | 2 + 4 | 651 l (23 ft³) dietro la terza fila | — | [iSeeCars](https://www.iseecars.com/car/2022-chevrolet-traverse-dimensions); prova: [Edmunds](https://www.edmunds.com/car-news/chevy-traverse-cargo-test.html) |
+| FAW Bestune T99 | 2 + 3 | 377 l fino ai finestrini | — | [Drom](https://www.drom.ru/catalog/faw/bestune_t99/g_2019_16762/) |
+| Mercedes-Benz Classe C | 2 + 4 | 455 l (315 l ibrida plug-in) | — | [Auto Express](https://autoexpress.co.uk/mercedes/c-class/practicality); prova: [Autoblog](https://www.autoblog.com/2023/10/16/mercedes-c-class-luggage-test/) |
+| Škoda Superb | 4 + 4 | 645 l | — | [Carbuyer](https://www.carbuyer.co.uk/skoda/superb/305734/skoda-superb-review-boot-space-practicality-dimensions) |
+| Tesla Model 3 | 2 + 4 | 561 l, più 88 l davanti | elettrica | [Cinch](https://www.cinch.co.uk/guides/choosing-a-car/tesla-model-3-boot-space) |
+| BYD Seal | 2 + 3 | 400 l, 485 l dal restyling | elettrica | [Auto Express](https://autoexpress.co.uk/byd/seal/boot) |
+| Hongqi H5 | 2 + 4 | 510 l | — | [Autohome](https://www.autohome.com.cn/ask/25655639.html) |
+| EXEED VX | 4 + 4 | 784 l | — | [Autospot](https://autospot.ru/brands/cheryexeed/vx_i/suv/spec/trunk-volumes/) |
 | Cadillac Escalade | 2 + 2 | 430 l (15,2 ft³) dietro la terza fila | — | [Cars.com](https://www.cars.com/articles/2015-cadillac-escalade-esv-real-world-cargo-space-1420668872140) |
-| Li Auto L9 | 2 + 1 | 332 l con tutti i sedili | trazione integrale | [CarNewsChina](https://data.carnewschina.com/database/ideal-vehicle/li-auto-l9/2024/params), anche per la trazione |
-| Mercedes-Benz Classe V | 4 + 2 | 1030 l (Long) | — | [Parkers](https://www.parkers.co.uk/mercedes-benz/v-class/review/practicality) |
+| Li Auto L9 | 2 + 1 | 332 l con tutti i sedili | trazione integrale | [CarNewsChina](https://data.carnewschina.com/database/ideal-vehicle/li-auto-l9/2024/params), anche per la trazione; carico: [Autohome](https://www.autohome.com.cn/ask/22572173.html) |
+| Mercedes-Benz Classe V | 5 + 5 | 1030 l (Long) | — | [Parkers](https://www.parkers.co.uk/mercedes-benz/v-class/review/practicality); limite di un servizio NCC: [Blacklane](https://partner-help.blacklane.com/en/articles/8658475-how-much-luggage-can-i-transport-safely-for-a-guest) |
 | Chevrolet Express Explorer Limited SE | 2 + 2 | Non trovato | — | — |
 | Ford Econoline Conversion Van | 2 + 2 | Non trovato | — | — |
-| Zeekr 009 | 2 + 2 | 574 l con tutti i sedili | elettrica | [NRMA](https://www.mynrma.com.au/open-road/car-reviews/car-comparisons/zeekr-009-vs-vw-id-buzz-vs-merc-eqv-people-movers-comparison-review) |
-| Mercedes-Benz Sprinter | 8 + 4 | Non trovato | sedia a rotelle | [Transfeero](https://help.transfeero.com/en/articles/4252017-how-do-i-find-out-the-luggage-capacity-of-the-vehicles): un bagaglio medio a testa su un minibus da 12 |
-| Volkswagen Crafter | 8 + 4 | Non trovato | sedia a rotelle | [Transfeero](https://help.transfeero.com/en/articles/4252017-how-do-i-find-out-the-luggage-capacity-of-the-vehicles): un bagaglio medio a testa su un minibus da 12 |
+| Zeekr 009 | 3 + 3 | 574 l con tutti i sedili | elettrica | [NRMA](https://www.mynrma.com.au/open-road/car-reviews/car-comparisons/zeekr-009-vs-vw-id-buzz-vs-merc-eqv-people-movers-comparison-review) |
+| Mercedes-Benz Sprinter | 8 + 12 | 1700–1980 l (60–70 ft³) | sedia a rotelle | [London Airport Taxi](https://londonairport-taxi.com/12-seater-minibus-hire): minibus da 12 con 8 valigie grandi e 12 bagagli a mano |
+| Volkswagen Crafter | 8 + 12 | 1700–1980 l (60–70 ft³) | sedia a rotelle | [London Airport Taxi](https://londonairport-taxi.com/12-seater-minibus-hire): minibus da 12 con 8 valigie grandi e 12 bagagli a mano |

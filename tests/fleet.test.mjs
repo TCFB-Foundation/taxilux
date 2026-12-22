@@ -174,6 +174,8 @@ test('TL-55: ogni modello ha bagagli, uso consigliato e solo contrassegni verifi
   for (const car of fleet) {
     assert.equal(car.luggage.length, 2, car.name);
     assert.ok(car.luggage.every(count => Number.isInteger(count) && count >= 1), car.name);
+    // TL-59: al massimo una valigia e un bagaglio a mano per passeggero.
+    assert.ok(car.luggage.every(count => count <= car.passengers[1]), `${car.name}: ${car.luggage} per ${car.passengers[1]}`);
     assert.ok(uses[car.use]?.it && uses[car.use]?.en, `${car.name}: ${car.use}`);
   }
   const marked = key => fleet.filter(car => car[key]).map(car => car.name).sort();
