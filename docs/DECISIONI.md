@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.28.0 |
+| Riferimento | TL-DEC-ver1.29.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.28.0 |
+| Versione | 1.29.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -59,6 +59,7 @@
 | 22/12/2026 | 1.26.0 | Domande corte e foto più leggere (TL-58). | Denis7Kom (DK) |
 | 22/12/2026 | 1.27.0 | Bagagli ricalcolati (TL-59). | Denis7Kom (DK) |
 | 22/12/2026 | 1.28.0 | Contrassegni come simboli (TL-60). | Denis7Kom (DK) |
+| 22/12/2026 | 1.29.0 | Scheda con una riga di icone (TL-61). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -104,6 +105,7 @@
 | Bagagli, contrassegni e dettagli (TL-55) | Richiesta del PM del 22/12/2026. I bagagli li stima chi sviluppa, con il volume del bagagliaio e tutti i posti occupati ([FLOTTA](FLOTTA.md)); restano una stima e lo dice la finestra. Contrassegni solo se veri per ogni versione del modello. «Dettagli» è un collegamento discreto, non un terzo pulsante. Il prezzo della classe non si vede prima della flotta, quindi sta solo nei dettagli. Sul telefono la scheda resta alta come prima. Finestra e non scheda che si allarga: nel nastro cambierebbe l'altezza di tutte. Esclusi potenza e accelerazione, e pelle, Wi-Fi, clima a zone e anno finché il PM non dà i dati delle auto reali. |
 | Bagagli ricalcolati (TL-59) | Il PM ha segnalato il 22/12/2026 numeri sbagliati. La stima di TL-55 trattava le auto in modo diverso e dava, ad esempio, un solo bagaglio a mano per quattro persone. Ora vale una sola regola, controllata con prove reali di carico ([FLOTTA](FLOTTA.md)): cambiano 27 modelli su 34; per Express Explorer ed Econoline il numero (4 + 2) lo ha dato il PM. Resta una stima. |
 | Contrassegni come simboli (TL-60) | Richiesta del PM del 22/12/2026: simboli sulla scheda, parole nella finestra. Stanno sulla foto e non sotto i bagagli, così la scheda si accorcia e si vedono anche sul telefono. Disegnati in SVG nel codice, nessuna libreria di icone. |
+| Scheda con una riga di icone (TL-61) | Al PM non piacevano i cerchi sulla foto e il collegamento «Dettagli» sottolineato. Tra tre varianti ha scelto il 22/12/2026 la riga unica: foto libera, icone a linee, «4×4» scritto, «Dettagli» in fondo. Sostituisce la posizione dei simboli di TL-60. Icone disegnate nel progetto. |
 | Foto senza rete e rete lenta (TL-56) | Richiesta del PM del 22/12/2026: l'app deve funzionare davvero sul telefono. Supera in parte TL-42: le foto di `upload.wikimedia.org` passano dal service worker, chieste con CORS, quindi niente risposte opache e peso reale (circa 0,25 MB a foto, massimo 120). Le foto di altri siti restano fuori. Attesa della rete 3 secondi: scelta di chi sviluppa, un compromesso tra copia vecchia e schermo bianco. |
 | Interfaccia per il telefono (TL-57) | Il PM ha approvato i mockup il 22/12/2026 («Tutto come nei mockup»). Barra in fondo a cinque voci al posto della barra a due pulsanti (TL-49); testata con logo e lingua. Tolti solo i doppioni: «Scopri la flotta» e il pulsante sotto «Come si prenota», coperti dalla barra. Pagamento, note sui servizi inclusi e testo sugli autisti si aprono con un tocco; il resto scorre di lato. Un solo HTML per telefono e computer: cambia il foglio di stile. |
 | Domande corte e foto più leggere (TL-58) | Richiesta del PM del 22/12/2026: domande in un solo blocco, più corte. Restano le cinque che decidono la richiesta. Le 94 foto di Wikimedia passano dalla miniatura di 1280 px a quella di 960 px: tutte esistono, il peso totale scende da 33,5 a 16,0 MB (misurato dal browser del PM) e la scheda, larga al massimo 300 px, resta nitida. |

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.20.0 |
+| Riferimento | TL-SDD-ver1.21.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.20.0 |
+| Versione | 1.21.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -49,6 +49,7 @@
 | 22/12/2026 | 1.18.0 | Barra, menu e testi apribili del telefono (TL-57). | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | Foto d’apertura caricata per prima sul telefono (TL-58). | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | `badgeSymbol`: simboli dei contrassegni (TL-60). | Denis7Kom (DK) |
+| 22/12/2026 | 1.21.0 | `car-spec` e `badgeSymbol` con icone a linee (TL-61). | Denis7Kom (DK) |
 
 ## Team members
 

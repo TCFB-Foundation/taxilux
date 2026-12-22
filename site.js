@@ -86,21 +86,28 @@ const luggageText = ({ luggage: [large, cabin] }) => english
 
 // TL-55: contrassegni veri per tutte le versioni del modello (FLOTTA.md), con la spiegazione per «Dettagli».
 const badges = [
-  { id: "electric", fill: "M13.5 2 5 13.5h5.6L9.8 22 19 10h-6.2Z", has: car => car.electric, it: ["Elettrica", "motore solo elettrico, viaggio silenzioso"], en: ["Electric", "electric motor only, a quiet ride"] },
-  { id: "awd", fill: "M3 3h4v6H3ZM17 3h4v6h-4ZM3 15h4v6H3ZM17 15h4v6h-4Z", line: "M7 6h10M7 18h10M12 6v12", has: car => car.awd, it: ["Trazione integrale", "utile sulle strade di montagna in inverno"], en: ["All-wheel drive", "useful on mountain roads in winter"] },
-  { id: "access", fill: "M10 1.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z", line: "M10 8v6.5h6l2.5 5.5M10.2 10.8h4.6M7.3 11.6a5.4 5.4 0 1 0 7 6.8", has: car => car.wheelchairAvailable, it: ["Accessibile in sedia a rotelle", "l’operatore conferma l’allestimento"], en: ["Wheelchair accessible", "the operator confirms the fittings"] },
+  { id: "electric", line: "M13 3 5 13.5h6L10.5 21 19 10.5h-6.2Z", has: car => car.electric, it: ["Elettrica", "motore solo elettrico, viaggio silenzioso"], en: ["Electric", "electric motor only, a quiet ride"] },
+  { id: "awd", word: "4×4", has: car => car.awd, it: ["Trazione integrale", "utile sulle strade di montagna in inverno"], en: ["All-wheel drive", "useful on mountain roads in winter"] },
+  { id: "access", line: "M12.6 4.4a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0M13.8 8l-2.2 5.6h4.8l1.6 5.4M13.4 9 9.6 8.2 7 10.6M8.6 12.4a4.8 4.8 0 1 0 5.6 6.2", has: car => car.wheelchairAvailable, it: ["Accessibile in sedia a rotelle", "l’operatore conferma l’allestimento"], en: ["Wheelchair accessible", "the operator confirms the fittings"] },
 ];
-const badgesOf = car => badges.filter(badge => badge.has(car)).map(({ id, fill, line, [locale]: [label, note] }) => ({ id, fill, line, label, note }));
-// TL-60: il simbolo è un disegno; il nome lo dicono il testo accanto o quello per i lettori di schermo.
-const badgeSymbol = ({ fill, line }) => {
+const badgesOf = car => badges.filter(badge => badge.has(car)).map(({ id, line, word, [locale]: [label, note] }) => ({ id, line, word, label, note }));
+// TL-61: simbolo a linee come passeggeri e bagagli; la trazione integrale è la sigla «4×4». Il nome lo dicono il testo
+// accanto o quello per i lettori di schermo.
+const badgeSymbol = ({ line, word }) => {
+  if (word) {
+    const text = document.createElement("span");
+    text.className = "badge-word";
+    text.setAttribute("aria-hidden", "true");
+    text.textContent = word;
+    return text;
+  }
   const make = (name, attributes) => {
     const node = document.createElementNS("http://www.w3.org/2000/svg", name);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
     return node;
   };
-  const svg = make("svg", { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true", focusable: "false" });
-  svg.append(make("path", { d: fill, fill: "currentColor" }));
-  if (line) svg.append(make("path", { d: line, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  const svg = make("svg", { class: "line-icon", viewBox: "0 0 24 24", width: 22, height: 22, "aria-hidden": "true", focusable: "false" });
+  svg.append(make("path", { d: line }));
   return svg;
 };
 
@@ -161,18 +168,28 @@ function createCar(car, index) {
   const seats = article.querySelector(".car-seats");
   seats.replaceChildren(...Array.from({ length: Math.min(max, 12) }, () => document.createElement("i")));
   article.querySelector("h3").textContent = car.name;
-  article.querySelector(".car-capacity-text").textContent = passengersText(car);
-  // TL-55: bagagli, sul telefono solo nei dettagli. TL-60: contrassegni come simboli sull'angolo della foto.
-  article.querySelector(".car-luggage-text").textContent = luggageText(car);
-  article.querySelector(".car-badges").replaceChildren(...badgesOf(car).map(badge => {
-    const item = document.createElement("li");
-    const name = document.createElement("span");
-    item.dataset.badge = badge.id;
-    item.title = badge.label;
-    name.className = "visually-hidden";
-    name.textContent = badge.label;
-    item.append(badgeSymbol(badge), name);
+  // TL-61: una riga sola di icone: numeri brevi da vedere, frase intera al passaggio del mouse e per i lettori di schermo.
+  const describe = (item, name, short) => {
+    const full = document.createElement("span");
+    item.title = name;
+    full.className = "visually-hidden";
+    full.textContent = name;
+    if (short) {
+      const text = document.createElement("span");
+      text.setAttribute("aria-hidden", "true");
+      text.textContent = short;
+      item.append(text);
+    }
+    item.append(full);
     return item;
+  };
+  describe(article.querySelector(".car-capacity"), passengersText(car), `${min}–${max}`);
+  describe(article.querySelector(".car-luggage"), luggageText(car), car.luggage.join("+"));
+  article.querySelector(".car-spec").append(...badgesOf(car).map(badge => {
+    const item = document.createElement("li");
+    item.dataset.badge = badge.id;
+    item.append(badgeSymbol(badge));
+    return describe(item, badge.label);
   }));
   const more = article.querySelector(".car-more");
   more.setAttribute("aria-label", more.textContent + ": " + car.name);
