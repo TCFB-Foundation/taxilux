@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.1.6 |
+| Riferimento | TL-MM-ver1.1.7 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.6 |
+| Versione | 1.1.7 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -29,6 +29,7 @@
 | 22/12/2026 | 1.1.4 | Schermate del manifest (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.1.5 | Conteggi con 35 modelli (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.1.6 | Conteggi con 34 modelli (TL-53). | Denis7Kom (DK) |
+| 22/12/2026 | 1.1.7 | Pagine della politica (TL-54). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -59,7 +60,7 @@ Una modifica passa per un'issue, un ramo da `main` e un PR (vedi [CONTRIBUTING](
 
 ### 2.1. Cambiare una tariffa
 
-Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in `pricing.js` (`routes`, `multipliers`, `MINIMUM_FARE_CENTS`, `DEPOSIT_CENTS`). Cambi lì un valore e si aggiornano mappa, richiesta, biglietto, «Prima di partire» e messaggi. Poi aggiorna nelle due pagine i prezzi «da» e gli esempi di «Prima di partire» scritti per chi non ha JavaScript: `node scripts/check-site.mjs` segnala quelli che non coincidono. Aggiorna anche la matrice in `tests/pricing.test.mjs` (scritta a mano, non calcolata) e TL-R03 nel RAD. I passi sotto valgono per le versioni precedenti al TL-35.
+Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in `pricing.js` (`routes`, `multipliers`, `MINIMUM_FARE_CENTS`, `DEPOSIT_CENTS`). Cambi lì un valore e si aggiornano mappa, richiesta, biglietto, «Quanto costa» e messaggi. Poi aggiorna nelle due pagine i prezzi «da» e gli esempi di «Quanto costa» scritti per chi non ha JavaScript: `node scripts/check-site.mjs` segnala quelli che non coincidono. Aggiorna anche la matrice in `tests/pricing.test.mjs` (scritta a mano, non calcolata) e TL-R03 nel RAD. I passi sotto valgono per le versioni precedenti al TL-35.
 
 | Passi | Riferimento |
 |---|---|
@@ -101,7 +102,7 @@ Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in 
 | Passi | Riferimento |
 |---|---|
 | 1. Un file nuovo del sito va in `scripts/package-site.mjs` **e** in `PRECACHE` di `sw.js`; il test `tests/pwa.test.mjs` fallisce se i due elenchi divergono. Fanno eccezione le schermate del manifest in `assets/screenshots/`, che restano fuori da `PRECACHE`: se cambi la prima schermata o la richiesta, rifalle con le stesse misure (TL-50). | TL-NF07 |
-| 2. Se cambi l'elenco `PRECACHE`, cambia anche `CACHE` (`taxilux-v1` → `taxilux-v2`): all'attivazione il service worker cancella le cache vecchie. Per una semplice modifica di contenuto non serve: con la rete risponde sempre la versione pubblicata. | TC-TL-40 |
+| 2. Se cambi l'elenco `PRECACHE`, cambia anche `CACHE` (ad esempio `taxilux-v2` → `taxilux-v3`): all'attivazione il service worker cancella le cache vecchie. Per una semplice modifica di contenuto non serve: con la rete risponde sempre la versione pubblicata. | TC-TL-40 |
 | 3. Icone in `assets/icons/`, ricavate da `favicon.svg` (192, 512, maskable 512 con margine, Apple 180). | DESIGN |
 
 ### 2.5. Verificare prima del PR

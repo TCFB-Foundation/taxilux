@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.33.0 |
+| Riferimento | TL-TCS-ver1.34.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.33.0 |
+| Versione | 1.34.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -57,6 +57,7 @@
 | 22/12/2026 | 1.31.0 | Nuovo TC-TL-46; TC-TL-04, TC-TL-18 e TC-TL-43 aggiornati (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.32.0 | TC-TL-04, TC-TL-23 e TC-TL-43 con 35 modelli (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.33.0 | TC-TL-04, TC-TL-23 e TC-TL-43 con 34 modelli e Traverse 1–6 (TL-53). | Denis7Kom (DK) |
+| 22/12/2026 | 1.34.0 | Nuovo TC-TL-47; TC-TL-17, TC-TL-40 e TC-TL-41 aggiornati (TL-54). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -108,7 +109,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-26 | Racconto a scorrimento | TL-NF01, TL-NF06 | UC-TL-03 |
 | TC-TL-27 | Cielo su GPU | TL-NF01, TL-NF06 | — |
 | TC-TL-28 | Bagagliaio con la fisica | TL-R05, TL-NF01, TL-NF06 | — |
-| TC-TL-29 | Prima di partire interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
+| TC-TL-29 | Quanto costa interattivo | TL-R03, TL-NF05 | UC-TL-01, UC-TL-04 |
 | TC-TL-30 | Ingressi di sezione | TL-NF01, TL-NF06 | — |
 | TC-TL-31 | Nessun testo sovrapposto | TL-NF01, TL-R08 | — |
 | TC-TL-32 | Cambio di lingua fluido | TL-R07, TL-NF06 | — |
@@ -116,12 +117,13 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-34 | Percorso delle città fluido | TL-NF06 | — |
 | TC-TL-35 | Nessuna barra di scorrimento orizzontale | TL-NF01 | — |
 | TC-TL-36 | Matrice delle tariffe per classe | TL-R03 | — |
-| TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
+| TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Quanto costa» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
 | TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
 | TC-TL-40 | App installabile e uso senza rete | TL-NF07 | UC-TL-05 |
-| TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
+| TC-TL-41 | Copyright e politica aziendale | TL-R09 | UC-TL-03 |
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
+| TC-TL-47 | Home orientata alla richiesta | TL-R02, TL-R03 | UC-TL-01, UC-TL-04 |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 | TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
@@ -289,13 +291,13 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. Ispezionare il collegamento **Richiedi un transfer** nella sezione «Prima di partire» (EN «Before you travel»), nelle due lingue.
+1. Ispezionare il collegamento **Richiedi un transfer** nella sezione «Quanto costa» (EN «What it costs»), nelle due lingue.
 
 | Input | Valore |
 |---|---|
 | Lingue | it, en |
 
-**Oracolo.** L'email ha «Partenza: Aeroporto di Torino» (EN: «Pickup: Turin Airport») già compilata; destinatario TaxiLux.
+**Oracolo.** L'indirizzo del collegamento, usato senza JavaScript, è un'email con «Partenza: Aeroporto di Torino» (EN: «Pickup: Turin Airport») già compilata; destinatario TaxiLux. Con JavaScript il pulsante apre la richiesta guidata (TC-TL-47).
 
 ### TC-TL-18 · Richiesta in tre passi dalla mappa
 
@@ -516,7 +518,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Oracolo.** 1: nessuna richiesta. 2: una richiesta; pronto in meno di 1 s su rete locale; fermo entro 5 s. 3: l'oggetto segue il mouse e vola. 4: gli oggetti si muovono di nuovo. 5: spento: riquadro nascosto, mondo liberato; acceso: di nuovo in movimento. 6: funziona, `touch-action: pan-y`, nessuno scorrimento orizzontale. Nessun errore in console.
 
-### TC-TL-29 · Prima di partire interattivo
+### TC-TL-29 · Quanto costa interattivo
 
 | Campo | Valore |
 |---|---|
@@ -656,7 +658,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Oracolo.** 1: 36 su 36 uguali (Sestriere First Class €469, Signature €637). 2: come indicato; acconto sempre €65,48, saldo mai negativo, acconto + saldo = prezzo. 3: errore `RangeError` per ognuno. 4: come indicato. Nessun coefficiente o importo scritto a mano in `site.js`, `booking.js`, `request-flow.js`.
 
-### TC-TL-37 · Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire»
+### TC-TL-37 · Prezzi per classe nella richiesta, nel biglietto e in «Quanto costa»
 
 | Campo | Valore |
 |---|---|
@@ -671,7 +673,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 2. Scegliere Sestriere: leggere le classi offerte, la loro capienza e il prezzo.
 3. Scegliere First Class: leggere riepilogo, prezzo, acconto, saldo, biglietto, collegamenti WhatsApp, email e telefono.
 4. Indietro, scegliere Comfort Class; Indietro due volte, scegliere Torino, poi Comfort Class; poi «Indifferente».
-5. In «Prima di partire» scegliere Sestriere e First Class.
+5. In «Quanto costa» scegliere Sestriere e First Class.
 6. Ripetere da tastiera (Invio sulla fermata, Tab, Invio) e misurare lo scorrimento orizzontale.
 
 **Oracolo.** 1: «da €90», «da €249», «da €302», «da €302», «da €317», «da €433» (EN «from»). 2: Comfort €302 (1–4), Business €335 (1–3), First €469 (1–2), Lounge €452 (2–6), Special One €570 (Group & Access, 6–12), «Indifferente» da €302; Signature Class assente (nessun modello). 3: «Aeroporto di Torino → Sestriere · First Class · €469»; €469 / €65,48 / €403,52 (EN €65.48 / €403.52); biglietto «Sestriere | First Class | €469» con timbro «Richiesta»; messaggio come TC-TL-17; telefono `tel:+393509234138`. 4: Comfort €302 / €236,52; Torino: €90, €100, €140, €135, €170, da €90; Comfort €90 / €24,52; Indifferente «da €90», saldo «da confermare», messaggio «indicativo» senza saldo. 5: €65,48 / €403,52 / €469, barra 13,96 %, mete €140, €388, €469, €469, €493, €673, classi €302, €335, €469, €452, €570, email con «Classe: First Class» e «Prezzo del transfer: €469». 6: dalla fermata Serre Chevalier il focus va a Comfort, Tab + Invio sceglie Business (€481) e porta il focus su WhatsApp; scorrimento orizzontale 0. Nessun errore in console.
@@ -809,7 +811,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 **Flusso di eventi**
 
 1. Aprire IT ed EN e leggere la registrazione del service worker e il manifest collegato.
-2. Leggere la cache `taxilux-v1`.
+2. Leggere la cache `taxilux-v2`.
 3. Togliere la rete e aprire `/`, `/en/` e `/en/#fleet`.
 4. Con la rete, cambiare un file pubblicato e ricaricare.
 
@@ -822,16 +824,35 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | Test case ID | TC-TL-41 |
 | Test frame | — |
 
-**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440 e 390 px.
+**Pre-condizione.** Pacchetto servito via HTTP; IT ed EN a 1440, 390 e 320 px.
 
 **Flusso di eventi**
 
-1. Scorrere fino al piè di pagina e leggere copyright e collegamento.
-2. Premere il collegamento e aprire ogni capitolo con mouse e tastiera (Invio, Spazio).
+1. Scorrere la home fino al piè di pagina, leggere copyright e collegamento e premerlo.
+2. Nella pagina della politica usare l'indice per andare all'articolo 8, poi «IT | EN» e «Torna al sito», con mouse e tastiera.
 3. Confrontare attesa e cancellazione con le domande frequenti.
 4. Aprire un collegamento email della politica senza inviare.
+5. Senza rete, dopo una prima visita alla home, aprire la politica.
 
-**Oracolo.** 1: «© 2026 TaxiLux Torino. Tutti i diritti riservati.» (EN «All rights reserved.») e collegamento a `#politica` (EN `#policy`). 2: la pagina scende alla sezione; 13 capitoli, ognuno si apre e si chiude, fuoco visibile. 3: due ore dall’arrivo effettivo del volo e cancellazione gratuita fino a un’ora prima, come nelle FAQ. 4: destinatario taxilux@gmail.com, oggetto «Politica aziendale TaxiLux» (EN «TaxiLux company policy»). Nessuno scorrimento orizzontale, nessun errore JS.
+**Oracolo.** 1: «© 2026 TaxiLux Torino. Tutti i diritti riservati.» (EN «All rights reserved.»); si apre `politica.html` (EN `en/policy.html`); la home non contiene più la politica. 2: titolo, data, indice e 13 articoli numerati, tutti visibili senza aprire nulla, con punti 1.1, 1.2 e così via, uguali in IT ed EN; ogni voce porta al suo articolo; si passa allo stesso documento nell'altra lingua e si torna alla home nella lingua del documento. 3: due ore dall’arrivo effettivo del volo e cancellazione gratuita fino a un’ora prima, come nelle FAQ. 4: destinatario taxilux@gmail.com, oggetto «Politica aziendale TaxiLux» (EN «TaxiLux company policy»). 5: il documento si apre. Nessuno scorrimento orizzontale, nessun errore JS.
+
+### TC-TL-47 · Home orientata alla richiesta
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-47 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN a 1440 e 390 px, JavaScript attivo.
+
+**Flusso di eventi**
+
+1. Leggere il primo schermo e scorrere tutta la pagina.
+2. In «Quanto costa» (EN «What it costs») scegliere Sestriere e First Class e premere il pulsante.
+3. Chiudere con Esc.
+4. Premere «Richiedi un transfer» sotto «Come si prenota».
+
+**Oracolo.** 1: «Da €90 per veicolo, non per persona» (EN «From €90 per vehicle, not per person»), uguale al prezzo «da» più basso di `pricing.js`; ordine: tariffe, in numeri, flotta, quanto costa, come si prenota, inclusi, dall'atterraggio alla meta, servizi, Torino e Milano, autisti, recensioni, domande frequenti, contatti, riquadro dell'app. 2: richiesta aperta al passo Invio con Sestriere, First Class, €469, al massimo 2 passeggeri; il messaggio contiene gli stessi dati. 3: il pannello si chiude e il fuoco torna al pulsante. 4: richiesta aperta al passo Meta. Nessuno scorrimento orizzontale, nessun errore JS.
 
 ### TC-TL-42 · Recensioni d’esempio
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.26 |
+| Riferimento | TL-TP-ver1.5.27 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.26 |
+| Versione | 1.5.27 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 22/12/2026 | 1.5.24 | Frame di TC-TL-44 (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.25 | TC-TL-45 (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.26 | TC-TL-46 (TL-51). | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.27 | TC-TL-47 (TL-54). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -243,7 +244,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-26 | Racconto a scorrimento | — |
 | TC-TL-27 | Cielo su GPU | — |
 | TC-TL-28 | Bagagliaio con la fisica | — |
-| TC-TL-29 | Prima di partire interattivo | — |
+| TC-TL-29 | Quanto costa interattivo | — |
 | TC-TL-30 | Ingressi di sezione | — |
 | TC-TL-31 | Nessun testo sovrapposto | — |
 | TC-TL-32 | Cambio di lingua fluido | — |
@@ -251,7 +252,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-34 | Percorso delle città fluido | — |
 | TC-TL-35 | Nessuna barra di scorrimento orizzontale | — |
 | TC-TL-36 | Matrice delle tariffe per classe | — |
-| TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | — |
+| TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Quanto costa» | — |
 | TC-TL-38 | Rimessa notturna | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | — |
 | TC-TL-40 | App installabile e uso senza rete | — |
@@ -259,6 +260,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-46 | Foto sfasate e nastro trascinabile | — |
 | TC-TL-41 | Copyright e politica aziendale | — |
 | TC-TL-42 | Recensioni d’esempio | — |
+| TC-TL-47 | Home orientata alla richiesta | — |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |

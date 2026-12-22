@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dirname, posix } from 'node:path';
-import { attributeValues, exists, html, pages, read } from './helpers.mjs';
+import { attributeValues, exists, html, pages, pricing, read } from './helpers.mjs';
 
 const ids = page => attributeValues(page, 'id');
 
@@ -11,9 +11,9 @@ test('lang: it per index.html e en per en/index.html', () => {
 });
 
 // Le ancore delle sezioni sono localizzate di proposito: il resto degli ID è identico.
-const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq', politica: 'policy', recensioni: 'reviews' };
+const LOCALIZED_ANCHORS = { servizi: 'services', flotta: 'fleet', tariffe: 'fares', contatti: 'contact', viaggio: 'journey', citta: 'cities', domande: 'faq', recensioni: 'reviews' };
 
-test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le nove ancore localizzate', () => {
+test('ID unici in ogni pagina e uguali tra IT ed EN, salvo le otto ancore localizzate', () => {
   for (const language of ['it', 'en']) {
     const values = ids(html[language]);
     assert.equal(new Set(values).size, values.length, `${language}: ID duplicati`);
@@ -256,24 +256,58 @@ test('TL-41: prezzo di Montgenèvre staccato dalla linea verso Serre Chevalier',
   assert.equal(read('index.html').match(/data-route="[a-z]+"/g)[4], 'data-route="montgenevre"', 'la quinta fermata è Montgenèvre');
 });
 
-test('TL-43: copyright nel piè di pagina e politica aziendale con note legali, IT ed EN allineate', () => {
+test('TL-43, TL-54: copyright sulla home e politica come documento su una pagina propria, IT ed EN allineate', () => {
   const footer = { it: '© 2026 TaxiLux Torino. Tutti i diritti riservati.', en: '© 2026 TaxiLux Torino. All rights reserved.' };
-  for (const [language, anchor] of [['it', 'politica'], ['en', 'policy']]) {
-    const page = html[language];
-    assert.ok(page.includes(`<p class="footer-legal"><span>${footer[language]}</span> <a href="#${anchor}">`), `${language}: piè di pagina`);
-    const section = page.match(new RegExp(`<section id="${anchor}" class="wrap policy"[\\s\\S]*?</section>`))?.[0] ?? '';
-    assert.equal((section.match(/<details>/g) ?? []).length, 13, `${language}: 13 capitoli`);
+  const files = { it: 'politica.html', en: 'en/policy.html' };
+  const numbers = {};
+  for (const [language, file] of Object.entries(files)) {
+    const target = file.split('/').at(-1);
+    assert.ok(html[language].includes(`<p class="footer-legal"><span>${footer[language]}</span> <a href="${target}">`), `${language}: piè di pagina`);
+    assert.doesNotMatch(html[language], /class="wrap policy"|2016\/679/, `${language}: la politica non sta più nella home`);
+    const page = read(file);
+    assert.match(page, new RegExp(`<html lang="${language}">`));
+    assert.ok(page.includes(footer[language]));
+    assert.equal((page.match(/<h1\b/g) ?? []).length, 1);
+    assert.doesNotMatch(page, /<details|<summary|\bsrc="[^"]+\.js"/, `${language}: testo sempre visibile, senza script`);
+    const known = ids(page);
+    assert.equal(new Set(known).size, known.length, `${language}: ID duplicati`);
+    const index = [...page.matchAll(/<li><a href="#(art-\d+)">([^<]+)<\/a><\/li>/g)];
+    const titles = [...page.matchAll(/<section class="legal-article" id="(art-\d+)"[^>]*>\s*<h2[^>]*>(?:Articolo|Article) \d+\. ([^<]+)<\/h2>/g)];
+    assert.equal(titles.length, 13, `${language}: 13 articoli`);
+    assert.deepEqual(index.map(m => [m[1], m[2]]), titles.map(m => [m[1], m[2]]), `${language}: indice uguale agli articoli`);
+    numbers[language] = [...page.matchAll(/<span class="legal-number">([\d.]+)<\/span>/g)].map(m => m[1]);
+    for (const value of [...attributeValues(page, 'src'), ...attributeValues(page, 'href')]) {
+      if (/^[a-z][a-z\d+.-]*:/i.test(value) || value === './') continue;
+      if (value.startsWith('#')) assert.ok(known.includes(value.slice(1)), `${language}: ${value}`);
+      else assert.ok(exists(posix.normalize(posix.join(dirname(file), value))), `${language}: ${value}`);
+    }
+    for (const link of attributeValues(page, 'href').filter(value => value.startsWith('mailto:'))) {
+      assert.equal(link, `mailto:taxilux@gmail.com?subject=${language === 'it' ? 'Politica%20aziendale%20TaxiLux' : 'TaxiLux%20company%20policy'}`);
+    }
+    assert.ok(attributeValues(page, 'href').includes('tel:+393509234138'));
     // Le regole già pubblicate nelle FAQ restano le stesse nella politica.
-    assert.match(section, language === 'it' ? /fino a un’ora prima del viaggio/ : /up to one hour before the trip/);
-    assert.match(section, language === 'it' ? /due ore dall’arrivo effettivo del volo/ : /two hours from the actual arrival of your flight/);
-    for (const law of ['2016/679', '196/2003', '206/2005', '1681', '2220', '633/1941', '593/2008']) assert.ok(section.includes(law), `${language}: ${law}`);
-    assert.match(section, /taxilux-motion/, `${language}: unica chiave salvata nel browser`);
-    assert.doesNotMatch(section, /ODR/, `${language}: piattaforma ODR chiusa dal 20/07/2025`);
+    assert.match(page, language === 'it' ? /fino a un’ora prima del viaggio/ : /up to one hour before the trip/);
+    assert.match(page, language === 'it' ? /due ore dall’arrivo effettivo del volo/ : /two hours from the actual arrival of the flight/);
+    for (const law of ['2016/679', '196/2003', '206/2005', '1681', '2220', '633/1941', '593/2008']) assert.ok(page.includes(law), `${language}: ${law}`);
+    assert.match(page, /<code>taxilux-motion<\/code>/, `${language}: unica chiave salvata nel browser`);
+    assert.doesNotMatch(page, /ODR/, `${language}: piattaforma ODR chiusa dal 20/07/2025`);
   }
+  assert.deepEqual(numbers.it, numbers.en, 'stessi punti numerati in IT ed EN');
   // La politica dice che il sito salva una sola preferenza: nessun'altra chiave nel codice.
-  const keys = new Set(['site.js', 'motion.js', 'index.html'].flatMap(file => [...read(file).matchAll(/localStorage\.(?:get|set|remove)Item\("([^"]+)"/g)].map(match => match[1])));
+  const keys = new Set(['site.js', 'motion.js', 'index.html', 'politica.html'].flatMap(file => [...read(file).matchAll(/localStorage\.(?:get|set|remove)Item\("([^"]+)"/g)].map(match => match[1])));
   assert.deepEqual([...keys], ['taxilux-motion']);
-  assert.doesNotMatch(read('site.js') + read('index.html'), /document\.cookie/);
+  assert.doesNotMatch(read('site.js') + read('index.html') + read('politica.html'), /document\.cookie/);
+});
+
+test('TL-54: home con auto e prezzo in alto, prezzo del primo schermo da pricing.js, richiesta dal calcolo', () => {
+  const lowest = pricing.formatFare(Math.min(...pricing.routes.map(route => pricing.getFromFare(route.id, ['comfort', 'business', 'first', 'lounge', 'special']))), 'it');
+  for (const [language, text] of [['it', `Da ${lowest} per veicolo, non per persona`], ['en', `From ${lowest} per vehicle, not per person`]]) {
+    const order = [...html[language].matchAll(/<section\b[^>]*aria-labelledby="([a-z]*-?heading)"/g)].map(m => m[1].replace('-heading', ''));
+    assert.deepEqual(order, ['heading', 'figures', 'fleet', 'conditions', 'steps', 'needs', 'journey', 'services', 'coverage', 'drivers', 'reviews', 'faq', 'contact', 'app']);
+    assert.ok(html[language].includes(text), `${language}: ${text}`);
+    assert.match(html[language], /<a class="button button-yellow steps-action" href="#cont[a-z]+" data-request="steps">/);
+  }
+  assert.match(read('site.js'), /startRequest\(request, \{ route: chosen\("destination"\), vehicleClass: chosen\("class"\) \}\);/);
 });
 
 test('TL-44: sei recensioni d’esempio per lingua, etichettate, con stelle leggibili e solo mete, classi e autisti del sito', () => {

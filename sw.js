@@ -2,9 +2,9 @@
 // Strategia: rete prima, cache come riserva. Ogni risposta riuscita dello stesso sito aggiorna la cache, quindi una
 // pubblicazione su GitHub Pages si vede alla prima visita online, senza cambiare CACHE. Le richieste verso altri siti
 // (foto della flotta, WhatsApp) non passano dalla cache. Cambia CACHE solo quando cambia l'elenco PRECACHE.
-const CACHE = "taxilux-v1";
+const CACHE = "taxilux-v2";
 const PRECACHE = [
-  "./", "en/", "manifest.webmanifest", "en/manifest.webmanifest",
+  "./", "en/", "politica.html", "en/policy.html", "manifest.webmanifest", "en/manifest.webmanifest",
   "style.css", "fleet.js", "pricing.js", "booking.js", "images.js", "request-flow.js", "motion.js", "sky.js", "trunk.js", "site.js",
   "vendor/gsap/gsap.min.js", "vendor/gsap/ScrollTrigger.min.js", "vendor/rapier/rapier2d-compat.mjs",
   "favicon.svg", "logo-torino-dark.svg", "logo-torino-light.svg", "assets/hero-s-class.jpg",

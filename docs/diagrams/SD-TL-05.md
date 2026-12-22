@@ -21,7 +21,7 @@ sequenceDiagram
   P->>T: getFromFare(meta, classi prenotabili)
   T-->>P: Prezzo «da» in centesimi
   P-->>U: Sei mete con il prezzo «da»
-  U->>P: Apre Prima di partire
+  U->>P: Apre Quanto costa
   U->>P: Sceglie meta e classe
   P->>T: getRouteFare, calculatePaymentSplit
   T-->>P: Prezzo, acconto, saldo

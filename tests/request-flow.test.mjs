@@ -172,3 +172,11 @@ test('TL-49: messaggio con modello, data, orario e passeggeri in IT ed EN; le vo
   assert.match(text({ locale: 'en', date: '2026-12-24', passengers: '2' }), /Date and time: 24 December 2026, 14:30\nNumber of passengers: 2\n/);
   assert.match(text({ locale: 'it' }), /Data e orario: 14:30\nNumero di passeggeri:\n/);
 });
+
+test('TL-54: dal calcolo del prezzo si parte da Invio con meta e classe; valori non validi ignorati', () => {
+  const state = next(next(initial, S_CLASS), { type: 'start', route: 'sestriere', vehicleClass: 'business' });
+  assert.deepEqual([state.open, state.step, state.route, state.vehicleClass, state.model, state.passengers], [true, 'invio', 'sestriere', 'business', '', '']);
+  assert.equal(next(initial, { type: 'start', route: 'roma', vehicleClass: 'business' }), initial);
+  assert.equal(next(initial, { type: 'start', route: 'sestriere', vehicleClass: 'any' }), initial);
+  assert.equal(next(state, { type: 'back' }).step, 'auto');
+});

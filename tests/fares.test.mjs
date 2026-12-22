@@ -31,7 +31,7 @@ test('tariffe: IT ed EN hanno gli stessi importi', () => {
 test('acconto: minimo e acconto €65,48, saldo €34,52 su €100 con Torino e Business Class di serie (TL-25, TL-35)', () => {
   for (const [language, deposit, balance, minimum] of [['it', '€65,48', '€34,52', /prezzo minimo è €65,48 e l’acconto viene detratto dal totale/], ['en', '€65.48', '€34.52', /minimum fare is €65\.48 and the deposit is deducted from the total/]]) {
     const planner = html[language].match(/<div class="planner">[\s\S]*?<a class="button button-yellow tariffs-action planner-request"/)?.[0] ?? '';
-    assert.ok(planner, `${language}: «Prima di partire» mancante`);
+    assert.ok(planner, `${language}: «Quanto costa» mancante`);
     assert.match(planner, new RegExp(`<dd data-split="deposit">${deposit}</dd>`));
     assert.match(planner, new RegExp(`<dd data-split="balance">${balance}</dd>`));
     assert.match(planner, /<dd data-split="total">€100<\/dd>/);

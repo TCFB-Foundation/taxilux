@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.12.0 |
+| Riferimento | TL-MU-ver1.13.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 22/12/2026 | 1.10.0 | Trascinare la flotta con il mouse (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.11.0 | Nove modelli nuovi (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.12.0 | Classi riviste e Traverse fino a 6 passeggeri (TL-53). | Denis7Kom (DK) |
+| 22/12/2026 | 1.13.0 | Politica su una pagina propria e richiesta dal calcolo del prezzo (TL-54). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -102,7 +103,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 |---|---|
 | 1. Le tariffe sono nel primo schermo: sul telefono in un tabellone con la linea gialla, su schermi larghi in uno schema delle linee (non in scala). Dal menu, **Tariffe** (Fares) riporta qui. | ![TL-MU-04](../img/TL-MU-04.png) · ![TL-MU-09](../img/TL-MU-09.png) |
 | 2. Leggi le sei mete dall'aeroporto di Torino con il prezzo «da» (classe più economica): Torino da €90, Sauze d’Oulx da €249, Sestriere da €302, Breuil-Cervinia da €302, Montgenèvre da €317, Serre Chevalier da €433. Il prezzo finale dipende dalla classe scelta. Le tariffe base (Business Class) erano Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono per veicolo e per viaggio, entro la capienza. | Requisito TL-R03 |
-| 3. In **Prima di partire** (Before you travel) scegli la meta e la classe (TL-35): la barra e le cifre mostrano l'acconto (€65,48, alla prenotazione) e il saldo dopo il viaggio; per Torino, €100, il saldo è €34,52. | Requisito TL-R03 |
+| 3. In **Quanto costa** (What it costs) scegli la meta e la classe (TL-35): la barra e le cifre mostrano l'acconto (€65,48, alla prenotazione) e il saldo dopo il viaggio; per Torino, €100, il saldo è €34,52. | Requisito TL-R03 |
 | 4. Apri **Pedaggi e parcheggi** e **Viaggio di più giorni** per sapere cosa si concorda a parte; in **Come pagare** scegli in auto, bonifico o fattura. Il pulsante giallo apre l'email con la meta scelta. | Requisito TL-NF05 |
 | 5. Nel cartello giallo **Inclusi, senza supplemento** leggi attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi senza supplemento. | ![TL-MU-05](../img/TL-MU-05.png) · Requisito TL-R04 |
 
@@ -111,7 +112,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 | Passi | Riferimento |
 |---|---|
 | 1. Il modo più rapido: premi **Richiedi un transfer** (Request a transfer) nel primo schermo o, sul telefono, nella barra in fondo, e scegli la meta. Puoi anche toccare una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio indica data, orario e passeggeri (puoi anche lasciarli vuoti) e vedi prezzo, acconto e saldo. Poi scegli WhatsApp, email o telefono. Il messaggio contiene già tutto quello che hai scelto, con partenza «Aeroporto di Torino». **Indietro** torna al passo precedente, **Annulla**, Esc o la croce chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
-| 1a. In **Prima di partire** il pulsante **Richiedi un transfer** prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
+| 1a. In **Quanto costa** (What it costs) scegli meta e classe e premi **Richiedi un transfer**: la richiesta si apre all'ultimo passo, con meta, classe e prezzo già scritti (TL-54). | TC-TL-47 |
 | 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa la rotella o il dito. Su una scheda della flotta premi **Richiedi**: si apre la richiesta con quel modello già scelto, manca solo la meta. | UC-TL-01 |
 | 3. Si apre il tuo programma di posta con destinatario e testo già compilati. **Il messaggio non parte da solo**: controlla, completa percorso, orario e passeggeri, poi invia. | Requisito TL-R02 |
 | 4. Se non si apre alcun programma, copia l'indirizzo `taxilux@gmail.com` e scrivi dal tuo account. | Caso alternativo |
@@ -137,7 +138,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 
 | Passi | Riferimento |
 |---|---|
-| 1. Nel riquadro **TaxiLux sul telefono** (TaxiLux on your phone), dopo «Come si prenota», premi **Installa l'app**. Se il riquadro non c'è: su Android con Chrome scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
+| 1. Nel riquadro **TaxiLux sul telefono** (TaxiLux on your phone), in fondo alla home, premi **Installa l'app**. Se il riquadro non c'è: su Android con Chrome scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
 | 2. L'app si apre a schermo intero con l'icona TaxiLux, nella lingua da cui l'hai installata. Su Android tieni premuta l'icona per aprire subito **Richiedi un transfer** o **La flotta**. | TC-TL-40, TC-TL-45 |
 | 3. Dopo la prima visita il sito si apre anche senza rete e in alto compare **Sei senza rete** con il numero da chiamare: tariffe, flotta e condizioni restano leggibili. Le foto di alcuni modelli arrivano da siti esterni e senza rete possono mancare. Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
 
@@ -152,8 +153,8 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 | Passi | Riferimento |
 |---|---|
 | 1. In fondo alla pagina premi **Politica aziendale e note legali** (Company policy and legal notes), accanto al copyright. | TL-R09 |
-| 2. Apri il capitolo che ti interessa: prenotazione, pagamenti, cancellazione, attesa, sicurezza, a bordo, privacy, cookie, accessibilità, proprietà intellettuale, reclami, modifiche. | TC-TL-41 |
-| 3. Per esercitare i diritti sui tuoi dati o fare un reclamo scrivi all’email indicata nel capitolo: l’oggetto è già compilato. | TC-TL-41 |
+| 2. Si apre una pagina separata con 13 articoli numerati. Dall'**Indice** vai all'articolo che ti interessa; puoi stampare il documento, cambiare lingua o premere **Torna al sito** (TL-54). | TC-TL-41 |
+| 3. Per esercitare i diritti sui tuoi dati o fare un reclamo scrivi all’email indicata nell'articolo: l’oggetto è già compilato. | TC-TL-41 |
 
 ## 3. Glossario
 

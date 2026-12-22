@@ -124,13 +124,13 @@ const get = (url, mode = 'no-cors') => ({ request: { url, method: 'GET', mode } 
 test('TL-42: installazione, rete prima, cache senza rete, altri siti ignorati', async () => {
   const sw = worker({ online: true });
   await sw.run('install');
-  assert.deepEqual([...sw.stores.keys()], ['taxilux-v1']);
-  assert.ok(sw.stores.get('taxilux-v1').has('https://x.test/taxilux/en/'));
+  assert.deepEqual([...sw.stores.keys()], ['taxilux-v2']);
+  assert.ok(sw.stores.get('taxilux-v2').has('https://x.test/taxilux/en/'));
   assert.ok(sw.log.includes('skipWaiting'));
 
   sw.stores.set('taxilux-v0', new Map());
   await sw.run('activate');
-  assert.deepEqual([...sw.stores.keys()], ['taxilux-v1'], 'le cache vecchie spariscono');
+  assert.deepEqual([...sw.stores.keys()], ['taxilux-v2'], 'le cache vecchie spariscono');
   assert.ok(sw.log.includes('claim'));
 
   const online = await sw.run('fetch', get('https://x.test/taxilux/style.css'));

@@ -31,6 +31,11 @@ const requestFlow = (() => {
     if (!action || typeof action.type !== "string") return state;
     switch (action.type) {
       case "start": {
+        // TL-54: dal calcolo del prezzo arrivano meta e classe già scelte, si passa subito a Invio.
+        if (action.route !== undefined) {
+          if (!isRoute(action.route) || !pricing.classOrder.includes(action.vehicleClass)) return state;
+          return freeze({ ...state, open: true, step: "invio", route: action.route, vehicleClass: action.vehicleClass, model: "", passengers: "" });
+        }
         // Senza modello riprende da dove si era; con un modello serve anche la sua classe.
         if (action.model === undefined) return state.open ? state : freeze({ ...state, open: true });
         if (typeof action.model !== "string" || !action.model.trim() || !pricing.classOrder.includes(action.vehicleClass)) return state;
