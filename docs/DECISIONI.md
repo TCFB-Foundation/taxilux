@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.23.0 |
+| Riferimento | TL-DEC-ver1.24.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.23.0 |
+| Versione | 1.24.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -54,6 +54,7 @@
 | 22/12/2026 | 1.21.0 | Classi riviste, Traverse 1–6 e tolta BMW iX (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.22.0 | Politica su una pagina propria e home orientata alla richiesta (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.23.0 | Bagagli, contrassegni e dettagli nelle schede (TL-55). | Denis7Kom (DK) |
+| 22/12/2026 | 1.24.0 | Foto della flotta senza rete e rete lenta (TL-56). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -97,6 +98,7 @@
 | Classi riviste (TL-53) | Richiesta del PM del 22/12/2026 dopo un'analisi delle classi: Hongqi H5 ed EXEED VX passano da Business a Comfort Class (1–4); Lexus ES torna in Business Class (1–3); BMW iX tolta dalla flotta (34 modelli). Chevrolet Traverse resta in Comfort Class ma la scheda dichiara 1–6 passeggeri (7 posti meno il conducente): eccezione al massimo di 4 della classe. La tariffa resta quella Comfort anche con 5 o 6 passeggeri. Senza modello scelto la classe resta 1–4, per non promettere 6 posti su un'auto qualsiasi della classe. |
 | Politica come documento e home più diretta (TL-54) | Richiesta del PM del 22/12/2026, piano approvato lo stesso giorno. La politica lascia la home e diventa un documento formale su `politica.html` e `en/policy.html`: articoli numerati, indice, data, stampa in nero su bianco. Le regole non cambiano; il punto 9.1 precisa che il browser conserva una copia dei file del sito anche senza installare l'app, come già fa il service worker. Le domande frequenti restano sulla home perché aiutano a decidere. La home mostra prima auto e prezzo, poi come si prenota e gli argomenti; «Prima di partire» si chiama «Quanto costa»; il pulsante sotto il calcolo apre la richiesta già compilata invece dell'email. Le recensioni d'esempio non salgono nella pagina: finché non sono reali non devono fare da argomento di vendita. |
 | Bagagli, contrassegni e dettagli (TL-55) | Richiesta del PM del 22/12/2026. I bagagli li stima chi sviluppa, con il volume del bagagliaio e tutti i posti occupati ([FLOTTA](FLOTTA.md)); restano una stima e lo dice la finestra. Contrassegni solo se veri per ogni versione del modello. «Dettagli» è un collegamento discreto, non un terzo pulsante. Il prezzo della classe non si vede prima della flotta, quindi sta solo nei dettagli. Sul telefono la scheda resta alta come prima. Finestra e non scheda che si allarga: nel nastro cambierebbe l'altezza di tutte. Esclusi potenza e accelerazione, e pelle, Wi-Fi, clima a zone e anno finché il PM non dà i dati delle auto reali. |
+| Foto senza rete e rete lenta (TL-56) | Richiesta del PM del 22/12/2026: l'app deve funzionare davvero sul telefono. Supera in parte TL-42: le foto di `upload.wikimedia.org` passano dal service worker, chieste con CORS, quindi niente risposte opache e peso reale (circa 0,25 MB a foto, massimo 120). Le foto di altri siti restano fuori. Attesa della rete 3 secondi: scelta di chi sviluppa, un compromesso tra copia vecchia e schermo bianco. |
 | Auto bianche in First e Business Class (TL-48) | Il 22/12/2026 il PM ha precisato la decisione di TL-47: le auto tutte bianche sono ammesse nelle foto di First Class e Business Class, nelle altre classi restano solo nere. Bentley Flying Spur, indicata dal PM, torna bianca con tre foto bianche; le foto di una scheda hanno lo stesso colore, così l'auto non cambia tinta in dissolvenza. Gli altri modelli restano neri. |
 | App installabile (TL-42) | Richiesta del PM del 17/12/2026. Un solo service worker nella radice per IT ed EN, due manifest (uno per lingua, stesso ambito). Strategia **rete prima, cache come riserva** invece di «cache prima»: il sito è pubblicato da `main` senza passo di build, quindi non c'è un'impronta per file; con la rete il visitatore vede sempre la versione pubblicata e la copia salvata serve solo senza rete. Le richieste verso altri siti (foto, WhatsApp) non passano dal service worker: niente risposte opache in cache e nessuna quota occupata da foto esterne. Nessuna dipendenza nuova (niente Workbox). Nessun pulsante «Installa» nel sito: lo offre il browser (superato da TL-50). |
 | Politica aziendale e note legali (TL-43) | Il PM ha chiesto il 17/12/2026 copyright e una politica «inventata» con riferimenti alle leggi italiane e UE, e ne ha approvato la bozza. Il testo riprende senza cambiarle le regole già pubblicate (attesa di due ore, cancellazione gratuita fino a un’ora prima, pagamenti, seggiolini senza supplemento) e aggiunge impegni nuovi scelti da Claude: restituzione dell’acconto, conservazione delle richieste per 12 mesi, risposta ai reclami entro 30 giorni, animali nel trasportino. Norme citate: GDPR (artt. 6, 9, 13, 15–22, 77), D.Lgs. 196/2003 (art. 122), Linee guida cookie del Garante 10/06/2021, Codice del consumo (artt. 33, 47 c.1 lett. m, 62, 141 ss.), Codice civile (artt. 927, 1681, 2220), Codice della strada (art. 172), L. 37/1974, L. 633/1941, Reg. (CE) 593/2008 (art. 6). Nessun riferimento alla piattaforma ODR, chiusa il 20/07/2025 dal Reg. (UE) 2024/3228. Il sito non mostra partita IVA, sede legale né numero REA (informazioni generali previste dall’art. 7 del D.Lgs. 70/2003): non sono note e non si inventano. **Rischio:** il testo non è consulenza legale; prima di un uso reale va rivisto da un legale e completato con i dati societari. |

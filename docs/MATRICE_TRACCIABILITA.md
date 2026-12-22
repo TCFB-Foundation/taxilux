@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.14.0 |
+| Riferimento | TL-MT-ver1.15.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 22/12/2026 | 1.12.0 | TL-R06 → SC-TL-10, TL-53. | Denis7Kom (DK) |
 | 22/12/2026 | 1.13.0 | TL-R09 → SC-TL-12; TL-R02, TL-R03 → SC-TL-11, TC-TL-47, TL-54. | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | TL-R05, TL-R06 → SC-TL-13, TC-TL-48, TL-55. | Denis7Kom (DK) |
+| 22/12/2026 | 1.15.0 | TL-NF07 → SC-TL-14, TC-TL-49, TL-56. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -89,7 +90,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
 | TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js` (anche `setupMarquee`, `setupScrollStory`), `sky.js`, `trunk.js` con Rapier, GSAP locale, riserva CSS, interruttore «Animazioni» | 08, 20, 21, 22, 23, 26, 27, 28 | TL-12, TL-14, TL-15, TL-16, TL-17, TL-20, TL-21, TL-22 |
-| TL-NF07 | SC-TL-07, UC-TL-05 | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, registrazione, riquadro e avviso in `site.js`, `assets/icons/`, `assets/screenshots/` | 40, 45 | TL-42, TL-50 |
+| TL-NF07 | SC-TL-07, SC-TL-14, UC-TL-05 | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, registrazione, riquadro e avviso in `site.js`, `assets/icons/`, `assets/screenshots/` | 40, 45, 49 | TL-42, TL-50, TL-56 |
 
 ## Diagrammi
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.21.0 |
+| Riferimento | TL-RAD-ver1.22.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.21.0 |
+| Versione | 1.22.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -48,6 +48,7 @@
 | 22/12/2026 | 1.19.0 | TL-53: SC-TL-10; TL-R06 e UC-TL-02 con classi riviste, Traverse 1–6 e 34 modelli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | TL-54: SC-TL-11, SC-TL-12; TL-R09, UC-TL-01, UC-TL-03 e UC-TL-04 con politica su pagina propria e home riordinata. | Denis7Kom (DK) |
 | 22/12/2026 | 1.21.0 | TL-55: SC-TL-13; TL-R05, TL-R06 e UC-TL-02 con bagagli, contrassegni e finestra «Dettagli». | Denis7Kom (DK) |
+| 22/12/2026 | 1.22.0 | TL-56: TL-NF07, SC-TL-14 e UC-TL-05 con foto della flotta senza rete e rete lenta. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -163,7 +164,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
 | TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). Autisti, servizi e inclusi entrano una volta allo scorrimento (timbro, caduta con rimbalzo, accensione in sequenza), ciascuno in meno di 2 s (TL-26). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
-| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). Il sito propone l'installazione, avvisa quando manca la rete e l'icona ha due scorciatoie (TL-50). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, senza rete la copia salvata. Foto dei siti esterni e canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
+| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). Il sito propone l'installazione, avvisa quando manca la rete e l'icona ha due scorciatoie (TL-50). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, senza rete la copia salvata; se la rete non risponde entro 3 secondi si apre la copia salvata. Le foto della flotta su Wikimedia già viste restano senza rete; l'app installata salva da sola la prima foto di ogni modello, tranne con il risparmio dati (TL-56). I canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
 
 ### 3.4 Modelli del sistema
 
@@ -184,6 +185,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-11 · Dal prezzo alla richiesta | Laura, sciatrice arrivata per la prima volta sul sito; Operatore. | Laura legge nel primo schermo «Da €90 per veicolo, non per persona», scorre, vede le auto e subito dopo «Quanto costa». Sceglie Sestriere e First Class: €469, di cui €65,48 alla prenotazione. Preme «Richiedi un transfer per Sestriere»: la richiesta si apre al passo Invio con meta, classe e prezzo già scritti. Aggiunge data e passeggeri e apre WhatsApp. | Può tornare indietro e cambiare classe. Postcondizione: il messaggio contiene Sestriere, First Class e €469; lo invia Laura. (TL-54) |
 | SC-TL-12 · Leggere la politica come documento | Paolo, responsabile acquisti di un'azienda; Operatore. | Paolo deve allegare le condizioni del servizio a una pratica. In fondo alla home preme «Politica aziendale e note legali» e apre una pagina separata con data, indice e 13 articoli numerati. Dall'indice va all'articolo 4, legge il punto 4.1 sulla cancellazione, stampa la pagina e torna al sito. | In inglese lo stesso documento, con gli stessi numeri. Postcondizione: Paolo può citare un punto preciso, ad esempio 4.1. (TL-54) |
 | SC-TL-13 · Le valigie ci stanno? | Elena, in vacanza sulla neve con due amici; Operatore. | Elena apre il sito dal computer. Hanno tre valigie grandi e devono salire a Sestriere. Sulla scheda Audi Q7 legge «1–3 passeggeri», «3 valigie + 3 a mano» e «Trazione integrale». Preme «Dettagli»: legge «Per la montagna e per chi porta molti bagagli», acqua, salviette e caricabatterie a bordo, «da €100 per veicolo (aeroporto → Torino)». Preme «Richiedi» e la richiesta si apre con Audi Q7 già scelta. | Dal telefono la scheda mostra solo passeggeri e «Dettagli»: il resto è nella finestra. Postcondizione: Elena sa che le valigie ci stanno, salvo conferma dell'Operatore. (TL-55) |
+| SC-TL-14 · In valle con poca rete | Marta, albergatrice a Sestriere, con l'app già installata; Operatore. | A Sestriere il telefono ha una tacca. Marta apre l'app dall'icona: dopo 3 secondi vede la home salvata, senza schermo bianco. Scorre la flotta e mostra a un ospite la foto della Classe V. Poi la rete sparisce del tutto: le foto restano, compare il numero da chiamare. | Con il risparmio dati acceso l'app salva solo le foto già viste. Postcondizione: Marta consulta flotta e tariffe anche senza rete. (TL-56) |
 
 #### 3.4.2 Casi d'uso
 
@@ -341,7 +343,8 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 - **1.a1 · iPhone e iPad.** Il Sistema mostra nel riquadro i passi «Condividi» e «Aggiungi alla schermata Home», senza pulsante.
 - **1.a2 · Installazione non disponibile o app già aperta dall'icona.** Il riquadro non compare.
 - **2.a1 · Il Visitatore rifiuta.** Il riquadro sparisce fino alla visita successiva; il sito non insiste.
-- **4.a1 · Rete assente.** Il Sistema mostra in alto «Sei senza rete» con il numero di telefono e la copia salvata del sito. Quando la rete torna l'avviso sparisce.
+- **4.a1 · Rete assente.** Il Sistema mostra in alto «Sei senza rete» con il numero di telefono e la copia salvata del sito, con le foto della flotta già salvate (TL-56). Quando la rete torna l'avviso sparisce.
+- **4.a2 · Rete lenta (TL-56).** Se la rete non risponde entro 3 secondi il Sistema apre la copia salvata e la aggiorna quando la risposta arriva (scenario SC-TL-14).
 
 #### 3.4.3 Modello a oggetti
 
