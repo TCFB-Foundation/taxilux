@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.34.0 |
+| Riferimento | TL-TCS-ver1.35.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.34.0 |
+| Versione | 1.35.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -58,6 +58,7 @@
 | 22/12/2026 | 1.32.0 | TC-TL-04, TC-TL-23 e TC-TL-43 con 35 modelli (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.33.0 | TC-TL-04, TC-TL-23 e TC-TL-43 con 34 modelli e Traverse 1–6 (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.34.0 | Nuovo TC-TL-47; TC-TL-17, TC-TL-40 e TC-TL-41 aggiornati (TL-54). | Denis7Kom (DK) |
+| 22/12/2026 | 1.35.0 | Nuovo TC-TL-48; TC-TL-04 aggiornato (TL-55). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -124,6 +125,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-41 | Copyright e politica aziendale | TL-R09 | UC-TL-03 |
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
 | TC-TL-47 | Home orientata alla richiesta | TL-R02, TL-R03 | UC-TL-01, UC-TL-04 |
+| TC-TL-48 | Bagagli, contrassegni e dettagli | TL-R05, TL-R06 | UC-TL-02 |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 | TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
@@ -218,7 +220,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 |---|---|
 | Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** Le schede visibili sono 2, 34, 6, 9, 11 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 15 schede sono First Class e Business Class, poi vengono le altre 19 (TL-47, TL-52); due schede vicine sono di classi diverse (TL-34), tranne Business e Comfort, al massimo due di fila (TL-52). In **Business Class** ci sono Mercedes-Benz Classe E, Lexus ES, Genesis G80, Range Rover Sport e Tesla Model X (1–3 passeggeri), in **Comfort Class** Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3, BYD Seal, Hongqi H5 ed EXEED VX (1–4) (scenario SC-TL-09). Chevrolet Traverse, in Comfort, dice 1–6 e con quel modello il campo passeggeri arriva a 6; con la sola classe Comfort arriva a 4 (scenario SC-TL-10, TL-53). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). «Richiedi» apre la richiesta con Mercedes-Benz Sprinter già scelta (TL-49); il messaggio WhatsApp della scheda la riporta nel campo «Modello preferito».
+**Oracolo.** Le schede visibili sono 2, 34, 6, 9, 11 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 15 schede sono First Class e Business Class, poi vengono le altre 19 (TL-47, TL-52); due schede vicine sono di classi diverse (TL-34), tranne Business e Comfort, al massimo due di fila (TL-52). In **Business Class** ci sono Mercedes-Benz Classe E, Lexus ES, Genesis G80, Range Rover Sport e Tesla Model X (1–3 passeggeri), in **Comfort Class** Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3, BYD Seal, Hongqi H5 ed EXEED VX (1–4) (scenario SC-TL-09). Chevrolet Traverse, in Comfort, dice 1–6 e con quel modello il campo passeggeri arriva a 6; con la sola classe Comfort arriva a 4 (scenario SC-TL-10, TL-53). Ogni scheda mostra «min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). «Richiedi» apre la richiesta con Mercedes-Benz Sprinter già scelta (TL-49); il messaggio WhatsApp della scheda la riporta nel campo «Modello preferito».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -853,6 +855,24 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Premere «Richiedi un transfer» sotto «Come si prenota».
 
 **Oracolo.** 1: «Da €90 per veicolo, non per persona» (EN «From €90 per vehicle, not per person»), uguale al prezzo «da» più basso di `pricing.js`; ordine: tariffe, in numeri, flotta, quanto costa, come si prenota, inclusi, dall'atterraggio alla meta, servizi, Torino e Milano, autisti, recensioni, domande frequenti, contatti, riquadro dell'app. 2: richiesta aperta al passo Invio con Sestriere, First Class, €469, al massimo 2 passeggeri; il messaggio contiene gli stessi dati. 3: il pannello si chiude e il fuoco torna al pulsante. 4: richiesta aperta al passo Meta. Nessuno scorrimento orizzontale, nessun errore JS.
+
+### TC-TL-48 · Bagagli, contrassegni e dettagli
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-48 |
+| Test frame | — |
+
+**Pre-condizione.** Home IT ed EN a 1440, 390 e 320 px, JavaScript attivo.
+
+**Flusso di eventi**
+
+1. Leggere le schede Audi Q7, Tesla Model X, BYD Han e Mercedes-Benz Sprinter.
+2. Premere «Dettagli» (EN «Details») su Audi Q7 e leggere la finestra.
+3. Chiudere con Esc, poi riaprire e chiudere con × e con un clic fuori.
+4. Riaprire e premere «Richiedi».
+
+**Oracolo.** 1: a 1440 px Audi Q7 «3 valigie + 3 a mano» e «Trazione integrale»; Tesla Model X «Elettrica» e «Trazione integrale»; BYD Han nessun contrassegno; Sprinter «Accessibile in sedia a rotelle»; nessun prezzo sulla scheda; «Dettagli» è testo sottolineato, senza fondo né bordo. A 390 e 320 px niente bagagli né contrassegni, tranne l'accessibilità, e la scheda è alta come prima di TL-55. 2: Business Class, uso consigliato, 1–3 passeggeri, 3 valigie + 3 a mano, acqua, salviette e caricabatterie, «da €100 per veicolo (aeroporto → Torino)», trazione integrale spiegata, nota sulla stima. 3: la finestra si chiude e il fuoco torna a «Dettagli» di Audi Q7. 4: la richiesta si apre con Audi Q7 già scelta. Nessuno scorrimento orizzontale.
 
 ### TC-TL-42 · Recensioni d’esempio
 

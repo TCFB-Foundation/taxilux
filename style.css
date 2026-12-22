@@ -507,7 +507,35 @@ body { padding-top: env(safe-area-inset-top); }
 .car h3 { margin: 12px 0 0; font: 700 1.6rem/1.02 var(--font-insegna); }
 .car-capacity { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
 .car-capacity svg { flex: none; fill: currentColor; }
-.car-access { margin: 4px 0 0; color: #4b5058; font-size: .9rem; }
+/* TL-55: «Dettagli» è un collegamento discreto; l'area da toccare arriva a 44 px senza alzare la riga. */
+.car-more { position: relative; margin-left: auto; padding: 0; border: 0; background: none; color: #4b5058; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.car-more::after { content: ""; position: absolute; inset: -12px -8px; }
+.car-more:hover { color: var(--notte); }
+.car-luggage { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
+.car-luggage svg { flex: none; fill: currentColor; }
+.car-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.car-badges:empty, .car-details-badges:empty { display: none; }
+.car-badges li { padding: 3px 7px; border: 1px solid #b9bdc4; border-radius: 4px; color: #3a3f47; font-size: .82rem; line-height: 1.3; }
+@media (max-width: 560px) {
+  .car-luggage, .car-badges li:not([data-badge="access"]), .car-badges:not(:has([data-badge="access"])) { display: none; }
+  .car-badges { margin-top: 4px; }
+  .car-badges li { padding: 0; border: 0; color: #4b5058; font-size: .9rem; line-height: inherit; }
+}
+.car-details { width: min(520px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: var(--raggio-cartello); background: var(--bianco); color: var(--notte); }
+.car-details::backdrop { background: rgb(8 9 11 / .78); }
+.car-details .request-close { display: grid; }
+.car-details .car-class { width: fit-content; }
+.car-details h2 { margin: 14px 0 0; padding-inline-end: 56px; color: var(--notte); font: 700 2rem/1.05 var(--font-insegna); }
+.car-details h2:focus { outline: none; }
+.car-details-use { margin: 8px 0 0; }
+.car-details dl { display: grid; margin: 16px 0 0; }
+.car-details dl div { display: grid; grid-template-columns: minmax(6em, 8.5em) minmax(0, 2fr); gap: 12px; padding: 10px 0; border-top: 1px solid #d5d8dd; }
+.car-details dt { color: #4b5058; }
+.car-details dd { margin: 0; font-weight: 600; }
+.car-details-badges { margin: 0; padding: 12px 0; border-top: 1px solid #d5d8dd; list-style: none; }
+.car-details-note { margin: 0; padding-top: 10px; border-top: 1px solid #d5d8dd; color: #4b5058; font-size: .92rem; }
+.car-details :is(a, button):focus-visible { outline-color: var(--notte); outline-offset: 2px; }
+:root:has(.car-details:modal) { overflow: hidden; }
 .car-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 14px; }
 .car-actions > * { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--notte); border-radius: var(--raggio-piccolo); font-weight: 700; transition: background .2s, color .2s; }
 .car-request { cursor: pointer; padding: 0; background: var(--notte); color: var(--giallo-segnale); }

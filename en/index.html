@@ -282,13 +282,30 @@
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, back to top"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Turin, Italy</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. All rights reserved.</span> <a href="policy.html">Company policy and legal notes</a></p></footer>
   <div class="quick-bar" role="group" aria-label="Quick actions"><a class="button button-yellow" href="#contact" data-request="bar">Request a transfer</a><a class="button button-outline" href="tel:+393509234138">Call</a></div>
+  <dialog class="car-details" id="car-details" aria-labelledby="car-details-heading">
+    <button type="button" class="request-close" aria-label="Close">×</button>
+    <p class="car-class"></p>
+    <h2 id="car-details-heading" tabindex="-1"></h2>
+    <p class="car-details-use"></p>
+    <dl>
+      <div><dt>Passengers</dt><dd data-detail="passengers"></dd></div>
+      <div><dt>Luggage</dt><dd data-detail="luggage"></dd></div>
+      <div><dt>Always on board</dt><dd>Water, wipes and chargers for iOS and Android</dd></div>
+      <div><dt>Price</dt><dd data-detail="price"></dd></div>
+    </dl>
+    <ul class="car-details-badges"></ul>
+    <p class="car-details-note">Luggage is an estimate with every seat taken. If you have more, or skis, mention it in the request: the operator confirms a suitable car.</p>
+    <div class="car-actions"><button type="button" class="car-request">Request</button><a class="car-whatsapp">WhatsApp</a></div>
+  </dialog>
   <template id="car-card">
     <article class="car">
       <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
       <div class="car-info">
         <div class="car-head"><p class="car-class"></p><span class="car-seats" aria-hidden="true"></span></div>
         <h3></h3>
-        <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span></p>
+        <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span><button type="button" class="car-more">Details</button></p>
+        <p class="car-luggage"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 4V2.5C5 1.7 5.7 1 6.5 1h3c.8 0 1.5.7 1.5 1.5V4h1.5c.8 0 1.5.7 1.5 1.5v8c0 .8-.7 1.5-1.5 1.5h-9C2.7 15 2 14.3 2 13.5v-8C2 4.7 2.7 4 3.5 4Zm1.5 0h3V2.5h-3Z"/></svg><span class="car-luggage-text"></span></p>
+        <ul class="car-badges"></ul>
         <div class="car-actions"><button type="button" class="car-request">Request</button><a class="car-whatsapp">WhatsApp</a></div>
       </div>
     </article>

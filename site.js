@@ -74,6 +74,64 @@ if (motionToggle) {
 // Apre la richiesta guidata (TL-49); la funzione vera arriva più sotto, insieme al pannello.
 let startRequest = () => {};
 
+// TL-51: da una copia dell'anello il fuoco, alla chiusura, torna alla scheda vera.
+const realCard = index => grid.querySelector(`.car:not([data-copy])[data-index="${index}"]`);
+
+const passengersText = ({ passengers: [min, max] }) => `${min}–${max} ${english ? "passengers" : "passeggeri"}`;
+const luggageText = ({ luggage: [large, cabin] }) => english
+  ? `${large} large + ${cabin} cabin ${cabin === 1 ? "bag" : "bags"}`
+  : `${large} valigie + ${cabin} a mano`;
+
+// TL-55: contrassegni veri per tutte le versioni del modello (FLOTTA.md), con la spiegazione per «Dettagli».
+const badges = [
+  { id: "electric", has: car => car.electric, it: ["Elettrica", "motore solo elettrico, viaggio silenzioso"], en: ["Electric", "electric motor only, a quiet ride"] },
+  { id: "awd", has: car => car.awd, it: ["Trazione integrale", "utile sulle strade di montagna in inverno"], en: ["All-wheel drive", "useful on mountain roads in winter"] },
+  { id: "access", has: car => car.wheelchairAvailable, it: ["Accessibile in sedia a rotelle", "l’operatore conferma l’allestimento"], en: ["Wheelchair accessible", "the operator confirms the fittings"] },
+];
+const badgesOf = car => badges.filter(badge => badge.has(car)).map(({ id, [locale]: [label, note] }) => ({ id, label, note }));
+
+// TL-55: finestra «Dettagli», una sola per tutte le schede. Il prezzo «da» della classe sta solo qui.
+const carDetails = document.querySelector("#car-details");
+let detailsIndex = null;
+function openDetails(index) {
+  const car = fleet[index];
+  const detail = name => carDetails.querySelector(`[data-detail="${name}"]`);
+  detailsIndex = index;
+  carDetails.querySelector(".car-class").textContent = classes[car.category];
+  carDetails.querySelector("h2").textContent = car.name;
+  carDetails.querySelector(".car-details-use").textContent = vehicleUses[car.use][locale];
+  detail("passengers").textContent = car.passengers.join("–");
+  detail("luggage").textContent = luggageText(car);
+  const [cheapest] = [...pricing.routes].sort((a, b) => a.baseCents - b.baseCents);
+  const price = pricing.formatFare(pricing.getRouteFare(cheapest.id, car.category), locale);
+  detail("price").textContent = english
+    ? `from ${price} per vehicle (airport → ${cheapest.en})`
+    : `da ${price} per veicolo (aeroporto → ${cheapest.it})`;
+  carDetails.querySelector(".car-details-badges").replaceChildren(...badgesOf(car).map(({ label, note }) => {
+    const item = document.createElement("li");
+    const name = document.createElement("strong");
+    name.textContent = label;
+    item.append(name, `: ${note}.`);
+    return item;
+  }));
+  carDetails.querySelector(".car-whatsapp").href = bookingLinks.build("whatsapp", { locale, model: car.name });
+  carDetails.showModal();
+  carDetails.scrollTop = 0;
+  carDetails.querySelector("h2").focus({ preventScroll: true });
+}
+carDetails.querySelector(".request-close").addEventListener("click", () => carDetails.close());
+carDetails.addEventListener("click", event => { if (event.target === carDetails) carDetails.close(); });
+carDetails.addEventListener("close", () => {
+  if (detailsIndex !== null) realCard(detailsIndex).querySelector(".car-more").focus({ preventScroll: true });
+  detailsIndex = null;
+});
+carDetails.querySelector(".car-request").addEventListener("click", () => {
+  const index = detailsIndex;
+  detailsIndex = null;
+  carDetails.close();
+  startRequest(realCard(index).querySelector(".car-request"), { model: fleet[index].name, vehicleClass: fleet[index].category });
+});
+
 // Scheda «targa» (TL-24, variante C del PM): classe, posti, nome, capienza su una riga, «Richiedi» e WhatsApp.
 function createCar(car, index) {
   const article = template.content.firstElementChild.cloneNode(true);
@@ -87,20 +145,23 @@ function createCar(car, index) {
   const seats = article.querySelector(".car-seats");
   seats.replaceChildren(...Array.from({ length: Math.min(max, 12) }, () => document.createElement("i")));
   article.querySelector("h3").textContent = car.name;
-  article.querySelector(".car-capacity-text").textContent = (english ? "Capacity: " : "Capienza: ") + min + "–" + max + (english ? " passengers" : " passeggeri");
-  if (car.wheelchairAvailable) {
-    const accessible = document.createElement("p");
-    accessible.className = "car-access";
-    accessible.textContent = english ? "Wheelchair accessible" : "Accessibile in sedia a rotelle";
-    article.querySelector(".car-capacity").after(accessible);
-  }
+  article.querySelector(".car-capacity-text").textContent = passengersText(car);
+  // TL-55: bagagli e contrassegni; sul telefono style.css lascia solo l'accessibilità, così la scheda resta corta.
+  article.querySelector(".car-luggage-text").textContent = luggageText(car);
+  article.querySelector(".car-badges").replaceChildren(...badgesOf(car).map(({ id, label }) => {
+    const item = document.createElement("li");
+    item.dataset.badge = id;
+    item.textContent = label;
+    return item;
+  }));
+  const more = article.querySelector(".car-more");
+  more.setAttribute("aria-label", more.textContent + ": " + car.name);
+  more.addEventListener("click", () => openDetails(index));
   // TL-49: «Richiedi» apre la richiesta guidata con questo modello già scelto.
   const start = article.querySelector(".car-request");
   start.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name);
   start.addEventListener("click", () => {
-    // TL-51: da una copia dell'anello il fuoco, alla chiusura, torna alla scheda vera.
-    const real = grid.querySelector(`.car:not([data-copy])[data-index="${index}"] .car-request`);
-    startRequest(real ?? start, { model: car.name, vehicleClass: car.category });
+    startRequest(realCard(index).querySelector(".car-request"), { model: car.name, vehicleClass: car.category });
   });
   const whatsapp = article.querySelector(".car-whatsapp");
   whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });

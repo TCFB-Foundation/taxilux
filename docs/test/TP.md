@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.27 |
+| Riferimento | TL-TP-ver1.5.28 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.27 |
+| Versione | 1.5.28 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -51,6 +51,7 @@
 | 22/12/2026 | 1.5.25 | TC-TL-45 (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.26 | TC-TL-46 (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.27 | TC-TL-47 (TL-54). | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.28 | TC-TL-48 (TL-55). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -261,6 +262,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-41 | Copyright e politica aziendale | — |
 | TC-TL-42 | Recensioni d’esempio | — |
 | TC-TL-47 | Home orientata alla richiesta | — |
+| TC-TL-48 | Bagagli, contrassegni e dettagli | — |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | — |
 | TC-TL-09 | Larghezze di schermo | — |
 | TC-TL-11 | Accesso pubblico | — |

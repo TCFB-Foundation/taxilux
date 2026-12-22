@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.15.0 |
+| Riferimento | TL-SDD-ver1.16.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -44,6 +44,7 @@
 | 22/12/2026 | 1.13.0 | Catalogo di 35 modelli e `mixedOrder` con classi numerose (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | `classMax` e catalogo di 34 modelli (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.15.0 | Pagine `politica.html` e `en/policy.html`; azione `start` con meta e classe (TL-54). | Denis7Kom (DK) |
+| 22/12/2026 | 1.16.0 | Finestra «Dettagli» e campi `luggage`, `use`, `electric`, `awd` del catalogo (TL-55). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -135,7 +136,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Sottosistema | Fornisce | File | Casi d'uso |
 |---|---|---|---|
 | Presentazione | Home, servizi, condizioni, contatti, cambio lingua, politica aziendale su una pagina propria senza moduli JavaScript (TL-54), stili e interruttore «Animazioni». | `index.html`, `en/index.html`, `politica.html`, `en/policy.html`, `style.css` | UC-TL-03, UC-TL-04 |
-| Catalogo | Categoria, modello, capacità di riferimento, foto (con riserva e, per L7 e L9, seconda foto) e filtri. | `fleet.js`, `site.js` | UC-TL-02 |
+| Catalogo | Categoria, modello, capacità di riferimento, bagagli, contrassegni, foto (con riserva e, per L7 e L9, seconda foto), filtri e finestra «Dettagli» (`openDetails`, TL-55). | `fleet.js`, `site.js` | UC-TL-02 |
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Tariffe | Unica fonte di tariffe base, coefficienti di classe, minimo, acconto, calcolo in centesimi, divisione acconto/saldo e formato degli importi; nessun accesso al DOM (TL-35). Funzioni: `calculateFare`, `getClassMultiplier`, `getMinimumFare`, `calculatePaymentSplit`, `formatFare`, `getRouteFare`, `availableClasses`, `getFromFare`. | `pricing.js` | UC-TL-01, UC-TL-04 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
@@ -231,6 +232,9 @@ Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del v
 | page | URL (pagina della fonte) |
 | referenceSeats* | Integer (posti inclusa guida; assente per 3 modelli) |
 | wheelchairAvailable* | Boolean (solo Crafter e Sprinter) |
+| luggage | Array `[grandi, a mano]`: bagagli stimati con tutti i posti occupati (TL-55, [FLOTTA](FLOTTA.md)) |
+| use | String: chiave di `vehicleUses`, la frase sull’uso consigliato in IT ed EN (TL-55) |
+| electric*, awd* | Boolean: solo se vale per tutte le versioni del modello (TL-55) |
 | alternate* | Oggetto `{image, page}`: foto di riserva |
 | photos | Array di due oggetti `{image, page, focus*, zoom*}`: foto che si alternano con `image`; vuoto se il modello ha una sola foto (TL-47) |
 | focus* | String `x% y%`: punto dell'inquadratura di `image` (TL-47) |
