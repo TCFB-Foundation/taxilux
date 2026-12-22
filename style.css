@@ -410,13 +410,18 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .car { display: flex; flex-direction: column; background: var(--bianco); color: var(--notte); border: 3px solid var(--bianco); }
 .car-photo { position: relative; overflow: hidden; aspect-ratio: 1.66; display: grid; border-radius: 10px; background: var(--asfalto-chiaro); }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
-/* TL-40: due foto dello stesso modello nella stessa cella; la seconda compare e scompare in dissolvenza, 3 s per foto
-   (ciclo 6 s, dissolvenza 0,8 s). Senza JavaScript o con «Animazioni» spento resta la prima (la preferenza di sistema non spegne le animazioni,
-   decisione del PM del 16/12/2026). */
+/* TL-47 (prima TL-40): fino a tre foto dello stesso modello nella stessa cella, 3 s per foto, dissolvenza 0,8 s
+   (ciclo 6 s con due foto, 9 s con tre). Ogni foto compare sopra la precedente, che sparisce solo quando è coperta:
+   il fondo non si vede mai. Senza JavaScript o con «Animazioni» spento resta la prima (la preferenza di sistema non
+   spegne le animazioni, decisione del PM del 16/12/2026). */
 .car-photo img { grid-area: 1 / 1; }
-.car-photo .car-photo-second { opacity: 0; }
-:root.js:not([data-motion="reduce"]) .car-photo .car-photo-second { animation: photo-swap 6s ease-in-out -.8s infinite; }
+.car-photo .car-photo-more { opacity: 0; }
+:root.js:not([data-motion="reduce"]) .car-photo[data-photos="2"] .car-photo-more { animation: photo-swap 6s ease-in-out -.8s infinite; }
+:root.js:not([data-motion="reduce"]) .car-photo[data-photos="3"] .car-photo-more { animation: photo-middle 9s ease-in-out -.8s infinite; }
+:root.js:not([data-motion="reduce"]) .car-photo[data-photos="3"] .car-photo-more:last-child { animation-name: photo-last; }
 @keyframes photo-swap { 0% { opacity: 1; } 13.33% { opacity: 0; } 50% { opacity: 0; } 63.33% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes photo-middle { 0% { opacity: 0; } 33.33% { opacity: 0; } 42.22% { opacity: 1; } 78% { opacity: 1; } 78.01% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes photo-last { 0% { opacity: 1; } 8.89% { opacity: 0; } 66.67% { opacity: 0; } 75.56% { opacity: 1; } 100% { opacity: 1; } }
 .car-info { display: flex; flex: 1; flex-direction: column; padding: 14px 13px 15px; }
 .car-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .car-class { margin: 0; padding: 4px 7px; border: 2px solid var(--notte); border-radius: 4px; font: 700 .8rem/1 var(--font-insegna); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }

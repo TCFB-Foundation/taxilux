@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.27.0 |
+| Riferimento | TL-TCS-ver1.28.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.27.0 |
+| Versione | 1.28.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 16/12/2026 | 1.25.0 | Nuovo TC-TL-40 (TL-42). | Denis7Kom (DK) |
 | 16/12/2026 | 1.26.0 | Nuovo TC-TL-41 (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.27.0 | Nuovo TC-TL-42 (TL-44). | Denis7Kom (DK) |
+| 21/12/2026 | 1.28.0 | Nuovo TC-TL-43; TC-TL-04 e TC-TL-39 aggiornati (TL-47). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -115,6 +116,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-40 | App installabile e uso senza rete | TL-NF07 | — |
 | TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
+| TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 
 ### 1.1 Presentazione e lingua
 
@@ -205,7 +207,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 |---|---|
 | Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito».
+**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 12 schede sono First Class e Business Class, poi vengono le altre 16 (TL-47); due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -698,7 +700,26 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 3. Leggere i filtri e la fine della rimessa.
 4. Spegnere «Animazioni» e guardare di nuovo Li Auto L7.
 
-**Oracolo.** 1: le due foto si alternano in dissolvenza, ognuna visibile circa 3 s; stesso comportamento per Li Auto L9. 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (la seconda foto sparisce e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: le foto si alternano in dissolvenza, ognuna visibile circa 3 s, come in ogni scheda (dal TL-47 le foto sono tre per modello, vedi TC-TL-43). 2: con Commons bloccato compare la foto di riserva, nessuna scheda vuota (le foto aggiuntive spariscono e resta la prima). 3: filtri senza numeri, nessun «n modelli», in fondo la fascia zebrata senza collegamento né fuoco da tastiera. 4: resta la prima foto, nessuna animazione. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-43 · Tre foto per modello e classi premium in testa
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-43 |
+| Test frame | — |
+
+**Pre-condizione.** UC-TL-02, scenario SC-TL-05. Pacchetto servito via HTTP; IT ed EN a 1440 e 390 px; «Animazioni» acceso, poi spento.
+
+**Flusso di eventi**
+
+1. In «Tutti» leggere la classe delle 28 schede; ricaricare e rileggere.
+2. Guardare la scheda Mercedes-Benz Classe S per 10 s.
+3. Contare le foto di ogni scheda, controllare il colore dell'auto e l'inquadratura.
+4. Bloccare una foto aggiuntiva e ricaricare.
+5. Spegnere «Animazioni».
+
+**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è sempre nera, è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
 
 ### TC-TL-40 · App installabile e uso senza rete
 

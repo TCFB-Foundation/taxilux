@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.9.0 |
+| Riferimento | TL-SDD-ver1.9.1 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.9.1 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.8.0 | Sottosistema Tariffe (`pricing.js`, TL-35). | Denis7Kom (DK) |
 | 16/12/2026 | 1.8.1 | Catalogo senza conteggio, seconda foto (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Sottosistema «App installabile» (TL-42). | Denis7Kom (DK) |
+| 21/12/2026 | 1.9.1 | FleetVehicle: `photos`, `focus`, `zoom`; `premiumClasses` (TL-47). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -213,7 +214,7 @@ Il diagramma ER non è presente: il sito non ha database e i dati sono file vers
 
 Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del visitatore: niente cookie, database o riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
 
-**FleetVehicle** (`fleet.js`, array `fleet`, 28 elementi; `mixedOrder(list, random)` dà l'ordine di «Tutti», TL-34). `*` indica un attributo facoltativo.
+**FleetVehicle** (`fleet.js`, array `fleet`, 28 elementi; `mixedOrder(list, random)` dà l'ordine di «Tutti», TL-34, con le classi di `premiumClasses` in testa, TL-47). `*` indica un attributo facoltativo.
 
 | Attributo | Tipo |
 |---|---|
@@ -224,7 +225,10 @@ Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del v
 | page | URL (pagina della fonte) |
 | referenceSeats* | Integer (posti inclusa guida; assente per 3 modelli) |
 | wheelchairAvailable* | Boolean (solo Crafter e Sprinter) |
-| alternate* | Oggetto `{image, page}` (4 modelli) |
+| alternate* | Oggetto `{image, page}`: foto di riserva |
+| photos | Array di due oggetti `{image, page, focus*, zoom*}`: foto che si alternano con `image`; vuoto se il modello ha una sola foto (TL-47) |
+| focus* | String `x% y%`: punto dell'inquadratura di `image` (TL-47) |
+| zoom* | Number ≥ 1: ingrandimento di `image` (TL-47) |
 
 **heroReference** (`fleet.js`): `page` e `image` (URL) della fonte della foto del primo schermo.
 
