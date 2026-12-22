@@ -268,7 +268,7 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 
 /* TL-49: richiesta guidata in un <dialog>, foto d'apertura e barra in fondo sul telefono. */
 .request { position: relative; scroll-margin-top: 16px; width: 100%; margin: 0; border: 0; color: var(--bianco); }
-.request:modal { position: fixed; margin: auto; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; }
+.request:modal { position: fixed; margin: auto; max-height: calc(100dvh - 48px); overflow: hidden auto; overscroll-behavior: contain; }
 .request::backdrop { background: rgb(8 9 11 / .78); }
 .request-close { position: absolute; top: 14px; right: 14px; display: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--asfalto-chiaro); color: var(--bianco); font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .request:modal .request-close { display: grid; }
