@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.14.0 |
+| Riferimento | TL-TSR-ver1.15.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -39,6 +39,7 @@
 | 17/12/2026 | 1.12.0 | Esecuzioni 14…19, tutte accettate; elenco completo dei file di test; 28 modelli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.13.0 | `request-flow.test.mjs` copre TC-TL-44 (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | `pwa.test.mjs` copre TC-TL-45 (TL-50). | Denis7Kom (DK) |
+| 22/12/2026 | 1.15.0 | `marquee.test.mjs` e `fleet.test.mjs` coprono TC-TL-46 (TL-51). | Denis7Kom (DK) |
 
 ## Team members
 

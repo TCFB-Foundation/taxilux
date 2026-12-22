@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.30.0 |
+| Riferimento | TL-TCS-ver1.31.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.30.0 |
+| Versione | 1.31.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -54,6 +54,7 @@
 | 22/12/2026 | 1.28.1 | TC-TL-43: auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.29.0 | Nuovo TC-TL-44; TC-TL-04 e TC-TL-18 aggiornati (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.30.0 | Nuovo TC-TL-45 (TL-50). | Denis7Kom (DK) |
+| 22/12/2026 | 1.31.0 | Nuovo TC-TL-46; TC-TL-04, TC-TL-18 e TC-TL-43 aggiornati (TL-51). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -122,6 +123,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 | TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
+| TC-TL-46 | Foto sfasate e nastro trascinabile | TL-R06, TL-NF06 | UC-TL-02 |
 
 ### 1.1 Presentazione e lingua
 
@@ -212,7 +214,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 |---|---|
 | Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 12 schede sono First Class e Business Class, poi vengono le altre 16 (TL-47); due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). «Richiedi» apre la richiesta con Mercedes-Benz Sprinter già scelta (TL-49); il messaggio WhatsApp della scheda la riporta nel campo «Modello preferito».
+**Oracolo.** Le schede visibili sono 2, 26, 6, 7, 5 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 13 schede sono First Class e Business Class, poi vengono le altre 13 (TL-47, TL-51); due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). «Richiedi» apre la richiesta con Mercedes-Benz Sprinter già scelta (TL-49); il messaggio WhatsApp della scheda la riporta nel campo «Modello preferito».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -414,7 +416,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 7. Spegnere l'interruttore; leggere copie, aggancio e movimento (dal TL-39 non ci sono più le frecce ‹ ›).
 8. Leggere la barra di scorrimento; ripetere a 320, 390, 768 e 1024 px.
 
-**Oracolo.** 1: avanza di circa 70 px/s senza soste (dal TL-36 al TL-40 a scatti, 220 px/s e 1,4 s di sosta; continuo dal TL-41); 28 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
+**Oracolo.** 1: avanza di circa 70 px/s senza soste (dal TL-36 al TL-40 a scatti, 220 px/s e 1,4 s di sosta; continuo dal TL-41); 26 copie, tutte inert e aria-hidden. 2: fermo; scheda `scale(1.06)` (dal TL-36 nella rimessa: foto `scale(1.06)` e fermaruota acceso, scheda ferma; nastro a scatti, vedi TC-TL-38); riparte quando il mouse esce. 3: «6 modelli», 6 schede e 6 copie, in movimento. 4: una scheda avanti (≈ 280 px), poi indietro. 5: ricomincia dall'inizio dell'anello senza salto visibile. 6: fermo con il fuoco; fermo quando il nastro è fuori schermo. 7: nessuna copia, aggancio `x`, fermo; › sposta di una scheda. 8: `scrollbar-width: none`, nessuna barra visibile; nessuno scorrimento orizzontale della pagina; nessun errore in console.
 
 ### TC-TL-24 · Luce del cursore
 
@@ -718,13 +720,32 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 **Flusso di eventi**
 
-1. In «Tutti» leggere la classe delle 28 schede; ricaricare e rileggere.
+1. In «Tutti» leggere la classe delle 26 schede; ricaricare e rileggere.
 2. Guardare la scheda Mercedes-Benz Classe S per 10 s.
 3. Contare le foto di ogni scheda, controllare il colore dell'auto e l'inquadratura.
 4. Bloccare una foto aggiuntiva e ricaricare.
 5. Spegnere «Animazioni».
 
-**Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è nera, oppure tutta bianca solo in First e Business Class (Bentley Flying Spur, TL-48), con lo stesso colore nelle tre foto; è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
+**Oracolo.** 1: le prime 13 schede sono First Class e Business Class alternate, le altre 13 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per Volkswagen Crafter, due per Ford Econoline; l'auto è nera, oppure tutta bianca solo in First e Business Class (Bentley Flying Spur, TL-48), con lo stesso colore nelle tre foto; è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-46 · Foto sfasate e nastro trascinabile
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-46 |
+| Test frame | — |
+
+**Pre-condizione.** UC-TL-02, scenario SC-TL-08. Pacchetto servito via HTTP; IT ed EN a 1440 px con mouse; «Animazioni» acceso, poi spento.
+
+**Flusso di eventi**
+
+1. Osservare le schede visibili per 9 s.
+2. Portare il mouse sul nastro, trascinare a sinistra, poi a destra oltre il punto di partenza.
+3. Iniziare il trascinamento sopra «Richiedi» e rilasciare; poi fare un clic normale su «Richiedi».
+4. Togliere il mouse.
+5. Spegnere «Animazioni» e trascinare.
+
+**Oracolo.** 1: le schede vicine cambiano foto in momenti diversi. 2: il nastro è fermo, segue il puntatore nei due sensi senza fine né salti visibili; nessun testo selezionato. 3: il trascinamento non apre la richiesta, il clic sì. 4: il nastro riparte da dove è stato lasciato. 5: si trascina, senza scorrere da solo. Nessun errore.
 
 ### TC-TL-44 · Richiesta rapida dal telefono
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.43 |
+| Riferimento | TL-MAP-ver1.4.44 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.43 |
+| Versione | 1.4.44 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -69,6 +69,7 @@
 | 22/12/2026 | 1.4.41 | TL-47 completata; scheda TL-48. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.42 | TL-48 completata; scheda TL-49. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.43 | Scheda TL-50. | Denis7Kom (DK) |
+| 22/12/2026 | 1.4.44 | Scheda TL-51. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -136,6 +137,7 @@
 | TL-48 | TL-R06 | Auto bianche in First e Business Class | Completata (#139) |
 | TL-49 | TL-R02, TL-R08 | Richiesta rapida e prima schermata sul telefono | In revisione (#141) |
 | TL-50 | TL-NF07 | App: installazione, avviso senza rete e scorciatoie | In revisione (#143) |
+| TL-51 | TL-R06, TL-NF06 | Flotta: foto sfasate, nastro trascinabile e catalogo aggiornato | In revisione (#145) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

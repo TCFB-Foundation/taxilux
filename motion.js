@@ -225,7 +225,9 @@ function setupMotion(root, { gsap, reducedMotion = false, mapVisible = true, map
 // con la scheda del browser nascosta e con l'interruttore «Animazioni» spento: così il visitatore può sempre
 // fermarlo (WCAG 2.2.2). Scorre con scrollLeft e non con transform: tastiera, rotella e dito restano nativi.
 // Le copie in coda servono solo all'anello: sono inert e aria-hidden.
-const MARQUEE = Object.freeze({ speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1, bays: Object.freeze({ speed: 220, dwell: 1400 }) });
+const MARQUEE = Object.freeze({
+  // TL-51: sotto questa soglia il movimento è un clic, non un trascinamento.
+  dragThreshold: 5, speed: 70, touchResume: 3000, userResume: 2500, maxStep: 0.1, bays: Object.freeze({ speed: 220, dwell: 1400 }) });
 
 function setupMarquee(track, {
   reduced: startReduced = false,
@@ -311,10 +313,55 @@ function setupMarquee(track, {
 
   track.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") hold("hover"); });
   track.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") release("hover"); });
-  track.addEventListener("pointerdown", event => { if (event.pointerType !== "mouse") hold("touch"); });
-  const touchEnd = event => { if (event.pointerType !== "mouse") holdFor("touch", MARQUEE.touchResume); };
+  // TL-51: con il mouse il nastro si trascina a destra e a sinistra; il dito usa lo scorrimento del browser.
+  let drag = null;
+  let swallowClick = false;
+  function endDrag() {
+    if (!drag) return;
+    const { moved } = drag;
+    drag = null;
+    if (!moved) return;
+    // Il rilascio di un trascinamento non deve premere il pulsante che stava sotto il puntatore.
+    swallowClick = true;
+    setTimer(() => { swallowClick = false; }, 0);
+    track.removeAttribute?.("data-dragging");
+    if (doc?.activeElement && track.contains(doc.activeElement)) doc.activeElement.blur();
+    release("drag");
+  }
+  track.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse") { hold("touch"); return; }
+    if (event.button === 0) drag = { x: event.clientX, from: track.scrollLeft, id: event.pointerId, moved: false };
+  });
+  track.addEventListener("pointermove", event => {
+    if (!drag) return;
+    if (event.buttons === 0) { endDrag(); return; }
+    const delta = event.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(delta) < MARQUEE.dragThreshold) return;
+      drag.moved = true;
+      track.setPointerCapture?.(drag.id);
+      track.setAttribute?.("data-dragging", "");
+      hold("drag");
+    }
+    let left = drag.from - delta;
+    if (loop > 0) left = ((left % loop) + loop) % loop;
+    track.scrollLeft = left;
+    position = left;
+  });
+  const touchEnd = event => {
+    if (event.pointerType === "mouse") endDrag();
+    else holdFor("touch", MARQUEE.touchResume);
+  };
   track.addEventListener("pointerup", touchEnd);
   track.addEventListener("pointercancel", touchEnd);
+  track.addEventListener("lostpointercapture", event => { if (event.pointerType === "mouse") endDrag(); });
+  track.addEventListener("dragstart", event => event.preventDefault());
+  track.addEventListener("click", event => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
   track.addEventListener("wheel", () => holdFor("user", MARQUEE.userResume), { passive: true });
   track.addEventListener("focusin", () => hold("focus"));
   track.addEventListener("focusout", event => { if (!track.contains(event.relatedTarget)) release("focus"); });

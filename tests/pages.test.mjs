@@ -241,8 +241,8 @@ test('TL-36/TL-40: la flotta è una rimessa con stalli numerati, filtri senza co
 test('TL-47: tre foto in dissolvenza, 3 s ciascuna, ferme con «Animazioni» spento (TC-TL-43)', () => {
   const css = read('style.css');
   const on = String.raw`:root\.js:not\(\[data-motion="reduce"\]\) \.car-photo`;
-  assert.match(css, new RegExp(on + String.raw`\[data-photos="2"\] \.car-photo-more \{ animation: photo-swap 6s ease-in-out -\.8s infinite; \}`));
-  assert.match(css, new RegExp(on + String.raw`\[data-photos="3"\] \.car-photo-more \{ animation: photo-middle 9s ease-in-out -\.8s infinite; \}`));
+  assert.match(css, new RegExp(on + String.raw`\[data-photos="2"\] \.car-photo-more \{ animation: photo-swap 6s ease-in-out var\(--photo-delay, -\.8s\) infinite; \}`));
+  assert.match(css, new RegExp(on + String.raw`\[data-photos="3"\] \.car-photo-more \{ animation: photo-middle 9s ease-in-out var\(--photo-delay, -\.8s\) infinite; \}`));
   assert.match(css, new RegExp(on + String.raw`\[data-photos="3"\] \.car-photo-more:last-child \{ animation-name: photo-last; \}`));
   assert.match(css, /\.car-photo \.car-photo-more \{ opacity: 0; \}/);
   assert.doesNotMatch(css, /prefers-reduced-motion/, 'la preferenza di sistema non spegne le animazioni (decisione del PM)');

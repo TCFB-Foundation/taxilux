@@ -145,3 +145,33 @@ test('TL-36: in rimessa il nastro va da uno stallo al successivo e si ferma, poi
   assert.ok(track.scrollLeft > 304, 'poi riparte');
   assert.ok(marquee);
 });
+
+test('TL-51: con il mouse il nastro si trascina nei due sensi, gira sull\'anello e poi riparte (TC-TL-46)', () => {
+  const track = fakeTrack();
+  const c = clock();
+  const marquee = setupMarquee(track, c);
+  const mouse = (clientX, buttons = 1) => ({ pointerType: 'mouse', button: 0, buttons, clientX, pointerId: 1 });
+  track.fire('pointerenter', mouse(500, 0));
+  track.scrollLeft = 100;
+  track.fire('pointerdown', mouse(500));
+  track.fire('pointermove', mouse(497));
+  assert.equal(track.scrollLeft, 100, 'sotto la soglia è un clic');
+  track.fire('pointermove', mouse(450));
+  assert.equal(track.scrollLeft, 150);
+  assert.ok([...marquee.holds].includes('drag'));
+  track.fire('pointermove', mouse(700));
+  assert.equal(track.scrollLeft, marquee.loop - 100, 'indietro oltre l\'inizio continua dalla fine');
+  track.fire('pointerup', mouse(700, 0));
+  let stopped = false;
+  track.fire('click', { preventDefault: () => { stopped = true; }, stopPropagation() {} });
+  assert.ok(stopped, 'il rilascio non preme pulsanti');
+  assert.deepEqual([...marquee.holds], ['hover']);
+  track.fire('pointerleave', mouse(700, 0));
+  assert.equal(marquee.running, true);
+});
+
+test('TL-51: le schede hanno fasi diverse per la dissolvenza, copie comprese', () => {
+  assert.match(read('site.js'), /setProperty\("--photo-delay", `-\$\{\(\(position \* 0\.7\) % 9 \+ 0\.8\)/);
+  assert.match(read('site.js'), /copy\.style\.setProperty\("--photo-delay"/);
+  assert.equal(read('style.css').match(/ease-in-out var\(--photo-delay, -\.8s\) infinite/g).length, 2);
+});

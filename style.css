@@ -445,9 +445,12 @@ body { padding-top: env(safe-area-inset-top); }
    Il margine interno lascia spazio alla scheda ingrandita; l'aggancio resta solo a nastro fermo. */
 .cars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; padding: 18px 12px; margin: -18px -12px 0; scrollbar-width: none; }
 .cars::-webkit-scrollbar { display: none; }
+/* TL-51: con il mouse il nastro si trascina. */
+@media (hover: hover) and (pointer: fine) { .cars { cursor: grab; user-select: none; } }
 /* Bordi sfumati mentre il nastro scorre: le schede entrano ed escono senza un taglio netto. */
 :root:not([data-motion="reduce"]) .cars { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
 :root[data-motion="reduce"] .cars { scroll-snap-type: x proximity; scroll-padding-inline: 12px; }
+:root .cars[data-dragging] { cursor: grabbing; scroll-snap-type: none; }
 .car { position: relative; min-width: 0; scroll-snap-align: start; border-radius: var(--raggio-medio); overflow: hidden; background: var(--asfalto); transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
 @media (hover: hover) {
   .car:hover { z-index: 1; transform: scale(1.06); box-shadow: 0 18px 44px rgb(0 0 0 / .5), 0 0 0 1px var(--bordo-controllo); }
@@ -466,8 +469,8 @@ body { padding-top: env(safe-area-inset-top); }
    spegne le animazioni, decisione del PM del 16/12/2026). */
 .car-photo img { grid-area: 1 / 1; }
 .car-photo .car-photo-more { opacity: 0; }
-:root.js:not([data-motion="reduce"]) .car-photo[data-photos="2"] .car-photo-more { animation: photo-swap 6s ease-in-out -.8s infinite; }
-:root.js:not([data-motion="reduce"]) .car-photo[data-photos="3"] .car-photo-more { animation: photo-middle 9s ease-in-out -.8s infinite; }
+:root.js:not([data-motion="reduce"]) .car-photo[data-photos="2"] .car-photo-more { animation: photo-swap 6s ease-in-out var(--photo-delay, -.8s) infinite; }
+:root.js:not([data-motion="reduce"]) .car-photo[data-photos="3"] .car-photo-more { animation: photo-middle 9s ease-in-out var(--photo-delay, -.8s) infinite; }
 :root.js:not([data-motion="reduce"]) .car-photo[data-photos="3"] .car-photo-more:last-child { animation-name: photo-last; }
 @keyframes photo-swap { 0% { opacity: 1; } 13.33% { opacity: 0; } 50% { opacity: 0; } 63.33% { opacity: 1; } 100% { opacity: 1; } }
 @keyframes photo-middle { 0% { opacity: 0; } 33.33% { opacity: 0; } 42.22% { opacity: 1; } 78% { opacity: 1; } 78.01% { opacity: 0; } 100% { opacity: 0; } }

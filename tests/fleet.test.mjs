@@ -8,7 +8,7 @@ import { exists, fleet, read } from './helpers.mjs';
 const MODELS = [
   'Mercedes-Benz Sprinter', 'Mercedes-Benz Classe S', 'Mercedes-Benz Classe V', 'Hongqi H5', 'Li Auto L7',
   'BMW iX', 'Audi A7', 'BYD Han', 'Li Auto L9', 'Hongqi H9', 'Audi Q7', 'Audi S8', 'Bentley Flying Spur',
-  'Bentley Mulsanne', 'BYD Destroyer 05', 'Cadillac CTS', 'Cadillac Escalade', 'Changan CS95',
+  'Bentley Mulsanne', 'Cadillac CTS', 'Cadillac Escalade',
   'BMW 7 Series', 'Chevrolet Traverse', 'Chrysler 300C', 'EXEED VX',
   'FAW Bestune T99', 'Ford Fusion', 'Chevrolet Express Explorer Limited SE', 'Zeekr 009',
   'Volkswagen Crafter', 'Ford Econoline Conversion Van',
@@ -17,19 +17,19 @@ const MODELS = [
 const SEATS_TO_CONFIRM = ['Mercedes-Benz Sprinter', 'Volkswagen Crafter', 'Ford Econoline Conversion Van'];
 const ACCESSIBLE = ['Mercedes-Benz Sprinter', 'Volkswagen Crafter'];
 
-test('flotta: i 28 modelli concordati, senza doppioni', () => {
-  assert.equal(fleet.length, 28);
-  assert.equal(new Set(fleet.map(car => car.name)).size, 28);
+test('flotta: i 26 modelli concordati, senza doppioni', () => {
+  assert.equal(fleet.length, 26);
+  assert.equal(new Set(fleet.map(car => car.name)).size, 26);
   assert.deepEqual(fleet.map(car => car.name).sort(), [...MODELS].sort());
 });
 
-test('flotta: classi del PM 6 First, 6 Business, 8 Comfort, 6 Lounge, 2 Special One (TL-24, TL-34)', () => {
+test('flotta: classi del PM 6 First, 7 Business, 5 Comfort, 6 Lounge, 2 Special One (TL-24, TL-34, TL-51)', () => {
   const counts = {};
   for (const car of fleet) counts[car.category] = (counts[car.category] ?? 0) + 1;
-  assert.deepEqual(counts, { first: 6, business: 6, comfort: 8, lounge: 6, special: 2 });
+  assert.deepEqual(counts, { first: 6, business: 7, comfort: 5, lounge: 6, special: 2 });
   const byClass = category => fleet.filter(car => car.category === category).map(car => car.name).sort();
-  assert.deepEqual(byClass('business'), ['Audi Q7', 'BMW iX', 'BYD Han', 'EXEED VX', 'Hongqi H5', 'Li Auto L7']);
-  assert.deepEqual(byClass('comfort'), ['Audi A7', 'BYD Destroyer 05', 'Cadillac CTS', 'Changan CS95', 'Chevrolet Traverse', 'Chrysler 300C', 'FAW Bestune T99', 'Ford Fusion']);
+  assert.deepEqual(byClass('business'), ['Audi A7', 'Audi Q7', 'BMW iX', 'BYD Han', 'EXEED VX', 'Hongqi H5', 'Li Auto L7']);
+  assert.deepEqual(byClass('comfort'), ['Cadillac CTS', 'Chevrolet Traverse', 'Chrysler 300C', 'FAW Bestune T99', 'Ford Fusion']);
   const classes = runInNewContext(`${read('fleet.js')}\nJSON.stringify(vehicleClasses)`);
   const byId = Object.fromEntries(JSON.parse(classes).map(item => [item.id, item]));
   assert.deepEqual(Object.values(byId).map(item => item.it), ['First Class', 'Business Class', 'Comfort Class', 'Lounge Class', 'Special One']);
@@ -85,14 +85,16 @@ test('TL-40: venti modelli con foto da Wikimedia Commons e licenza registrata', 
   }
 });
 
-// TL-47: solo auto nere (decisione del PM). Questi modelli hanno una sola foto nera; CS95 usa la pagina del venditore.
-const SINGLE_PHOTO = ['BYD Destroyer 05', 'Volkswagen Crafter'];
+// TL-47: solo auto nere (decisione del PM). Questi modelli hanno una sola foto nera.
+const SINGLE_PHOTO = ['Volkswagen Crafter'];
+// TL-51: tolta la foto di un Econoline di vecchia generazione.
+const TWO_PHOTOS = ['Ford Econoline Conversion Van'];
 const NOT_BLACK = /IMG_981[24]|Meteor|CS95_0|Destroyer_05_|2018_Chevrolet_Traverse|1997_Ford|CR35|frontview_of_Mercedes/;
 
 test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto nere; fonte registrata e inquadratura valida (TC-TL-43)', () => {
   const decisions = read('docs/DECISIONI.md');
   const all = fleet.flatMap(car => [car.image, ...car.photos.map(source => source.image)]);
-  assert.equal(all.length, 26 * 3 + 2);
+  assert.equal(all.length, 24 * 3 + 2 + 1);
   assert.equal(new Set(all).size, all.length, 'nessuna foto usata due volte');
   // TL-48: auto tutte bianche solo in First e Business Class, con un solo colore per scheda.
   const WHITE = /Mk_III|Glacier_White/;
@@ -101,11 +103,10 @@ test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto ne
     assert.ok(white === 0 || white === 1 + car.photos.length, `${car.name}: un solo colore per scheda`);
     if (white) assert.ok(['first', 'business'].includes(car.category), `${car.name}: bianca solo in First e Business`);
     assert.equal(white > 0, car.name === 'Bentley Flying Spur', `${car.name}: colore`);
-    assert.equal(car.photos.length, SINGLE_PHOTO.includes(car.name) ? 0 : 2, `${car.name}: foto aggiunte`);
+    assert.equal(car.photos.length, SINGLE_PHOTO.includes(car.name) ? 0 : TWO_PHOTOS.includes(car.name) ? 1 : 2, `${car.name}: foto aggiunte`);
     for (const source of [car, ...car.photos, car.alternate ?? car]) assert.doesNotMatch(source.image, NOT_BLACK, `${car.name}: auto non nera`);
     for (const source of car.photos) {
-      if (car.name === 'Changan CS95') assert.equal(source.page, car.page);
-      else assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
+      assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
       assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
     }
     for (const { focus, zoom } of [car, ...car.photos]) {
@@ -115,11 +116,11 @@ test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto ne
   }
 });
 
-test('capienza: 25 valori di riferimento e 3 da confermare con l\'operatore', () => {
+test('capienza: 23 valori di riferimento e 3 da confermare con l\'operatore', () => {
   const missing = fleet.filter(car => !car.referenceSeats).map(car => car.name).sort();
   assert.deepEqual(missing, [...SEATS_TO_CONFIRM].sort());
   const known = fleet.filter(car => car.referenceSeats);
-  assert.equal(known.length, 25);
+  assert.equal(known.length, 23);
   for (const car of known) {
     assert.ok(Number.isInteger(car.referenceSeats), `${car.name}: posti non interi`);
     assert.ok(car.referenceSeats >= 2 && car.referenceSeats <= 9, `${car.name}: posti ${car.referenceSeats}`);
@@ -135,7 +136,7 @@ test('FLOTTA.md: i posti documentati coincidono con i dati e il conducente non �
   const rows = read('docs/FLOTTA.md').split('\n').map(line => line.split('|').map(cell => cell.trim()))
     .filter(cells => cells.length > 4 && /^\d+$/.test(cells[2]) && /^\d+$/.test(cells[3]));
   const documented = new Map(rows.map(cells => [cells[1], { seats: Number(cells[2]), passengers: Number(cells[3]) }]));
-  assert.equal(documented.size, 25, 'righe con posti numerici in FLOTTA.md');
+  assert.equal(documented.size, 23, 'righe con posti numerici in FLOTTA.md');
   for (const [name, { seats, passengers }] of documented) {
     const car = fleet.find(item => item.name === name);
     assert.ok(car, `${name}: assente dal catalogo`);
@@ -150,8 +151,8 @@ test('TL-34: in «Tutti» le classi sono mescolate e ogni modello compare una vo
     assert.deepEqual([...order].sort((a, b) => a - b), fleet.map((_, index) => index));
     const classes = order.map(index => fleet[index].category);
     // TL-47: prima First e Business, poi le altre classi (TC-TL-43).
-    assert.ok(classes.slice(0, 12).every(category => ['first', 'business'].includes(category)), classes.join(','));
-    assert.ok(classes.slice(12).every(category => !['first', 'business'].includes(category)), classes.join(','));
+    assert.ok(classes.slice(0, 13).every(category => ['first', 'business'].includes(category)), classes.join(','));
+    assert.ok(classes.slice(13).every(category => !['first', 'business'].includes(category)), classes.join(','));
     const repeats = classes.filter((category, i) => i > 0 && category === classes[i - 1]).length;
     assert.equal(repeats, 0, `classi uguali vicine: ${classes.join(',')}`);
   }

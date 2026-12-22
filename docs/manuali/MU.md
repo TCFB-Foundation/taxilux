@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.9.0 |
+| Riferimento | TL-MU-ver1.10.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.0 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 22/12/2026 | 1.7.3 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.8.0 | Richiesta guidata con data, orario e passeggeri; barra sul telefono (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.9.0 | Installare dal riquadro, scorciatoie e avviso senza rete (TL-50). | Denis7Kom (DK) |
+| 22/12/2026 | 1.10.0 | Trascinare la flotta con il mouse (TL-51). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -91,7 +92,7 @@ Guida il visitatore, in italiano o in inglese, a consultare il sito e a contatta
 | 4. Per i mezzi accessibili in sedia a rotelle cerca l'avviso sulla scheda. Sono indicati solo Mercedes-Benz Sprinter e Volkswagen Crafter, con conferma dell'allestimento da parte dell'operatore. | Requisito TL-R05 |
 | 5. Se una foto non si carica, la scheda resta utilizzabile con nome, capienza e collegamento. | Caso alternativo |
 
-Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere usa rotella o dito. In fondo una fascia zebrata chiude la rimessa: è solo decorazione. Le auto sono nere; in First Class e Business Class possono essere bianche, come la Bentley Flying Spur (TL-48). In ogni scheda tre foto del modello si alternano ogni 3 secondi (BYD Destroyer 05 e Volkswagen Crafter ne hanno una); con «Animazioni» spento resta la prima. In «Tutti» trovi prima First Class e Business Class, poi le altre classi (TL-47).
+Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri in alto sono come la segnaletica a terra e mostrano solo il nome della classe (TL-40). Il nastro scorre senza soste e si ferma solo quando passi sopra con il mouse, tocchi o ci arrivi con Tab; per scorrere trascinalo con il mouse a destra o a sinistra, oppure usa rotella o dito (TL-51). In fondo una fascia zebrata chiude la rimessa: è solo decorazione. Le auto sono nere; in First Class e Business Class possono essere bianche, come la Bentley Flying Spur (TL-48). In ogni scheda tre foto del modello si alternano ogni 3 secondi (Volkswagen Crafter ne ha una sola, Ford Econoline due); con «Animazioni» spento resta la prima. In «Tutti» trovi prima First Class e Business Class, poi le altre classi (TL-47).
 
 ### 2.4. Conoscere tariffe e condizioni
 
