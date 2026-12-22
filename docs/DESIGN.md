@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.21.0 |
+| Riferimento | TL-DSN-ver1.22.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.21.0 |
+| Versione | 1.22.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -56,6 +56,7 @@
 | 22/12/2026 | 1.19.0 | Prima schermata sul telefono, barra in fondo e richiesta a tutto schermo (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | Riquadro di installazione, avviso senza rete e area sicura (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.21.0 | Foto sfasate e nastro trascinabile (TL-51). | Denis7Kom (DK) |
+| 22/12/2026 | 1.22.0 | Ordine di «Tutti» con 36 modelli (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -145,7 +146,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Nessuno scorrimento orizzontale (TL-33).** Il PM vedeva una barra di scorrimento orizzontale in fondo alla pagina con le animazioni accese. In Chromium su Linux non si riproduce, nemmeno con le barre di scorrimento classiche: la causa più probabile è il timbro degli autisti (TL-26) in un browser senza `overflow: clip` o con la versione precedente in cache. Due difese: `overflow-x: hidden` su `html` (il valore passa alla finestra, quindi scorrimento verticale, pin di ScrollTrigger e sticky non cambiano) e `overflow: hidden` sulla sezione autisti dove `clip` non esiste.
 
-**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-47 le prime schede (13 dal TL-51) sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
+**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-52 i modelli Business sono più del doppio dei First: due Business possono stare vicine, mai tre. Dal TL-47 le prime schede (19 dal TL-52) sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
 
 **Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 

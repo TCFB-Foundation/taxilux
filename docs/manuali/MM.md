@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.1.4 |
+| Riferimento | TL-MM-ver1.1.5 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.4 |
+| Versione | 1.1.5 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -27,6 +27,7 @@
 | 21/12/2026 | 1.1.2 | Campi `photos`, `focus` e `zoom` (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.1.3 | Colore delle auto nelle foto (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.1.4 | Schermate del manifest (TL-50). | Denis7Kom (DK) |
+| 22/12/2026 | 1.1.5 | Conteggi con 36 modelli (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -81,7 +82,7 @@ Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in 
 |---|---|
 | 1. Apri `fleet.js` e aggiungi una riga nell'elenco `fleet`, nella classe giusta, con i campi `name`, `category` (`first`, `business`, `comfort`, `lounge` o `special`, vedi `vehicleClasses`), `image`, `page`, `referenceSeats` (posti compreso il conducente) e `passengers` (`[min, max]` entro i limiti della classe). Opzionali: `alternate` con `image` e `page` per la foto di riserva, `wheelchairAvailable`. | `fleet.js` |
 | 2. Controlla la sintassi con `node --check fleet.js`. | Esito osservato: nessun errore |
-| 3. Esegui `npm test`. Dopo aver aggiunto un ventisettesimo modello, `node scripts/check-site.mjs` passa (27 veicoli) e `npm test` dà 3 test falliti: elenco dei 26 modelli, conteggio per classe, conteggio delle capienze. | Esito osservato |
+| 3. Esegui `npm test`. Dopo aver aggiunto un trentasettesimo modello, `node scripts/check-site.mjs` passa (37 veicoli) e `npm test` dà 3 test falliti: elenco dei 36 modelli, conteggio per classe, conteggio delle capienze. | Esito osservato |
 | 4. Aggiorna `tests/fleet.test.mjs` (elenco e numeri), [FLOTTA](../FLOTTA.md) con posti e fonte, e il [RAD](../RAD.md) se il catalogo cambia. La pagina non mostra il numero di modelli (TL-40). Per una foto da Wikimedia Commons usa la miniatura di 1280 px (`upload.wikimedia.org/.../1280px-…`), la pagina del file come `page` e aggiungi file, licenza e autore in [DECISIONI](../DECISIONI.md); usa solo auto nere, o tutte bianche in First e Business Class, con un solo colore per scheda (TL-48); le altre due foto vanno nell'elenco `photos` (vuoto se non ce ne sono); `focus` (`x% y%`) e `zoom` centrano l'auto nella scheda (TL-47). | Requisiti TL-R06 e TL-R05 |
 | 5. Non scrivere una capienza non documentata: ometti `referenceSeats`. La scheda mostrerà «Capienza da confermare con l’operatore». | Regola del catalogo |
 

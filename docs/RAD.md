@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.17.0 |
+| Riferimento | TL-RAD-ver1.18.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.0 |
+| Versione | 1.18.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -44,6 +44,7 @@
 | 22/12/2026 | 1.15.0 | TL-49: SC-TL-06; UC-TL-01 con richiesta guidata, data, orario, passeggeri e modello. | Denis7Kom (DK) |
 | 22/12/2026 | 1.16.0 | TL-50: SC-TL-07, UC-TL-05 e TL-NF07 con installazione guidata, avviso senza rete e scorciatoie. | Denis7Kom (DK) |
 | 22/12/2026 | 1.17.0 | TL-51: SC-TL-08; UC-TL-02 con foto sfasate, nastro trascinabile e 26 modelli. | Denis7Kom (DK) |
+| 22/12/2026 | 1.18.0 | TL-52: SC-TL-09; UC-TL-02 con 36 modelli, dieci nuovi in Business e Comfort Class. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -116,7 +117,7 @@ La sezione 2 descrive il sito esistente. La sezione 3 riporta requisiti, scenari
 
 ## 2. Sistema corrente
 
-Il sito in italiano presenta 26 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 23 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
+Il sito in italiano presenta 36 modelli, filtri, sei tariffe e collegamenti di contatto. Nel codice osservato l'email della scheda contiene il modello e la pagina può mostrare una foto esterna o una sorgente di riserva. Il flusso inglese è presente in `en/index.html` con le stesse sezioni. L'inventario delle capienze è in [FLOTTA](FLOTTA.md): 33 modelli hanno un posto di riferimento e 3 sono da confermare con l'operatore.
 
 ### 2.1 Activity diagram
 
@@ -175,6 +176,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-06 · Richiesta completa dal telefono | Marco, sciatore in arrivo a Torino; Operatore. | Il 22/12/2026 Marco apre il sito dal telefono. Vede subito una Mercedes-Benz Classe S nera, il titolo e «Richiedi un transfer». Lo tocca: si apre «La tua richiesta» a tutto schermo. Sceglie Sestriere, poi First Class (€469). Indica 24/12/2026, 14:30, 2 passeggeri e tocca WhatsApp. Il sistema apre la chat con partenza, meta, classe, prezzo, acconto, saldo, data, orario e passeggeri. Marco invia. L'Operatore conferma. | Se Marco lascia vuoti data, orario o passeggeri, nel messaggio restano le voci da completare. Una data passata non entra nel messaggio e il sistema lo dice. First Class porta al massimo 2 passeggeri: il sistema non ne propone 3. Per una meta fuori elenco Marco scrive su WhatsApp dal primo passo. (TL-49) |
 | SC-TL-07 · TaxiLux sulla schermata Home | Marta, albergatrice a Sestriere; Operatore. | Marta chiama spesso un transfer per i suoi ospiti. Apre il sito con Chrome su Android e trova «TaxiLux sul telefono». Tocca «Installa l'app» e conferma nella finestra del telefono: l'icona TaxiLux compare tra le app. Il giorno dopo tiene premuta l'icona e sceglie «Richiedi un transfer»: l'app si apre già sulla richiesta. In galleria la rete cade: compare «Sei senza rete» con il numero da chiamare; Marta legge le tariffe e, tornata la rete, l'avviso sparisce. | Con un iPhone non c'è il pulsante: il sito spiega «Condividi», poi «Aggiungi alla schermata Home». Se il browser non permette l'installazione o l'app è già installata, il riquadro non compare. (TL-50) |
 | SC-TL-08 · Sfogliare la flotta con il mouse | Paolo, organizzatore di un congresso. | Paolo guarda la flotta dal computer. Le schede cambiano foto una dopo l'altra, non tutte insieme. Porta il mouse sul nastro: si ferma. Preme il tasto e trascina a sinistra, poi a destra, finché trova la Classe V; rilascia senza aprire nulla per errore. Toglie il mouse e il nastro riparte. | Con dito, rotella o tastiera il nastro si scorre come prima. Con «Animazioni» spento non scorre da solo ma si trascina. (TL-51) |
+| SC-TL-09 · Auto conosciuta per il cliente | Elena, organizzatrice di viaggi d'affari; Operatore. | Elena deve portare tre ospiti dall'aeroporto di Torino a Sestriere e cerca un'auto che conoscono. Apre la flotta, tocca «Business Class» e trova Mercedes-Benz Classe E nera, 1–3 passeggeri, con tre foto. Per un quarto ospite apre «Comfort Class» e vede Mercedes-Benz Classe C e Škoda Superb, 1–4 passeggeri. Tocca «Richiedi» sulla Škoda Superb: la richiesta si apre con modello e classe già scelti. | Se il modello non è disponibile l'Operatore propone un'auto della stessa classe. Postcondizione: il modello scelto è nel messaggio preparato. (TL-52) |
 
 #### 3.4.2 Casi d'uso
 
@@ -236,7 +238,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flusso principale*
 
 1. Il Visitatore apre la sezione **La flotta** o sceglie una classe (First Class, Business Class, Comfort Class, Lounge Class, Special One) dalla barra sotto il primo schermo.
-2. Il Sistema mostra 26 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34): prima First Class e Business Class, poi le altre (TL-47). Ogni scheda alterna in dissolvenza tre foto del modello, centrate sull'auto; le auto sono nere oppure, solo in First Class e Business Class, tutte bianche (TL-48), con un solo colore per scheda; un modello senza altre foto adatte ne mostra una o due (TL-47, scenario SC-TL-05); le schede cambiano foto in momenti diversi e con il mouse il nastro si trascina (TL-51, scenario SC-TL-08); i filtri non mostrano il numero di modelli (TL-40).
+2. Il Sistema mostra 36 modelli (TL-52, scenario SC-TL-09), i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34): prima First Class e Business Class, poi le altre (TL-47). Ogni scheda alterna in dissolvenza tre foto del modello, centrate sull'auto; le auto sono nere oppure, solo in First Class e Business Class, tutte bianche (TL-48), con un solo colore per scheda; un modello senza altre foto adatte ne mostra una o due (TL-47, scenario SC-TL-05); le schede cambiano foto in momenti diversi e con il mouse il nastro si trascina (TL-51, scenario SC-TL-08); i filtri non mostrano il numero di modelli (TL-40).
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi.
 5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta guidata («Richiedi», TL-49) o scrivere via WhatsApp.

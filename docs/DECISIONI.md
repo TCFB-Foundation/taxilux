@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DEC-ver1.19.0 |
+| Riferimento | TL-DEC-ver1.20.0 |
 | Documento | Registro delle decisioni |
 | Progetto | TaxiLux Torino |
-| Versione | 1.19.0 |
+| Versione | 1.20.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 22/12/2026 | 1.17.0 | Richiesta guidata e prima schermata sul telefono (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.18.0 | Riquadro di installazione, avviso senza rete e scorciatoie (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | Foto sfasate, nastro trascinabile e catalogo di 26 modelli (TL-51). | Denis7Kom (DK) |
+| 22/12/2026 | 1.20.0 | Dieci modelli nuovi e fonti delle foto (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -89,6 +90,7 @@
 | Richiesta guidata e prima schermata sul telefono (TL-49) | Il 22/12/2026 il PM ha approvato il piano: sul telefono l'auto si vede subito, «Richiedi un transfer» apre la richiesta e non i contatti, il messaggio porta data, orario e passeggeri, una barra fissa tiene richiesta e telefono, «Richiedi» sulla scheda parte con il modello scelto. Il pannello usa `<dialog>` del browser (fuoco, Esc e gesto indietro inclusi), senza librerie. Data, orario e passeggeri sono facoltativi: chi ha fretta può scrivere subito. Il sito non salva e non invia nulla: il messaggio parte solo dall'app del visitatore. |
 | App: installazione, avviso senza rete e scorciatoie (TL-50) | Il 22/12/2026 il PM ha approvato il pulsante «Installa»: sostituisce la scelta di TL-42 di lasciarlo solo al browser. Il riquadro compare solo se l'installazione è possibile; su iPhone e iPad, dove il pulsante non esiste, spiega i passi. Le scorciatoie usano un'ancora (`#request`, `#flotta`) e non un parametro, così la copia salvata è la stessa. Le schermate del manifest non entrano in `PRECACHE`: servono solo al browser prima dell'installazione. |
 | Nastro trascinabile e catalogo (TL-51) | Richiesta del PM del 22/12/2026: le schede non cambiano foto tutte insieme (fase diversa di 0,7 s per stallo); con il mouse il nastro si ferma e si trascina nei due sensi (il dito usava già lo scorrimento del browser, senza librerie). Tolte le schede Changan CS95 e BYD Destroyer 05 (26 modelli). I pulsanti delle schede copiate in coda all'anello, prima `inert`, ora funzionano con mouse e dito: per la tastiera e i lettori di schermo resta solo la scheda vera. Ford Econoline perde la foto di vecchia generazione e la riserva, anch'essa vecchia: restano due foto. Audi A7 passa da Comfort a Business Class (1–3 passeggeri), superando la scelta di TL-34: Business Class ha 7 modelli, Comfort Class 5. |
+| Dieci modelli nuovi (TL-52) | Richiesta del PM del 22/12/2026, con foto di auto nere. Business Class (1–3 passeggeri): Mercedes-Benz Classe E, Lexus ES, Volvo ES90, Genesis G80, Range Rover Sport, Tesla Model X. Comfort Class (1–4): Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3, BYD Seal. La divisione tra le due classi è una proposta di Claude, da confermare dal PM con il merge. «Volvo ES» è ES90, l'unico modello Volvo con questa sigla. Tesla Model X esiste a 5, 6 e 7 posti: vale la configurazione più piccola ([FLOTTA](FLOTTA.md)). Foto da Wikimedia Commons (elenco sotto), tranne Volvo ES90: su Commons e nelle immagini stampa di Volvo non ce ne sono di nere, quindi le tre foto vengono dall'[annuncio di un concessionario](https://www.autoscout24.it/annunci/volvo-es90-single-motor-extended-range-ultra-elettrica-nero-83c6e2b2-d66a-46f0-8a0d-d4903140c83c), senza licenza scritta; quando l'auto è venduta possono sparire e la scheda va aggiornata. Škoda Superb ha due foto: non ne è stata trovata una terza nera della stessa carrozzeria. Con 13 modelli Business e 6 First due Business possono stare vicine in «Tutti»: `mixedOrder` ne ammette al massimo due di fila, invece di lasciarle tutte in fondo. |
 | Auto bianche in First e Business Class (TL-48) | Il 22/12/2026 il PM ha precisato la decisione di TL-47: le auto tutte bianche sono ammesse nelle foto di First Class e Business Class, nelle altre classi restano solo nere. Bentley Flying Spur, indicata dal PM, torna bianca con tre foto bianche; le foto di una scheda hanno lo stesso colore, così l'auto non cambia tinta in dissolvenza. Gli altri modelli restano neri. |
 | App installabile (TL-42) | Richiesta del PM del 17/12/2026. Un solo service worker nella radice per IT ed EN, due manifest (uno per lingua, stesso ambito). Strategia **rete prima, cache come riserva** invece di «cache prima»: il sito è pubblicato da `main` senza passo di build, quindi non c'è un'impronta per file; con la rete il visitatore vede sempre la versione pubblicata e la copia salvata serve solo senza rete. Le richieste verso altri siti (foto, WhatsApp) non passano dal service worker: niente risposte opache in cache e nessuna quota occupata da foto esterne. Nessuna dipendenza nuova (niente Workbox). Nessun pulsante «Installa» nel sito: lo offre il browser (superato da TL-50). |
 | Politica aziendale e note legali (TL-43) | Il PM ha chiesto il 17/12/2026 copyright e una politica «inventata» con riferimenti alle leggi italiane e UE, e ne ha approvato la bozza. Il testo riprende senza cambiarle le regole già pubblicate (attesa di due ore, cancellazione gratuita fino a un’ora prima, pagamenti, seggiolini senza supplemento) e aggiunge impegni nuovi scelti da Claude: restituzione dell’acconto, conservazione delle richieste per 12 mesi, risposta ai reclami entro 30 giorni, animali nel trasportino. Norme citate: GDPR (artt. 6, 9, 13, 15–22, 77), D.Lgs. 196/2003 (art. 122), Linee guida cookie del Garante 10/06/2021, Codice del consumo (artt. 33, 47 c.1 lett. m, 62, 141 ss.), Codice civile (artt. 927, 1681, 2220), Codice della strada (art. 172), L. 37/1974, L. 633/1941, Reg. (CE) 593/2008 (art. 6). Nessun riferimento alla piattaforma ODR, chiusa il 20/07/2025 dal Reg. (UE) 2024/3228. Il sito non mostra partita IVA, sede legale né numero REA (informazioni generali previste dall’art. 7 del D.Lgs. 70/2003): non sono note e non si inventano. **Rischio:** il testo non è consulenza legale; prima di un uso reale va rivisto da un legale e completato con i dati societari. |
@@ -183,3 +185,34 @@
 | Zeekr 009 | [Zeekr 009 017.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_009_017.jpg) | CC BY-SA 4.0 | JustAnotherCarDesigner |
 | Mercedes-Benz Sprinter | [Mercedes-Benz Sprinter Tourer VS30 Black (1) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_Tourer_VS30_Black_(1)_(cropped).jpg) | CC BY-SA 4.0 | Damian B Oh |
 | Mercedes-Benz Sprinter | [Mercedes-Benz Sprinter Tourer VS30 Black (4).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_Tourer_VS30_Black_(4).jpg) | CC BY-SA 4.0 | Damian B Oh |
+
+### Foto dei modelli nuovi da Wikimedia Commons (TL-52)
+
+| Modello | File | Licenza | Autore |
+|---|---|---|---|
+| Mercedes-Benz Classe E | [Mercedes-Benz W214 E 200 AVANTGARDE Black (1).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_E_200_AVANTGARDE_Black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Classe E | [Mercedes-Benz W214 E 300 4MATIC EXCLUSIVE Obsidian Black (5).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_E_300_4MATIC_EXCLUSIVE_Obsidian_Black_(5).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Classe E | [Mercedes-Benz W214 E 300 4MATIC EXCLUSIVE Obsidian Black (6).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_E_300_4MATIC_EXCLUSIVE_Obsidian_Black_(6).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Lexus ES | [Lexus ES 300h AXZH10 black (1).jpg](https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_AXZH10_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Lexus ES | [Lexus ES 300h AXZH10 black (2).jpg](https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_AXZH10_black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Lexus ES | [Lexus ES 300h Executive AXZH10 Graphite Black Glass Flake (3).jpg](https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_Executive_AXZH10_Graphite_Black_Glass_Flake_(3).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Genesis G80 | [Genesis G80 Black RG3 PE Vik Black (7).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_Black_RG3_PE_Vik_Black_(7).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Genesis G80 | [Genesis G80 Black RG3 PE Vik Black (14).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_Black_RG3_PE_Vik_Black_(14).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Genesis G80 | [Genesis G80 Black 3.5T RG3 PE Vik Black (53).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_Black_3.5T_RG3_PE_Vik_Black_(53).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Range Rover Sport | [Land Rover Range Rover Sport P360 Dynamic HSE L461 Santorini Black (40).jpg](https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Sport_P360_Dynamic_HSE_L461_Santorini_Black_(40).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Range Rover Sport | [Land Rover Range Rover Sport P360 Dynamic HSE L461 Santorini Black (48).jpg](https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Sport_P360_Dynamic_HSE_L461_Santorini_Black_(48).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Range Rover Sport | [Land Rover Range Rover Sport P360 Dynamic HSE L461 Santorini Black (2).jpg](https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Sport_P360_Dynamic_HSE_L461_Santorini_Black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Tesla Model X | [Tesla Model X black (1).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_X_black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Tesla Model X | [Tesla Model X black (2).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_X_black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Tesla Model X | [Tesla Model X 100D Solid Black (1).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_X_100D_Solid_Black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Classe C | [2022 Mercedes-Benz C300 AMG Line Premium - 1999cc 2.0 (258PS) Petrol - Obsidian Black - 02-2024, Front.jpg](https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_C300_AMG_Line_Premium_-_1999cc_2.0_(258PS)_Petrol_-_Obsidian_Black_-_02-2024,_Front.jpg) | CC BY 4.0 | Harvey Bold |
+| Mercedes-Benz Classe C | [Mercedes-Benz W206 C300 AMG Line Black (2).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W206_C300_AMG_Line_Black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Mercedes-Benz Classe C | [Mercedes-Benz W206 C300 AMG Line Obsidian Black (10).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W206_C300_AMG_Line_Obsidian_Black_(10).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Škoda Superb | [Skoda Superb IV Budweis.jpg](https://commons.wikimedia.org/wiki/File:Skoda_Superb_IV_Budweis.jpg) | CC BY-SA 4.0 | Alexander Migl |
+| Škoda Superb | [2024 Škoda Superb (cropped).jpg](https://commons.wikimedia.org/wiki/File:2024_Škoda_Superb_(cropped).jpg) | CC BY 2.0 | Rutger van der Maar |
+| Tesla Model 3 | [Tesla Model 3 Highland Diamond Black (1).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_Highland_Diamond_Black_(1).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Tesla Model 3 | [Tesla Model 3 Highland Diamond Black (2).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_Highland_Diamond_Black_(2).jpg) | CC BY-SA 4.0 | Damian B Oh |
+| Tesla Model 3 | [Tesla Model 3 Standard.jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_Standard.jpg) | CC0 | Wlb5V |
+| BYD Seal | [A BYD Seal.jpg](https://commons.wikimedia.org/wiki/File:A_BYD_Seal.jpg) | CC BY-SA 4.0 | Oleg Yunakov |
+| BYD Seal | [BYD Seal 20230827.jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal_20230827.jpg) | CC BY-SA 4.0 | Evnerd |
+| BYD Seal | [BYD Seal in the Netherlands, rear.jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal_in_the_Netherlands,_rear.jpg) | CC BY 4.0 | Alexis Jazz |
