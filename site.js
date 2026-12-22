@@ -168,6 +168,8 @@ function createCar(car, index) {
   const seats = article.querySelector(".car-seats");
   seats.replaceChildren(...Array.from({ length: Math.min(max, 12) }, () => document.createElement("i")));
   article.querySelector("h3").textContent = car.name;
+  // TL-61: i nomi lunghi si stringono e restano su una riga (style.css).
+  if (car.name.length > 25) article.querySelector("h3").dataset.name = car.name.length > 30 ? "longest" : "long";
   // TL-61: una riga sola di icone: numeri brevi da vedere, frase intera al passaggio del mouse e per i lettori di schermo.
   const describe = (item, name, short) => {
     const full = document.createElement("span");

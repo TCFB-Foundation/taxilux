@@ -370,6 +370,11 @@ test('TL-61: una riga di icone con il testo per i lettori di schermo, «Dettagli
   assert.equal((site.match(/\{ id: "(?:electric|awd|access)", (?:line|word): "/g) ?? []).length, 3);
   assert.match(site, /full\.className = "visually-hidden";\s*full\.textContent = name;/);
   assert.match(site, /item\.append\(badgeSymbol\(badge\), text\);/);
+  const css = read('style.css');
+  const phone = css.slice(css.indexOf('/* Sul telefono «Dettagli»')).split('\n}')[0];
+  assert.match(phone, /\.car-seats \{ display: none; \}/);
+  assert.match(phone, /\.car-more \{ position: absolute; top: 3px; right: 0;/);
+  assert.match(site, /car\.name\.length > 25/);
 });
 
 test('TL-57: barra, menu e testi apribili del telefono in IT ed EN', () => {

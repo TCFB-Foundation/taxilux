@@ -551,6 +551,18 @@ body { padding-top: env(safe-area-inset-top); }
 .car-more { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 12px -13px -15px; padding: 0; border: 0; border-top: 1px solid #d5d8dd; border-radius: 0 0 11px 11px; background: none; color: var(--notte); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .2s; }
 .car-more::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
 .car-more:hover { background: #e6e7e3; }
+/* Ogni nome sta su una riga: un solo nome su due righe allungherebbe tutte le schede del nastro. */
+.car h3[data-name="long"] { font-size: 1.35rem; line-height: 26px; }
+.car h3[data-name="longest"] { font-size: 1.1rem; line-height: 26px; }
+@media (max-width: 560px) {
+  /* Sul telefono «Dettagli» sale accanto alla classe, al posto dei sedili disegnati (il numero è già nella riga di icone). */
+  .car-seats { display: none; }
+  .car-info { position: relative; }
+  .car-more { position: absolute; top: 3px; right: 0; margin: 0; padding: 0 13px; border: 0; }
+  .car h3 { font-size: 1.5rem; }
+  .car h3[data-name="long"] { font-size: 1.2rem; }
+  .car h3[data-name="longest"] { font-size: .98rem; }
+}
 .car-details-badges:empty { display: none; }
 .car-details { width: min(520px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: var(--raggio-cartello); background: var(--bianco); color: var(--notte); }
 .car-details::backdrop { background: rgb(8 9 11 / .78); }
