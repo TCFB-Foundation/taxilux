@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.20.0 |
+| Riferimento | TL-DSN-ver1.21.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.20.0 |
+| Versione | 1.21.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -55,6 +55,7 @@
 | 22/12/2026 | 1.18.1 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | Prima schermata sul telefono, barra in fondo e richiesta a tutto schermo (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | Riquadro di installazione, avviso senza rete e area sicura (TL-50). | Denis7Kom (DK) |
+| 22/12/2026 | 1.21.0 | Foto sfasate e nastro trascinabile (TL-51). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -144,7 +145,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Nessuno scorrimento orizzontale (TL-33).** Il PM vedeva una barra di scorrimento orizzontale in fondo alla pagina con le animazioni accese. In Chromium su Linux non si riproduce, nemmeno con le barre di scorrimento classiche: la causa più probabile è il timbro degli autisti (TL-26) in un browser senza `overflow: clip` o con la versione precedente in cache. Due difese: `overflow-x: hidden` su `html` (il valore passa alla finestra, quindi scorrimento verticale, pin di ScrollTrigger e sticky non cambiano) e `overflow: hidden` sulla sezione autisti dove `clip` non esiste.
 
-**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-47 le prime 12 schede sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
+**Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-47 le prime schede (13 dal TL-51) sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
 
 **Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 
@@ -154,7 +155,9 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Foto scelte e fine della rimessa (TL-40).** Venti modelli hanno una foto da Wikimedia Commons scelta dal PM, preferendo auto nere e scatti europei; la foto di prima resta come riserva. Li Auto L7 e L9 hanno due foto nella stessa cella: la seconda compare e scompare in dissolvenza (ciclo 6 s, 3 s per foto, dissolvenza 0,8 s); con «Animazioni» spento resta la prima. Il testo alternativo è solo il nome del modello, perché non tutte le auto in foto sono nere. I filtri della rimessa mostrano solo la classe, senza numeri; a destra non c'è più «n modelli». In fondo, al posto di «Contattaci», una fascia zebrata gialla sfumata ai lati chiude la rimessa come la fine di una corsia; è decorativa (aria-hidden).
 
-**Tre foto per modello (TL-47).** Le auto sono nere; in First Class e Business Class sono ammesse anche tutte bianche (TL-48, oggi Bentley Flying Spur). Una scheda ha un solo colore. Ogni scheda alterna tre foto dello stesso modello: ciclo 9 s, 3 s per foto, dissolvenza 0,8 s. Ogni foto compare sopra la precedente, che sparisce solo quando è coperta: il fondo non lampeggia. Se una foto aggiuntiva manca, le altre due tornano al ciclo di 6 s; con una sola foto (BYD Destroyer 05, Volkswagen Crafter) la scheda è ferma. L'inquadratura (`focus` e `zoom` in `fleet.js`) porta l'auto al centro della cella e avvicina gli scatti lontani.
+**Tre foto per modello (TL-47).** Le auto sono nere; in First Class e Business Class sono ammesse anche tutte bianche (TL-48, oggi Bentley Flying Spur). Una scheda ha un solo colore. Ogni scheda alterna tre foto dello stesso modello: ciclo 9 s, 3 s per foto, dissolvenza 0,8 s. Ogni foto compare sopra la precedente, che sparisce solo quando è coperta: il fondo non lampeggia. Se una foto aggiuntiva manca, le altre due tornano al ciclo di 6 s; con una sola foto (Volkswagen Crafter) la scheda è ferma. L'inquadratura (`focus` e `zoom` in `fleet.js`) porta l'auto al centro della cella e avvicina gli scatti lontani.
+
+**Sfogliare con il mouse (TL-51).** Il cursore è una mano aperta sul nastro e chiusa mentre si trascina; il testo delle schede non si seleziona. Ogni stallo ha la sua fase di dissolvenza, 0,7 s dopo il precedente.
 
 **Montgenèvre e nastro continuo (TL-41).** Montgenèvre sta vicino alla curva della linea verso Serre Chevalier: il suo prezzo si sposta di 16 px a destra (la fermata e il nome restano centrati), così tra «from» e la linea ci sono almeno 18 px in inglese e 29 px in italiano, da 900 a 1440 px; il prezzo risulta allineato a quello di Serre Chevalier. Il nastro della flotta torna continuo (70 px/s) e si ferma solo quando il visitatore lo indica.
 
@@ -188,7 +191,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Bagagliaio (TL-22).** In «Inclusi, senza supplemento», sotto i sei servizi: un vano con il bordo superiore tratteggiato (aperto) e gli angoli bassi arrotondati, tratto nero su giallo come i pittogrammi. Dentro cadono otto oggetti disegnati con lo stesso tratto (due valigie, seggiolino, due paia di sci, trasportino, bottiglia d'acqua, caricabatterie). Col mouse si prendono e si lanciano; sul telefono un tocco li fa saltare e lo scorrimento verticale resta libero (`touch-action: pan-y`). Accanto: titolo, avviso che è un gioco e i pulsanti «Scuoti» e «Ricomincia», usabili da tastiera.
 
-**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 70 px/s (40 px/s fino a TL-24) e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), inert e aria-hidden. Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
+**Nastro della flotta (TL-17).** Le schede scorrono verso sinistra a 70 px/s (40 px/s fino a TL-24) e ricominciano senza stacco: in coda ci sono copie delle schede visibili, create come le vere (con le foto di riserva), aria-hidden e fuori dal giro di Tab; i loro pulsanti funzionano con mouse e dito (TL-51). Il movimento usa `scrollLeft`, quindi rotella, dito, tastiera e frecce spostano lo stesso nastro. Con il mouse sopra il nastro si ferma e la scheda sotto il mouse cresce del 6 % con un'ombra (solo su dispositivi con hover); riparte quando il mouse esce. Si ferma anche con il fuoco su una scheda, al tocco (3 s), fuori schermo e con la scheda del browser nascosta. Bordi sfumati di 48 px mentre scorre; barra di scorrimento nascosta e due frecce rotonde accanto al conteggio. Con l'interruttore spento: niente copie, aggancio alle schede, frecce a scatto.
 
 **Luce del cursore (TL-18).** Un cerchio di 520 px con gradiente radiale giallo segnale (10 % al centro, 5 % a metà, trasparente al bordo) segue il puntatore sopra tutta la pagina: illumina la strada notturna del sito senza coprire testi o comandi (`pointer-events: none`). Si sposta solo con `transform`, al massimo una volta per fotogramma; compare e sparisce in 0,3 s. Assente su telefoni e tablet (nessun puntatore preciso), con l'interruttore spento e senza JavaScript.
 

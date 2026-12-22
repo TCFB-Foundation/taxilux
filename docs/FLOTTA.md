@@ -56,7 +56,6 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Hongqi H5 | 5 | 4 | [Scheda di riferimento](https://www.drom.ru/catalog/hongqi/h5/specs/number_seats/) |
 | Audi A7 | 5 | 4 | [Scheda di riferimento](https://www.audiworld.com/wp-content/uploads/2014/01/14A7S7RS7_tech.pdf#page=5) |
 | BYD Han | 5 | 4 | [Scheda di riferimento](https://www.byd.sa/en/new-cars/byd-han/) |
-| BYD Destroyer 05 | 5 | 4 | [Scheda di riferimento](https://rifumotors.com/vehicles/hybrid?lang=en) |
 | Cadillac CTS | 5 | 4 | [Scheda di riferimento](https://www.cadillac.com/content/dam/cadillac/na/us/english/index/downloads/vehiclebrochures/brochures/2016/2016-cadillac-cts-sedan-brochure.pdf#page=26) |
 | Chrysler 300C | 5 | 4 | [Scheda di riferimento](https://www.australiancar.reviews/_pdfs/Chrysler_300C_LXII_TechnicalSpecifications_200802.pdf#page=3) |
 | Ford Fusion | 5 | 4 | [Scheda di riferimento](https://manuals.plus/m/8c30578b2cc67a341dd502c20cf309c95cc840dcd8e48755f592ec767cc507b7.pdf#page=1) |
@@ -66,7 +65,6 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Li Auto L7 | 5 | 4 | [Scheda di riferimento](https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-unveils-li-l8-its-six-seat-large-premium-smart-suv/) |
 | Li Auto L9 | 6 | 5 | [Scheda di riferimento](https://lixiangauto.ge/l9) |
 | EXEED VX | 6 | 5 | [Scheda di riferimento](https://exeed.ru/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-%D0%BB%D0%B8%D1%81%D1%82%20VXFL%20%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_4695222996041140992.pdf#page=3) |
-| Changan CS95 | 7 | 6 | [Scheda di riferimento](https://autocatalogarchive.com/wp-content/uploads/2021/11/Changan-CS95-2020-PH.pdf#page=2) |
 | Chevrolet Traverse | 7 | 6 | [Scheda di riferimento](https://www.chevrolet.com/suvs/previous-year/traverse?msockid=0dfc0b5249be64c029a61d8a4862651b) |
 | FAW Bestune T99 | 5 | 4 | [Scheda di riferimento](https://sainmotors.mn/en/brands/bestune/t99/) |
 | Mercedes-Benz Classe V | 6 | 5 | [Scheda di riferimento](https://www.mercedes-benz.co.uk/passengercars/models/7-seater.html) |
@@ -78,4 +76,4 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 4 da siti di vendita o di schede tecniche. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne BYD Destroyer 05 e Volkswagen Crafter, che ne hanno una. Le aggiunte vengono da Wikimedia Commons; quelle di Changan CS95 dalla pagina del venditore.
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, e Ford Econoline, che ne ha due (TL-51). Le aggiunte vengono da Wikimedia Commons.

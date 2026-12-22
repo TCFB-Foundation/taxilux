@@ -97,7 +97,11 @@ function createCar(car, index) {
   // TL-49: «Richiedi» apre la richiesta guidata con questo modello già scelto.
   const start = article.querySelector(".car-request");
   start.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name);
-  start.addEventListener("click", () => startRequest(start, { model: car.name, vehicleClass: car.category }));
+  start.addEventListener("click", () => {
+    // TL-51: da una copia dell'anello il fuoco, alla chiusura, torna alla scheda vera.
+    const real = grid.querySelector(`.car:not([data-copy])[data-index="${index}"] .car-request`);
+    startRequest(real ?? start, { model: car.name, vehicleClass: car.category });
+  });
   const whatsapp = article.querySelector(".car-whatsapp");
   whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });
   whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
@@ -142,10 +146,21 @@ function selectClass(category, { animate = true } = {}) {
   if (animate) motion.reveal([...grid.children].filter(card => !card.hidden && !card.hasAttribute("data-copy")));
 }
 
+// TL-51: le dissolvenze partono tutte dall'inizio della pagina, così scheda e copia mostrano la stessa foto quando
+// l'anello ricomincia, anche dopo un filtro o una foto mancante; la fase di ogni stallo resta in --photo-delay.
+grid.addEventListener("animationstart", event => {
+  if (!event.animationName.startsWith("photo-")) return;
+  for (const animation of event.target.getAnimations()) if (animation.animationName === event.animationName) animation.startTime = 0;
+});
+
 // TL-34: ordine mescolato tra le classi, nuovo a ogni apertura della pagina (fleet.js, mixedOrder).
 grid.append(...mixedOrder(fleet).map(index => createCar(fleet[index], index)));
 // TL-36: ogni modello ha il suo stallo nella rimessa (P01…), che resta lo stesso con i filtri.
-[...grid.children].forEach((card, position) => { card.dataset.bay = `P${String(position + 1).padStart(2, "0")}`; });
+[...grid.children].forEach((card, position) => {
+  card.dataset.bay = `P${String(position + 1).padStart(2, "0")}`;
+  // TL-51: ogni stallo ha la sua fase (0,7 s dal precedente), così le foto non cambiano tutte insieme.
+  card.style.setProperty("--photo-delay", `-${((position * 0.7) % 9 + 0.8).toFixed(1)}s`);
+});
 for (const [category, label] of Object.entries({ all: english ? "All" : "Tutti", ...classes })) {
   const button = document.createElement("button");
   button.type = "button";
@@ -162,6 +177,7 @@ marquee = setupMarquee(grid, {
   copy: card => {
     const copy = createCar(fleet[Number(card.dataset.index)], Number(card.dataset.index));
     copy.dataset.bay = card.dataset.bay;
+    copy.style.setProperty("--photo-delay", card.style.getPropertyValue("--photo-delay"));
     return copy;
   },
   // TL-41: il nastro scorre senza soste e si ferma solo al passaggio del mouse, al tocco o con il fuoco
