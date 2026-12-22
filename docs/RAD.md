@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.15.0 |
+| Riferimento | TL-RAD-ver1.16.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -42,6 +42,7 @@
 | 21/12/2026 | 1.13.0 | TL-47: SC-TL-05; UC-TL-02 con tre foto e classi premium in testa. | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | TL-48: SC-TL-05 e UC-TL-02 con auto bianche in First e Business Class. | Denis7Kom (DK) |
 | 22/12/2026 | 1.15.0 | TL-49: SC-TL-06; UC-TL-01 con richiesta guidata, data, orario, passeggeri e modello. | Denis7Kom (DK) |
+| 22/12/2026 | 1.16.0 | TL-50: SC-TL-07, UC-TL-05 e TL-NF07 con installazione guidata, avviso senza rete e scorciatoie. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -86,7 +87,7 @@ Fuori dai confini: account, pagamento online, prenotazione automatica, tracciame
 
 Il progetto riesce quando:
 
-- i quattro casi d'uso (UC-TL-01…04) sono verificabili nelle due lingue;
+- i cinque casi d'uso (UC-TL-01…05) sono verificabili nelle due lingue;
 - le sei tariffe pubblicate coincidono con l'elenco di TL-R03 in entrambe le pagine;
 - il contatto è utilizzabile anche quando una foto non si carica;
 - i casi di test TC-TL-01…14 del [TCS](test/TCS.md) hanno esito registrato nel [Test Report](test/TEST_REPORT.md).
@@ -157,7 +158,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
 | TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). Autisti, servizi e inclusi entrano una volta allo scorrimento (timbro, caduta con rimbalzo, accensione in sequenza), ciascuno in meno di 2 s (TL-26). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
-| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, senza rete la copia salvata. Foto dei siti esterni e canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
+| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). Il sito propone l'installazione, avvisa quando manca la rete e l'icona ha due scorciatoie (TL-50). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, senza rete la copia salvata. Foto dei siti esterni e canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
 
 ### 3.4 Modelli del sistema
 
@@ -171,6 +172,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-04 · Volo in ritardo | Passeggero in arrivo, Operatore. | Il Passeggero sceglie la tariffa aeroporto–Torino e fornisce l'orario. Il sistema mostra €100, acconto incluso e attesa calcolata dall'arrivo effettivo. L'Operatore conferma volo e punto d'incontro. | Se supera due ore dopo l'arrivo il conducente lascia l'aeroporto. Per destinazioni senza tariffa si richiede quotazione. |
 | SC-TL-05 · Scelta dell'auto di rappresentanza | Giulia, assistente di direzione; Operatore. | Giulia prenota per un dirigente da Torino a Sestriere e apre la flotta in «Tutti». Il sistema mostra per primi i modelli First Class e Business Class mescolati. Giulia guarda la scheda della Mercedes-Benz Classe S: tre foto dello stesso modello, sempre nero, si alternano da sole, con l'auto al centro. La Bentley Flying Spur, accanto, è bianca in tutte e tre le foto (TL-48). Preme «Richiedi». Il sistema apre la richiesta con «Mercedes-Benz Classe S» già scelta (TL-49); Giulia sceglie Sestriere. | Se una foto non si carica, il sistema alterna le altre. Con «Animazioni» spento Giulia vede solo la prima foto. (TL-47) |
 | SC-TL-06 · Richiesta completa dal telefono | Marco, sciatore in arrivo a Torino; Operatore. | Il 22/12/2026 Marco apre il sito dal telefono. Vede subito una Mercedes-Benz Classe S nera, il titolo e «Richiedi un transfer». Lo tocca: si apre «La tua richiesta» a tutto schermo. Sceglie Sestriere, poi First Class (€469). Indica 24/12/2026, 14:30, 2 passeggeri e tocca WhatsApp. Il sistema apre la chat con partenza, meta, classe, prezzo, acconto, saldo, data, orario e passeggeri. Marco invia. L'Operatore conferma. | Se Marco lascia vuoti data, orario o passeggeri, nel messaggio restano le voci da completare. Una data passata non entra nel messaggio e il sistema lo dice. First Class porta al massimo 2 passeggeri: il sistema non ne propone 3. Per una meta fuori elenco Marco scrive su WhatsApp dal primo passo. (TL-49) |
+| SC-TL-07 · TaxiLux sulla schermata Home | Marta, albergatrice a Sestriere; Operatore. | Marta chiama spesso un transfer per i suoi ospiti. Apre il sito con Chrome su Android e trova «TaxiLux sul telefono». Tocca «Installa l'app» e conferma nella finestra del telefono: l'icona TaxiLux compare tra le app. Il giorno dopo tiene premuta l'icona e sceglie «Richiedi un transfer»: l'app si apre già sulla richiesta. In galleria la rete cade: compare «Sei senza rete» con il numero da chiamare; Marta legge le tariffe e, tornata la rete, l'avviso sparisce. | Con un iPhone non c'è il pulsante: il sito spiega «Condividi», poi «Aggiungi alla schermata Home». Se il browser non permette l'installazione o l'app è già installata, il riquadro non compare. (TL-50) |
 
 #### 3.4.2 Casi d'uso
 
@@ -295,6 +297,34 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 - **2.a1 · Destinazione non in elenco.** Il Visitatore contatta l'operatore per una quotazione su accordo.
 
 *Note.* Gli importi sono arrotondati all'euro. L'attesa oltre le due ore non ha supplemento pubblicato: il conducente lascia l'aeroporto.
+
+**UC-TL-05 · Installare e usare l'app**
+
+| Campo | Valore |
+|---|---|
+| Identificativo | UC-TL-05 |
+| Data · Versione · Autore | 22/12/2026 · 1.0 · Denis7Kom (DK) |
+| Descrizione | Il visitatore aggiunge TaxiLux al telefono, apre l'app dall'icona e la consulta anche senza rete. |
+| Attore principale | Visitatore |
+| Entry condition | La pagina IT o EN è aperta su HTTPS. |
+| Exit condition (successo) | L'icona TaxiLux è sul dispositivo e apre il sito a schermo intero. |
+| Exit condition (insuccesso) | Il sito resta utilizzabile nel browser. |
+| Priorità · Frequenza | Media · Bassa (clienti abituali) |
+| Rimandi | TL-NF07, SC-TL-07 |
+
+*Flusso principale*
+
+1. Il Sistema mostra il riquadro «TaxiLux sul telefono» quando il browser permette l'installazione.
+2. Il Visitatore attiva **Installa l'app** e conferma nella finestra del browser.
+3. Il Sistema nasconde il riquadro.
+4. Il Visitatore apre l'app dall'icona, oppure sceglie una scorciatoia: **Richiedi un transfer** apre la richiesta al passo Meta (UC-TL-01, 1.a3), **La flotta** porta alla flotta (UC-TL-02).
+
+*Flussi alternativi*
+
+- **1.a1 · iPhone e iPad.** Il Sistema mostra nel riquadro i passi «Condividi» e «Aggiungi alla schermata Home», senza pulsante.
+- **1.a2 · Installazione non disponibile o app già aperta dall'icona.** Il riquadro non compare.
+- **2.a1 · Il Visitatore rifiuta.** Il riquadro sparisce fino alla visita successiva; il sito non insiste.
+- **4.a1 · Rete assente.** Il Sistema mostra in alto «Sei senza rete» con il numero di telefono e la copia salvata del sito. Quando la rete torna l'avviso sparisce.
 
 #### 3.4.3 Modello a oggetti
 

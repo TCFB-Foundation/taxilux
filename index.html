@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="TaxiLux Torino. Scopri la flotta di berline, SUV e van e richiedi il tuo trasferimento per telefono o email.">
   <meta name="theme-color" content="#111110">
   <meta name="robots" content="noindex">
@@ -13,6 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="TaxiLux">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="fleet.js"></script>
@@ -30,6 +31,7 @@
 <body>
   <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#main">Salta al contenuto</a>
+  <div class="offline-note" role="status"><p hidden>Sei senza rete: vedi la copia salvata. Per un transfer chiama <a href="tel:+393509234138">+39 350 923 41 38</a></p></div>
   <header class="top wrap">
     <a class="wordmark" href="#" aria-label="TaxiLux, pagina iniziale"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a>
     <nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#flotta">Flotta</a><a href="#tariffe">Tariffe</a><a href="#contatti">Contatti</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Lingua"><span aria-current="true">IT</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animazioni</span></button></div>
@@ -100,6 +102,11 @@
         <li><h3>Invia la richiesta</h3><p>Per telefono, WhatsApp o email: data, orario, percorso, numero di passeggeri e modello preferito.</p></li>
         <li><h3>Ricevi la conferma</h3><p>L’operatore conferma disponibilità e prenotazione. L’acconto di €65,48 si versa alla prenotazione.</p></li>
       </ol>
+    </section>
+    <section class="wrap install" id="app" aria-labelledby="app-heading" hidden>
+      <img src="assets/icons/icon-192.png" alt="" width="192" height="192" loading="lazy" decoding="async">
+      <div><h2 id="app-heading">TaxiLux sul telefono<span>.</span></h2><p>Apri la richiesta con un tocco e consulta tariffe e flotta anche senza rete.</p><p class="install-ios" hidden>Tocca <b>Condividi</b> nella barra di Safari, poi <b>Aggiungi alla schermata Home</b>.</p></div>
+      <button type="button" class="button button-yellow install-button" hidden>Installa l’app</button>
     </section>
     <section id="viaggio" class="journey" aria-labelledby="journey-heading">
       <div class="wrap journey-inner">

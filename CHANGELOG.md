@@ -42,6 +42,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Nelle foto della flotta le auto sono tutte nere; ogni modello ha tre foto che si alternano in dissolvenza, 3 s ciascuna, con l'auto al centro della scheda (BYD Destroyer 05 e Volkswagen Crafter ne hanno una); in «Tutti» compaiono prima First Class e Business Class mescolate, poi le altre classi (TL-47).
 - In First Class e Business Class sono ammesse anche auto tutte bianche: Bentley Flying Spur torna bianca, con tre foto dello stesso colore (TL-48).
 - Sul telefono la prima schermata mostra subito la Classe S nera e una barra in fondo tiene «Richiedi un transfer» e «Chiama»; «Richiedi un transfer» e «Richiedi» sulle schede aprono la richiesta guidata, che ora raccoglie data, orario, passeggeri e modello (TL-49).
+- App: riquadro «TaxiLux sul telefono» con «Installa l'app» (su iPhone i passi), avviso «Sei senza rete» con il telefono, scorciatoie dell'icona per richiesta e flotta, schermate nella finestra di installazione, area sicura dello schermo (TL-50).
 
 ### Documenti e test
 

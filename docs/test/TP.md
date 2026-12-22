@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.24 |
+| Riferimento | TL-TP-ver1.5.25 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.24 |
+| Versione | 1.5.25 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -48,6 +48,7 @@
 | 16/12/2026 | 1.5.22 | TC-TL-42 (TL-44). | Denis7Kom (DK) |
 | 21/12/2026 | 1.5.23 | TC-TL-43 (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.24 | Frame di TC-TL-44 (TL-49). | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.25 | TC-TL-45 (TL-50). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -253,6 +254,7 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | TC-TL-38 | Rimessa notturna | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | — |
 | TC-TL-40 | App installabile e uso senza rete | — |
+| TC-TL-45 | Installazione, avviso senza rete e scorciatoie | — |
 | TC-TL-41 | Copyright e politica aziendale | — |
 | TC-TL-42 | Recensioni d’esempio | — |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | — |

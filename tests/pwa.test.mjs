@@ -6,6 +6,15 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { exists, html, read } from './helpers.mjs';
 
+// Misure di un JPEG: primo segmento SOF (0xFFC0–0xFFC2).
+const jpegSize = file => {
+  const bytes = readFileSync(new URL(`../${file}`, import.meta.url));
+  for (let i = 2; i < bytes.length; i += 2 + bytes.readUInt16BE(i + 2)) {
+    if (bytes[i] === 0xff && bytes[i + 1] >= 0xc0 && bytes[i + 1] <= 0xc2) return `${bytes.readUInt16BE(i + 7)}x${bytes.readUInt16BE(i + 5)}`;
+  }
+  return '';
+};
+
 const pngSize = file => {
   const bytes = readFileSync(new URL(`../${file}`, import.meta.url));
   assert.equal(bytes.subarray(1, 4).toString('latin1'), 'PNG', file);
@@ -59,7 +68,7 @@ test('TL-42: la cache iniziale copre tutti i file del sito pubblicato, e solo qu
     assert.ok(exists(local(item)), item);
     assert.ok(packaged.includes(local(item)), `${item} pubblicato`);
   }
-  const runtime = packaged.filter(file => !/(README\.md|LICENSE|\.txt|^sw\.js)$/.test(file));
+  const runtime = packaged.filter(file => !/(README\.md|LICENSE|\.txt|^sw\.js)$|^assets\/screenshots\//.test(file));
   assert.deepEqual(runtime.filter(file => !precache.map(local).includes(file)), [], 'file del sito fuori dalla cache');
 });
 
@@ -137,4 +146,28 @@ test('TL-42: installazione, rete prima, cache senza rete, altri siti ignorati', 
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/en/altro', 'navigate'))).body, 'precache:https://x.test/taxilux/en/', 'pagina sconosciuta EN → home EN');
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/altro', 'navigate'))).body, 'precache:https://x.test/taxilux/', 'pagina sconosciuta IT → home IT');
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/manca.js'))).body, 'error');
+});
+
+test('TL-50: scorciatoie e schermate dei manifest corrispondono a pagine e file', () => {
+  for (const [file, language, prefix, fleetAnchor] of [['manifest.webmanifest', 'it', '', 'flotta'], ['en/manifest.webmanifest', 'en', '../', 'fleet']]) {
+    const manifest = JSON.parse(read(file));
+    assert.deepEqual(manifest.shortcuts.map(item => item.url), ['./#request', `./#${fleetAnchor}`], file);
+    for (const { url } of manifest.shortcuts) assert.ok(html[language].includes(` id="${url.slice(3)}"`), `${file}: ${url}`);
+    assert.deepEqual(manifest.screenshots.map(item => item.form_factor), ['narrow', 'narrow', 'wide'], file);
+    for (const shot of manifest.screenshots) {
+      assert.ok(shot.src.startsWith(`${prefix}assets/screenshots/`), shot.src);
+      assert.equal(jpegSize(shot.src.slice(prefix.length)), shot.sizes, shot.src);
+      assert.ok(shot.label, shot.src);
+    }
+  }
+});
+
+test('TL-50: riquadro di installazione e avviso senza rete partono nascosti, uguali in IT ed EN', () => {
+  for (const language of ['it', 'en']) {
+    assert.match(html[language], /<section class="wrap install" id="app" aria-labelledby="app-heading" hidden>/);
+    assert.match(html[language], /<p class="install-ios" hidden>/);
+    assert.match(html[language], /class="button button-yellow install-button" hidden>/);
+    assert.match(html[language], /<div class="offline-note" role="status"><p hidden>[^<]+<a href="tel:\+393509234138">/);
+    assert.match(html[language], /viewport-fit=cover/);
+  }
 });

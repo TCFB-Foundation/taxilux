@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.19.0 |
+| Riferimento | TL-DSN-ver1.20.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.19.0 |
+| Versione | 1.20.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -54,6 +54,7 @@
 | 21/12/2026 | 1.18.0 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.18.1 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | Prima schermata sul telefono, barra in fondo e richiesta a tutto schermo (TL-49). | Denis7Kom (DK) |
+| 22/12/2026 | 1.20.0 | Riquadro di installazione, avviso senza rete e area sicura (TL-50). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -180,6 +181,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo sale di 16 px e la sua fermata diventa gialla; il testo resta sempre a piena opacità, per il contrasto (WCAG 1.4.3). Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
 
 **Prima schermata e richiesta sul telefono (TL-49).** Sotto 900 px la foto della Classe S nera (`assets/hero-s-class.jpg`) apre la pagina a tutta larghezza, con l'auto al centro, e sfuma nel fondo; seguono titolo, una frase e «Richiedi un transfer». La stessa foto non si ripete sopra la flotta. In fondo allo schermo una barra fissa tiene «Richiedi un transfer» (giallo) e «Chiama» (contorno), alti almeno 48 px, sopra l'area sicura del telefono. La richiesta occupa tutto lo schermo, con la croce in alto a destra; al passo Invio i canali restano visibili in fondo. I campi hanno testo di almeno 16 px, così iOS non ingrandisce la pagina.
+
+**App (TL-50).** Il riquadro «TaxiLux sul telefono» sta dopo «Come si prenota»: icona, una frase e un solo pulsante giallo; nessuna finestra che si apre da sola. L'avviso senza rete è una striscia bianca in cima, con il numero da chiamare. La pagina usa tutto lo schermo (`viewport-fit=cover`) e tiene testo e pulsanti fuori da tacca, bordi arrotondati e barra di sistema.
 
 **Cielo della prima schermata (TL-21).** Dietro mappa e titolo: gradiente notturno, cinque linee di strada che convergono verso un punto di fuga e tre corsie di luci lontane sull'orizzonte (fari bianchi verso sinistra; taxi gialli e fanali rossi verso destra). Il punto di fuga e un alone giallo seguono appena il mouse. Tutto è limitato a 0,16 di luminosità: è atmosfera, non figura. Compare in 0,8 s quando il primo fotogramma è pronto. Sotto 900 px e con l'interruttore spento è un fotogramma fermo.
 

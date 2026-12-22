@@ -44,7 +44,7 @@
 |---|---|---|---|---|
 | [AD-TL-01](AD-TL-01.md) | Activity diagram del sistema corrente | Activity diagram | RAD 2.1 | `index.html`, `site.js`, `booking.js` |
 | [AD-TL-02](AD-TL-02.md) | Activity diagram del sistema proposto | Activity diagram | RAD 3.1 · UC-TL-01…04 | `index.html`, `en/index.html`, `site.js`, `booking.js` |
-| [UCD-TL-01](UCD-TL-01.md) | Attori e casi d'uso | Use case diagram | RAD 3.4.2 · UC-TL-01…04 | — |
+| [UCD-TL-01](UCD-TL-01.md) | Attori e casi d'uso | Use case diagram | RAD 3.4.2 · UC-TL-01…05 | — |
 | [CD-TL-01](CD-TL-01.md) | Modello a oggetti e class diagram | Class diagram | RAD 3.4.3 | `fleet.js`, `site.js`, `booking.js`, `images.js` |
 | [SCD-TL-01](SCD-TL-01.md) | Stato della richiesta | Statechart diagram | RAD 3.4.4 · UC-TL-01 | — |
 | [SCD-TL-02](SCD-TL-02.md) | Stato della foto di una scheda | Statechart diagram | RAD 3.4.4 · UC-TL-02 | `images.js` |

@@ -4,10 +4,10 @@
 |---|---|
 | ID | UCD-TL-01 |
 | Tipo | Use case diagram |
-| Versione | 1.0 |
-| Data | 15/12/2026 |
+| Versione | 1.1 |
+| Data | 22/12/2026 |
 | Autori | Denis7Kom (DK) |
-| In riferimento a | RAD 3.4.2 · UC-TL-01…04 |
+| In riferimento a | RAD 3.4.2 · UC-TL-01…05 |
 | Codice corrispondente | — |
 
 ```mermaid
@@ -20,10 +20,12 @@ flowchart LR
     UC02([UC-TL-02 Consultare la flotta])
     UC03([UC-TL-03 Cambiare lingua])
     UC04([UC-TL-04 Consultare la tariffa aeroportuale])
+    UC05([UC-TL-05 Installare e usare l'app])
   end
-  Visitor --- UC01 & UC02 & UC03 & UC04
+  Visitor --- UC01 & UC02 & UC03 & UC04 & UC05
   UC04 -. prosegue con .-> UC01
   UC02 -. prosegue con .-> UC01
+  UC05 -. prosegue con .-> UC01
   UC01 --- Ext
   Ext --- Operator
 ```

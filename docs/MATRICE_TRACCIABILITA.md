@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MT-ver1.8.0 |
+| Riferimento | TL-MT-ver1.9.0 |
 | Documento | Matrice di tracciabilità |
 | Progetto | TaxiLux Torino |
-| Versione | 1.8.0 |
+| Versione | 1.9.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -40,6 +40,7 @@
 | 21/12/2026 | 1.7.0 | TL-R06 → SC-TL-05, TC-TL-43, TL-47. | Denis7Kom (DK) |
 | 22/12/2026 | 1.7.1 | TL-R06 → TL-48. | Denis7Kom (DK) |
 | 22/12/2026 | 1.8.0 | TL-R02 → SC-TL-06, TC-TL-44, TL-49. | Denis7Kom (DK) |
+| 22/12/2026 | 1.9.0 | TL-NF07 → SC-TL-07, UC-TL-05, TC-TL-45, TL-50. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -81,7 +82,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 | TL-NF04 | SC-TL-03, UC-TL-03 | Percorsi statici e deployment | 02, 11 | TL-01, TL-07 |
 | TL-NF05 | SC-TL-01, SC-TL-04, UC-TL-01, UC-TL-04 | Contenuto pubblico, canali, hosting | 11, 14 | TL-03, TL-07 |
 | TL-NF06 | UC-TL-01, UC-TL-03 | `motion.js` (anche `setupMarquee`, `setupScrollStory`), `sky.js`, `trunk.js` con Rapier, GSAP locale, riserva CSS, interruttore «Animazioni» | 08, 20, 21, 22, 23, 26, 27, 28 | TL-12, TL-14, TL-15, TL-16, TL-17, TL-20, TL-21, TL-22 |
-| TL-NF07 | UC-TL-03 | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, registrazione in `site.js`, `assets/icons/` | 40 | TL-42 |
+| TL-NF07 | SC-TL-07, UC-TL-05 | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, registrazione, riquadro e avviso in `site.js`, `assets/icons/`, `assets/screenshots/` | 40, 45 | TL-42, TL-50 |
 
 ## Diagrammi
 
@@ -89,7 +90,7 @@ Leggere la matrice da sinistra a destra per individuare come un requisito sarà 
 |---|---|---|---|
 | [AD-TL-01](diagrams/AD-TL-01.md) | Activity, sistema corrente | RAD 2.1 | `index.html`, `site.js`, `booking.js` |
 | [AD-TL-02](diagrams/AD-TL-02.md) | Activity, sistema proposto | RAD 3.1, UC-TL-01…04 | `index.html`, `en/index.html`, `site.js`, `booking.js` |
-| [UCD-TL-01](diagrams/UCD-TL-01.md) | Use case | RAD 3.4.2, UC-TL-01…04 | — |
+| [UCD-TL-01](diagrams/UCD-TL-01.md) | Use case | RAD 3.4.2, UC-TL-01…05 | — |
 | [CD-TL-01](diagrams/CD-TL-01.md) | Class | RAD 3.4.3 | `fleet.js`, `site.js`, `booking.js`, `images.js` |
 | [SCD-TL-01](diagrams/SCD-TL-01.md) | Statechart, richiesta | UC-TL-01 | — |
 | [SCD-TL-02](diagrams/SCD-TL-02.md) | Statechart, foto | UC-TL-02 | `images.js` |
