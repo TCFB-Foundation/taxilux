@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.26.0 |
+| Riferimento | TL-DSN-ver1.27.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.26.0 |
+| Versione | 1.27.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -61,6 +61,7 @@
 | 22/12/2026 | 1.24.0 | Ordine della home e pagina della politica (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.25.0 | Bagagli, contrassegni e finestra «Dettagli» (TL-55). | Denis7Kom (DK) |
 | 22/12/2026 | 1.26.0 | Interfaccia per il telefono (TL-57). | Denis7Kom (DK) |
+| 22/12/2026 | 1.27.0 | Domande frequenti in un solo cartello (TL-58). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -193,6 +194,8 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 **Prima schermata e richiesta sul telefono (TL-49).** Sotto 900 px la foto della Classe S nera (`assets/hero-s-class.jpg`) apre la pagina a tutta larghezza, con l'auto al centro, e sfuma nel fondo; seguono titolo, una frase e «Richiedi un transfer». La stessa foto non si ripete sopra la flotta. In fondo allo schermo resta la barra descritta in TL-57. La richiesta occupa tutto lo schermo, con la croce in alto a destra; al passo Invio i canali restano visibili in fondo. I campi hanno testo di almeno 16 px, così iOS non ingrandisce la pagina.
 
 **Interfaccia per il telefono (TL-57).** Sotto 900 px barra fissa e opaca alta 64 px, sopra l'area sicura: icone da 24 px con nome sotto e al centro «Richiedi» pieno, giallo, alto almeno 48 px. In testata restano logo e lingua (60 px). «Menu» apre un pannello dal basso, asfalto, angoli alti da cartello, voci da 50 px. Sotto 720 px titoli da 2,1 rem e sezioni a 40–44 px di distanza. Mete, classi, cifre, servizi inclusi, viaggio, autisti e recensioni sono righe che scorrono di lato, con aggancio leggero e l'inizio della scheda dopo sempre visibile. «Come si prenota» ha il numero a sinistra; servizi e città sono elenchi. Tre testi secondari si aprono con un pulsante con «+», come i cartelli di «Quanto costa». A 412 px la home passa da circa 16 a circa 9,5 schermi.
+
+**Domande frequenti (TL-58).** Un solo cartello asfalto con cinque righe da 52 px, «+» giallo che ruota in ×, una risposta aperta alla volta. Da 960 px il titolo sta a sinistra e il cartello a destra. Animali, lingue e fattura non si ripetono qui: sono in «Inclusi», «I nostri autisti» e «Quanto costa».
 
 **App (TL-50).** Il riquadro «TaxiLux sul telefono» sta dopo «Come si prenota»: icona, una frase e un solo pulsante giallo; nessuna finestra che si apre da sola. L'avviso senza rete è una striscia bianca in cima, con il numero da chiamare. La pagina usa tutto lo schermo (`viewport-fit=cover`) e tiene testo e pulsanti fuori da tacca, bordi arrotondati e barra di sistema.
 

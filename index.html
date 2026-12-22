@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="TaxiLux">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" as="image" href="assets/hero-s-class.jpg" media="(max-width: 899.98px)" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="fleet.js"></script>
@@ -32,9 +33,9 @@
   <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#main">Salta al contenuto</a>
   <div class="offline-note" role="status"><p hidden>Sei senza rete: vedi la copia salvata. Per un transfer chiama <a href="tel:+393509234138">+39 350 923 41 38</a></p></div>
-  <header class="top wrap">
+  <header class="top wrap top-home">
     <a class="wordmark" href="#" aria-label="TaxiLux, pagina iniziale"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a>
-    <nav aria-label="Navigazione principale"><a href="#tariffe">Tariffe</a><a href="#flotta">Flotta</a><a href="#servizi">Servizi</a><a href="#contatti">Contatti</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Lingua"><span aria-current="true">IT</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animazioni</span></button></div>
+    <nav aria-label="Navigazione principale"><a href="#tariffe">Tariffe</a><a href="#flotta">Flotta</a><a href="#servizi">Servizi</a><a href="#contatti">Contatti</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Lingua"><span aria-current="true">IT</span><a href="en/" lang="en" hreflang="en" aria-label="EN, English">EN</a></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animazioni</span></button></div>
     <a class="button button-call top-cta" href="tel:+393509234138"><span class="call-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="call-label">Chiama</span></a>
   </header>
   <main id="main">
@@ -259,14 +260,11 @@
     <section id="domande" class="wrap faq" aria-labelledby="faq-heading">
       <div class="section-head"><h2 id="faq-heading">Domande frequenti<span>.</span></h2></div>
       <div class="fare-details faq-list">
-        <details><summary>Cosa succede se il volo è in ritardo?</summary><p>L’attesa gratuita di due ore parte dall’arrivo effettivo del volo, quindi il ritardo non la riduce. Allo scadere delle due ore il conducente lascia l’aeroporto.</p></details>
-        <details><summary>Posso cancellare?</summary><p>Sì, gratuitamente fino a un’ora prima del viaggio.</p></details>
-        <details><summary>Il prezzo è per persona?</summary><p>No. Le tariffe dall’aeroporto di Torino sono per veicolo e per viaggio, entro la capienza del veicolo. Pedaggi e parcheggi non sono inclusi e si concordano con l’operatore.</p></details>
-        <details><summary>Posso scegliere il modello?</summary><p>Indica il modello preferito nella richiesta. Il veicolo per il tuo transfer viene confermato da TaxiLux.</p></details>
-        <details><summary>Quanto tempo serve per una corsa immediata?</summary><p>Indichiamo 30 minuti per l’arrivo del veicolo. La disponibilità viene confermata dall’operatore.</p></details>
-        <details><summary>Posso viaggiare con il mio animale?</summary><p>Sì, gratuitamente, in un trasportino chiuso.</p></details>
-        <details><summary>In che lingua parla l’autista?</summary><p>Puoi richiedere un autista che parli italiano, inglese o spagnolo. Greco, arabo, russo e ucraino sono disponibili su richiesta, secondo l’autista.</p></details>
-        <details><summary>Si può pagare con fattura?</summary><p>Sì, il pagamento su fattura è disponibile per aziende e privati. In auto si paga con carta, Apple Pay o Google Pay; altrimenti con bonifico.</p></details>
+        <details name="faq"><summary>Cosa succede se il volo è in ritardo?</summary><p>Niente: le due ore di attesa gratuita partono dall’arrivo effettivo del volo. Poi il conducente lascia l’aeroporto.</p></details>
+        <details name="faq"><summary>Posso cancellare?</summary><p>Sì, gratuitamente fino a un’ora prima del viaggio.</p></details>
+        <details name="faq"><summary>Il prezzo è per persona?</summary><p>No, è per veicolo e per viaggio, entro la capienza. Pedaggi e parcheggi si concordano con l’operatore.</p></details>
+        <details name="faq"><summary>Posso scegliere il modello?</summary><p>Indicalo nella richiesta: TaxiLux conferma il veicolo per il tuo transfer.</p></details>
+        <details name="faq"><summary>Quanto tempo serve per una corsa immediata?</summary><p>30 minuti per l’arrivo del veicolo, con disponibilità confermata dall’operatore.</p></details>
       </div>
     </section>
     <section id="contatti" class="contact" aria-labelledby="contact-heading">
@@ -286,7 +284,7 @@
     </section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, torna all’inizio"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Torino, Italia</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. Tutti i diritti riservati.</span> <a href="politica.html">Politica aziendale e note legali</a></p></footer>
-  <div class="quick-bar" role="group" aria-label="Azioni rapide">
+  <div class="quick-bar" role="navigation" aria-label="Azioni rapide">
     <a class="tab" href="#conditions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6.5a6 6 0 1 0 0 11M4 10.5h9M4 13.5h8"/></svg>Prezzi</a>
     <a class="tab" href="#flotta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>Auto</a>
     <a class="tab tab-main" href="#contatti" data-request="bar">Richiedi</a>

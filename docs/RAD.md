@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.23.0 |
+| Riferimento | TL-RAD-ver1.24.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.23.0 |
+| Versione | 1.24.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -50,6 +50,7 @@
 | 22/12/2026 | 1.21.0 | TL-55: SC-TL-13; TL-R05, TL-R06 e UC-TL-02 con bagagli, contrassegni e finestra «Dettagli». | Denis7Kom (DK) |
 | 22/12/2026 | 1.22.0 | TL-56: TL-NF07, SC-TL-14 e UC-TL-05 con foto della flotta senza rete e rete lenta. | Denis7Kom (DK) |
 | 22/12/2026 | 1.23.0 | TL-57: TL-R08, SC-TL-15, UC-TL-01 (1.a3) e UC-TL-03 con barra, menu e sezioni corte sul telefono. | Denis7Kom (DK) |
+| 22/12/2026 | 1.24.0 | TL-58: SC-TL-15 con le domande frequenti in un solo cartello. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -187,7 +188,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-12 · Leggere la politica come documento | Paolo, responsabile acquisti di un'azienda; Operatore. | Paolo deve allegare le condizioni del servizio a una pratica. In fondo alla home preme «Politica aziendale e note legali» e apre una pagina separata con data, indice e 13 articoli numerati. Dall'indice va all'articolo 4, legge il punto 4.1 sulla cancellazione, stampa la pagina e torna al sito. | In inglese lo stesso documento, con gli stessi numeri. Postcondizione: Paolo può citare un punto preciso, ad esempio 4.1. (TL-54) |
 | SC-TL-13 · Le valigie ci stanno? | Elena, in vacanza sulla neve con due amici; Operatore. | Elena apre il sito dal computer. Hanno tre valigie grandi e devono salire a Sestriere. Sulla scheda Audi Q7 legge «1–3 passeggeri», «3 valigie + 3 a mano» e «Trazione integrale». Preme «Dettagli»: legge «Per la montagna e per chi porta molti bagagli», acqua, salviette e caricabatterie a bordo, «da €100 per veicolo (aeroporto → Torino)». Preme «Richiedi» e la richiesta si apre con Audi Q7 già scelta. | Dal telefono la scheda mostra solo passeggeri e «Dettagli»: il resto è nella finestra. Postcondizione: Elena sa che le valigie ci stanno, salvo conferma dell'Operatore. (TL-55) |
 | SC-TL-14 · In valle con poca rete | Marta, albergatrice a Sestriere, con l'app già installata; Operatore. | A Sestriere il telefono ha una tacca. Marta apre l'app dall'icona: dopo 3 secondi vede la home salvata, senza schermo bianco. Scorre la flotta e mostra a un ospite la foto della Classe V. Poi la rete sparisce del tutto: le foto restano, compare il numero da chiamare. | Con il risparmio dati acceso l'app salva solo le foto già viste. Postcondizione: Marta consulta flotta e tariffe anche senza rete. (TL-56) |
-| SC-TL-15 · Tutto con il pollice | Chiara, in arrivo a Caselle con una mano sulla valigia; Operatore. | Chiara apre il sito dal telefono. Nella barra in fondo tocca «Prezzi»: arriva a «Quanto costa», fa scorrere le mete di lato e sceglie Sestriere. Apre «Pagamento e costi extra» e legge che i pedaggi si concordano. Tocca «Menu», poi «Domande frequenti». Torna alla barra e tocca «Richiedi»: si apre la richiesta. | Dal menu spegne le animazioni o installa l'app. Senza JavaScript la testata ha il menu di prima e tutti i testi sono aperti. Postcondizione: Chiara raggiunge ogni sezione senza scorrere tutta la pagina. (TL-57) |
+| SC-TL-15 · Tutto con il pollice | Chiara, in arrivo a Caselle con una mano sulla valigia; Operatore. | Chiara apre il sito dal telefono. Nella barra in fondo tocca «Prezzi»: arriva a «Quanto costa», fa scorrere le mete di lato e sceglie Sestriere. Apre «Pagamento e costi extra» e legge che i pedaggi si concordano. Tocca «Menu», poi «Domande frequenti»: un solo cartello, cinque domande, una risposta aperta alla volta (TL-58). Torna alla barra e tocca «Richiedi»: si apre la richiesta. | Dal menu spegne le animazioni o installa l'app. Senza JavaScript la testata ha il menu di prima e tutti i testi sono aperti. Postcondizione: Chiara raggiunge ogni sezione senza scorrere tutta la pagina. (TL-57) |
 
 #### 3.4.2 Casi d'uso
 
