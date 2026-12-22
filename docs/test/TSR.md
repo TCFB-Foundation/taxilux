@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.21.0 |
+| Riferimento | TL-TSR-ver1.22.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.21.0 |
+| Versione | 1.22.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 22/12/2026 | 1.19.0 | Test di TL-55 in `fleet.test.mjs` e `pages.test.mjs`. | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | Test di TL-56 in `pwa.test.mjs`. | Denis7Kom (DK) |
 | 22/12/2026 | 1.21.0 | Test di TL-57 in `pages.test.mjs`. | Denis7Kom (DK) |
+| 22/12/2026 | 1.22.0 | Verifica completa TL-58 e test in `pages.test.mjs` e `fleet.test.mjs`. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -177,6 +178,19 @@ Dopo l'esecuzione 7 (pulsante «Riduci movimento» TL-15, 22 casi): 21 PASS e 1 
 Dopo l'esecuzione 8 (levetta, nastro della flotta e luce del cursore TL-16…TL-18, 24 casi): 23 PASS e 1 PARZIALE (TC-TL-07). Nessun incidente. Esecuzione accettata dal Project Manager il 16/12/2026.
 
 Dopo l'esecuzione 19 (piè di pagina centrato TL-45, 42 casi): 40 PASS e 2 PARZIALE (TC-TL-07, fonti tecniche dei mezzi non riaperte; TC-TL-27, una misura LCP su 18 a 808 ms). Nessun incidente. Tutte le esecuzioni, fino alla 19, sono state accettate dal Project Manager il 17/12/2026 ([TIRT](TIRT.md) §21).
+
+### Verifica completa TL-58 (22/12/2026)
+
+Script esterni al repository, su IT ed EN. Stato: in attesa di accettazione del Project Manager.
+
+| Ambito | Copertura | Esito |
+|---|---|---|
+| Funzioni (Chromium, telefono e computer) | 36 combinazioni di tratta e classe, 30 calcoli, 34 schede, filtri, date, menu, lingua, animazioni, avviso senza rete | Nessun errore |
+| Motore di Safari (WebKitGTK 2.52.6, 447 e 1440 px) | 36 richieste, 34 schede, menu, date, domande | Nessun errore |
+| Disposizione | 18 larghezze da 280 a 1920 px | Nessuno scorrimento orizzontale |
+| Accessibilità (axe, WCAG 2.2 AA) | Home, richiesta, dettagli, menu, politica a 390 e 1440 px | 0 violazioni dopo tre correzioni |
+
+Corretti in TL-58: nome accessibile del cambio lingua, righe a scorrimento da tastiera, barra fuori dai punti di riferimento, salto della testata al caricamento. Il contrasto sopra foto e sfumature non è misurabile da axe. Non provati iPhone, Android reali e Firefox.
 
 ## 5. Limiti
 

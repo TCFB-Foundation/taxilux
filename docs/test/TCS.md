@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.37.0 |
+| Riferimento | TL-TCS-ver1.38.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.37.0 |
+| Versione | 1.38.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -61,6 +61,7 @@
 | 22/12/2026 | 1.35.0 | Nuovo TC-TL-48; TC-TL-04 aggiornato (TL-55). | Denis7Kom (DK) |
 | 22/12/2026 | 1.36.0 | Nuovo TC-TL-49 (TL-56). | Denis7Kom (DK) |
 | 22/12/2026 | 1.37.0 | Nuovo TC-TL-50 (TL-57). | Denis7Kom (DK) |
+| 22/12/2026 | 1.38.0 | TL-58: TC-TL-25 con cinque domande; TC-TL-50 con tastiera e nomi accessibili. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -460,10 +461,10 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 1. Leggere «Dall'atterraggio alla meta», «In numeri», «Torino e Milano» e «Domande frequenti».
 2. Confrontare ogni cifra e ogni affermazione con TL-R01, TL-R03, TL-R04, TL-R05 e TL-R07.
-3. Aprire le otto domande con la tastiera.
+3. Aprire le cinque domande con la tastiera, una dopo l'altra.
 4. Aprire la pagina a 320, 390, 768, 1024 e 1440 px.
 
-**Oracolo.** 1: quattro capitoli, cinque cifre (2011, 24/7, 30 min, 2 ore, 1 ora), sette località nello schema e nell'elenco, otto domande, in IT e in EN. 2: nessuna cifra o affermazione assente dal RAD. 3: ogni domanda si apre con Invio. 4: nessuno scorrimento orizzontale; sotto 720 px lo schema lascia il posto all'elenco.
+**Oracolo.** 1: quattro capitoli, cinque cifre (2011, 24/7, 30 min, 2 ore, 1 ora), sette località nello schema e nell'elenco, cinque domande in un solo cartello, in IT e in EN; animali, lingue degli autisti e fattura si leggono nelle loro sezioni (TL-58). 2: nessuna cifra o affermazione assente dal RAD. 3: ogni domanda si apre con Invio e chiude quella di prima. 4: nessuno scorrimento orizzontale; sotto 720 px lo schema lascia il posto all'elenco.
 
 ### TC-TL-26 · Racconto a scorrimento
 
@@ -910,7 +911,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 1. Toccare le cinque voci della barra in fondo.
 2. Nel menu toccare ogni voce; riaprirlo e chiuderlo con croce, Esc e tocco fuori.
 3. Nel menu spegnere e riaccendere «Animazioni».
-4. Fare scorrere di lato mete, classi, servizi inclusi, viaggio, autisti e recensioni; aprire i tre testi con «+».
+4. Fare scorrere di lato mete, classi, servizi inclusi, viaggio, autisti e recensioni; aprire i tre testi con «+». Raggiungere le righe con Tab e scorrerle con le frecce (TL-58).
 5. Ripetere senza JavaScript e a 1440 px.
 
 **Oracolo.** 1: «Quanto costa», flotta, richiesta guidata, chiamata, menu. 2: ogni voce chiude il menu e porta alla sua sezione; alla chiusura il fuoco torna su «Menu»; «Installa l'app» c'è solo quando il browser la permette. 3: stato uguale a quello dell'interruttore della testata. 4: nessun contenuto mancante, comandi alti almeno 44 px, nessuno scorrimento orizzontale della pagina. 5: senza JavaScript la testata mostra il suo menu e tutti i testi sono aperti; a 1440 px niente barra, niente «+» e pagina come prima. Nessun errore JS.

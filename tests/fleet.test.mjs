@@ -76,7 +76,7 @@ const COMMONS_PHOTOS = ['Mercedes-Benz Classe S', 'Bentley Flying Spur', 'Bentle
 
 test('TL-40: diciannove modelli con foto da Wikimedia Commons e licenza registrata', () => {
   const commons = source => {
-    assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+\/1280px-[^/?]+$/, source.image);
+    assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+\/960px-[^/?]+$/, source.image);
     assert.match(source.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, source.page);
   };
   for (const name of COMMONS_PHOTOS) {
@@ -112,7 +112,7 @@ test('TL-47: tre foto diverse per modello, una per i modelli senza altre foto ne
     assert.equal(car.photos.length, SINGLE_PHOTO.includes(car.name) ? 0 : TWO_PHOTOS.includes(car.name) ? 1 : 2, `${car.name}: foto aggiunte`);
     for (const source of [car, ...car.photos, car.alternate ?? car]) assert.doesNotMatch(source.image, NOT_BLACK, `${car.name}: auto non nera`);
     for (const source of car.photos) {
-      assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/1280px-\1$/, source.image);
+      assert.match(source.image, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\/960px-\1$/, source.image);
       assert.ok(decisions.includes(source.page), `${car.name}: licenza registrata`);
     }
     for (const { focus, zoom } of [car, ...car.photos]) {

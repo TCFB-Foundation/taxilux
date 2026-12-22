@@ -159,7 +159,7 @@ test('animazioni in risposta (TL-14): taxi, aereo, tabellone e biglietto decorat
 });
 
 test('cartelli lingua e «Animazioni» (TL-23): fuori dal menu, IT/EN, role=switch, nascosto senza JavaScript, scelta letta prima del disegno', () => {
-  for (const [language, label, current, other] of [['it', 'Animazioni', 'IT', '<a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>'], ['en', 'Animations', 'EN', '<a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a>']]) {
+  for (const [language, label, current, other] of [['it', 'Animazioni', 'IT', '<a href="en/" lang="en" hreflang="en" aria-label="EN, English">EN</a>'], ['en', 'Animations', 'EN', '<a href="../" lang="it" hreflang="it" aria-label="IT, Italiano">IT</a>']]) {
     const page = html[language];
     const header = page.match(/<header class="top[\s\S]*?<\/header>/)?.[0] ?? '';
     const nav = header.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -193,7 +193,7 @@ test('nuove sezioni (TL-19): solo cifre già nel RAD, IT/EN in parità, schema d
     assert.match(page, /class="figure-value">2011</);
     assert.match(page, /<svg class="coverage-map" viewBox="0 0 900 300" aria-hidden="true"/);
     assert.equal((page.match(/<ul class="coverage-list">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) ?? []).length, 7, `${language}: sette località anche come testo`);
-    assert.equal((page.match(/<div class="fare-details faq-list">[\s\S]*?<\/div>/)?.[0].match(/<details>/g) ?? []).length, 8, `${language}: otto domande`);
+    assert.equal((page.match(/<div class="fare-details faq-list">[\s\S]*?<\/div>/)?.[0].match(/<details name="faq">/g) ?? []).length, 5, `${language}: cinque domande, una aperta alla volta`);
   }
 });
 
@@ -383,4 +383,10 @@ test('TL-57: barra, menu e testi apribili del telefono in IT ed EN', () => {
   assert.match(css, /\n\.more \{ display: none; \}/);
   assert.ok(css.indexOf('.more-panel.is-closed') > css.indexOf('/* TL-57: sezioni corte sul telefono.'));
   assert.match(css, /:root:not\(\.js\) \.tab-menu \{ display: none; \}/);
+});
+
+test('TL-58: notizie tolte dalle domande frequenti ancora presenti altrove, righe che scorrono raggiungibili da tastiera', () => {
+  const facts = { it: ['trasportino chiuso', 'Greco, arabo, russo e ucraino', '<strong>Fattura</strong>'], en: ['closed carrier', 'Greek, Arabic, Russian and Ukrainian', '<strong>Invoice</strong>'] };
+  for (const language of ['it', 'en']) for (const fact of facts[language]) assert.ok(html[language].includes(fact), `${language}: ${fact}`);
+  assert.match(read('site.js'), /row\.scrollWidth > row\.clientWidth/);
 });

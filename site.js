@@ -657,6 +657,16 @@ for (const button of document.querySelectorAll(".more")) {
   button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
 }
 
+// TL-58: una riga che scorre di lato e non contiene comandi si raggiunge con Tab, così le frecce la fanno scorrere.
+if ("ResizeObserver" in globalThis) {
+  const rows = new ResizeObserver(entries => {
+    for (const { target: row } of entries) {
+      if (row.scrollWidth > row.clientWidth) row.tabIndex = 0; else row.removeAttribute("tabindex");
+    }
+  });
+  for (const row of document.querySelectorAll(".figures-list, .included .needs-grid, .journey-list, .drivers-grid, .reviews-grid")) rows.observe(row);
+}
+
 // TL-50: avviso senza rete, con il telefono che funziona anche senza dati.
 const offlineNote = document.querySelector(".offline-note p");
 if (offlineNote) {

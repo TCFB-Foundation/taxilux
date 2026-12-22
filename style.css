@@ -301,8 +301,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   /* Menu, lingua e «Chiama» sono nella barra e nel pannello: in testata restano logo e lingua. */
-  :root.js .top:has(~ .quick-bar) { flex-wrap: nowrap; min-height: 60px; padding-block: 6px; }
-  :root.js .top:has(~ .quick-bar) :is(nav, .motion-switch), :root.js .top:has(~ .quick-bar) .top-cta { display: none; }
+  :root.js .top-home { flex-wrap: nowrap; min-height: 60px; padding-block: 6px; }
+  :root.js .top-home :is(nav, .motion-switch), :root.js .top-home .top-cta { display: none; }
   .hero-actions .button-outline { display: none; }
 }
 
@@ -399,7 +399,15 @@ body { padding-top: env(safe-area-inset-top); }
 
 /* Domande frequenti (TL-19): stessi pannelli di «Quanto costa». */
 .faq { padding-block: clamp(64px, 8vw, 112px) 0; }
-.faq-list { max-width: 900px; }
+/* TL-58: un solo cartello con le domande che decidono la richiesta; se ne apre una alla volta. */
+.faq .faq-list { padding: 4px clamp(16px, 2.4vw, 28px); border: 0; border-radius: var(--raggio-cartello); background: var(--asfalto); }
+.faq .faq-list details:last-child { border-bottom: 0; }
+.faq .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 0; font-size: 1.3rem; list-style: none; }
+.faq .faq-list summary::-webkit-details-marker { display: none; }
+.faq .faq-list summary::after { content: "+"; flex: none; color: var(--giallo-segnale); font: 700 1.4rem/1 var(--font-insegna); transition: transform .25s; }
+.faq .faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq .faq-list p { margin-bottom: 14px; }
+@media (min-width: 960px) { .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; align-items: start; } }
 
 /* Politica aziendale e note legali (TL-54): documento su una pagina propria, articoli numerati e indice. */
 .legal { padding-block: clamp(32px, 5vw, 72px) clamp(64px, 8vw, 112px); }

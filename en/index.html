@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="TaxiLux">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" as="image" href="../assets/hero-s-class.jpg" media="(max-width: 899.98px)" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
   <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("taxilux-motion") === "reduce") document.documentElement.dataset.motion = "reduce"; } catch (e) {} if (document.documentElement.dataset.motion !== "reduce" && matchMedia("(min-width: 900px)").matches) document.documentElement.classList.add("motion");</script>
   <script defer src="../fleet.js"></script>
@@ -32,9 +33,9 @@
   <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="offline-note" role="status"><p hidden>You are offline: this is the saved copy. For a transfer call <a href="tel:+393509234138">+39 350 923 41 38</a></p></div>
-  <header class="top wrap">
+  <header class="top wrap top-home">
     <a class="wordmark" href="#" aria-label="TaxiLux home"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a>
-    <nav aria-label="Main navigation"><a href="#fares">Fares</a><a href="#fleet">Fleet</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a><span aria-current="true">EN</span></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animations</span></button></div>
+    <nav aria-label="Main navigation"><a href="#fares">Fares</a><a href="#fleet">Fleet</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><div class="plates"><div class="plate plate-lang" role="group" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="IT, Italiano">IT</a><span aria-current="true">EN</span></div><button type="button" class="plate motion-switch" id="motion-toggle" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="wave-on" d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path class="wave-off" d="M4 12h16"/></svg><span class="motion-switch-label">Animations</span></button></div>
     <a class="button button-call top-cta" href="tel:+393509234138"><span class="call-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="call-label">Call</span></a>
   </header>
   <main id="main">
@@ -257,14 +258,11 @@
     <section id="faq" class="wrap faq" aria-labelledby="faq-heading">
       <div class="section-head"><h2 id="faq-heading">Frequently asked questions<span>.</span></h2></div>
       <div class="fare-details faq-list">
-        <details><summary>What if my flight is delayed?</summary><p>The two free waiting hours start from your flight’s actual arrival, so a delay does not shorten them. When the two hours are over, the driver leaves the airport.</p></details>
-        <details><summary>Can I cancel?</summary><p>Yes, free of charge up to one hour before the journey.</p></details>
-        <details><summary>Is the fare per person?</summary><p>No. Fares from Turin Airport are per vehicle and per journey, within the vehicle’s capacity. Tolls and parking are not included and are agreed with the operator.</p></details>
-        <details><summary>Can I choose the vehicle?</summary><p>Mention your preferred model in the request. The vehicle for your transfer is confirmed by TaxiLux.</p></details>
-        <details><summary>How fast is an immediate ride?</summary><p>We state 30 minutes for the vehicle to arrive. Availability is confirmed by the operator.</p></details>
-        <details><summary>Can I travel with my pet?</summary><p>Yes, free of charge, in a closed carrier.</p></details>
-        <details><summary>Which languages do drivers speak?</summary><p>You can ask for a driver who speaks Italian, English or Spanish. Greek, Arabic, Russian and Ukrainian are available on request, depending on the driver.</p></details>
-        <details><summary>Can I pay by invoice?</summary><p>Yes, invoice payment is available to businesses and private customers. In the vehicle you can pay by card, Apple Pay or Google Pay; otherwise by bank transfer.</p></details>
+        <details name="faq"><summary>What if my flight is delayed?</summary><p>Nothing changes: the two free waiting hours start from your flight’s actual arrival. After that the driver leaves the airport.</p></details>
+        <details name="faq"><summary>Can I cancel?</summary><p>Yes, free of charge up to one hour before the journey.</p></details>
+        <details name="faq"><summary>Is the fare per person?</summary><p>No, it is per vehicle and per journey, within the vehicle’s capacity. Tolls and parking are agreed with the operator.</p></details>
+        <details name="faq"><summary>Can I choose the vehicle?</summary><p>Name it in the request: TaxiLux confirms the vehicle for your transfer.</p></details>
+        <details name="faq"><summary>How fast is an immediate ride?</summary><p>30 minutes for the vehicle to arrive, with availability confirmed by the operator.</p></details>
       </div>
     </section>
     <section id="contact" class="contact" aria-labelledby="contact-heading">
@@ -284,7 +282,7 @@
     </section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, back to top"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Turin, Italy</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. All rights reserved.</span> <a href="policy.html">Company policy and legal notes</a></p></footer>
-  <div class="quick-bar" role="group" aria-label="Quick actions">
+  <div class="quick-bar" role="navigation" aria-label="Quick actions">
     <a class="tab" href="#conditions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6.5a6 6 0 1 0 0 11M4 10.5h9M4 13.5h8"/></svg>Prices</a>
     <a class="tab" href="#fleet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>Cars</a>
     <a class="tab tab-main" href="#contact" data-request="bar">Request</a>
