@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.19.0 |
+| Riferimento | TL-RAD-ver1.20.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.19.0 |
+| Versione | 1.20.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 22/12/2026 | 1.17.0 | TL-51: SC-TL-08; UC-TL-02 con foto sfasate, nastro trascinabile e 26 modelli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.18.0 | TL-52: SC-TL-09; UC-TL-02 con 35 modelli, nove nuovi in Business e Comfort Class. | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | TL-53: SC-TL-10; TL-R06 e UC-TL-02 con classi riviste, Traverse 1–6 e 34 modelli. | Denis7Kom (DK) |
+| 22/12/2026 | 1.20.0 | TL-54: SC-TL-11, SC-TL-12; TL-R09, UC-TL-01, UC-TL-03 e UC-TL-04 con politica su pagina propria e home riordinata. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -146,7 +147,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). Classi di servizio scelte dal PM il 16/12/2026: First Class (1–2 passeggeri), Business Class (1–3), Comfort Class (1–4), Lounge Class (da 2 al massimo del veicolo), Special One · Group & Access (6–12); Express Explorer ed Econoline 3–6; Chevrolet Traverse 1–6 pur in Comfort Class (TL-53): la classe resta indicata 1–4 e 5 o 6 passeggeri si scelgono solo con quel modello. Ogni scheda mostra «Capienza: min–max passeggeri». | Alta | Media |
 | TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
 | TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata che spegne le animazioni e flussi utilizzabili da telefono. Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
-| TL-R09 | In fondo a ogni pagina il copyright («© 2026 TaxiLux Torino. Tutti i diritti riservati.») e un collegamento alla politica aziendale con note legali: prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, informativa privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche (TL-43). | Testo scritto su richiesta del PM, da rivedere con un legale; i dati societari obbligatori non sono ancora noti. |
+| TL-R09 | In fondo a ogni pagina il copyright («© 2026 TaxiLux Torino. Tutti i diritti riservati.») e un collegamento alla politica aziendale con note legali, un documento su una pagina propria (`politica.html`, `en/policy.html`) con data, indice e articoli numerati in tono formale (TL-54): prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, informativa privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche (TL-43). | Testo scritto su richiesta del PM, da rivedere con un legale; i dati societari obbligatori non sono ancora noti. |
 | TL-R10 | Una sezione di recensioni prima delle domande frequenti: sei schede con valutazione in stelle, citazione, nome abbreviato, tratta, classe e mese, con il cartello «Esempi» (TL-44). | Le recensioni sono d’esempio; nessun dato strutturato di recensione per i motori di ricerca. |
 
 ### 3.3 Requisiti non funzionali
@@ -179,6 +180,8 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-08 · Sfogliare la flotta con il mouse | Paolo, organizzatore di un congresso. | Paolo guarda la flotta dal computer. Le schede cambiano foto una dopo l'altra, non tutte insieme. Porta il mouse sul nastro: si ferma. Preme il tasto e trascina a sinistra, poi a destra, finché trova la Classe V; rilascia senza aprire nulla per errore. Toglie il mouse e il nastro riparte. | Con dito, rotella o tastiera il nastro si scorre come prima. Con «Animazioni» spento non scorre da solo ma si trascina. (TL-51) |
 | SC-TL-09 · Auto conosciuta per il cliente | Elena, organizzatrice di viaggi d'affari; Operatore. | Elena deve portare tre ospiti dall'aeroporto di Torino a Sestriere e cerca un'auto che conoscono. Apre la flotta, tocca «Business Class» e trova Mercedes-Benz Classe E nera, 1–3 passeggeri, con tre foto. Per un quarto ospite apre «Comfort Class» e vede Mercedes-Benz Classe C e Škoda Superb, 1–4 passeggeri. Tocca «Richiedi» sulla Škoda Superb: la richiesta si apre con modello e classe già scelti. | Se il modello non è disponibile l'Operatore propone un'auto della stessa classe. Postcondizione: il modello scelto è nel messaggio preparato. (TL-52) |
 | SC-TL-10 · Sei persone in Comfort | Ahmed, padre di una famiglia di sei persone; Operatore. | Ahmed vuole spendere il meno possibile da Torino aeroporto a Sestriere per sei persone. In «Comfort Class» la scheda Chevrolet Traverse dice «Capienza: 1–6 passeggeri», le altre 1–4. Tocca «Richiedi» sul Traverse: il modello è già scelto e nel campo passeggeri può indicare 6. | Scegliendo solo la classe Comfort il campo arriva a 4. Spazio per i bagagli e disponibilità li conferma l'Operatore. Postcondizione: modello e 6 passeggeri nel messaggio preparato. (TL-53) |
+| SC-TL-11 · Dal prezzo alla richiesta | Laura, sciatrice arrivata per la prima volta sul sito; Operatore. | Laura legge nel primo schermo «Da €90 per veicolo, non per persona», scorre, vede le auto e subito dopo «Quanto costa». Sceglie Sestriere e First Class: €469, di cui €65,48 alla prenotazione. Preme «Richiedi un transfer per Sestriere»: la richiesta si apre al passo Invio con meta, classe e prezzo già scritti. Aggiunge data e passeggeri e apre WhatsApp. | Può tornare indietro e cambiare classe. Postcondizione: il messaggio contiene Sestriere, First Class e €469; lo invia Laura. (TL-54) |
+| SC-TL-12 · Leggere la politica come documento | Paolo, responsabile acquisti di un'azienda; Operatore. | Paolo deve allegare le condizioni del servizio a una pratica. In fondo alla home preme «Politica aziendale e note legali» e apre una pagina separata con data, indice e 13 articoli numerati. Dall'indice va all'articolo 4, legge il punto 4.1 sulla cancellazione, stampa la pagina e torna al sito. | In inglese lo stesso documento, con gli stessi numeri. Postcondizione: Paolo può citare un punto preciso, ad esempio 4.1. (TL-54) |
 
 #### 3.4.2 Casi d'uso
 
@@ -212,7 +215,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flussi alternativi*
 
 - **1.a1 · Richiesta con modello.** Il Visitatore attiva **Richiedi** su una scheda della flotta. Il Sistema apre la richiesta guidata al passo Meta con il modello e la sua classe già scelti; dopo la meta passa a Invio e il messaggio riporta "Modello preferito: `<modello>`" (TL-49, scenario SC-TL-05). Se poi il Visitatore sceglie un'altra classe, il modello esce dal messaggio. **WhatsApp** sulla scheda apre invece subito la chat con il modello nel campo "Modello preferito".
-- **1.a2 · Richiesta dalle tariffe.** Il Visitatore attiva **Richiedi un transfer** nella sezione «Prima di partire» (EN «Before you travel»). Il Sistema apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
+- **1.a2 · Richiesta dal calcolo del prezzo.** Il Visitatore attiva **Richiedi un transfer** nella sezione «Quanto costa» (EN «What it costs»). Il Sistema apre la richiesta guidata al passo Invio con la meta e la classe scelte nel calcolo e lo stesso prezzo (TL-54, scenario SC-TL-11). Senza JavaScript il collegamento apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
 - **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo o, sul telefono, nella barra in fondo. Il Sistema apre la richiesta guidata al passo Meta: sei mete con il prezzo «da» e il collegamento WhatsApp per un'altra meta (TL-49, scenario SC-TL-06). Prosegue come 1.a4. Senza JavaScript il collegamento porta alla sezione Contatti.
 - **1.a4 · Richiesta in tre passi dalla mappa.** Il Visitatore sceglie una fermata sulla mappa delle tariffe (sul telefono, una riga del tabellone), poi la classe dell'auto, poi, se vuole, data, orario e passeggeri (al massimo quelli della classe o del modello), poi il canale. Il Sistema compone il messaggio con partenza, destinazione, classe, prezzo, acconto e saldo (TL-35) e con data, orario e passeggeri indicati; le voci vuote restano da completare. Una data passata non entra nel messaggio e compare «Scegli una data da oggi in poi.» (TL-49). **Indietro** riporta al passo precedente; **Annulla**, Esc e, sul telefono, la croce in alto chiudono il pannello. Sotto 900 px il pannello è a tutto schermo; da 900 px sta accanto alla mappa, oppure al centro dello schermo se si apre da una scheda. Senza JavaScript il pannello non compare e restano gli altri canali. Sequenza in [SD-TL-06](diagrams/SD-TL-06.md).
 
@@ -273,6 +276,10 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 2. Il Sistema apre la pagina iniziale nell'altra lingua, con testi, messaggi di contatto e filtri nella lingua scelta.
 3. Il Visitatore legge le stesse sezioni (servizi, flotta, tariffe, esigenze, autisti, contatti).
 
+*Flussi alternativi*
+
+- **1.a1 · Politica aziendale (TL-54).** Dal piè di pagina il Visitatore apre la politica aziendale nella lingua corrente, si sposta tra gli articoli con l'indice, passa allo stesso documento nell'altra lingua con «IT | EN» e torna alla home con **Torna al sito** (scenario SC-TL-12).
+
 *Note.* Le ancore delle sezioni sono localizzate (es. `#tariffe` e `#fares`). Il cambio lingua porta all'inizio della pagina.
 
 **UC-TL-04 · Consultare la tariffa aeroportuale**
@@ -294,10 +301,10 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 
 1. Il Visitatore legge la mappa delle tariffe nel primo schermo, oppure la raggiunge con **Tariffe** dalla navigazione.
 2. Il Sistema mostra le sei mete con il prezzo «da» (Torino €90, Sauze d’Oulx €249, Sestriere €302, Breuil-Cervinia €302, Montgenèvre €317, Serre Chevalier La Salle-les-Alpes €433), l'importo minimo €65,48 e l'acconto €65,48 detratto dal totale (TL-35).
-3. Il Visitatore sceglie in **Prima di partire** meta e classe: il Sistema ricalcola prezzo, acconto e saldo (Torino e Business Class di serie: €100, €65,48, €34,52; Sestriere e First Class: €469, €65,48, €403,52).
-3.b Il Visitatore legge in **Prima di partire** pedaggi, spese e metodi di pagamento.
+3. Il Visitatore sceglie in **Quanto costa** meta e classe: il Sistema ricalcola prezzo, acconto e saldo (Torino e Business Class di serie: €100, €65,48, €34,52; Sestriere e First Class: €469, €65,48, €403,52).
+3.b Il Visitatore legge in **Quanto costa** pedaggi, spese e metodi di pagamento.
 4. Il Visitatore legge in **Inclusi, senza supplemento** attesa gratuita di due ore dall'arrivo effettivo, cancellazione gratuita fino a un'ora prima e servizi inclusi.
-5. Il Visitatore sceglie una fermata e prosegue con UC-TL-01 (1.a4), oppure attiva **Richiedi un transfer** e prosegue con UC-TL-01 (1.a2).
+5. Il Visitatore sceglie una fermata e prosegue con UC-TL-01 (1.a4), oppure attiva **Richiedi un transfer** sotto il calcolo e prosegue con UC-TL-01 (1.a2).
 
 *Flussi alternativi*
 
@@ -358,7 +365,7 @@ Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 
 #### 3.4.5 Interfaccia utente
 
-**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo con la mappa delle tariffe) → Come si prenota → Inclusi, senza supplemento → Servizi → Flotta (filtri, binario di schede) → Prima di partire → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua. Dalla mappa, da «Richiedi un transfer» e dalle schede parte la richiesta in tre passi (TL-49).
+**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo con la mappa delle tariffe) → In numeri → Flotta (filtri, binario di schede) → Quanto costa → Come si prenota → Inclusi, senza supplemento → Dall'atterraggio alla meta → Servizi → Torino e Milano → Autisti → Recensioni → Domande frequenti → Contatti (TL-54); dal piè di pagina si apre la politica aziendale, su una pagina propria; dalla navigazione si raggiunge ogni sezione e il cambio lingua. Dalla mappa, da «Richiedi un transfer» e dalle schede parte la richiesta in tre passi (TL-49).
 
 **Mockup.** Le immagini sono catture del sito dopo il redesign v2 (TL-10…TL-12), a 390 × 844 px salvo TL-MU-09 (1440 × 900 px), con «riduci movimento» attivo. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva. Il disegno di partenza è nel file Figma «TaxiLux — Redesign 2026» (variante A «Segnaletica 2.0»).
 

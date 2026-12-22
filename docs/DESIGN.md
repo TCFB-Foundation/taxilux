@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.23.0 |
+| Riferimento | TL-DSN-ver1.24.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.23.0 |
+| Versione | 1.24.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -58,6 +58,7 @@
 | 22/12/2026 | 1.21.0 | Foto sfasate e nastro trascinabile (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.22.0 | Ordine di «Tutti» con 35 modelli (TL-52). | Denis7Kom (DK) |
 | 22/12/2026 | 1.23.0 | Ordine di «Tutti» con 34 modelli (TL-53). | Denis7Kom (DK) |
+| 22/12/2026 | 1.24.0 | Ordine della home e pagina della politica (TL-54). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -100,12 +101,12 @@ Il 16/12/2026 il PM ha scelto la variante A «Segnaletica 2.0» tra quattro dire
 | Ordine | Sezione | Note |
 |---|---|---|
 | 1 | Apertura (`#tariffe` / `#fares`) | Titolo, testo, due azioni e mappa delle linee dall'aeroporto di Torino. Le sei tariffe restano in HTML; la mappa è solo disposizione CSS. |
-| 2 | Come si prenota | Tre passi reali: meta e modello, richiesta, conferma con acconto. |
-| 3 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
-| 4 | Servizi | Quattro servizi. |
-| 5 | Flotta | Foto Classe S senza credito, filtro per cinque classi e nastro di schede «targa». |
-| 6 | Prima di partire | Calcolo di acconto e saldo per meta, condizioni da concordare apribili, modi di pagamento da scegliere, richiesta via email con la meta. |
-| 7 | Autisti | Quattro profili. |
+| 2 | In numeri | Cinque cifre subito sotto l'apertura: fanno da garanzia (TL-54). |
+| 3 | Flotta | Foto Classe S senza credito, filtro per cinque classi e nastro di schede «targa». |
+| 4 | Quanto costa | Calcolo di acconto e saldo per meta e classe, condizioni da concordare apribili, modi di pagamento; il pulsante apre la richiesta già compilata. |
+| 5 | Come si prenota | Tre passi reali e pulsante della richiesta. |
+| 6 | Inclusi, senza supplemento | Cartello giallo con sei voci e pittogrammi; nota completa sull'attesa in aeroporto. |
+| 7 | Dall'atterraggio alla meta, Servizi, Torino e Milano, Autisti, Recensioni, Domande frequenti | Dettagli per chi vuole approfondire. |
 | 8 | Contatti | Cartello giallo con bordo interno scuro; azioni scure, focus scuro. |
 
 | Larghezza | Mappa |
@@ -149,7 +150,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Ordine di «Tutti» (TL-34).** In «Tutti» le schede sono mescolate a ogni apertura e due schede vicine non sono mai della stessa classe (`mixedOrder` in `fleet.js`): il nastro mostra subito la varietà della flotta invece di cinque First Class di fila. I filtri per classe mostrano le stesse schede nello stesso ordine mescolato. Dal TL-52 i modelli Business sono più dei First: due Business possono stare vicine, mai tre; lo stesso vale per i Comfort, più numerosi di Lounge e Special One insieme. Dal TL-47 le prime schede (15 dal TL-53) sono First Class e Business Class, poi vengono Comfort, Lounge e Special One.
 
-**Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Prima di partire» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
+**Prezzi per classe (TL-35).** Nessun riquadro nuovo pesante: le classi della richiesta sono righe con nome, descrizione e capienza a sinistra e prezzo giallo a destra, in una griglia fissa; la classe scelta diventa bianca con un segno ✓. Al passo Invio tre riquadri (prezzo del transfer in giallo, acconto, saldo) accanto al biglietto, che ora ha il timbro «Richiesta». «Quanto costa» aggiunge le scelte di classe sotto le mete; ogni scelta mostra il proprio prezzo. Cifre tabellari per non far saltare il testo; quando un prezzo cambia, una dissolvenza di 0,3 s, nulla con «Animazioni» spento. Nessun coefficiente o formula mostrati al cliente.
 
 **Rimessa notturna (TL-36).** Direzione A scelta dal PM tra tre proposte (rimessa, tabellone partenze, corsie per classe). Le schede a targa restano. Intorno: pavimento d'asfalto con tre luci dal soffitto; filtri tratteggiati in maiuscolo condensato come segnaletica a terra (fino a TL-40 con il numero di modelli; quello scelto diventa giallo pieno); ogni scheda sta in uno stallo con linee laterali condivise (gap 24 px, linee a 12 px) e il numero P01… in alto, fermaruota giallo sotto; il passaggio del mouse ingrandisce la foto e accende il fermaruota invece di ingrandire la scheda (le linee dello stallo appartengono alla scheda). Il nastro avanzava a 220 px/s fino allo stallo successivo e sostava 1,4 s; dal TL-41, su richiesta del PM, scorre di nuovo continuo a 70 px/s e si ferma solo al passaggio del mouse, al tocco o con il fuoco; con «Animazioni» spento è fermo. Il numero dello stallo resta con il modello anche filtrando. Sotto, l'uscita «→ Uscita · Richiedi un transfer →» porta ai contatti.
 
@@ -165,7 +166,7 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Icona dell'app (TL-42).** Le icone dell'app nascono da `favicon.svg`: la sagoma dorata #c19b51 della Mole su fondo #111110. Versione 192 e 512 con angoli arrotondati; versione maskable a fondo pieno con la sagoma al 62 % (resta dentro la zona sicura del cerchio); icona Apple 180 a fondo pieno con la sagoma all'82 %. L'app si apre a schermo intero con barra e fondo #111110, lo stesso nero della pagina.
 
-**Politica aziendale e piè di pagina (TL-43).** La politica usa lo stesso schema delle domande frequenti: titolo grande con punto giallo e sommario a destra, poi 13 capitoli apribili con il triangolo (summary in Barlow Condensed 1,5 rem), testo a 17 px in grigio cartello con righe di 62 caratteri al massimo, elenchi puntati per l’informativa privacy, collegamenti in giallo segnale. Il piè di pagina va a capo su schermi stretti: logo, «TaxiLux · Torino, Italia» e una riga con copyright e collegamento sottolineato.
+**Politica aziendale e piè di pagina (TL-43, TL-54).** La politica è un documento su una pagina propria: testata ridotta (logo, «Torna al sito», «IT | EN»), titolo, data, indice fisso a sinistra e 13 articoli numerati con righe di 70 caratteri al massimo; sotto 900 px l'indice sta sopra il testo. Testo bianco, numeri in grigio cartello, collegamenti in giallo segnale; in stampa nero su bianco, senza testata e indice. Il piè di pagina va a capo su schermi stretti: logo, «TaxiLux · Torino, Italia» e una riga con copyright e collegamento sottolineato.
 
 **Recensioni (TL-44).** Sei schede scure (asfalto) in griglia 3/2/1 colonne con bordo superiore giallo segnale, come biglietti: in alto cinque stelle (gialle quelle date, asfalto chiaro le altre; per lo screen reader «5 stelle su 5»), la citazione in Barlow Condensed 500 a 1,25 rem, in fondo sotto una linea tratteggiata nome in bianco e tratta, classe e mese in grigio cartello. Accanto al sommario un piccolo cartello «Esempi» con bordo giallo.
 
@@ -175,13 +176,13 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Ingressi di sezione (TL-26).** Una volta, quando la sezione entra nello schermo. Autisti: ogni scheda arriva come un timbro, da 1,35 volte e inclinata di 6°, e si posa con un rimbalzo (back.out, 0,45 s, una ogni 0,22 s). Servizi: le schede cadono da 140 px più in alto e rimbalzano sul fondo (bounce.out, 0,9 s, una ogni 0,14 s). Inclusi: partono attenuate (opacità 0,35) e si accendono nell'ordine di lettura, una ogni 0,18 s; la scheda appena raggiunta diventa bianca per 0,45 s, come sotto un cursore che passa. Ogni ingresso finisce entro 2 s; con l'interruttore spento non c'è.
 
-**Prima di partire (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
+**Quanto costa (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
 
 **Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, dal TL-49 apre la richiesta guidata) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
 
 **Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
 
-**Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
+**Nuove sezioni (TL-19).** Ordine della pagina fino al TL-53 (dal TL-54 vale la tabella sopra): tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Quanto costa»), contatti.
 
 **Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo sale di 16 px e la sua fermata diventa gialla; il testo resta sempre a piena opacità, per il contrasto (WCAG 1.4.3). Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
 

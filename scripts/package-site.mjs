@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 if (!process.argv[2]) throw new Error('Usage: node scripts/package-site.mjs <new-output-directory>');
 const destination = resolve(process.argv[2]);
 const files = [
-  'index.html', 'en/index.html', 'style.css', 'fleet.js', 'pricing.js', 'site.js', 'booking.js', 'images.js', 'request-flow.js', 'motion.js', 'sky.js', 'trunk.js', 'vendor/rapier/rapier2d-compat.mjs', 'vendor/rapier/LICENSE', 'vendor/rapier/README.md', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/gsap/README.md',
+  'index.html', 'en/index.html', 'politica.html', 'en/policy.html', 'style.css', 'fleet.js', 'pricing.js', 'site.js', 'booking.js', 'images.js', 'request-flow.js', 'motion.js', 'sky.js', 'trunk.js', 'vendor/rapier/rapier2d-compat.mjs', 'vendor/rapier/LICENSE', 'vendor/rapier/README.md', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/gsap/README.md',
   'manifest.webmanifest', 'en/manifest.webmanifest', 'sw.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png',
   'assets/screenshots/home-it.jpg', 'assets/screenshots/request-it.jpg', 'assets/screenshots/wide-it.jpg',

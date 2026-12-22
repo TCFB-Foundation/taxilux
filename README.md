@@ -9,6 +9,7 @@ Sito pubblico: https://tcfb-foundation.github.io/taxilux/ · Documentazione di p
 | Percorso | Contenuto |
 |---|---|
 | `index.html`, `en/index.html` | Pagine IT ed EN, con gli stessi ID e le stesse sezioni |
+| `politica.html`, `en/policy.html` | Politica aziendale e note legali, stessi articoli in IT ed EN |
 | `style.css` | Token del redesign v2 «Segnaletica», mappa, tabellone, sezioni |
 | `fleet.js` | Dati della flotta: 34 modelli, classi, fonti delle foto e ordine mescolato di «Tutti» |
 | `pricing.js` | Sistema tariffario: tariffe base, coefficienti di classe, minimo, acconto, calcolo e formato degli importi (TL-35) |

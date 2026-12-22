@@ -316,7 +316,8 @@ body { padding-top: env(safe-area-inset-top); }
 @media (max-width: 720px) { .install { grid-template-columns: auto minmax(0, 1fr); } .install .button { grid-column: 1 / -1; } }
 
 /* Come si prenota: tre passi reali, collegati da un tratto di linea */
-.steps { padding-block: 0 clamp(64px, 8vw, 112px); }
+.steps { padding-block: clamp(64px, 8vw, 120px) clamp(64px, 8vw, 112px); }
+.steps-action { margin-top: 32px; }
 .steps-list { counter-reset: passo; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
 .steps-list li { counter-increment: passo; padding-top: 22px; border-top: 8px solid var(--giallo-segnale); }
 .steps-list li::before { content: counter(passo); display: block; margin-bottom: 8px; color: var(--giallo-segnale); font: 700 3rem/1 var(--font-insegna); }
@@ -367,19 +368,42 @@ body { padding-top: env(safe-area-inset-top); }
 .coverage-list strong { display: block; font-weight: 600; }
 .coverage-list span { color: var(--grigio-cartello); font-size: .95rem; }
 
-/* Domande frequenti (TL-19): stessi pannelli di «Prima di partire». */
+/* Domande frequenti (TL-19): stessi pannelli di «Quanto costa». */
 .faq { padding-block: clamp(64px, 8vw, 112px) 0; }
 .faq-list { max-width: 900px; }
 
-/* Politica aziendale e note legali (TL-43): capitoli apribili come le domande frequenti, testo a misura di lettura. */
-.policy { padding-block: clamp(64px, 8vw, 112px); }
-.policy .section-head p { max-width: 62ch; color: var(--grigio-cartello); }
-.policy-list { max-width: 900px; }
-.policy-list ul { max-width: 62ch; margin: 0 0 18px; padding-inline-start: 1.2em; color: var(--grigio-cartello); }
-.policy-list li { margin-block: 0 10px; }
-.policy-list strong { color: var(--bianco); font-weight: 600; }
-.policy-list a { color: var(--giallo-segnale); }
-.policy-list code { font-size: .9em; }
+/* Politica aziendale e note legali (TL-54): documento su una pagina propria, articoli numerati e indice. */
+.legal { padding-block: clamp(32px, 5vw, 72px) clamp(64px, 8vw, 112px); }
+.legal-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.legal-back:hover { color: var(--giallo-segnale); }
+.legal-head { padding-bottom: 32px; border-bottom: 1px solid var(--asfalto-chiaro); }
+.legal-head h1 { max-width: 20ch; margin: 0 0 20px; font-size: clamp(2.5rem, 5vw, 4.5rem); text-wrap: balance; }
+.legal-head p { margin: 4px 0 0; color: var(--grigio-cartello); }
+.legal-body { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 70ch); gap: 32px clamp(32px, 6vw, 96px); align-items: start; padding-top: 40px; }
+.legal-body h2 { font-size: 1.6rem; line-height: 1.15; letter-spacing: 0; }
+.legal-index { position: sticky; top: 24px; }
+.legal-index ol { margin: 12px 0 0; padding-inline-start: 1.7em; color: var(--grigio-cartello); }
+.legal-index a { display: block; padding-block: 5px; line-height: 1.35; }
+.legal-index a:hover { color: var(--giallo-segnale); }
+.legal-article { scroll-margin-top: 24px; }
+.legal-article + .legal-article { margin-top: 40px; }
+.legal-article p { position: relative; margin: 14px 0 0; padding-inline-start: 3.2em; line-height: 1.6; }
+.legal-number { position: absolute; inset-inline-start: 0; color: var(--grigio-cartello); font-variant-numeric: tabular-nums; }
+.legal-article a { color: var(--giallo-segnale); text-decoration: underline; text-underline-offset: 3px; }
+.legal-article code { font-size: .9em; }
+.legal-page .footer { min-height: 0; }
+@media (max-width: 900px) {
+  .legal-body { grid-template-columns: minmax(0, 1fr); }
+  .legal-index { position: static; }
+  .legal-index a { padding-block: 10px; }
+}
+@media (max-width: 720px) { .legal-page .top { flex-wrap: nowrap; } .legal-article p { padding-inline-start: 2.7em; } }
+@media print {
+  .legal-page { background: #fff; color: #000; font-size: 11pt; }
+  .legal-page :is(.top, .footer, .skip, .legal-index) { display: none; }
+  .legal-page .legal-body { display: block; }
+  .legal-page :is(p, a, .legal-number) { color: #000; }
+}
 
 /* Bagagliaio con la fisica (TL-22): tela in un riquadro scuro come il vano di carico; solo con JavaScript e
    con l'interruttore acceso. Prima che Rapier sia pronto resta il riquadro vuoto. */
@@ -499,7 +523,7 @@ body { padding-top: env(safe-area-inset-top); }
 .fare-details summary { padding: 16px 0; cursor: pointer; font: 600 1.5rem/1.2 var(--font-insegna); }
 .fare-details p { max-width: 62ch; margin: 0 0 18px; color: var(--grigio-cartello); }
 
-/* «Prima di partire» interattivo (TL-25): a sinistra la meta divide il prezzo in acconto e saldo su una barra;
+/* «Quanto costa» interattivo (TL-25): a sinistra la meta divide il prezzo in acconto e saldo su una barra;
    a destra le condizioni da concordare si aprono come cartelli e il modo di pagamento si sceglie. */
 .planner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .planner-destinations, .planner-classes { margin: 0; padding: 0; border: 0; }

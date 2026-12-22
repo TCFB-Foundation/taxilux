@@ -48,7 +48,7 @@ La **Facade** (facciata) è un oggetto che offre un solo punto d'ingresso a un i
 
 ## Nel progetto
 
-Le schede della flotta, la sezione «Prima di partire», la sezione Contatti e la richiesta in tre passi hanno bisogno di un collegamento di contatto in lingua italiana o inglese. `bookingLinks.build(channel, { locale, model, pickup, destination, price })` in `booking.js` è la Facade: riceve il canale e i pochi dati disponibili e restituisce il collegamento pronto, oppure `null` se il canale è sconosciuto. Non invia nulla e non calcola prezzi o disponibilità.
+Le schede della flotta, la sezione «Quanto costa», la sezione Contatti e la richiesta in tre passi hanno bisogno di un collegamento di contatto in lingua italiana o inglese. `bookingLinks.build(channel, { locale, model, pickup, destination, price })` in `booking.js` è la Facade: riceve il canale e i pochi dati disponibili e restituisce il collegamento pronto, oppure `null` se il canale è sconosciuto. Non invia nulla e non calcola prezzi o disponibilità.
 
 Esempio: la scheda del Mercedes-Benz Sprinter chiama `build("email", { locale: "it", model: "Mercedes-Benz Sprinter" })` e ottiene un `mailto:` con oggetto «Richiesta transfer TaxiLux — Mercedes-Benz Sprinter» e il modello nel campo «Modello preferito». Gli altri campi restano vuoti perché li compila il visitatore.
 

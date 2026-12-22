@@ -4,15 +4,15 @@
 |---|---|
 | ID | NP-TL-01 |
 | Tipo | Navigazione |
-| Versione | 2.0 |
-| Data | 16/12/2026 |
+| Versione | 2.1 |
+| Data | 22/12/2026 |
 | Autori | Denis7Kom (DK) |
 | In riferimento a | RAD 3.4.5 |
-| Codice corrispondente | `index.html`, `en/index.html` |
+| Codice corrispondente | `index.html`, `en/index.html`, `politica.html`, `en/policy.html` |
 
 ```mermaid
 flowchart TB
-  Home[Home: primo schermo con la mappa delle tariffe] --> Passi[Come si prenota]
+  Home[Home: primo schermo con la mappa delle tariffe] --> Numeri[In numeri]
   Home --> Servizi
   Home --> Flotta
   Home --> Contatti
@@ -20,19 +20,23 @@ flowchart TB
   Home --> Fermata[Fermata della mappa o riga del tabellone]
   Fermata --> Auto[Passo Auto: classe]
   Auto --> Invio[Passo Invio: WhatsApp, email, telefono]
-  Passi --> Inclusi[Inclusi, senza supplemento]
-  Inclusi --> Servizi
-  Servizi --> Flotta
+  Numeri --> Flotta
   Flotta --> Filtro[Filtro di classe]
   Filtro --> Scheda[Scheda del modello]
-  Scheda --> Email[Email con il modello]
-  Flotta --> Prima[Prima di partire]
-  Prima --> EmailT[Email con partenza Aeroporto di Torino]
-  Prima --> Autisti[I nostri autisti]
+  Scheda --> Meta[Passo Meta con il modello]
+  Meta --> Invio
+  Flotta --> Prima[Quanto costa]
+  Prima -->|Richiedi un transfer| Invio
+  Prima --> Passi[Come si prenota]
+  Passi --> Inclusi[Inclusi, senza supplemento]
+  Inclusi --> Servizi
+  Servizi --> Autisti[I nostri autisti]
   Autisti --> Contatti
   Contatti --> Tel[Telefono]
   Contatti --> WA[WhatsApp]
   Contatti --> EmailC[Email]
+  Contatti --> Politica[Politica aziendale: pagina propria]
+  Politica -->|Torna al sito| Home
 ```
 
 Ogni nodo corrisponde a una sezione o a un collegamento delle pagine. Le schermate sono i mockup TL-MU-01…10 del RAD.

@@ -46,6 +46,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Flotta: le foto delle schede cambiano in momenti diversi; il nastro si trascina con il mouse e i pulsanti rispondono su tutto l'anello; tolti Changan CS95 e BYD Destroyer 05 (26 modelli) e la foto di un vecchio Ford Econoline; Audi A7 passa in Business Class (TL-51).
 - Flotta: nove modelli nuovi (35 in tutto). In Business Class Mercedes-Benz Classe E, Genesis G80, Range Rover Sport e Tesla Model X; in Comfort Class Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3, BYD Seal e Lexus ES (TL-52).
 - Flotta: Hongqi H5 ed EXEED VX passano in Comfort Class, Lexus ES in Business Class; Chevrolet Traverse porta fino a 6 passeggeri; tolta BMW iX (34 modelli, TL-53).
+- Politica aziendale e note legali su una pagina propria (`politica.html`, `en/policy.html`) come documento con indice e articoli numerati; home riordinata con auto e prezzo in alto, «Prima di partire» diventa «Quanto costa» e il suo pulsante apre la richiesta già compilata (TL-54).
 
 ### Documenti e test
 

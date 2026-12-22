@@ -425,7 +425,7 @@ if (request) {
     beside = fromHero;
     dispatch(action);
   }
-  startRequest = (element, { model, vehicleClass } = {}) => openFrom(element, element.dataset.request === "hero", { type: "start", model, vehicleClass });
+  startRequest = (element, { model, vehicleClass, route } = {}) => openFrom(element, element.dataset.request === "hero", { type: "start", model, vehicleClass, route });
   for (const link of document.querySelectorAll("[data-request]")) {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -480,7 +480,7 @@ if (request) {
   request.addEventListener("cancel", event => { event.preventDefault(); dispatch({ type: "reset" }); });
 }
 
-// «Prima di partire» (TL-25, classi TL-35): meta e classe danno il prezzo da pricing.js, diviso in acconto e
+// «Quanto costa» (TL-25, classi TL-35): meta e classe danno il prezzo da pricing.js, diviso in acconto e
 // saldo; le scelte mostrano il prezzo di ogni meta per la classe scelta e di ogni classe per la meta scelta.
 // Senza JavaScript resta visibile tutto, con Torino e Business Class come esempio.
 const planner = document.querySelector(".planner");
@@ -510,6 +510,13 @@ if (planner) {
       request.href = bookingLinks.build("email", { locale, pickup: english ? "Turin Airport" : "Aeroporto di Torino", destination: routeName(route), vehicleClass: classes[classId], fare: split });
     }
   }
+  // TL-54: il pulsante apre la richiesta guidata con meta e classe scelte qui; senza JavaScript resta l'email.
+  request?.addEventListener("click", event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const chosen = name => planner.querySelector(`input[name="planner-${name}"]:checked`).value;
+    startRequest(request, { route: chosen("destination"), vehicleClass: chosen("class") });
+  });
   planner.addEventListener("change", event => { if (event.target.name === "planner-destination" || event.target.name === "planner-class") showFare(); });
   for (const toggle of planner.querySelectorAll(".toggle")) {
     const panel = document.getElementById(toggle.getAttribute("aria-controls"));

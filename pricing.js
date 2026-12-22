@@ -2,7 +2,7 @@
 
 // Sistema tariffario (TL-35). Unica fonte di tariffe base, coefficienti di classe, prezzo minimo, acconto,
 // calcolo del prezzo, divisione in acconto e saldo e formato degli importi. Non legge il DOM: lo usano la
-// mappa delle mete, la richiesta in tre passi, il biglietto, «Prima di partire» e i messaggi.
+// mappa delle mete, la richiesta in tre passi, il biglietto, «Quanto costa» e i messaggi.
 //
 // Prezzo per veicolo e per viaggio, mai per passeggero. Business Class è la classe base (100 %).
 // Tutto in centesimi interi: prezzo = arrotondamento all'euro (0,5 verso l'alto) di base × coefficiente,
