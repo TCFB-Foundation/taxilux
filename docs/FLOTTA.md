@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.2.3 |
+| Riferimento | TL-FLT-ver1.3.0 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.2.3 |
+| Versione | 1.3.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -24,6 +24,7 @@
 | 16/12/2026 | 1.2.1 | Origine delle foto delle schede (TL-40). | Denis7Kom (DK) |
 | 21/12/2026 | 1.2.2 | Tre foto per modello (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.2.3 | Bentley Flying Spur bianca (TL-48). | Denis7Kom (DK) |
+| 22/12/2026 | 1.3.0 | Nove modelli nuovi con posti e fonti (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -73,7 +74,16 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Volkswagen Crafter | Da confermare | Da confermare | [Esempio di allestimento](https://www.volkswagen.com.au/idhub/content/dam/onehub_pkw/importers/au/pdfs/commercial-vehicles/VW_Crafter%20Minibus_VWCCRABUSMY21_Brochure_APRIL21_FA3.pdf#page=11) |
 | Ford Econoline Conversion Van | Da confermare | Da confermare | [Esempio di allestimento](https://conversionvanland.com/used-van/sb186208/) |
 | Zeekr 009 | 6 | 5 | [Scheda di riferimento](https://www.datocms-assets.com/130529/1771919710-zeekr-009-brochure_2026.pdf#page=14) |
+| Mercedes-Benz Classe E | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/mercedes-benz/e-class/2025/sedan/features-specs) |
+| Lexus ES | 5 | 4 | [Scheda di riferimento](https://edmunds.com/lexus/es/2025/st-402038800/features-specs) |
+| Genesis G80 | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/genesis/g80/2025/features-specs) |
+| Range Rover Sport | 5 | 4 | [Scheda di riferimento](https://edmunds.com/land-rover/range-rover-sport/2025/features-specs) |
+| Tesla Model X | 5 | 4 | [Scheda di riferimento](https://www.tesla.com/ownersmanual/modelx/en_mo/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html) |
+| Mercedes-Benz Classe C | 5 | 4 | [Scheda di riferimento](https://edmunds.com/mercedes-benz/c-class/2025/features-specs) |
+| Škoda Superb | 5 | 4 | [Scheda di riferimento](https://auto-data.net/en/skoda-superb-iv-1.5-tsi-150hp-mild-hybrid-dsg-51304) |
+| Tesla Model 3 | 5 | 4 | [Scheda di riferimento](https://ev-database.org/car/3403/Tesla-Model-3-RWD) |
+| BYD Seal | 5 | 4 | [Scheda di riferimento](https://ev-database.org/car/3515/BYD-SEAL-825-kWh-RWD-Design) |
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, e Ford Econoline, che ne ha due (TL-51). Le aggiunte vengono da Wikimedia Commons.
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche; i nove modelli aggiunti con TL-52 da Wikimedia Commons. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, Ford Econoline (TL-51) e Škoda Superb (TL-52), che ne hanno due. Le aggiunte vengono da Wikimedia Commons.

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.12.0 |
+| Riferimento | TL-SDD-ver1.13.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 22/12/2026 | 1.10.0 | `requestFlow`: azioni `start` e `setDetails`, stato con modello, data, orario e passeggeri; pannello `<dialog>` (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.11.0 | App installabile: riquadro di installazione, avviso senza rete, scorciatoie e schermate (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.12.0 | Trascinamento del nastro e catalogo di 26 modelli (TL-51). | Denis7Kom (DK) |
+| 22/12/2026 | 1.13.0 | Catalogo di 35 modelli e `mixedOrder` con classi numerose (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -217,7 +218,7 @@ Il diagramma ER non è presente: il sito non ha database e i dati sono file vers
 
 Si versionano soltanto dati editoriali e fonti. Il sito non memorizza dati del visitatore: niente cookie, database o riferimenti a viaggi, email o numeri dei clienti. L'operatore gestisce i contatti fuori dall'applicazione.
 
-**FleetVehicle** (`fleet.js`, array `fleet`, 26 elementi; `mixedOrder(list, random)` dà l'ordine di «Tutti», TL-34, con le classi di `premiumClasses` in testa, TL-47). `*` indica un attributo facoltativo.
+**FleetVehicle** (`fleet.js`, array `fleet`, 35 elementi; `mixedOrder(list, random)` dà l'ordine di «Tutti», TL-34, con le classi di `premiumClasses` in testa, TL-47, e al massimo due modelli di fila della stessa classe, TL-52). `*` indica un attributo facoltativo.
 
 | Attributo | Tipo |
 |---|---|
