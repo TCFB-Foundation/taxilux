@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.41.1 |
+| Riferimento | TL-TCS-ver1.41.2 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.41.1 |
+| Versione | 1.41.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -66,6 +66,7 @@
 | 22/12/2026 | 1.40.0 | TL-60: TC-TL-48 con i simboli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.41.0 | TL-61: TC-TL-48 con la riga di icone. | Denis7Kom (DK) |
 | 22/12/2026 | 1.41.1 | TL-61: TC-TL-48 con «Dettagli» diverso su telefono e computer. | Denis7Kom (DK) |
+| 22/12/2026 | 1.41.2 | TC-TL-40: aggiornamento entro 10 minuti dalla prima visita (TL-62). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -824,9 +825,9 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 1. Aprire IT ed EN e leggere la registrazione del service worker e il manifest collegato.
 2. Leggere la cache `taxilux-v2`.
 3. Togliere la rete e aprire `/`, `/en/` e `/en/#fleet`.
-4. Con la rete, cambiare un file pubblicato e ricaricare.
+4. Con la rete e un server che risponde `Cache-Control: max-age=600` come GitHub Pages, entro 10 minuti dalla prima visita cambiare pagina, CSS e script pubblicati e riaprire.
 
-**Oracolo.** 1: un solo service worker con ambito `/taxilux/` (script `/taxilux/sw.js`) da entrambe le lingue; il manifest IT apre `/taxilux/`, quello EN `/taxilux/en/`, stesso ambito. 2: i file di `PRECACHE` (pagine, CSS, script, vendor, icone, caratteri, foto locali). 3: le pagine si aprono con stile, caratteri e 28 schede; nessun errore JS; le foto esterne possono mancare. 4: compare la versione nuova (rete prima). Installazione su dispositivo: dal menu del browser, verifica manuale.
+**Oracolo.** 1: un solo service worker con ambito `/taxilux/` (script `/taxilux/sw.js`) da entrambe le lingue; il manifest IT apre `/taxilux/`, quello EN `/taxilux/en/`, stesso ambito. 2: i file di `PRECACHE` (pagine, CSS, script, vendor, icone, caratteri, foto locali). 3: le pagine si aprono con stile, caratteri e 28 schede; nessun errore JS; le foto esterne possono mancare. 4: alla prima riapertura pagina, CSS e script sono tutti della versione nuova (rete prima, TL-62). Installazione su dispositivo: dal menu del browser, verifica manuale.
 
 ### TC-TL-41 · Copyright e politica aziendale
 

@@ -56,7 +56,8 @@ async function page(event, url) {
   const { request } = event;
   const started = Date.now();
   let answered = false;
-  const network = fetch(request).then(response => {
+  // TL-62: GitHub Pages fa tenere ogni file 10 minuti al browser; «no-cache» chiede prima se è cambiato (304 se non lo è).
+  const network = fetch(request, { cache: "no-cache" }).then(response => {
     answered = true;
     if (Date.now() - started < PATIENCE) slowUntil = 0;
     if (response.ok && response.type === "basic") {

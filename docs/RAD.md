@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.27.1 |
+| Riferimento | TL-RAD-ver1.27.2 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.27.1 |
+| Versione | 1.27.2 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -55,6 +55,7 @@
 | 22/12/2026 | 1.26.0 | TL-60: TL-R06, SC-TL-13 e UC-TL-02 con i contrassegni come simboli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.27.0 | TL-61: TL-R06, SC-TL-13 e UC-TL-02 con una riga di icone. | Denis7Kom (DK) |
 | 22/12/2026 | 1.27.1 | TL-R06: «Dettagli» in fondo su computer, accanto alla classe su telefono (TL-61). | Denis7Kom (DK) |
+| 22/12/2026 | 1.27.2 | TL-NF07: versione nuova già alla prima apertura dopo la pubblicazione (TL-62). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -170,7 +171,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | TL-NF04 | Supportabilità e packaging | Il sito è statico, con percorsi relativi, ed è pubblicabile da una sottocartella. | Asset con percorsi relativi, dati di catalogo centralizzati, pacchetto statico testato sotto percorso di progetto. |
 | TL-NF06 | Movimento | Ciò che si muove da solo per più di 5 secondi si ferma su richiesta del visitatore. | All’apertura, ≤ 3 s, una volta: le linee della mappa si disegnano e ogni fermata, con il suo prezzo, si accende quando la linea la raggiunge. Allo scorrimento (TL-20): «Dall’atterraggio alla meta» resta fissa e si compie seguendo la rotella, le cifre di «In numeri» contano e le linee di «Torino e Milano» si disegnano una volta. Dietro la prima schermata un cielo notturno su GPU fa scorrere luci di traffico lontane, solo da 900 px e fino a 30 fotogrammi al secondo; sotto 900 px è un fotogramma fermo (TL-21). Autisti, servizi e inclusi entrano una volta allo scorrimento (timbro, caduta con rimbalzo, accensione in sequenza), ciascuno in meno di 2 s (TL-26). In «Inclusi» gli oggetti dei servizi cadono una volta in un bagagliaio e si fermano in circa 3 s; poi si muovono solo se il visitatore li prende, li tocca o preme «Scuoti» (TL-22). Il nastro della flotta scorre da solo in continuo (TL-17, decisione del PM del 16/12/2026) e si ferma con il mouse sopra, con il fuoco su una scheda, al tocco, fuori dallo schermo e con l'interruttore «Animazioni» spento (WCAG 2.2.2). Le altre animazioni rispondono a un’azione del visitatore (passaggio su una fermata, scelta della meta, scelta della classe, invio, filtro, cinque clic sull’aeroporto) e durano al massimo 1,2 s. Con l'interruttore «Animazioni» spento, senza JavaScript o senza la libreria la pagina è statica e completa; se la libreria non arriva, linee e fermate compaiono comunque entro 3,5 s. |
 | TL-NF05 | Dati e pubblicazione | Nessun segreto o dato personale entra nel sito. | Nessun segreto, strumento di analytics o dato di pagamento entra nel sito. Conferma dei dati del fornitore e verifica delle condizioni dell'host prima del rilascio. |
-| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). Il sito propone l'installazione, avvisa quando manca la rete e l'icona ha due scorciatoie (TL-50). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, senza rete la copia salvata; se la rete non risponde entro 3 secondi si apre la copia salvata. Le foto della flotta su Wikimedia già viste restano senza rete; l'app installata salva da sola la prima foto di ogni modello, tranne con il risparmio dati (TL-56). I canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
+| TL-NF07 | Installazione e uso senza rete | Il sito si installa come app e, dopo una prima visita, si apre senza rete (TL-42). Il sito propone l'installazione, avvisa quando manca la rete e l'icona ha due scorciatoie (TL-50). | Manifest IT ed EN con icone; un service worker nella radice mette in cache i file del sito: con la rete risponde sempre la versione pubblicata, già alla prima apertura dopo una pubblicazione (TL-62), senza rete la copia salvata; se la rete non risponde entro 3 secondi si apre la copia salvata. Le foto della flotta su Wikimedia già viste restano senza rete; l'app installata salva da sola la prima foto di ogni modello, tranne con il risparmio dati (TL-56). I canali (telefono, WhatsApp, email) dipendono dalla rete e dal dispositivo. |
 
 ### 3.4 Modelli del sistema
 
