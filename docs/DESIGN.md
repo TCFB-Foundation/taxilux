@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-DSN-ver1.18.1 |
+| Riferimento | TL-DSN-ver1.19.0 |
 | Documento | Direzione di design |
 | Progetto | TaxiLux Torino |
-| Versione | 1.18.1 |
+| Versione | 1.19.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -53,6 +53,7 @@
 | 16/12/2026 | 1.17.15 | Piè di pagina centrato (TL-45). | Denis7Kom (DK) |
 | 21/12/2026 | 1.18.0 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.18.1 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
+| 22/12/2026 | 1.19.0 | Prima schermata sul telefono, barra in fondo e richiesta a tutto schermo (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -170,13 +171,15 @@ Tempi e curve sono nell'oggetto `TIMING` di `motion.js` (curve di easings.net: e
 
 **Prima di partire (TL-25).** Due colonne. A sinistra le sei mete come gettoni (nome e prezzo in giallo; scelto: fondo giallo), poi una barra divisa tra acconto (giallo) e saldo (bianco) che si ridistribuisce in 0,5 s, e tre cifre grandi: alla prenotazione, dopo il viaggio, prezzo fisso. A destra «Da concordare a parte» come cartelli apribili (pedaggi e parcheggi, viaggio di più giorni, con + che ruota in ×) e «Come pagare» come tre carte da scegliere (in auto, bonifico, fattura). Il pulsante giallo in fondo dice la meta scelta e apre l'email con meta e prezzo. Sotto 1100 px una colonna. Senza JavaScript tutto il testo è visibile e l'esempio è Torino.
 
-**Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, email) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
+**Schede «targa» (TL-24).** Variante C del PM: scheda chiara (bianco ghiaccio, bordo di 3 px), foto incorniciata con angoli di 10 px, sotto una riga con la classe come targhetta (Barlow Condensed maiuscolo, bordo nero di 2 px) e i posti come sedili neri (il massimo di passeggeri), nome in Barlow Condensed 1,6 rem, «Capienza: min–max passeggeri» su una riga con l'icona di una persona, e due azioni piene da 44 px: «Richiedi» (nero con testo giallo, dal TL-49 apre la richiesta guidata) e «WhatsApp» (contorno nero). Filtri: Tutti, First Class, Business Class, Comfort Class, Lounge Class, Special One. Sotto 720 px la sfumatura dei bordi del nastro scende a 16 px.
 
 **Cartelli della testata (TL-23).** Lingua e animazioni non sono voci del menu ma due cartelli stradali affiancati a destra: «IT | EN» bianco a due segmenti (la lingua corrente piena, l'altra un collegamento) e «Animazioni» con bordo e testo giallo segnale e l'onda che si muove; spento diventa grigio con un segno piatto. Barlow Condensed maiuscolo, 36 px di altezza, angoli di 6 px come i cartelli della mappa. Sotto 961 px stanno nella prima riga accanto al logo e il menu va nella seconda; sotto 720 px il cartello animazioni mostra solo l'onda.
 
 **Nuove sezioni (TL-19).** Ordine della pagina: tariffe, come si prenota, **Dall'atterraggio alla meta** (quattro capitoli lungo una linea gialla con fermate, come la mappa; sotto 1100 px due colonne senza linea, sotto 720 px una), **In numeri** (cinque cifre in Barlow Condensed giallo, da 3,2 a 5,6 rem; unità e prefissi in bianco), inclusi, servizi, **Torino e Milano** (schema di linea: Torino Caselle–Torino–Milano in giallo, rami bianchi verso Malpensa, Linate e Orio al Serio, ramo tratteggiato verso Roma; lo stesso contenuto come elenco accanto, unico visibile sotto 720 px), flotta, prima di partire, autisti, **Domande frequenti** (otto pannelli come «Prima di partire»), contatti.
 
 **Racconto a scorrimento (TL-20).** Da 900 px «Dall'atterraggio alla meta» si fissa a tutta altezza per 1,6 schermate: la linea gialla si riempie seguendo lo scorrimento (`--story` 0→1, `scrub` 0,6 s) e ogni capitolo sale di 16 px e la sua fermata diventa gialla; il testo resta sempre a piena opacità, per il contrasto (WCAG 1.4.3). Le cifre 30, 2 e 1 contano da 0 in 1,2 s (power3.out) quando entrano nello schermo; gli screen reader leggono una copia fissa. Le linee dello schema delle città si disegnano in 1,2 s, una dopo l'altra. I titoli delle tre sezioni nuove salgono di 24 px in 0,6 s. Ogni effetto avviene una volta; sotto 900 px il racconto non si fissa.
+
+**Prima schermata e richiesta sul telefono (TL-49).** Sotto 900 px la foto della Classe S nera (`assets/hero-s-class.jpg`) apre la pagina a tutta larghezza, con l'auto al centro, e sfuma nel fondo; seguono titolo, una frase e «Richiedi un transfer». La stessa foto non si ripete sopra la flotta. In fondo allo schermo una barra fissa tiene «Richiedi un transfer» (giallo) e «Chiama» (contorno), alti almeno 48 px, sopra l'area sicura del telefono. La richiesta occupa tutto lo schermo, con la croce in alto a destra; al passo Invio i canali restano visibili in fondo. I campi hanno testo di almeno 16 px, così iOS non ingrandisce la pagina.
 
 **Cielo della prima schermata (TL-21).** Dietro mappa e titolo: gradiente notturno, cinque linee di strada che convergono verso un punto di fuga e tre corsie di luci lontane sull'orizzonte (fari bianchi verso sinistra; taxi gialli e fanali rossi verso destra). Il punto di fuga e un alone giallo seguono appena il mouse. Tutto è limitato a 0,16 di luminosità: è atmosfera, non figura. Compare in 0,8 s quando il primo fotogramma è pronto. Sotto 900 px e con l'interruttore spento è un fotogramma fermo.
 

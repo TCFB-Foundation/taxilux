@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.28.1 |
+| Riferimento | TL-TCS-ver1.29.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.28.1 |
+| Versione | 1.29.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -52,6 +52,7 @@
 | 16/12/2026 | 1.27.0 | Nuovo TC-TL-42 (TL-44). | Denis7Kom (DK) |
 | 21/12/2026 | 1.28.0 | Nuovo TC-TL-43; TC-TL-04 e TC-TL-39 aggiornati (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.28.1 | TC-TL-43: auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
+| 22/12/2026 | 1.29.0 | Nuovo TC-TL-44; TC-TL-04 e TC-TL-18 aggiornati (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -118,6 +119,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
+| TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 
 ### 1.1 Presentazione e lingua
 
@@ -208,7 +210,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 |---|---|
 | Classe | Special One, Tutti, First Class, Business Class, Comfort Class, Lounge Class |
 
-**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 12 schede sono First Class e Business Class, poi vengono le altre 16 (TL-47); due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). L'email contiene Mercedes-Benz Sprinter nell'oggetto e nel campo «Modello preferito».
+**Oracolo.** Le schede visibili sono 2, 28, 6, 6, 8 e 6; la pagina non scrive il numero di modelli (TL-40). In **Tutti** le prime 12 schede sono First Class e Business Class, poi vengono le altre 16 (TL-47); due schede vicine non sono mai della stessa classe (TL-34). Ogni scheda mostra «Capienza: min–max passeggeri» su una riga (Sprinter 6–12, Classe S 1–2). «Richiedi» apre la richiesta con Mercedes-Benz Sprinter già scelta (TL-49); il messaggio WhatsApp della scheda la riporta nel campo «Modello preferito».
 
 ### TC-TL-12 · Caratteri speciali nei messaggi
 
@@ -302,7 +304,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 
 1. Con la sola tastiera, raggiungere la fermata **Sestriere** sulla mappa (o sul tabellone) e premere Invio.
 2. Verificare che il pannello compaia al passo **Auto**, con il focus sul primo pulsante di classe.
-3. Scegliere **SUV**: il passo diventa **Invio** e il focus va su **WhatsApp**.
+3. Scegliere **First Class**: il passo diventa **Invio** e il focus va su **WhatsApp**.
 4. Ispezionare i collegamenti WhatsApp, Email e Chiama senza attivarli.
 5. Premere Esc: il pannello si chiude e il focus torna sulla fermata scelta.
 
@@ -721,6 +723,32 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 5. Spegnere «Animazioni».
 
 **Oracolo.** 1: le prime 12 schede sono First Class e Business Class alternate, le altre 16 Comfort, Lounge e Special One mescolate; l'ordine cambia alla ricarica. 2: tre foto in dissolvenza, circa 3 s ciascuna, senza lampi del fondo. 3: tre foto diverse dello stesso modello per scheda, una sola e ferma per BYD Destroyer 05 e Volkswagen Crafter; l'auto è nera, oppure tutta bianca solo in First e Business Class (Bentley Flying Spur, TL-48), con lo stesso colore nelle tre foto; è al centro e non è tagliata. 4: le altre due foto si alternano ogni 3 s. 5: resta la prima foto. Nessuno scorrimento orizzontale, nessun errore.
+
+### TC-TL-44 · Richiesta rapida dal telefono
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-44 |
+| Test frame | Passi: vedi TP §11.4 |
+
+**Pre-condizione.** UC-TL-01 (1.a1, 1.a3, 1.a4), scenari SC-TL-05 e SC-TL-06. Pacchetto servito via HTTP; IT ed EN a 390 × 844 e 360 × 640 px, poi a 1440 px.
+
+**Flusso di eventi**
+
+1. Aprire la Home e guardare la prima schermata senza scorrere.
+2. Toccare **Richiedi un transfer**; scegliere Sestriere e First Class; indicare 24/12/2026, 14:30 e 2 passeggeri; leggere i collegamenti WhatsApp ed Email senza attivarli.
+3. Svuotare data e orario; poi indicare una data passata.
+4. Tornare ad **Auto**, scegliere Comfort Class e leggere i passeggeri proposti.
+5. Chiudere; scorrere fino alla flotta e usare la barra in fondo.
+6. Premere **Richiedi** sulla scheda Mercedes-Benz Classe S e scegliere Sestriere.
+7. Chiudere con Esc e con la croce.
+8. Ripetere 2 e 6 a 1440 px. Disattivare JavaScript e ricaricare.
+
+| Input | Valore |
+|---|---|
+| Data, orario, passeggeri | 24/12/2026, 14:30, 2 |
+
+**Oracolo.** 1: si vedono l'auto nera, il titolo e «Richiedi un transfer» (EN «Request a transfer»). 2: il pannello è a tutto schermo e parte da sei mete con il prezzo «da»; il messaggio contiene «Destinazione: Sestriere», «Classe: First Class», «Prezzo del transfer: €469», «Data e orario: 24 dicembre 2026, 14:30», «Numero di passeggeri: 2» (EN «24 December 2026, 14:30», «Number of passengers: 2»). 3: «Data e orario:» resta vuota; con la data passata compare «Scegli una data da oggi in poi.» e la data non entra nel messaggio. 4: First Class propone 1–2 passeggeri, Comfort Class 1–4; dopo il cambio di classe i passeggeri si scelgono di nuovo. 5: «Richiedi un transfer» e «Chiama» sono sempre visibili e non coprono la fine della pagina. 6: dopo la meta si passa a Invio; il messaggio contiene «Classe: First Class» e «Modello preferito: Mercedes-Benz Classe S». 7: il pannello si chiude e il fuoco torna al pulsante di partenza. 8: dal primo schermo il pannello sta nella pagina, dalla scheda al centro dello schermo, senza barra in fondo; senza JavaScript «Richiedi un transfer» porta ai contatti. Nessuno scorrimento orizzontale, nessun errore JS, nessun messaggio parte da solo.
 
 ### TC-TL-40 · App installabile e uso senza rete
 

@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.12.0 |
+| Riferimento | TL-TSR-ver1.13.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.12.0 |
+| Versione | 1.13.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -37,6 +37,7 @@
 | 16/12/2026 | 1.11.0 | Esecuzione 13. | Denis7Kom (DK) |
 | 16/12/2026 | 1.11.1 | Esecuzioni 11, 12 e 13 accettate dal PM. | Denis7Kom (DK) |
 | 17/12/2026 | 1.12.0 | Esecuzioni 14…19, tutte accettate; elenco completo dei file di test; 28 modelli. | Denis7Kom (DK) |
+| 22/12/2026 | 1.13.0 | `request-flow.test.mjs` copre TC-TL-44 (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -109,7 +110,7 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19, TC-TL-41, TC-TL-42 |
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
 | `tests/design.test.mjs` | Token, contrasti, caratteri locali, focus | TC-TL-08, TC-TL-09 |
-| `tests/request-flow.test.mjs` | Passi della richiesta e messaggio con meta e prezzo | TC-TL-12, TC-TL-18 |
+| `tests/request-flow.test.mjs` | Passi della richiesta, modello, data, orario e passeggeri; messaggio con meta e prezzo | TC-TL-12, TC-TL-18, TC-TL-44 |
 | `tests/motion.test.mjs` | Movimento con GSAP finto: apertura, linea evidenziata, taxi, tabellone, biglietto, aereo; adattatore nullo, riserva CSS, integrità di GSAP | TC-TL-20, TC-TL-21 |
 | `tests/pricing.test.mjs` | Tariffe base, coefficienti di classe, 36 combinazioni meta × classe, arrotondamento in centesimi | TC-TL-05, TC-TL-36, TC-TL-37 |
 | `tests/marquee.test.mjs` | Nastro della flotta: copie inert, 70 px/s, pausa con mouse, fuoco e tocco, anello ricostruito dopo il filtro | TC-TL-23, TC-TL-38 |

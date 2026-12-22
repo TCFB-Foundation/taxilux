@@ -3,18 +3,19 @@ import { test } from 'node:test';
 import { buildLink, pricing, requestFlow } from './helpers.mjs';
 
 const { initial, next } = requestFlow;
+const empty = { open: false, step: 'meta', route: '', vehicleClass: '', model: '', date: '', time: '', passengers: '' };
 // TL-35: la meta si sceglie con l'id stabile; il prezzo non sta nello stato, si ricalcola da pricing.js.
 const choose = (state = initial) => next(state, { type: 'chooseDestination', route: 'sestriere' });
 
 test('stato iniziale: passo Meta, nessuna scelta, immutabile', () => {
-  assert.deepEqual({ ...initial }, { step: 'meta', route: '', vehicleClass: '' });
+  assert.deepEqual({ ...initial }, { ...empty });
   assert.ok(Object.isFrozen(initial));
   assert.deepEqual([...requestFlow.steps], ['meta', 'auto', 'invio']);
 });
 
 test('Meta → Auto: la meta passa nello stato con il suo id, senza prezzo', () => {
   const state = choose();
-  assert.deepEqual({ ...state }, { step: 'auto', route: 'sestriere', vehicleClass: '' });
+  assert.deepEqual({ ...state }, { ...empty, open: true, step: 'auto', route: 'sestriere' });
   assert.ok(Object.isFrozen(state));
   assert.equal(initial.step, 'meta', 'lo stato precedente non cambia');
 });
@@ -44,7 +45,7 @@ test('Auto → Invio: solo le classi del sistema tariffario o «any», e mai pri
 test('Indietro: Invio → Auto → Meta conservando le scelte; da Meta non cambia nulla', () => {
   const invio = next(choose(), { type: 'chooseClass', vehicleClass: 'comfort' });
   const auto = next(invio, { type: 'back' });
-  assert.deepEqual({ ...auto }, { step: 'auto', route: 'sestriere', vehicleClass: 'comfort' });
+  assert.deepEqual({ ...auto }, { ...empty, open: true, step: 'auto', route: 'sestriere', vehicleClass: 'comfort' });
   const meta = next(auto, { type: 'back' });
   assert.equal(meta.step, 'meta');
   assert.equal(next(meta, { type: 'back' }), meta);
@@ -121,4 +122,53 @@ test('Facade TL-35: caratteri speciali codificati; telefono invariato', () => {
   assert.deepEqual([...url.searchParams.keys()], ['text']);
   assert.match(url.searchParams.get('text'), /Destinazione: Sauze d’Oulx #1\nClasse: Comfort Class/);
   assert.equal(buildLink('phone', { locale: 'it', fare: SESTRIERE_FIRST, destination: 'Sestriere' }), 'tel:+393509234138');
+});
+
+// TL-49 (TC-TL-44): apertura guidata, modello dalla scheda, data, orario e passeggeri.
+const S_CLASS = { type: 'start', model: 'Mercedes-Benz Classe S', vehicleClass: 'first' };
+
+test('TL-49: apertura al passo Meta; aprire di nuovo non cambia nulla', () => {
+  const open = next(initial, { type: 'start' });
+  assert.deepEqual({ ...open }, { ...empty, open: true });
+  assert.equal(next(open, { type: 'start' }), open);
+});
+
+test('TL-49: con un modello la meta porta a Invio; un\'altra classe toglie modello e passeggeri', () => {
+  const open = next(initial, S_CLASS);
+  assert.deepEqual({ ...open }, { ...empty, open: true, model: 'Mercedes-Benz Classe S', vehicleClass: 'first' });
+  const send = next(choose(open), { type: 'setDetails', passengers: '2' });
+  assert.equal(send.step, 'invio');
+  const auto = next(send, { type: 'back' });
+  const same = next(auto, { type: 'chooseClass', vehicleClass: 'first' });
+  assert.deepEqual([same.model, same.passengers], ['Mercedes-Benz Classe S', '2']);
+  const other = next(auto, { type: 'chooseClass', vehicleClass: 'comfort' });
+  assert.deepEqual([other.model, other.passengers], ['', '']);
+});
+
+test('TL-49: modello senza classe valida: stesso stato', () => {
+  for (const action of [{ model: 'X' }, { model: 'X', vehicleClass: 'any' }, { model: '  ', vehicleClass: 'first' }, { model: 42, vehicleClass: 'first' }]) {
+    assert.equal(next(initial, { type: 'start', ...action }), initial, JSON.stringify(action));
+  }
+});
+
+test('TL-49: dettagli validi o vuoti solo al passo Invio, gli altri non cambiano lo stato', () => {
+  const send = next(choose(), { type: 'chooseClass', vehicleClass: 'first' });
+  const full = next(send, { type: 'setDetails', date: '2026-12-24', time: '14:30', passengers: '2' });
+  assert.deepEqual([full.date, full.time, full.passengers], ['2026-12-24', '14:30', '2']);
+  assert.equal(next(full, { type: 'setDetails', date: '' }).date, '');
+  for (const bad of [{ date: '2026-02-30' }, { date: '24/12/2026' }, { time: '24:00' }, { time: '9:5' }, { passengers: '0' }, { passengers: '13' }, { passengers: 2 }]) {
+    assert.equal(next(full, { type: 'setDetails', ...bad }), full, JSON.stringify(bad));
+  }
+  assert.equal(next(choose(), { type: 'setDetails', time: '14:30' }).time, '');
+  assert.equal(next(full, { type: 'reset' }), initial);
+});
+
+test('TL-49: messaggio con modello, data, orario e passeggeri in IT ed EN; le voci vuote restano', () => {
+  const base = { destination: 'Sestriere', vehicleClass: 'First Class', fare: SESTRIERE_FIRST, model: 'Mercedes-Benz Classe S', time: '14:30' };
+  const text = options => new URL(buildLink('whatsapp', { ...base, ...options })).searchParams.get('text');
+  const it = text({ locale: 'it', date: '2026-12-24', passengers: '2' });
+  assert.match(it, /Classe: First Class\nModello preferito: Mercedes-Benz Classe S\n/);
+  assert.match(it, /Data e orario: 24 dicembre 2026, 14:30\nNumero di passeggeri: 2\n/);
+  assert.match(text({ locale: 'en', date: '2026-12-24', passengers: '2' }), /Date and time: 24 December 2026, 14:30\nNumber of passengers: 2\n/);
+  assert.match(text({ locale: 'it' }), /Data e orario: 14:30\nNumero di passeggeri:\n/);
 });

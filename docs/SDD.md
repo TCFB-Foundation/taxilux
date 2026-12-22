@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.9.1 |
+| Riferimento | TL-SDD-ver1.10.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.9.1 |
+| Versione | 1.10.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.8.1 | Catalogo senza conteggio, seconda foto (TL-40). | Denis7Kom (DK) |
 | 16/12/2026 | 1.9.0 | Sottosistema «App installabile» (TL-42). | Denis7Kom (DK) |
 | 21/12/2026 | 1.9.1 | FleetVehicle: `photos`, `focus`, `zoom`; `premiumClasses` (TL-47). | Denis7Kom (DK) |
+| 22/12/2026 | 1.10.0 | `requestFlow`: azioni `start` e `setDetails`, stato con modello, data, orario e passeggeri; pannello `<dialog>` (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -133,7 +134,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Tariffe | Unica fonte di tariffe base, coefficienti di classe, minimo, acconto, calcolo in centesimi, divisione acconto/saldo e formato degli importi; nessun accesso al DOM (TL-35). Funzioni: `calculateFare`, `getClassMultiplier`, `getMinimumFare`, `calculatePaymentSplit`, `formatFare`, `getRouteFare`, `availableClasses`, `getFromFare`. | `pricing.js` | UC-TL-01, UC-TL-04 |
 | Foto | Montaggio con una riserva e stato finale nascosto (Proxy). | `images.js` | UC-TL-02 |
-| Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro, lo stato tiene meta (id) e classe, il prezzo si ricalcola da `pricing.js` (TL-35); il pannello compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
+| Richiesta in tre passi | Meta → Auto → Invio: `next(state, action)` puro, lo stato tiene `open`, meta (id), classe, modello, data (`AAAA-MM-GG`), orario (`HH:MM`) e passeggeri; il prezzo si ricalcola da `pricing.js` (TL-35). Azioni: `start` (apre, con o senza modello), `chooseDestination`, `chooseClass`, `setDetails`, `back`, `reset` (TL-49). Il pannello è un `<dialog>`: modale sotto 900 px e dalle schede, accanto alla mappa altrimenti; compare solo con JavaScript e compone i collegamenti con la Facade. | `request-flow.js`, `site.js` | UC-TL-01, UC-TL-04 |
 | Movimento | Un solo momento d'apertura (linee e fermate, ≤ 3 s), nastro della flotta continuo con pausa (`setupMarquee`, TL-17), luce del cursore (`setupCursorGlow`, TL-18), racconto a scorrimento e ingressi di autisti, servizi e inclusi (`setupScrollStory` con GSAP ScrollTrigger, TL-20, TL-26), cielo della prima schermata (`setupSky` in `sky.js`: WebGPU con WGSL, riserva WebGL2 con GLSL, TL-21), bagagliaio con la fisica (`setupTrunk` in `trunk.js` con Rapier 2D, TL-22) e risposte alle azioni ≤ 1,2 s: linea evidenziata, taxi, tabellone a palette, biglietto, aereo, filtro. Stato finale immediato con l'interruttore «Animazioni» spento o senza GSAP; la preferenza di sistema non si applica da sola. | `motion.js`, `vendor/gsap/`, collegamenti in `site.js` | UC-TL-01, UC-TL-03 |
 | App installabile | Manifest IT ed EN con icone; service worker unico nella radice: cache iniziale dei file del sito, rete prima e cache come riserva, altri siti esclusi; registrazione in `site.js` (TL-42). | `manifest.webmanifest`, `en/manifest.webmanifest`, `sw.js`, `assets/icons/` | UC-TL-03 |
 | Asset e distribuzione | Logo e media, pacchetto di anteprima, controlli. | `assets/`, `logo-torino-*.svg`, `favicon.svg`, `scripts/`, `.github/workflows/ci.yml` | tutti |
