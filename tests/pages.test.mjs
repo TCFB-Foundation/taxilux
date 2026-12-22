@@ -133,8 +133,8 @@ test('redesign v2 (TL-10): «Come si prenota» in tre passi e cartello «Inclusi
 
 test('richiesta in tre passi (TL-11): pannello nascosto senza JavaScript, passi e canali uguali in IT ed EN', () => {
   for (const language of ['it', 'en']) {
-    const panel = html[language].match(/<section class="request" id="request"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.match(panel, /^<section class="request" id="request" aria-labelledby="request-heading" hidden>/, `${language}: il pannello deve partire nascosto`);
+    const panel = html[language].match(/<dialog class="request" id="request"[^>]*>[\s\S]*?<\/dialog>/)?.[0] ?? '';
+    assert.match(panel, /^<dialog class="request" id="request" aria-labelledby="request-heading">/, `${language}: il pannello deve partire nascosto`);
     assert.deepEqual([...panel.matchAll(/<li data-step="([a-z]+)">/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
     // TL-35: i pulsanti delle classi (con prezzo) li crea site.js da pricing.js e fleet.js.
     assert.match(panel, /<div class="request-classes" role="group" aria-labelledby="request-classes-label"><\/div>/);
@@ -296,4 +296,18 @@ test('TL-45: piè di pagina centrato su una colonna', () => {
   const css = read('style.css');
   assert.match(css, /\.footer \{ flex-direction: column; justify-content: center; gap: 8px; padding-block: 28px 32px; text-align: center; \}/);
   assert.match(css, /\.footer-legal \{ display: flex; flex-wrap: wrap; justify-content: center;/);
+});
+
+test('TL-49: richiesta guidata, foto d’apertura e barra in fondo uguali in IT ed EN', () => {
+  for (const [language, anchor, label] of [['it', '#contatti', 'Richiedi un transfer'], ['en', '#contact', 'Request a transfer']]) {
+    const page = html[language];
+    // Senza JavaScript i due collegamenti portano ai contatti.
+    for (const place of ['hero', 'bar']) assert.ok(page.includes(`<a class="button button-yellow" href="${anchor}" data-request="${place}">${label}</a>`), `${language}: ${place}`);
+    assert.match(page, /<img class="hero-car" src="(?:\.\.\/)?assets\/hero-s-class\.jpg"[^>]* alt="[^"]+"/);
+    assert.match(page, /<div class="quick-bar"[^>]*>.*href="tel:\+393509234138"/);
+    const panel = page.match(/<dialog class="request"[\s\S]*?<\/dialog>/)[0];
+    assert.deepEqual([...panel.matchAll(/data-step-panel="([a-z]+)"/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
+    assert.deepEqual([...panel.matchAll(/<(?:input|select)[^>]* name="([a-z]+)"/g)].map(m => m[1]), ['date', 'time', 'passengers']);
+    assert.match(page, /<button type="button" class="car-request">/);
+  }
 });

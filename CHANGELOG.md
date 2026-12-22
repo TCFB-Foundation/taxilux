@@ -41,6 +41,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Il piè di pagina è centrato su una colonna (logo, luogo, copyright e collegamento alla politica) invece di distribuire gli elementi ai bordi (TL-45).
 - Nelle foto della flotta le auto sono tutte nere; ogni modello ha tre foto che si alternano in dissolvenza, 3 s ciascuna, con l'auto al centro della scheda (BYD Destroyer 05 e Volkswagen Crafter ne hanno una); in «Tutti» compaiono prima First Class e Business Class mescolate, poi le altre classi (TL-47).
 - In First Class e Business Class sono ammesse anche auto tutte bianche: Bentley Flying Spur torna bianca, con tre foto dello stesso colore (TL-48).
+- Sul telefono la prima schermata mostra subito la Classe S nera e una barra in fondo tiene «Richiedi un transfer» e «Chiama»; «Richiedi un transfer» e «Richiedi» sulle schede aprono la richiesta guidata, che ora raccoglie data, orario, passeggeri e modello (TL-49).
 
 ### Documenti e test
 

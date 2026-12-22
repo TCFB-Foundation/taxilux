@@ -201,7 +201,8 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .tariff:hover h3 { color: var(--giallo-segnale); }
 .tariff[data-chosen]::before { background: var(--giallo-segnale); border-color: var(--notte); scale: 1.3; box-shadow: 0 0 0 3px var(--notte), 0 0 0 6px var(--giallo-segnale); }
 .tariff[data-chosen] p { padding: 0 8px; border-radius: 6px; background: var(--giallo-segnale); color: var(--notte); }
-.request { display: grid; gap: 18px; max-width: 560px; padding: clamp(20px, 3vw, 32px); border-radius: var(--raggio-cartello); background: var(--asfalto); }
+.request[open] { display: grid; }
+.request { gap: 18px; max-width: 560px; padding: clamp(20px, 3vw, 32px); border-radius: var(--raggio-cartello); background: var(--asfalto); }
 .request h2 { font-size: clamp(2rem, 3vw, 2.5rem); }
 .request h2:focus { outline: none; }
 .request-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: passo-richiesta; }
@@ -264,6 +265,41 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .ticket-stub span { font-size: .8rem; font-weight: 600; }
 .stamp { position: absolute; top: -12px; right: -10px; padding: 3px 8px; border: 2px solid #b3261e; border-radius: 4px; color: #b3261e; background: #f4f4f1e6; font: 700 .8rem/1 var(--font-insegna); font-style: normal; text-transform: uppercase; transform: rotate(-8deg); }
 .request-panel .ticket-note { min-height: 1.5em; color: var(--verde-libero); font-weight: 600; }
+
+/* TL-49: richiesta guidata in un <dialog>, foto d'apertura e barra in fondo sul telefono. */
+.request { position: relative; scroll-margin-top: 16px; width: 100%; margin: 0; border: 0; color: var(--bianco); }
+.request:modal { position: fixed; margin: auto; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; }
+.request::backdrop { background: rgb(8 9 11 / .78); }
+.request-close { position: absolute; top: 14px; right: 14px; display: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--asfalto-chiaro); color: var(--bianco); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.request:modal .request-close { display: grid; }
+.request:modal h2 { padding-inline-end: 56px; }
+.request-other { display: inline-flex; align-items: center; min-height: 44px; color: var(--giallo-segnale); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.request-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.request-details legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.request-details label { display: grid; gap: 4px; min-width: 0; color: var(--grigio-cartello); font-size: .9rem; font-weight: 600; }
+.request-details :is(input, select) { width: 100%; min-width: 0; min-height: 48px; padding: 8px 10px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); background: var(--notte); color: var(--bianco); color-scheme: dark; font: 600 1rem/1.2 var(--font-testo); }
+.request-details :is(input, select):focus-visible { outline: 3px solid var(--giallo-segnale); outline-offset: 2px; }
+.request-details .request-error { grid-column: 1 / -1; color: #ffb4a9; font-weight: 600; }
+.request-error:empty { display: none; }
+.hero-car, .quick-bar { display: none; }
+@media (max-width: 899.98px) {
+  :root:has(.request:modal) { overflow: hidden; }
+  .request:modal { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; align-content: start; padding: max(20px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); border-radius: 0; }
+  .request:modal .request-send { position: sticky; bottom: calc(-1 * max(20px, env(safe-area-inset-bottom))); z-index: 1; flex-wrap: nowrap; padding-block: 12px max(12px, env(safe-area-inset-bottom)); background: var(--asfalto); }
+  .request:modal .request-send .button { flex: 1 1 auto; padding-inline: 10px; }
+  .hero { padding-top: 0; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-car { display: block; width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); height: clamp(190px, 31svh, 380px); margin-bottom: -28px; object-fit: cover; object-position: 28% 72%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .hero-copy { position: relative; margin-bottom: 32px; }
+  h1 { margin-bottom: 14px; font-size: clamp(2rem, 10.4vw, 4rem); }
+  .hero-copy > p ~ p, .fleet-photo { display: none; }
+  .hero-actions { margin-top: 20px; }
+  .request { margin-bottom: 32px; }
+  .quick-bar { position: fixed; z-index: 2; inset: auto 0 0; display: flex; gap: 10px; padding: 10px max(var(--gutter), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); border-top: 1px solid var(--asfalto-chiaro); background: rgb(15 17 21 / .96); }
+  .quick-bar .button { flex: 1 1 auto; padding-inline: 14px; }
+  .quick-bar .button-yellow { flex-grow: 2; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
 
 /* Come si prenota: tre passi reali, collegati da un tratto di linea */
 .steps { padding-block: 0 clamp(64px, 8vw, 112px); }
@@ -432,12 +468,12 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
 .car-capacity svg { flex: none; fill: currentColor; }
 .car-access { margin: 4px 0 0; color: #4b5058; font-size: .9rem; }
 .car-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 14px; }
-.car-actions a { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--notte); border-radius: var(--raggio-piccolo); font-weight: 700; transition: background .2s, color .2s; }
-.car-request { background: var(--notte); color: var(--giallo-segnale); }
+.car-actions > * { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--notte); border-radius: var(--raggio-piccolo); font-weight: 700; transition: background .2s, color .2s; }
+.car-request { cursor: pointer; padding: 0; background: var(--notte); color: var(--giallo-segnale); }
 .car-request:hover { background: var(--asfalto); }
 .car-whatsapp { color: var(--notte); }
 .car-whatsapp:hover { background: var(--notte); color: var(--bianco); }
-.car a:focus-visible { outline-color: var(--giallo-segnale); outline-offset: 2px; }
+.car :is(a, button):focus-visible { outline-color: var(--giallo-segnale); outline-offset: 2px; }
 
 /* Condizioni */
 /* Pannelli apribili delle domande frequenti. */

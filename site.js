@@ -71,6 +71,9 @@ if (motionToggle) {
   });
 }
 
+// Apre la richiesta guidata (TL-49); la funzione vera arriva più sotto, insieme al pannello.
+let startRequest = () => {};
+
 // Scheda «targa» (TL-24, variante C del PM): classe, posti, nome, capienza su una riga, «Richiedi» e WhatsApp.
 function createCar(car, index) {
   const article = template.content.firstElementChild.cloneNode(true);
@@ -91,9 +94,10 @@ function createCar(car, index) {
     accessible.textContent = english ? "Wheelchair accessible" : "Accessibile in sedia a rotelle";
     article.querySelector(".car-capacity").after(accessible);
   }
-  const email = article.querySelector(".car-request");
-  email.href = bookingLinks.build("email", { locale, model: car.name });
-  email.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + (english ? " by email" : " via email"));
+  // TL-49: «Richiedi» apre la richiesta guidata con questo modello già scelto.
+  const start = article.querySelector(".car-request");
+  start.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name);
+  start.addEventListener("click", () => startRequest(start, { model: car.name, vehicleClass: car.category }));
   const whatsapp = article.querySelector(".car-whatsapp");
   whatsapp.href = bookingLinks.build("whatsapp", { locale, model: car.name });
   whatsapp.setAttribute("aria-label", (english ? "Request " : "Richiedi ") + car.name + " via WhatsApp");
@@ -165,7 +169,7 @@ marquee = setupMarquee(grid, {
 });
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference);
 
-for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action")) {
+for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action, .quick-bar a[href^='tel:']")) {
   const existing = link.getAttribute("href");
   const channel = existing.startsWith("tel:") ? "phone" : existing.startsWith("mailto:") ? "email" : "whatsapp";
   const pickup = link.classList.contains("tariffs-action") ? (english ? "Turin Airport" : "Aeroporto di Torino") : "";
@@ -204,7 +208,7 @@ const request = document.querySelector("#request");
 if (request) {
   const stops = [...document.querySelectorAll(".route .tariff[data-route]")];
   const summary = request.querySelector("#request-summary");
-  const classGroup = request.querySelector(".request-classes");
+  const classGroup = request.querySelector("[data-step-panel=\"auto\"] .request-classes");
   const sendLinks = [...request.querySelectorAll(".request-send a")];
   const pickup = english ? "Turin Airport" : "Aeroporto di Torino";
   const board = request.querySelector(".flap-board");
@@ -215,7 +219,30 @@ if (request) {
   const anyLabel = english ? "Any class" : "Indifferente";
   const anyNote = english ? "Class, car and fare confirmed by the operator" : "Classe, auto e prezzo confermati dall’operatore";
   const toConfirm = english ? "to be confirmed" : "da confermare";
+  const details = request.querySelector(".request-details");
+  const detailsError = request.querySelector(".request-error");
+  const passengers = details.querySelector("select");
+  const wide = matchMedia("(min-width: 900px)");
   let state = requestFlow.initial;
+  // Da dove è partita la richiesta: lì torna il fuoco alla chiusura (TL-49).
+  let opener = null;
+  let beside = true;
+
+  // Passo Meta del pannello: le stesse sei mete della mappa.
+  const destinationButtons = stops.map(({ dataset: { route } }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.route = route;
+    const name = document.createElement("span");
+    name.className = "class-name";
+    name.textContent = routeName(route);
+    const price = document.createElement("b");
+    price.className = "class-price";
+    button.append(name, price);
+    button.addEventListener("click", () => dispatch({ type: "chooseDestination", route }));
+    request.querySelector(".request-destinations").append(button);
+    return button;
+  });
 
   // Pulsanti delle classi: nome, descrizione, capienza e prezzo, creati da pricing.js e fleet.js.
   const classButtons = [...bookable, "any"].map(classId => {
@@ -245,7 +272,7 @@ if (request) {
     button.className = "stop-select";
     button.dataset.route = route;
     button.setAttribute("aria-label", `${english ? "Choose" : "Scegli"} ${routeName(route)}, ${fromWord} ${money(fromFare(route))}`);
-    button.addEventListener("click", () => dispatch({ type: "chooseDestination", route }));
+    button.addEventListener("click", () => openFrom(button, true, { type: "chooseDestination", route }));
     stop.append(button);
     // TL-14: la linea della fermata resta accesa al passaggio del puntatore o del focus.
     const index = stops.indexOf(stop);
@@ -265,10 +292,30 @@ if (request) {
     return { estimate: true, ...pricing.calculatePaymentSplit(fromFare(state.route)) };
   }
 
+  // Il pannello è un <dialog>: modale (a tutto schermo) sul telefono e quando parte da una scheda, accanto alla
+  // mappa quando parte dal primo schermo su schermi larghi.
+  function showPanel() {
+    const modal = !wide.matches || !beside;
+    if (request.open && request.matches(":modal") === modal) return;
+    if (request.open) request.close();
+    if (modal) request.showModal(); else request.show();
+  }
+
+  // Passeggeri: da 1 al massimo del modello o della classe; con «Indifferente» il massimo della flotta.
+  function renderDetails() {
+    const cars = fleet.filter(car => state.model ? car.name === state.model : state.vehicleClass === "any" || car.category === state.vehicleClass);
+    const max = String(Math.max(...cars.map(car => car.passengers[1])));
+    if (passengers.dataset.max !== max) {
+      passengers.dataset.max = max;
+      passengers.replaceChildren(passengers.options[0], ...Array.from({ length: Number(max) }, (_, i) => new Option(String(i + 1))));
+    }
+    passengers.value = state.passengers;
+  }
+
   function render(previous) {
-    request.hidden = state.step === "meta";
+    if (state.open) showPanel(); else request.close();
     for (const button of stopButtons) {
-      const chosen = state.step !== "meta" && button.dataset.route === state.route;
+      const chosen = state.open && state.step !== "meta" && button.dataset.route === state.route;
       button.setAttribute("aria-pressed", String(chosen));
       button.closest(".tariff").toggleAttribute("data-chosen", chosen);
     }
@@ -279,6 +326,14 @@ if (request) {
       item.toggleAttribute("data-done", index < current);
     }
     for (const panel of request.querySelectorAll("[data-step-panel]")) panel.hidden = panel.dataset.stepPanel !== state.step;
+    // Con un modello scelto il prezzo di ogni meta è già quello della sua classe.
+    for (const button of destinationButtons) {
+      const route = button.dataset.route;
+      button.setAttribute("aria-pressed", String(route === state.route));
+      button.querySelector(".class-price").textContent = state.model ? money(pricing.getRouteFare(route, state.vehicleClass)) : `${fromWord} ${money(fromFare(route))}`;
+    }
+    request.querySelector(".request-back").hidden = state.step === "meta";
+    request.querySelector(".request-other").href = bookingLinks.build("whatsapp", { locale, model: state.model });
     for (const button of classButtons) {
       const classId = button.dataset.class;
       button.setAttribute("aria-pressed", String(classId === state.vehicleClass));
@@ -290,9 +345,12 @@ if (request) {
     const chosenClass = state.vehicleClass ? (state.vehicleClass === "any" ? anyLabel : classes[state.vehicleClass]) : "";
     const priceText = fare ? (fare.estimate ? `${fromWord} ${money(fare.total)}` : money(fare.total)) : "";
     const place = state.route ? routeName(state.route) : "";
-    summary.textContent = state.route
-      ? [`${pickup} → ${place}`, chosenClass, state.vehicleClass ? priceText : `${fromWord} ${money(fromFare(state.route))}`].filter(Boolean).join(" · ")
+    summary.textContent = state.step === "meta" ? state.model : state.route
+      ? [`${pickup} → ${place}`, state.model || chosenClass, state.vehicleClass ? priceText : `${fromWord} ${money(fromFare(state.route))}`].filter(Boolean).join(" · ")
       : "";
+    // Al passo Invio il prezzo è quello della classe scelta: il tabellone con il prezzo «da» sparisce (TL-49).
+    board.hidden = state.step !== "auto";
+    if (state.step === "invio") renderDetails();
     if (fare && state.step === "invio") {
       setPrice(fareField("total"), priceText);
       setPrice(fareField("deposit"), money(fare.deposit));
@@ -301,7 +359,7 @@ if (request) {
     for (const link of sendLinks) {
       link.href = link.dataset.channel === "phone" || !fare || !state.vehicleClass
         ? bookingLinks.build(link.dataset.channel, { locale, pickup })
-        : bookingLinks.build(link.dataset.channel, { locale, pickup, destination: place, vehicleClass: fare.estimate ? `${anyLabel} (${toConfirm})` : chosenClass, fare, estimate: fare.estimate });
+        : bookingLinks.build(link.dataset.channel, { locale, pickup, destination: place, vehicleClass: fare.estimate ? `${anyLabel} (${toConfirm})` : chosenClass, model: state.model, date: state.date, time: state.time, passengers: state.passengers, fare, estimate: fare.estimate });
     }
     // TL-14: movimento in risposta alla scelta (taxi, tabellone, biglietto). Il testo resta nel riepilogo.
     const chosenIndex = stopButtons.findIndex(b => b.getAttribute("aria-pressed") === "true");
@@ -313,17 +371,24 @@ if (request) {
     if (state.step === "invio" && ticket) {
       ticketField("destination").textContent = place;
       ticketField("price").textContent = priceText;
-      ticketField("class").textContent = chosenClass;
+      ticketField("class").textContent = state.model || chosenClass;
       if (previous.step !== "invio") {
         ticketNote.textContent = "";
         motion.ticket(ticket);
       }
     }
     // Il focus segue il passo, così tastiera e lettori di schermo restano nel punto giusto.
-    if (state.step === "auto" && previous.step !== "auto") (classButtons.find(b => b.dataset.class === state.vehicleClass) ?? classButtons[0]).focus();
-    if (state.step === "invio" && previous.step !== "invio") sendLinks[0].focus();
-    if (state.step === "meta" && previous.step !== "meta") {
-      (stopButtons.find(b => b.dataset.route === previous.route) ?? stopButtons[0]).focus();
+    if (state.step === "auto" && previous.step !== "auto") (classButtons.find(b => b.dataset.class === state.vehicleClass) ?? classButtons[0]).focus({ preventScroll: true });
+    if (state.step === "invio" && previous.step !== "invio") sendLinks[0].focus({ preventScroll: true });
+    if (state.open && state.step === "meta" && (!previous.open || previous.step !== "meta" || previous.model !== state.model)) request.querySelector("#request-heading").focus({ preventScroll: true });
+    // Ogni passo si legge dall'inizio: nella finestra e, accanto alla mappa, nella pagina.
+    if (state.open && (!previous.open || state.step !== previous.step)) {
+      if (request.matches(":modal")) request.scrollTop = 0; else request.scrollIntoView({ block: "start" });
+    }
+    if (!state.open) {
+      for (const input of details.querySelectorAll("input")) input.value = "";
+      detailsError.textContent = "";
+      opener?.focus({ preventScroll: true });
     }
   }
 
@@ -332,6 +397,33 @@ if (request) {
     state = requestFlow.next(state, action);
     if (state !== previous) render(previous);
   }
+
+  function openFrom(element, fromHero, action) {
+    opener = element;
+    beside = fromHero;
+    dispatch(action);
+  }
+  startRequest = (element, { model, vehicleClass } = {}) => openFrom(element, element.dataset.request === "hero", { type: "start", model, vehicleClass });
+  for (const link of document.querySelectorAll("[data-request]")) {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      startRequest(link);
+    });
+  }
+
+  // Data, orario e passeggeri restano nella pagina e nel messaggio (TL-49): niente archivio e niente invio.
+  details.addEventListener("input", event => {
+    const field = event.target;
+    if (field.name === "date") {
+      const now = new Date();
+      field.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, "0")).join("-");
+      const past = field.value !== "" && field.value < field.min;
+      detailsError.textContent = past ? (english ? "Choose a date from today onwards." : "Scegli una data da oggi in poi.") : "";
+      field.setAttribute("aria-invalid", String(past));
+      dispatch({ type: "setDetails", date: past ? "" : field.value });
+    } else dispatch({ type: "setDetails", [field.name]: field.value });
+  });
 
   for (const link of sendLinks) {
     link.addEventListener("click", () => {
@@ -351,7 +443,10 @@ if (request) {
 
   request.querySelector(".request-back").addEventListener("click", () => dispatch({ type: "back" }));
   request.querySelector(".request-reset").addEventListener("click", () => dispatch({ type: "reset" }));
+  request.querySelector(".request-close").addEventListener("click", () => dispatch({ type: "reset" }));
   request.addEventListener("keydown", event => { if (event.key === "Escape") dispatch({ type: "reset" }); });
+  // Esc del browser e gesto «indietro» del telefono chiudono la finestra passando dallo stesso stato.
+  request.addEventListener("cancel", event => { event.preventDefault(); dispatch({ type: "reset" }); });
 }
 
 // «Prima di partire» (TL-25, classi TL-35): meta e classe danno il prezzo da pricing.js, diviso in acconto e

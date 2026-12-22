@@ -39,11 +39,12 @@
     <section id="tariffe" class="hero" aria-labelledby="heading">
       <canvas class="hero-sky" aria-hidden="true"></canvas>
       <div class="wrap hero-inner">
+        <img class="hero-car" src="assets/hero-s-class.jpg" width="1680" height="945" alt="Mercedes-Benz Classe S nera in viaggio di notte" loading="lazy" decoding="async">
         <div class="hero-copy">
           <h1 id="heading">Dall’aeroporto di Torino alle montagne. Prezzo fisso.</h1>
           <p>Taxi e transfer premium a Torino e Milano, disponibili 24 ore su 24. Per le richieste immediate, il tempo di arrivo è di 30 minuti.</p>
           <p>Partenza dall’aeroporto di Torino. Prezzi fissi per veicolo e per viaggio: dipendono dalla meta e dalla classe, uguali per tutti i modelli della stessa classe.</p>
-          <div class="hero-actions"><a class="button button-yellow" href="#contatti">Richiedi un transfer</a><a class="button button-outline" href="#flotta">Scopri la flotta</a></div>
+          <div class="hero-actions"><a class="button button-yellow" href="#contatti" data-request="hero">Richiedi un transfer</a><a class="button button-outline" href="#flotta">Scopri la flotta</a></div>
         </div>
         <div class="route" role="group" aria-labelledby="route-heading">
           <h2 id="route-heading" class="visually-hidden">Le tariffe</h2>
@@ -59,17 +60,29 @@
             <article class="tariff" data-route="serre"><h3>Serre Chevalier <small>La Salle-les-Alpes</small></h3><p>da €433</p></article>
           </div>
         </div>
-        <section class="request" id="request" aria-labelledby="request-heading" hidden>
+        <dialog class="request" id="request" aria-labelledby="request-heading">
           <h2 id="request-heading" tabindex="-1">La tua richiesta</h2>
+          <button type="button" class="request-close" aria-label="Chiudi">×</button>
           <ol class="request-steps"><li data-step="meta">Meta</li><li data-step="auto">Auto</li><li data-step="invio">Invio</li></ol>
           <div class="flap-board" aria-hidden="true"></div>
           <p class="request-summary" id="request-summary" aria-live="polite"></p>
+          <div class="request-panel" data-step-panel="meta">
+            <p id="request-destinations-label">Dove vuoi andare? Si parte dall’aeroporto di Torino.</p>
+            <div class="request-classes request-destinations" role="group" aria-labelledby="request-destinations-label"></div>
+            <p>Altra meta o partenza? <a class="request-other">Scrivici su WhatsApp</a></p>
+          </div>
           <div class="request-panel" data-step-panel="auto">
             <p id="request-classes-label">Scegli la classe dell’auto. Il prezzo è per veicolo e vale per ogni modello della classe, entro la sua capienza.</p>
             <div class="request-classes" role="group" aria-labelledby="request-classes-label"></div>
           </div>
           <div class="request-panel" data-step-panel="invio">
-            <p>Il messaggio contiene già meta, prezzo e classe. Aggiungi data, orario e passeggeri, poi invialo tu: non parte nulla in automatico.</p>
+            <p>Il messaggio è già pronto. Quello che lasci vuoto lo completi nell’app; lo invii tu, non parte nulla in automatico.</p>
+            <fieldset class="request-details"><legend>Quando e in quanti</legend>
+              <label>Data<input type="date" name="date" autocomplete="off"></label>
+              <label>Orario<input type="time" name="time" autocomplete="off"></label>
+              <label>Passeggeri<select name="passengers" autocomplete="off"><option value="">Scegli</option></select></label>
+              <p class="request-error" role="alert"></p>
+            </fieldset>
             <div class="ticket" aria-hidden="true"><div class="ticket-body"><p><span>Da</span><b>Aeroporto di Torino</b></p><p><span>A</span><b data-ticket="destination"></b></p><p><span>Classe</span><b data-ticket="class"></b></p></div><div class="ticket-stub"><b data-ticket="price"></b><span>per veicolo</span><i class="stamp">Richiesta</i></div></div>
             <dl class="request-fare" aria-live="polite"><div><dt>Prezzo del transfer</dt><dd data-fare="total"></dd></div><div><dt>Acconto alla prenotazione</dt><dd data-fare="deposit"></dd></div><div><dt>Saldo dopo il viaggio</dt><dd data-fare="balance"></dd></div></dl>
             <p class="request-confirm">È una richiesta: classe, auto e prezzo valgono dopo la conferma dell’operatore.</p>
@@ -77,7 +90,7 @@
             <p class="ticket-note" id="ticket-note" role="status"></p>
           </div>
           <div class="request-nav"><button type="button" class="request-back">Indietro</button><button type="button" class="request-reset">Annulla</button></div>
-        </section>
+        </dialog>
       </div>
     </section>
     <section class="wrap steps" aria-labelledby="steps-heading">
@@ -280,6 +293,7 @@
     </section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, torna all’inizio"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Torino, Italia</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. Tutti i diritti riservati.</span> <a href="#politica">Politica aziendale e note legali</a></p></footer>
+  <div class="quick-bar" role="group" aria-label="Azioni rapide"><a class="button button-yellow" href="#contatti" data-request="bar">Richiedi un transfer</a><a class="button button-outline" href="tel:+393509234138">Chiama</a></div>
   <template id="car-card">
     <article class="car">
       <div class="car-photo"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
@@ -287,7 +301,7 @@
         <div class="car-head"><p class="car-class"></p><span class="car-seats" aria-hidden="true"></span></div>
         <h3></h3>
         <p class="car-capacity"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="3"/><path d="M2 15c0-3.5 2.7-6 6-6s6 2.5 6 6Z"/></svg><span class="car-capacity-text"></span></p>
-        <div class="car-actions"><a class="car-request">Richiedi</a><a class="car-whatsapp">WhatsApp</a></div>
+        <div class="car-actions"><button type="button" class="car-request">Richiedi</button><a class="car-whatsapp">WhatsApp</a></div>
       </div>
     </article>
   </template>

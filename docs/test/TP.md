@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TP-ver1.5.23 |
+| Riferimento | TL-TP-ver1.5.24 |
 | Documento | Test Plan |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.23 |
+| Versione | 1.5.24 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -47,6 +47,7 @@
 | 16/12/2026 | 1.5.21 | TC-TL-41 (TL-43). | Denis7Kom (DK) |
 | 16/12/2026 | 1.5.22 | TC-TL-42 (TL-44). | Denis7Kom (DK) |
 | 21/12/2026 | 1.5.23 | TC-TL-43 (TL-47). | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.24 | Frame di TC-TL-44 (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -196,11 +197,12 @@ Le scelte DST1 corrispondono a tutti i casi precedenti, che non indicano la meta
 | Parametro | Categoria | Scelte |
 |---|---|---|
 | Stato | Passo | STP1 Meta `[property META]` · STP2 Auto `[property AUTO]` · STP3 Invio `[property INVIO]` |
-| Azione | Tipo e dati | AZN1 meta valida `[property DEST_OK]` · AZN2 meta vuota o oltre 80 caratteri `[error]` · AZN3 prezzo non nella forma pubblicata `[error]` · AZN4 classe valida `[if AUTO or INVIO]` · AZN5 classe sconosciuta `[error]` · AZN6 classe senza meta `[if META]` `[error]` · AZN7 Indietro · AZN8 Annulla · AZN9 azione sconosciuta o assente `[error]` |
+| Azione | Tipo e dati | AZN1 meta valida `[property DEST_OK]` · AZN2 meta vuota o oltre 80 caratteri `[error]` · AZN3 prezzo non nella forma pubblicata `[error]` · AZN4 classe valida `[if AUTO or INVIO]` · AZN5 classe sconosciuta `[error]` · AZN6 classe senza meta `[if META]` `[error]` · AZN7 Indietro · AZN8 Annulla · AZN9 azione sconosciuta o assente `[error]` · AZN10 apertura senza modello · AZN11 apertura con modello e classe · AZN12 apertura con classe non valida `[error]` · AZN13 dettagli validi o vuoti `[if INVIO]` · AZN14 dettagli non validi o fuori dal passo Invio `[error]` |
 
 | Test case | Test frame | Esito |
 |---|---|---|
 | TC-TL-18 | STP1 AZN2 · STP1 AZN3 · STP1 AZN6 · STP1 AZN9 · STP2 AZN5 · STP1 AZN1 · STP2 AZN4 · STP3 AZN7 · STP2 AZN7 · STP3 AZN1 · STP3 AZN8 | errori: stesso stato; poi Meta → Auto → Invio, ritorno indietro, nuova meta e annullamento |
+| TC-TL-44 | STP1 AZN10 · STP1 AZN11 · STP1 AZN12 · STP3 AZN13 · STP3 AZN14 · STP1 AZN14 | pannello aperto al passo Meta; con il modello Meta → Invio; errori: stesso stato |
 
 ### 11.5 Movimento · `setupMotion(radice, { gsap, reducedMotion, mapVisible, mapMode })`
 

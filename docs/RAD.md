@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.14.0 |
+| Riferimento | TL-RAD-ver1.15.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 17/12/2026 | 1.12.1 | Didascalia e immagine di TL-MU-03 senza conteggio dei modelli (TL-46). | Denis7Kom (DK) |
 | 21/12/2026 | 1.13.0 | TL-47: SC-TL-05; UC-TL-02 con tre foto e classi premium in testa. | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | TL-48: SC-TL-05 e UC-TL-02 con auto bianche in First e Business Class. | Denis7Kom (DK) |
+| 22/12/2026 | 1.15.0 | TL-49: SC-TL-06; UC-TL-01 con richiesta guidata, data, orario, passeggeri e modello. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -134,7 +135,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | ID | Descrizione | Priorità | Difficoltà |
 |---|---|---|---|
 | TL-R01 | Taxi e transfer 24/7 a Torino e Milano. Per le richieste immediate indicare 30 minuti per l’arrivo del veicolo, con conferma della disponibilità da parte dell’operatore. Transfer tra aeroporti, percorsi interurbani e verso Roma, viaggi lunghi o di più giorni, gruppi su più mezzi e auto con conducente per più ore. Altri aeroporti e viaggi internazionali su accordo. | Alta | Facile |
-| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. Dalla mappa delle tariffe il visitatore può comporre la richiesta in tre passi (meta, classe, canale) con meta e prezzo già nel messaggio. | Alta | Media |
+| TL-R02 | Contatti via telefono, WhatsApp ed email. Il cliente può indicare il veicolo preciso, percorso, orario, passeggeri e necessità. Il sito chiarisce che l’invio apre una richiesta e che l’operatore conferma l’ordine. Dalla mappa delle tariffe, da «Richiedi un transfer» o dalla scheda di un modello il visitatore compone la richiesta in tre passi (meta, classe, invio): il messaggio contiene meta, classe o modello, prezzo, data, orario e passeggeri (TL-49). Sul telefono «Richiedi un transfer» e «Chiama» restano sempre in fondo allo schermo. | Alta | Media |
 | TL-R03 | Tariffe per meta e classe dall’aeroporto di Torino, per veicolo e per viaggio entro la capienza, calcolate in un solo punto (`pricing.js`, TL-35). Tariffe base Business Class: Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Coefficienti di classe: Comfort Class 0,90, Business Class 1,00, First Class 1,40, Signature Class 1,90, Lounge Class 1,35, Special One 1,70; tutti i modelli di una classe hanno lo stesso prezzo sulla stessa meta. Prezzo = base × coefficiente arrotondato all’euro (0,5 verso l’alto), mai sotto il minimo di €65,48; calcolo in centesimi interi. Acconto fisso €65,48 alla prenotazione, incluso nel prezzo e non moltiplicato; saldo = prezzo − acconto, mai negativo. La mappa mostra il prezzo «da» della classe prenotabile più economica (oggi Comfort Class): Torino €90, Sauze d’Oulx €249, Sestriere €302, Breuil-Cervinia €302, Montgenèvre €317, Serre Chevalier €433. Una classe senza modelli (oggi Signature Class) non si offre. Con classe indifferente il prezzo è «da» e indicativo. Il prezzo vale dopo la conferma dell’operatore. Pedaggi, parcheggi e spese del conducente per più giorni da concordare. Pagamento con carta, Apple Pay, Google Pay, bonifico o fattura. Politica tariffaria approvata dal Product Owner (TT) il 16/12/2026. | Alta | Facile |
 | TL-R04 | Accoglienza con cartello in aeroporto, due ore d’attesa gratuita dall’arrivo effettivo anche in caso di ritardo. Alla scadenza il conducente lascia l’aeroporto. Cancellazione gratuita fino a un’ora prima. | Alta | Facile |
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
@@ -168,7 +169,8 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-02 · Viaggio con esigenze | Passeggero con esigenze particolari, Operatore. | Il Passeggero cerca un veicolo accessibile e comunica numero di persone e necessità. Filtra il catalogo. Il sistema mostra Crafter e Sprinter come accessibili. Il Passeggero indica il mezzo e aspetta la conferma. | Se il veicolo disponibile ha una configurazione differente, l'operatore indica l'alternativa. Nessuna capienza stimata è promessa al cliente. |
 | SC-TL-03 · Cliente internazionale | Visitatore straniero. | Il Visitatore atterra sulla pagina italiana e seleziona English. Il sistema mostra le stesse condizioni in inglese. Il Visitatore apre un messaggio in inglese. | Se entra direttamente in EN, può tornare in IT. I dati e i prezzi sono equivalenti in entrambe le versioni. |
 | SC-TL-04 · Volo in ritardo | Passeggero in arrivo, Operatore. | Il Passeggero sceglie la tariffa aeroporto–Torino e fornisce l'orario. Il sistema mostra €100, acconto incluso e attesa calcolata dall'arrivo effettivo. L'Operatore conferma volo e punto d'incontro. | Se supera due ore dopo l'arrivo il conducente lascia l'aeroporto. Per destinazioni senza tariffa si richiede quotazione. |
-| SC-TL-05 · Scelta dell'auto di rappresentanza | Giulia, assistente di direzione; Operatore. | Giulia prenota per un dirigente da Torino a Sestriere e apre la flotta in «Tutti». Il sistema mostra per primi i modelli First Class e Business Class mescolati. Giulia guarda la scheda della Mercedes-Benz Classe S: tre foto dello stesso modello, sempre nero, si alternano da sole, con l'auto al centro. La Bentley Flying Spur, accanto, è bianca in tutte e tre le foto (TL-48). Preme «Richiedi». Il sistema apre l'email con «Mercedes-Benz Classe S». | Se una foto non si carica, il sistema alterna le altre. Con «Animazioni» spento Giulia vede solo la prima foto. (TL-47) |
+| SC-TL-05 · Scelta dell'auto di rappresentanza | Giulia, assistente di direzione; Operatore. | Giulia prenota per un dirigente da Torino a Sestriere e apre la flotta in «Tutti». Il sistema mostra per primi i modelli First Class e Business Class mescolati. Giulia guarda la scheda della Mercedes-Benz Classe S: tre foto dello stesso modello, sempre nero, si alternano da sole, con l'auto al centro. La Bentley Flying Spur, accanto, è bianca in tutte e tre le foto (TL-48). Preme «Richiedi». Il sistema apre la richiesta con «Mercedes-Benz Classe S» già scelta (TL-49); Giulia sceglie Sestriere. | Se una foto non si carica, il sistema alterna le altre. Con «Animazioni» spento Giulia vede solo la prima foto. (TL-47) |
+| SC-TL-06 · Richiesta completa dal telefono | Marco, sciatore in arrivo a Torino; Operatore. | Il 22/12/2026 Marco apre il sito dal telefono. Vede subito una Mercedes-Benz Classe S nera, il titolo e «Richiedi un transfer». Lo tocca: si apre «La tua richiesta» a tutto schermo. Sceglie Sestriere, poi First Class (€469). Indica 24/12/2026, 14:30, 2 passeggeri e tocca WhatsApp. Il sistema apre la chat con partenza, meta, classe, prezzo, acconto, saldo, data, orario e passeggeri. Marco invia. L'Operatore conferma. | Se Marco lascia vuoti data, orario o passeggeri, nel messaggio restano le voci da completare. Una data passata non entra nel messaggio e il sistema lo dice. First Class porta al massimo 2 passeggeri: il sistema non ne propone 3. Per una meta fuori elenco Marco scrive su WhatsApp dal primo passo. (TL-49) |
 
 #### 3.4.2 Casi d'uso
 
@@ -196,21 +198,21 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 2. Il Sistema ha già associato a ciascun collegamento destinatario e testo nella lingua della pagina (telefono, WhatsApp, email) tramite BookingFacade e ChannelAdapter.
 3. Il Visitatore attiva il collegamento.
 4. Il Sistema consegna il collegamento al browser, che apre l'app corrispondente. Il sito non invia nulla.
-5. Il Visitatore completa i campi del messaggio (data e orario, partenza, destinazione, numero di passeggeri, modello preferito, esigenze particolari) e lo invia dall'app.
+5. Il Visitatore completa i campi del messaggio rimasti vuoti (data e orario, partenza, destinazione, numero di passeggeri, modello preferito, esigenze particolari) e lo invia dall'app.
 6. L'Operatore conferma disponibilità, costi e prenotazione fuori dal sito.
 
 *Flussi alternativi*
 
-- **1.a1 · Richiesta con modello.** Il Visitatore attiva il collegamento di una scheda della flotta. Il Sistema apre l'email con oggetto "Richiesta transfer TaxiLux — `<modello>`" (EN: "TaxiLux transfer request — `<model>`") e il modello nel campo "Modello preferito".
+- **1.a1 · Richiesta con modello.** Il Visitatore attiva **Richiedi** su una scheda della flotta. Il Sistema apre la richiesta guidata al passo Meta con il modello e la sua classe già scelti; dopo la meta passa a Invio e il messaggio riporta "Modello preferito: `<modello>`" (TL-49, scenario SC-TL-05). Se poi il Visitatore sceglie un'altra classe, il modello esce dal messaggio. **WhatsApp** sulla scheda apre invece subito la chat con il modello nel campo "Modello preferito".
 - **1.a2 · Richiesta dalle tariffe.** Il Visitatore attiva **Richiedi un transfer** nella sezione «Prima di partire» (EN «Before you travel»). Il Sistema apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
-- **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo. Il Sistema porta alla sezione Contatti.
-- **1.a4 · Richiesta in tre passi dalla mappa.** Il Visitatore sceglie una fermata sulla mappa delle tariffe (sul telefono, una riga del tabellone), poi la classe dell'auto, poi il canale. Il Sistema compone il messaggio con "Destinazione: `<meta>` — `<prezzo>`", "Partenza: Aeroporto di Torino" e la classe nel campo "Modello preferito" (EN: "Destination", "Pickup: Turin Airport", "Preferred vehicle"). **Indietro**, **Annulla** ed Esc riportano al passo precedente o chiudono il pannello. Senza JavaScript il pannello non compare e restano gli altri canali. Sequenza in [SD-TL-06](diagrams/SD-TL-06.md).
+- **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo o, sul telefono, nella barra in fondo. Il Sistema apre la richiesta guidata al passo Meta: sei mete con il prezzo «da» e il collegamento WhatsApp per un'altra meta (TL-49, scenario SC-TL-06). Prosegue come 1.a4. Senza JavaScript il collegamento porta alla sezione Contatti.
+- **1.a4 · Richiesta in tre passi dalla mappa.** Il Visitatore sceglie una fermata sulla mappa delle tariffe (sul telefono, una riga del tabellone), poi la classe dell'auto, poi, se vuole, data, orario e passeggeri (al massimo quelli della classe o del modello), poi il canale. Il Sistema compone il messaggio con partenza, destinazione, classe, prezzo, acconto e saldo (TL-35) e con data, orario e passeggeri indicati; le voci vuote restano da completare. Una data passata non entra nel messaggio e compare «Scegli una data da oggi in poi.» (TL-49). **Indietro** riporta al passo precedente; **Annulla**, Esc e, sul telefono, la croce in alto chiudono il pannello. Sotto 900 px il pannello è a tutto schermo; da 900 px sta accanto alla mappa, oppure al centro dello schermo se si apre da una scheda. Senza JavaScript il pannello non compare e restano gli altri canali. Sequenza in [SD-TL-06](diagrams/SD-TL-06.md).
 
 *Errori*
 
 - **4.a1 · App non disponibile.** Se il dispositivo non ha l'app, il Visitatore usa il numero scritto, l'email o un altro canale. Il sito non segnala invii.
 
-*Note.* Un canale sconosciuto non produce alcun collegamento. Il messaggio non include dati del visitatore.
+*Note.* Un canale sconosciuto non produce alcun collegamento. Data, orario e passeggeri restano nella pagina e nel messaggio: il sito non li salva e non li invia.
 
 **UC-TL-02 · Consultare la flotta**
 
@@ -233,7 +235,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 2. Il Sistema mostra 28 modelli, i pulsanti **Tutti**, **First Class**, **Business Class**, **Comfort Class**, **Lounge Class**, **Special One** con le classi mescolate in **Tutti** (TL-34): prima First Class e Business Class, poi le altre (TL-47). Ogni scheda alterna in dissolvenza tre foto del modello, centrate sull'auto; le auto sono nere oppure, solo in First Class e Business Class, tutte bianche (TL-48), con un solo colore per scheda; un modello senza altre foto adatte ne mostra una sola, ferma (TL-47, scenario SC-TL-05); i filtri non mostrano il numero di modelli (TL-40).
 3. Il Visitatore sceglie un pulsante.
 4. Il Sistema segna il pulsante come premuto, nasconde le schede di altre classi.
-5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta via email («Richiedi») o via WhatsApp.
+5. Il Visitatore legge classe, nome e capienza della scheda su una riga: "Capienza: `<min>`–`<max>` passeggeri" (limiti della classe applicati al veicolo, decisione del PM del 16/12/2026). Per Crafter e Sprinter compare anche "Accessibile in sedia a rotelle". Dalla scheda può aprire la richiesta guidata («Richiedi», TL-49) o scrivere via WhatsApp.
 6. Se vuole richiedere il modello, prosegue con UC-TL-01 (1.a1).
 
 *Flussi alternativi*
@@ -306,7 +308,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 | FotoProxy | Control | Monta una foto con una sola riserva e un esito finale nascosto. | `mountFleetImage` in `images.js` |
 | FleetVehicle | Entity | Nome, categoria, foto, pagina fonte, posti di riferimento, accessibilità. | elementi di `fleet` in `fleet.js` |
 | RouteFare | Entity | Origine, destinazione e prezzo pubblicato. | solo nel testo HTML delle due pagine |
-| BookingRequest | Entity | Lingua, modello e luogo di partenza usati per comporre il messaggio. | argomenti di `bookingLinks.build` |
+| BookingRequest | Entity | Lingua, meta, classe, modello, data, orario, passeggeri e luogo di partenza usati per comporre il messaggio. | argomenti di `bookingLinks.build` |
 
 Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 
@@ -319,7 +321,7 @@ Le relazioni sono nel [class diagram CD-TL-01](diagrams/CD-TL-01.md).
 
 #### 3.4.5 Interfaccia utente
 
-**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo con la mappa delle tariffe) → Come si prenota → Inclusi, senza supplemento → Servizi → Flotta (filtri, binario di schede) → Prima di partire → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua. Dalla mappa parte la richiesta in tre passi.
+**Percorso di navigazione.** Il percorso è in [NP-TL-01](diagrams/NP-TL-01.md). In sintesi: Home (primo schermo con la mappa delle tariffe) → Come si prenota → Inclusi, senza supplemento → Servizi → Flotta (filtri, binario di schede) → Prima di partire → Autisti → Contatti; dalla navigazione si raggiunge ogni sezione e il cambio lingua. Dalla mappa, da «Richiedi un transfer» e dalle schede parte la richiesta in tre passi (TL-49).
 
 **Mockup.** Le immagini sono catture del sito dopo il redesign v2 (TL-10…TL-12), a 390 × 844 px salvo TL-MU-09 (1440 × 900 px), con «riduci movimento» attivo. Nelle catture della flotta le foto dei modelli non sono caricate, perché l'ambiente di cattura non raggiunge i siti delle fonti: compare lo sfondo di riserva. Il disegno di partenza è nel file Figma «TaxiLux — Redesign 2026» (variante A «Segnaletica 2.0»).
 

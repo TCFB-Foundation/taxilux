@@ -48,7 +48,7 @@ test('contrasto: bordi dei controlli ≥ 3:1 (WCAG 1.4.11)', () => {
   }
   // Schede «targa» (TL-24): azioni su fondo bianco, bordo notte.
   assert.ok(contrast(token('notte'), token('bianco')) >= 3);
-  assert.match(css.match(/\.car-actions a \{[^}]*\}/)[0], /border: 2px solid var\(--notte\)/);
+  assert.match(css.match(/\.car-actions > \* \{[^}]*\}/)[0], /border: 2px solid var\(--notte\)/);
 });
 
 test('focus: anello giallo di almeno 2 px su collegamenti, pulsanti e riepiloghi', () => {

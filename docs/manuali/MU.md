@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.7.3 |
+| Riferimento | TL-MU-ver1.8.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.7.3 |
+| Versione | 1.8.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -36,6 +36,7 @@
 | 17/12/2026 | 1.7.1 | Tolte le frecce ‹ › e il numero dei modelli dal passo 2 (TL-46). | Denis7Kom (DK) |
 | 21/12/2026 | 1.7.2 | Tre foto per modello e ordine di «Tutti» (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.7.3 | Auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
+| 22/12/2026 | 1.8.0 | Richiesta guidata con data, orario e passeggeri; barra sul telefono (TL-49). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -105,9 +106,9 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 
 | Passi | Riferimento |
 |---|---|
-| 1. Il modo più rapido: tocca una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio vedi prezzo, acconto e saldo. Poi poi WhatsApp, email o telefono. Il messaggio contiene già meta, prezzo, partenza «Aeroporto di Torino» e classe. **Indietro** torna al passo precedente, **Annulla** o Esc chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
-| 1a. In alternativa premi **Richiedi un transfer** (Request a transfer). In **Prima di partire** lo stesso pulsante prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
-| 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa la rotella o il dito. Oppure, su una scheda della flotta, premi la freccia ↗ per preparare una email con il modello scelto nell'oggetto e nel messaggio. | UC-TL-01 |
+| 1. Il modo più rapido: premi **Richiedi un transfer** (Request a transfer) nel primo schermo o, sul telefono, nella barra in fondo, e scegli la meta. Puoi anche toccare una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio indica data, orario e passeggeri (puoi anche lasciarli vuoti) e vedi prezzo, acconto e saldo. Poi scegli WhatsApp, email o telefono. Il messaggio contiene già tutto quello che hai scelto, con partenza «Aeroporto di Torino». **Indietro** torna al passo precedente, **Annulla**, Esc o la croce chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
+| 1a. In **Prima di partire** il pulsante **Richiedi un transfer** prepara una email con la partenza «Aeroporto di Torino» («Turin Airport»). | Mockup TL-MU-01 |
+| 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa la rotella o il dito. Su una scheda della flotta premi **Richiedi**: si apre la richiesta con quel modello già scelto, manca solo la meta. | UC-TL-01 |
 | 3. Si apre il tuo programma di posta con destinatario e testo già compilati. **Il messaggio non parte da solo**: controlla, completa percorso, orario e passeggeri, poi invia. | Requisito TL-R02 |
 | 4. Se non si apre alcun programma, copia l'indirizzo `taxilux@gmail.com` e scrivi dal tuo account. | Caso alternativo |
 
