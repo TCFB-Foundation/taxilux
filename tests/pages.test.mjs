@@ -345,3 +345,18 @@ test('TL-49: richiesta guidata, foto d’apertura e barra in fondo uguali in IT 
     assert.match(page, /<button type="button" class="car-request">/);
   }
 });
+
+test('TL-55: finestra «Dettagli» in IT ed EN, collegamento discreto e scheda corta sul telefono', () => {
+  const css = read('style.css');
+  for (const [language, more, price] of [['it', 'Dettagli', 'Prezzo'], ['en', 'Details', 'Price']]) {
+    const page = html[language];
+    assert.ok(page.includes(`<button type="button" class="car-more">${more}</button>`), language);
+    const panel = page.match(/<dialog class="car-details"[\s\S]*?<\/dialog>/)[0];
+    assert.deepEqual([...panel.matchAll(/data-detail="([a-z]+)"/g)].map(m => m[1]), ['passengers', 'luggage', 'price']);
+    assert.ok(panel.includes(`<dt>${price}</dt>`), language);
+    // Il prezzo sta solo nella finestra, non sulla scheda.
+    assert.doesNotMatch(page.match(/<template id="car-card">[\s\S]*?<\/template>/)[0], /price|€/);
+  }
+  assert.match(css.match(/\.car-more \{[^}]*\}/)[0], /border: 0; background: none;/);
+  assert.match(css, /@media \(max-width: 560px\) \{\s*\.car-luggage, \.car-badges li:not\(\[data-badge="access"\]\), [^{]*\{ display: none; \}/);
+});

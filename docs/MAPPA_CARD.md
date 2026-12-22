@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MAP-ver1.4.47 |
+| Riferimento | TL-MAP-ver1.4.48 |
 | Documento | Mappa delle schede (Product Backlog) |
 | Progetto | TaxiLux Torino |
-| Versione | 1.4.47 |
+| Versione | 1.4.48 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -73,6 +73,7 @@
 | 22/12/2026 | 1.4.45 | Scheda TL-52. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.46 | Scheda TL-53. | Denis7Kom (DK) |
 | 22/12/2026 | 1.4.47 | Scheda TL-54. | Denis7Kom (DK) |
+| 22/12/2026 | 1.4.48 | Scheda TL-55. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -144,6 +145,7 @@
 | TL-52 | TL-R06 | Flotta: nove modelli nuovi in Business e Comfort Class | In revisione (#147) |
 | TL-53 | TL-R06 | Flotta: classi riviste, Traverse fino a 6 passeggeri, tolta BMW iX | In revisione (#149) |
 | TL-54 | TL-R09, TL-R02, TL-R03 | Politica su una pagina propria e home orientata alla richiesta | In revisione (#152) |
+| TL-55 | TL-R05, TL-R06 | Bagagli, contrassegni e dettagli nelle schede della flotta | In revisione (#154) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

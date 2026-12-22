@@ -167,3 +167,19 @@ test('TL-34: in «Tutti» le classi sono mescolate e ogni modello compare una vo
   }
   assert.match(read('site.js'), /grid\.append\(\.\.\.mixedOrder\(fleet\)\.map\(index => createCar\(fleet\[index\], index\)\)\);/);
 });
+
+// TL-55: bagagli e contrassegni di ogni modello, con le fonti in docs/FLOTTA.md.
+test('TL-55: ogni modello ha bagagli, uso consigliato e solo contrassegni verificati', () => {
+  const uses = JSON.parse(runInNewContext(`${read('fleet.js')}\nJSON.stringify(vehicleUses)`));
+  for (const car of fleet) {
+    assert.equal(car.luggage.length, 2, car.name);
+    assert.ok(car.luggage.every(count => Number.isInteger(count) && count >= 1), car.name);
+    assert.ok(uses[car.use]?.it && uses[car.use]?.en, `${car.name}: ${car.use}`);
+  }
+  const marked = key => fleet.filter(car => car[key]).map(car => car.name).sort();
+  assert.deepEqual(marked('electric'), ['BYD Seal', 'Tesla Model 3', 'Tesla Model X', 'Zeekr 009']);
+  assert.deepEqual(marked('awd'), ['Audi Q7', 'Audi S8', 'Bentley Flying Spur', 'Li Auto L7', 'Li Auto L9', 'Range Rover Sport', 'Tesla Model X']);
+  assert.deepEqual(marked('wheelchairAvailable'), [...ACCESSIBLE].sort());
+  const table = read('docs/FLOTTA.md');
+  for (const car of fleet) assert.ok(table.includes(`| ${car.name} | ${car.luggage.join(' + ')} |`), `${car.name} in FLOTTA.md`);
+});

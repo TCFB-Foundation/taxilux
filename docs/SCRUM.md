@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.26 |
+| Riferimento | TL-SCRUM-ver1.5.27 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.26 |
+| Versione | 1.5.27 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -75,6 +75,7 @@
 | 22/12/2026 | 1.5.24 | Scheda TL-52. | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.25 | Scheda TL-53. | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.26 | Scheda TL-54. | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.27 | Scheda TL-55. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -196,6 +197,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-52 | Flotta: nove modelli nuovi in Business e Comfort Class (#147) | Sito | Media | DK | GF | In revisione |
 | TL-53 | Flotta: classi riviste, Traverse fino a 6 passeggeri, tolta BMW iX (#149) | Sito | Media | DK | GF | In revisione |
 | TL-54 | Politica su una pagina propria e home orientata alla richiesta (#152) | Sito | Alta | DK | GF | In revisione |
+| TL-55 | Bagagli, contrassegni e dettagli nelle schede della flotta (#154) | Sito | Alta | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |
