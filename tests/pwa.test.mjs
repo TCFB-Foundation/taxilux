@@ -73,17 +73,19 @@ test('TL-42: la cache iniziale copre tutti i file del sito pubblicato, e solo qu
 });
 
 // Service worker in un contesto finto: rete e cache controllabili.
-function worker({ online }) {
+function worker({ online, slow = false }) {
   const listeners = {};
   const stores = new Map();
   const log = [];
-  const key = request => (typeof request === 'string' ? new URL(request, 'https://x.test/taxilux/sw.js').href : request.url);
+  const key = request => (typeof request === 'string' && request.startsWith('https:') ? request : typeof request === 'string' ? new URL(request, 'https://x.test/taxilux/sw.js').href : request.url);
   const store = name => {
     if (!stores.has(name)) stores.set(name, new Map());
     const map = stores.get(name);
     return {
       addAll: async list => { for (const item of list) map.set(key(item), `precache:${key(item)}`); },
       put: async (request, response) => { map.set(key(request), response.body); log.push(`put ${key(request)}`); },
+      keys: async () => [...map.keys()],
+      delete: async name => map.delete(name),
     };
   };
   const caches = {
@@ -103,17 +105,23 @@ function worker({ online }) {
     skipWaiting: async () => log.push('skipWaiting'),
     clients: { claim: async () => log.push('claim') },
   };
+  let arrive;
+  const arrival = new Promise(resolve => { arrive = resolve; });
   const fetch = async request => {
     if (!online) throw new TypeError('offline');
-    return { ok: true, type: 'basic', body: `net:${request.url}`, clone() { return { body: this.body }; } };
+    if (slow) await arrival;
+    return { ok: true, type: 'basic', body: `net:${request.url ?? request}`, clone() { return { body: this.body }; } };
   };
-  runInNewContext(read('sw.js'), { self, caches, fetch, URL, Response: { error: () => ({ body: 'error' }) }, Promise });
+  // Il tempo di attesa del service worker scade subito con la rete lenta e mai con quella veloce.
+  const setTimeout = done => { if (slow) queueMicrotask(done); };
+  runInNewContext(read('sw.js'), { self, caches, fetch, setTimeout, URL, Response: { error: () => ({ body: 'error' }) }, Promise });
   const run = async (type, extra = {}) => {
     const waits = [];
     let answer;
     listeners[type]({ ...extra, waitUntil: promise => waits.push(promise), respondWith: promise => { answer = promise; } });
     const result = answer ? await answer : undefined;
-    await Promise.all(waits);
+    if (type === 'fetch') arrive();
+    for (const promise of waits) await promise;
     return result;
   };
   return { run, stores, log, setOnline: value => { online = value; } };
@@ -137,7 +145,7 @@ test('TL-42: installazione, rete prima, cache senza rete, altri siti ignorati', 
   assert.equal(online.body, 'net:https://x.test/taxilux/style.css', 'online risponde la rete');
   assert.ok(sw.log.includes('put https://x.test/taxilux/style.css'), 'e la cache si aggiorna');
 
-  assert.equal(await sw.run('fetch', get('https://upload.wikimedia.org/a.jpg')), undefined, 'altri siti: nessuna risposta del service worker');
+  assert.equal(await sw.run('fetch', get('https://altro.test/a.jpg')), undefined, 'altri siti: nessuna risposta del service worker');
   assert.equal(await sw.run('fetch', { request: { url: 'https://x.test/taxilux/', method: 'POST', mode: 'cors' } }), undefined);
 
   sw.setOnline(false);
@@ -146,6 +154,25 @@ test('TL-42: installazione, rete prima, cache senza rete, altri siti ignorati', 
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/en/altro', 'navigate'))).body, 'precache:https://x.test/taxilux/en/', 'pagina sconosciuta EN → home EN');
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/altro', 'navigate'))).body, 'precache:https://x.test/taxilux/', 'pagina sconosciuta IT → home IT');
   assert.equal((await sw.run('fetch', get('https://x.test/taxilux/manca.js'))).body, 'error');
+});
+
+test('TL-56: le foto di Wikimedia restano senza rete, anche dopo un aggiornamento del sito', async () => {
+  const sw = worker({ online: true });
+  const url = 'https://upload.wikimedia.org/a.jpg';
+  assert.equal((await sw.run('fetch', get(url))).body, `net:${url}`);
+  await sw.run('activate');
+  sw.setOnline(false);
+  assert.equal((await sw.run('fetch', get(url))).body, `net:${url}`, 'copia salvata');
+  sw.setOnline(true);
+  for (let i = 0; i < 130; i += 1) await sw.run('fetch', get(`https://upload.wikimedia.org/${i}.jpg`));
+  assert.equal(sw.stores.get('taxilux-photos-v1').size, 120, 'al massimo 120 foto');
+});
+
+test('TL-56: con la rete lenta si apre la copia salvata, che poi si aggiorna', async () => {
+  const sw = worker({ online: true, slow: true });
+  await sw.run('install');
+  assert.equal((await sw.run('fetch', get('https://x.test/taxilux/style.css'))).body, 'precache:https://x.test/taxilux/style.css');
+  assert.ok(sw.log.includes('put https://x.test/taxilux/style.css'), 'la rete arriva dopo e aggiorna la copia');
 });
 
 test('TL-50: scorciatoie e schermate dei manifest corrispondono a pagine e file', () => {

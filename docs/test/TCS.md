@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.35.0 |
+| Riferimento | TL-TCS-ver1.36.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.35.0 |
+| Versione | 1.36.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -59,6 +59,7 @@
 | 22/12/2026 | 1.33.0 | TC-TL-04, TC-TL-23 e TC-TL-43 con 34 modelli e Traverse 1–6 (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.34.0 | Nuovo TC-TL-47; TC-TL-17, TC-TL-40 e TC-TL-41 aggiornati (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.35.0 | Nuovo TC-TL-48; TC-TL-04 aggiornato (TL-55). | Denis7Kom (DK) |
+| 22/12/2026 | 1.36.0 | Nuovo TC-TL-49 (TL-56). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -126,6 +127,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
 | TC-TL-47 | Home orientata alla richiesta | TL-R02, TL-R03 | UC-TL-01, UC-TL-04 |
 | TC-TL-48 | Bagagli, contrassegni e dettagli | TL-R05, TL-R06 | UC-TL-02 |
+| TC-TL-49 | Flotta senza rete e rete lenta | TL-NF07 | UC-TL-05 |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 | TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
@@ -873,6 +875,24 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Riaprire e premere «Richiedi».
 
 **Oracolo.** 1: a 1440 px Audi Q7 «3 valigie + 3 a mano» e «Trazione integrale»; Tesla Model X «Elettrica» e «Trazione integrale»; BYD Han nessun contrassegno; Sprinter «Accessibile in sedia a rotelle»; nessun prezzo sulla scheda; «Dettagli» è testo sottolineato, senza fondo né bordo. A 390 e 320 px niente bagagli né contrassegni, tranne l'accessibilità, e la scheda è alta come prima di TL-55. 2: Business Class, uso consigliato, 1–3 passeggeri, 3 valigie + 3 a mano, acqua, salviette e caricabatterie, «da €100 per veicolo (aeroporto → Torino)», trazione integrale spiegata, nota sulla stima. 3: la finestra si chiude e il fuoco torna a «Dettagli» di Audi Q7. 4: la richiesta si apre con Audi Q7 già scelta. Nessuno scorrimento orizzontale.
+
+### TC-TL-49 · Flotta senza rete e rete lenta
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-49 |
+| Test frame | — |
+
+**Pre-condizione.** UC-TL-05, scenario SC-TL-14. Pacchetto su localhost o HTTPS, prima visita con la rete.
+
+**Flusso di eventi**
+
+1. Aprire il sito nel browser, guardare la flotta, togliere la rete e ricaricare.
+2. Aprire il sito come app (a schermo intero) con la rete, attendere, togliere la rete e ricaricare.
+3. Rallentare la rete oltre 3 secondi e ricaricare.
+4. Guardare più di 120 foto.
+
+**Oracolo.** 1: le foto di Wikimedia già viste restano. 2: tutti i modelli con foto su Wikimedia la mostrano. 3: dopo 3 secondi si apre la copia salvata; la visita dopo mostra la versione nuova. 4: `taxilux-photos-v1` contiene al massimo 120 foto. Nessun errore JS.
 
 ### TC-TL-42 · Recensioni d’esempio
 

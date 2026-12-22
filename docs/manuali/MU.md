@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.14.0 |
+| Riferimento | TL-MU-ver1.15.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.14.0 |
+| Versione | 1.15.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -43,6 +43,7 @@
 | 22/12/2026 | 1.12.0 | Classi riviste e Traverse fino a 6 passeggeri (TL-53). | Denis7Kom (DK) |
 | 22/12/2026 | 1.13.0 | Politica su una pagina propria e richiesta dal calcolo del prezzo (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | Bagagli, contrassegni e dettagli della flotta (TL-55). | Denis7Kom (DK) |
+| 22/12/2026 | 1.15.0 | Foto della flotta senza rete (TL-56). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -142,7 +143,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 |---|---|
 | 1. Nel riquadro **TaxiLux sul telefono** (TaxiLux on your phone), in fondo alla home, premi **Installa l'app**. Se il riquadro non c'è: su Android con Chrome scegli **Installa app** (o **Aggiungi a schermata Home**) dal menu ⋮. Su computer con Chrome o Edge premi l'icona di installazione nella barra degli indirizzi. Su iPhone e iPad con Safari tocca **Condividi** e poi **Aggiungi alla schermata Home**. | TL-NF07 |
 | 2. L'app si apre a schermo intero con l'icona TaxiLux, nella lingua da cui l'hai installata. Su Android tieni premuta l'icona per aprire subito **Richiedi un transfer** o **La flotta**. | TC-TL-40, TC-TL-45 |
-| 3. Dopo la prima visita il sito si apre anche senza rete e in alto compare **Sei senza rete** con il numero da chiamare: tariffe, flotta e condizioni restano leggibili. Le foto di alcuni modelli arrivano da siti esterni e senza rete possono mancare. Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
+| 3. Dopo la prima visita il sito si apre anche senza rete e in alto compare **Sei senza rete** con il numero da chiamare: tariffe, flotta e condizioni restano leggibili. Le foto della flotta già viste restano; l'app installata salva da sola la prima foto di quasi tutti i modelli (TL-56). Per chiamare, scrivere su WhatsApp o inviare l'email serve la rete del telefono. | TC-TL-40 |
 
 ### 2.8bis. Leggere le recensioni
 

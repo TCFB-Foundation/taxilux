@@ -636,5 +636,18 @@ if (offlineNote) {
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => {
     navigator.serviceWorker.register(english ? "../sw.js" : "sw.js", { scope: english ? "../" : "./" }).catch(() => {});
+    // TL-56: nell'app installata la prima foto di ogni modello si salva subito, una alla volta, così la flotta si vede
+    // anche senza rete. Non con il risparmio dati; dal browser si salvano solo le foto già viste.
+    const app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (!app || navigator.connection?.saveData) return;
+    navigator.serviceWorker.ready.then(async () => {
+      for (const { image } of fleet) {
+        if (!image.startsWith("https:")) continue;
+        const photo = new Image();
+        photo.referrerPolicy = "no-referrer";
+        photo.src = image;
+        await photo.decode().catch(() => {});
+      }
+    });
   });
 }
