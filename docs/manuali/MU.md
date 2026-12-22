@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.15.0 |
+| Riferimento | TL-MU-ver1.16.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.15.0 |
+| Versione | 1.16.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -44,6 +44,7 @@
 | 22/12/2026 | 1.13.0 | Politica su una pagina propria e richiesta dal calcolo del prezzo (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.14.0 | Bagagli, contrassegni e dettagli della flotta (TL-55). | Denis7Kom (DK) |
 | 22/12/2026 | 1.15.0 | Foto della flotta senza rete (TL-56). | Denis7Kom (DK) |
+| 22/12/2026 | 1.16.0 | Barra e menu del telefono (TL-57). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -104,7 +105,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 
 | Passi | Riferimento |
 |---|---|
-| 1. Le tariffe sono nel primo schermo: sul telefono in un tabellone con la linea gialla, su schermi larghi in uno schema delle linee (non in scala). Dal menu, **Tariffe** (Fares) riporta qui. | ![TL-MU-04](../img/TL-MU-04.png) · ![TL-MU-09](../img/TL-MU-09.png) |
+| 1. Le tariffe sono nel primo schermo: sul telefono in un tabellone con la linea gialla, su schermi larghi in uno schema delle linee (non in scala). Dal menu, **Tariffe** (Fares) riporta qui; sul telefono **Prezzi** (Prices), nella barra in fondo, porta al calcolo. **Menu** apre le altre sezioni, le animazioni e la politica; i testi con **+** si aprono con un tocco (TL-57). | ![TL-MU-04](../img/TL-MU-04.png) · ![TL-MU-09](../img/TL-MU-09.png) |
 | 2. Leggi le sei mete dall'aeroporto di Torino con il prezzo «da» (classe più economica): Torino da €90, Sauze d’Oulx da €249, Sestriere da €302, Breuil-Cervinia da €302, Montgenèvre da €317, Serre Chevalier da €433. Il prezzo finale dipende dalla classe scelta. Le tariffe base (Business Class) erano Torino €100, Sauze d’Oulx €277, Sestriere €335, Breuil-Cervinia €335, Montgenèvre €352, Serre Chevalier €481. Sono per veicolo e per viaggio, entro la capienza. | Requisito TL-R03 |
 | 3. In **Quanto costa** (What it costs) scegli la meta e la classe (TL-35): la barra e le cifre mostrano l'acconto (€65,48, alla prenotazione) e il saldo dopo il viaggio; per Torino, €100, il saldo è €34,52. | Requisito TL-R03 |
 | 4. Apri **Pedaggi e parcheggi** e **Viaggio di più giorni** per sapere cosa si concorda a parte; in **Come pagare** scegli in auto, bonifico o fattura. Il pulsante giallo apre l'email con la meta scelta. | Requisito TL-NF05 |
@@ -114,7 +115,7 @@ Nella flotta (TL-36) ogni modello ha il suo stallo numerato (P01…); i filtri i
 
 | Passi | Riferimento |
 |---|---|
-| 1. Il modo più rapido: premi **Richiedi un transfer** (Request a transfer) nel primo schermo o, sul telefono, nella barra in fondo, e scegli la meta. Puoi anche toccare una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio indica data, orario e passeggeri (puoi anche lasciarli vuoti) e vedi prezzo, acconto e saldo. Poi scegli WhatsApp, email o telefono. Il messaggio contiene già tutto quello che hai scelto, con partenza «Aeroporto di Torino». **Indietro** torna al passo precedente, **Annulla**, Esc o la croce chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
+| 1. Il modo più rapido: premi **Richiedi un transfer** (Request a transfer) nel primo schermo o, sul telefono, **Richiedi** (Request) nella barra in fondo, e scegli la meta. Puoi anche toccare una meta sulla mappa o sul tabellone delle tariffe. Si apre **La tua richiesta** (Your request): ogni classe mostra capienza e prezzo per quella meta; scegli la classe (o **Indifferente**, con prezzo «da» da confermare). Al passo Invio indica data, orario e passeggeri (puoi anche lasciarli vuoti) e vedi prezzo, acconto e saldo. Poi scegli WhatsApp, email o telefono. Il messaggio contiene già tutto quello che hai scelto, con partenza «Aeroporto di Torino». **Indietro** torna al passo precedente, **Annulla**, Esc o la croce chiudono il pannello. | ![TL-MU-08](../img/TL-MU-08.png) · UC-TL-01 (1.a4) |
 | 1a. In **Quanto costa** (What it costs) scegli meta e classe e premi **Richiedi un transfer**: la richiesta si apre all'ultimo passo, con meta, classe e prezzo già scritti (TL-54). | TC-TL-47 |
 | 2. Le schede della flotta scorrono da sole. Porta il mouse su una scheda per fermarle e vederla più grande; per scorrere usa la rotella o il dito. Su una scheda della flotta premi **Richiedi**: si apre la richiesta con quel modello già scelto, manca solo la meta. | UC-TL-01 |
 | 3. Si apre il tuo programma di posta con destinatario e testo già compilati. **Il messaggio non parte da solo**: controlla, completa percorso, orario e passeggeri, poi invia. | Requisito TL-R02 |

@@ -296,11 +296,40 @@ h1 { margin: 0 0 20px; font-size: clamp(2.9rem, 5.4vw, 4.5rem); }
   .hero-copy > p ~ p, .fleet-photo { display: none; }
   .hero-actions { margin-top: 20px; }
   .request { margin-bottom: 32px; }
-  .quick-bar { position: fixed; z-index: 2; inset: auto 0 0; display: flex; gap: 10px; padding: 10px max(var(--gutter), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); border-top: 1px solid var(--asfalto-chiaro); background: rgb(15 17 21 / .96); }
-  .quick-bar .button { flex: 1 1 auto; padding-inline: 14px; }
-  .quick-bar .button-yellow { flex-grow: 2; }
-  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  /* TL-57: barra come in un'app, con il pulsante della richiesta al centro. */
+  .quick-bar { position: fixed; z-index: 2; inset: auto 0 0; display: flex; justify-content: center; padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left)); border-top: 1px solid var(--asfalto-chiaro); background: var(--notte); }
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* Menu, lingua e «Chiama» sono nella barra e nel pannello: in testata restano logo e lingua. */
+  :root.js .top:has(~ .quick-bar) { flex-wrap: nowrap; min-height: 60px; padding-block: 6px; }
+  :root.js .top:has(~ .quick-bar) :is(nav, .motion-switch), :root.js .top:has(~ .quick-bar) .top-cta { display: none; }
+  .hero-actions .button-outline { display: none; }
 }
+
+.tab { flex: 1 1 0; max-width: 130px; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 63px; padding: 0; border: 0; background: none; color: var(--grigio-cartello); font: 600 .8rem/1 var(--font-testo); cursor: pointer; }
+.tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tab:is(:hover, :active) { color: var(--bianco); }
+.tab:focus-visible { outline-offset: -4px; }
+.tab-main { flex-grow: 1.4; max-width: 180px; min-height: 48px; margin: 7px 5px; border-radius: var(--raggio-piccolo); background: var(--giallo-segnale); color: var(--notte); font-size: 1rem; font-weight: 700; }
+.tab-main:is(:hover, :active) { background: var(--bianco); color: var(--notte); }
+.tab-main:focus-visible { outline-offset: 2px; }
+:root:not(.js) .tab-menu { display: none; }
+
+/* TL-57: menu del telefono, un pannello dal basso. */
+.menu { width: min(560px, 100%); max-width: none; max-height: calc(100dvh - 24px); margin: auto auto 0; padding: 12px max(var(--gutter), env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: var(--raggio-cartello) var(--raggio-cartello) 0 0; background: var(--asfalto); color: var(--bianco); transition: transform .25s ease-out; }
+.menu::backdrop { background: rgb(8 9 11 / .78); }
+@starting-style { .menu[open] { transform: translateY(40%); } }
+.menu-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.menu-head h2 { font-size: 1.8rem; }
+.menu .request-close { position: static; display: grid; }
+.menu > :is(a, button) { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 0; border: 0; border-top: 1px solid var(--asfalto-chiaro); background: none; color: var(--bianco); font: 600 1.25rem/1.2 var(--font-insegna); text-align: start; cursor: pointer; }
+.menu > [hidden] { display: none; }
+.menu > a::after { content: "›"; color: var(--giallo-segnale); }
+.menu-state { color: var(--giallo-segnale); }
+.menu-motion[aria-checked="true"] .menu-state > :last-child, .menu-motion[aria-checked="false"] .menu-state > :first-child { display: none; }
+.menu-motion[aria-checked="false"] .menu-state { color: var(--grigio-cartello); }
+:root:has(.menu:modal) { overflow: hidden; }
+.more { display: none; }
 
 /* TL-50: avviso senza rete e riquadro di installazione. */
 body { padding-top: env(safe-area-inset-top); }
@@ -690,6 +719,54 @@ body { padding-top: env(safe-area-inset-top); }
   .ticket-stub b { font-size: 1.7rem; }
   .included .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need { padding: 18px; }
+}
+/* TL-57: sezioni corte sul telefono. Le righe che scorrono di lato lasciano vedere l'inizio della scheda dopo. */
+@media (max-width: 720px) {
+  h2 { font-size: 2.1rem; }
+  .steps, .included, .journey, .contact { padding-block: 40px; }
+  .fleet, .conditions, .services, .coverage, .drivers, .reviews, .faq { padding-block: 44px 0; }
+  .figures { padding-block: 28px; }
+  .hero { padding-bottom: 24px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head > p { margin-top: 10px; }
+  .figures-list, .planner .chips, .included .needs-grid, .journey-list, .drivers-grid, .reviews-grid { position: relative; display: flex; flex-wrap: nowrap; gap: 12px; margin: -5px calc(-1 * var(--gutter)); padding: 5px var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  :is(.figures-list, .planner .chips, .included .needs-grid, .journey-list, .drivers-grid, .reviews-grid)::-webkit-scrollbar { display: none; }
+  :is(.figures-list, .planner .chips, .included .needs-grid, .journey-list, .drivers-grid, .reviews-grid) > * { flex: none; scroll-snap-align: start; }
+  .planner > *, .planner fieldset { min-width: 0; }
+  .planner .chips { gap: 8px; }
+  .figures-list { gap: 24px; }
+  .figure { width: 150px; }
+  .figure dd { font-size: .9rem; line-height: 1.4; }
+  .included .need { width: 236px; }
+  .chapter { width: 256px; padding: 18px; border-radius: var(--raggio-medio); background: var(--notte); }
+  .chapter::before { display: none; }
+  .driver { width: 158px; }
+  .review { width: min(82%, 340px); }
+  .garage .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .garage .filters > * { flex: none; }
+  .steps-list { gap: 18px; margin-top: 18px; }
+  .steps-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; padding: 0; border: 0; }
+  .steps-list li::before { grid-row: 1 / 3; margin: 0; font-size: 2rem; }
+  .steps-list h3 { font-size: 1.4rem; }
+  .steps-list p { margin-top: 4px; }
+  .steps-action { display: none; }
+  .services .needs-grid { display: block; }
+  .services .need { padding: 14px 0; border-top: 1px solid var(--asfalto-chiaro); border-radius: 0; background: none; }
+  .services .need h3 { font-size: 1.35rem; }
+  .services .need p { margin-top: 4px; }
+  .coverage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .planner-request { width: 100%; }
+  .more { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--bordo-controllo); border-radius: var(--raggio-piccolo); background: none; color: inherit; font: 600 1rem/1.3 var(--font-testo); text-align: start; cursor: pointer; }
+  .more::after { content: "+"; color: var(--giallo-segnale); font: 700 1.4rem/1 var(--font-insegna); transition: transform .25s; }
+  .more[aria-expanded="true"]::after { transform: rotate(45deg); }
+  .included .more { margin-top: 18px; border-color: var(--notte); }
+  .included .more::after { color: inherit; }
+  .included .photo-note { margin-top: 14px; }
+  :root:not(.js) .more { display: none; }
+  .more-panel.is-closed:not(.about-copy) { display: none; }
+  .about-copy { margin-bottom: 12px; }
+  .about-copy.is-closed { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .about-copy + .more { margin-bottom: 18px; }
 }
 @media (max-width: 360px) {
   /* TL-31: a 320 px marchio, cartelli e «Chiama» stanno ancora sulla prima riga. */

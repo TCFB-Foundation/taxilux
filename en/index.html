@@ -123,7 +123,7 @@
       </div>
       <noscript><p>Enable JavaScript to browse the fleet.</p></noscript>
     </section>
-    <section class="wrap conditions" aria-labelledby="conditions-heading">
+    <section id="conditions" class="wrap conditions" aria-labelledby="conditions-heading">
       <div class="section-head"><h2 id="conditions-heading">What it costs<span>.</span></h2><p>Choose destination and class: see at once what you pay at booking and after the journey.</p></div>
       <div class="planner">
         <div class="planner-fare">
@@ -139,7 +139,8 @@
           </div>
           <p class="planner-note">Fare per vehicle and per journey, by destination and class, within capacity. The minimum fare is €65.48 and the deposit is deducted from the total. The fare applies once the operator confirms.</p>
         </div>
-        <div class="planner-extra">
+        <button type="button" class="more" aria-expanded="true" aria-controls="planner-extra"><span>Payment and extra costs</span></button>
+        <div class="planner-extra more-panel" id="planner-extra">
           <h3>Agreed separately</h3>
           <div class="toggles">
             <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-tolls"><span>Tolls and parking</span></button>
@@ -153,7 +154,7 @@
       </div>
       <a class="button button-yellow tariffs-action planner-request" href="mailto:taxilux@gmail.com?subject=Turin%20Airport%20transfer%20request&amp;body=Hello%2C%20I%20would%20like%20to%20request%20a%20transfer.%0A%0ADestination%3A%0ADate%20and%20time%3A%0ANumber%20of%20passengers%3A%0APreferred%20vehicle%3A">Request a transfer to Turin</a>
     </section>
-    <section class="wrap steps" aria-labelledby="steps-heading">
+    <section id="steps" class="wrap steps" aria-labelledby="steps-heading">
       <h2 id="steps-heading">How to book<span>.</span></h2>
       <ol class="steps-list">
         <li><h3>Choose destination and vehicle</h3><p>Fixed fares from Turin Airport. Mention your preferred model in the request.</p></li>
@@ -177,7 +178,8 @@
           <canvas class="trunk-canvas" aria-hidden="true" data-engine="../vendor/rapier/rapier2d-compat.mjs"></canvas>
           <figcaption><h3>Try the boot</h3><p>Drag and throw the items with your mouse, or tap them. It is a game: for your own luggage, tell us the quantity and size in your request.</p><div class="trunk-actions"><button type="button" class="button button-dark trunk-shake">Shake</button><button type="button" class="button button-dark-outline trunk-reset">Start again</button></div></figcaption>
         </figure>
-        <p class="photo-note">At the airport, waiting is free for two hours from the actual flight arrival. The driver leaves after this period. Water, wipes and chargers for iOS and Android are available in all vehicles. Pets travel free in a closed carrier.</p>
+        <button type="button" class="more" aria-expanded="true" aria-controls="included-note"><span>Waiting, amenities and pets</span></button>
+        <div class="more-panel" id="included-note"><p class="photo-note">At the airport, waiting is free for two hours from the actual flight arrival. The driver leaves after this period. Water, wipes and chargers for iOS and Android are available in all vehicles. Pets travel free in a closed carrier.</p></div>
       </div>
     </section>
     <section id="journey" class="journey" aria-labelledby="journey-heading">
@@ -232,7 +234,8 @@
     </section>
     <section class="wrap drivers" aria-labelledby="drivers-heading">
       <div class="section-head"><div><h2 id="drivers-heading">Our drivers<span>.</span></h2></div></div>
-      <p class="about-copy">TaxiLux has operated since 2011. Our drivers have experience with VIP clients and complete mandatory initial training. We work with hotels and boutiques at the international airports in Turin and Milan. You can request a driver who speaks Italian, English or Spanish. Greek, Arabic, Russian and Ukrainian are available on request, depending on the driver.</p>
+      <p class="about-copy more-panel" id="about-copy">TaxiLux has operated since 2011. Our drivers have experience with VIP clients and complete mandatory initial training. We work with hotels and boutiques at the international airports in Turin and Milan. You can request a driver who speaks Italian, English or Spanish. Greek, Arabic, Russian and Ukrainian are available on request, depending on the driver.</p>
+      <button type="button" class="more" aria-expanded="true" aria-controls="about-copy"><span>All about our drivers</span></button>
       <div class="drivers-grid">
         <article class="driver"><div class="driver-avatar driver-one" role="img" aria-label="Luca Moretti"></div><h3>Luca Moretti</h3><p>8 years of experience</p></article>
         <article class="driver"><div class="driver-avatar driver-two" role="img" aria-label="Marco Bellini"></div><h3>Marco Bellini</h3><p>15 years of experience</p></article>
@@ -281,7 +284,24 @@
     </section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, back to top"><img src="../logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Turin, Italy</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. All rights reserved.</span> <a href="policy.html">Company policy and legal notes</a></p></footer>
-  <div class="quick-bar" role="group" aria-label="Quick actions"><a class="button button-yellow" href="#contact" data-request="bar">Request a transfer</a><a class="button button-outline" href="tel:+393509234138">Call</a></div>
+  <div class="quick-bar" role="group" aria-label="Quick actions">
+    <a class="tab" href="#conditions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6.5a6 6 0 1 0 0 11M4 10.5h9M4 13.5h8"/></svg>Prices</a>
+    <a class="tab" href="#fleet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>Cars</a>
+    <a class="tab tab-main" href="#contact" data-request="bar">Request</a>
+    <a class="tab" href="tel:+393509234138"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l1.5 5L8 10.5a12 12 0 0 0 5.5 5.5l1.5-2.5 5 1.5v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/></svg>Call</a>
+    <button type="button" class="tab tab-menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </div>
+  <dialog class="menu" id="menu" aria-labelledby="menu-heading">
+    <div class="menu-head"><h2 id="menu-heading">Menu</h2><button type="button" class="request-close" aria-label="Close">×</button></div>
+    <a href="#steps">How to book</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">Frequently asked questions</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="menu-motion" role="switch" aria-checked="true">Animations<span class="menu-state" aria-hidden="true"><span>on</span><span>off</span></span></button>
+    <a href="#app" class="menu-install" hidden>Install the app</a>
+    <a href="policy.html">Company policy</a>
+  </dialog>
   <dialog class="car-details" id="car-details" aria-labelledby="car-details-heading">
     <button type="button" class="request-close" aria-label="Close">×</button>
     <p class="car-class"></p>

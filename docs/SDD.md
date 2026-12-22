@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SDD-ver1.17.0 |
+| Riferimento | TL-SDD-ver1.18.0 |
 | Documento | System Design Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.17.0 |
+| Versione | 1.18.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -46,6 +46,7 @@
 | 22/12/2026 | 1.15.0 | Pagine `politica.html` e `en/policy.html`; azione `start` con meta e classe (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.16.0 | Finestra «Dettagli» e campi `luggage`, `use`, `electric`, `awd` del catalogo (TL-55). | Denis7Kom (DK) |
 | 22/12/2026 | 1.17.0 | `sw.js`: cache `taxilux-photos-v1` e attesa di 3 secondi (TL-56). | Denis7Kom (DK) |
+| 22/12/2026 | 1.18.0 | Barra, menu e testi apribili del telefono (TL-57). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -136,7 +137,7 @@ Il sito resta a un solo strato di interfaccia: lo strato applicativo è il codic
 
 | Sottosistema | Fornisce | File | Casi d'uso |
 |---|---|---|---|
-| Presentazione | Home, servizi, condizioni, contatti, cambio lingua, politica aziendale su una pagina propria senza moduli JavaScript (TL-54), stili e interruttore «Animazioni». | `index.html`, `en/index.html`, `politica.html`, `en/policy.html`, `style.css` | UC-TL-03, UC-TL-04 |
+| Presentazione | Home, servizi, condizioni, contatti, cambio lingua, politica aziendale su una pagina propria senza moduli JavaScript (TL-54), stili e interruttore «Animazioni»; sul telefono barra `.quick-bar`, menu `#menu` e testi `.more` apribili (TL-57). | `index.html`, `en/index.html`, `politica.html`, `en/policy.html`, `style.css` | UC-TL-03, UC-TL-04 |
 | Catalogo | Categoria, modello, capacità di riferimento, bagagli, contrassegni, foto (con riserva e, per L7 e L9, seconda foto), filtri e finestra «Dettagli» (`openDetails`, TL-55). | `fleet.js`, `site.js` | UC-TL-02 |
 | Richiesta | Messaggio localizzato, destinatario fisso, apertura intenzionale del canale (Facade e Adapter). | `booking.js`, collegamenti in `site.js` | UC-TL-01 |
 | Tariffe | Unica fonte di tariffe base, coefficienti di classe, minimo, acconto, calcolo in centesimi, divisione acconto/saldo e formato degli importi; nessun accesso al DOM (TL-35). Funzioni: `calculateFare`, `getClassMultiplier`, `getMinimumFare`, `calculatePaymentSplit`, `formatFare`, `getRouteFare`, `availableClasses`, `getFromFare`. | `pricing.js` | UC-TL-01, UC-TL-04 |

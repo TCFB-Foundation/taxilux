@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.36.0 |
+| Riferimento | TL-TCS-ver1.37.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.36.0 |
+| Versione | 1.37.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -60,6 +60,7 @@
 | 22/12/2026 | 1.34.0 | Nuovo TC-TL-47; TC-TL-17, TC-TL-40 e TC-TL-41 aggiornati (TL-54). | Denis7Kom (DK) |
 | 22/12/2026 | 1.35.0 | Nuovo TC-TL-48; TC-TL-04 aggiornato (TL-55). | Denis7Kom (DK) |
 | 22/12/2026 | 1.36.0 | Nuovo TC-TL-49 (TL-56). | Denis7Kom (DK) |
+| 22/12/2026 | 1.37.0 | Nuovo TC-TL-50 (TL-57). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -128,6 +129,7 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-47 | Home orientata alla richiesta | TL-R02, TL-R03 | UC-TL-01, UC-TL-04 |
 | TC-TL-48 | Bagagli, contrassegni e dettagli | TL-R05, TL-R06 | UC-TL-02 |
 | TC-TL-49 | Flotta senza rete e rete lenta | TL-NF07 | UC-TL-05 |
+| TC-TL-50 | Interfaccia per il telefono | TL-R02, TL-R08 | UC-TL-01, UC-TL-03 |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
 | TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
@@ -893,6 +895,25 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 4. Guardare più di 120 foto.
 
 **Oracolo.** 1: le foto di Wikimedia già viste restano. 2: tutti i modelli con foto su Wikimedia la mostrano. 3: dopo 3 secondi si apre la copia salvata; la visita dopo mostra la versione nuova. 4: `taxilux-photos-v1` contiene al massimo 120 foto. Nessun errore JS.
+
+### TC-TL-50 · Interfaccia per il telefono
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-50 |
+| Test frame | — |
+
+**Pre-condizione.** UC-TL-01 (1.a3), UC-TL-03 (1.a2), scenario SC-TL-15. IT ed EN a 320, 390, 412, 768 e 1440 px.
+
+**Flusso di eventi**
+
+1. Toccare le cinque voci della barra in fondo.
+2. Nel menu toccare ogni voce; riaprirlo e chiuderlo con croce, Esc e tocco fuori.
+3. Nel menu spegnere e riaccendere «Animazioni».
+4. Fare scorrere di lato mete, classi, servizi inclusi, viaggio, autisti e recensioni; aprire i tre testi con «+».
+5. Ripetere senza JavaScript e a 1440 px.
+
+**Oracolo.** 1: «Quanto costa», flotta, richiesta guidata, chiamata, menu. 2: ogni voce chiude il menu e porta alla sua sezione; alla chiusura il fuoco torna su «Menu»; «Installa l'app» c'è solo quando il browser la permette. 3: stato uguale a quello dell'interruttore della testata. 4: nessun contenuto mancante, comandi alti almeno 44 px, nessuno scorrimento orizzontale della pagina. 5: senza JavaScript la testata mostra il suo menu e tutti i testi sono aperti; a 1440 px niente barra, niente «+» e pagina come prima. Nessun errore JS.
 
 ### TC-TL-42 · Recensioni d’esempio
 

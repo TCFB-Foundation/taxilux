@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-RAD-ver1.22.0 |
+| Riferimento | TL-RAD-ver1.23.0 |
 | Documento | Requirements Analysis Document |
 | Progetto | TaxiLux Torino |
-| Versione | 1.22.0 |
+| Versione | 1.23.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -49,6 +49,7 @@
 | 22/12/2026 | 1.20.0 | TL-54: SC-TL-11, SC-TL-12; TL-R09, UC-TL-01, UC-TL-03 e UC-TL-04 con politica su pagina propria e home riordinata. | Denis7Kom (DK) |
 | 22/12/2026 | 1.21.0 | TL-55: SC-TL-13; TL-R05, TL-R06 e UC-TL-02 con bagagli, contrassegni e finestra «Dettagli». | Denis7Kom (DK) |
 | 22/12/2026 | 1.22.0 | TL-56: TL-NF07, SC-TL-14 e UC-TL-05 con foto della flotta senza rete e rete lenta. | Denis7Kom (DK) |
+| 22/12/2026 | 1.23.0 | TL-57: TL-R08, SC-TL-15, UC-TL-01 (1.a3) e UC-TL-03 con barra, menu e sezioni corte sul telefono. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -148,7 +149,7 @@ Scala priorità: Alta, Media, Bassa. Scala difficoltà: Facile, Media, Alta.
 | TL-R05 | Seggiolini, bagagli extra, attrezzatura sportiva, trasporto in trasportino chiuso e veicolo accessibile senza supplemento. Volkswagen Crafter e Mercedes-Benz Sprinter per accessibilità, con conferma dell’allestimento. Acqua, salviette e ricarica iOS/Android inclusi. | Media | Facile |
 | TL-R06 | Catalogo per categoria e modello. Con più configurazioni documentate usare il minimo pertinente alla versione passeggeri, sottraendo il conducente solo se il dato di partenza lo include. Il valore di riferimento non sostituisce la configurazione reale del mezzo. Vedi [registro decisioni](DECISIONI.md). Classi di servizio scelte dal PM il 16/12/2026: First Class (1–2 passeggeri), Business Class (1–3), Comfort Class (1–4), Lounge Class (da 2 al massimo del veicolo), Special One · Group & Access (6–12); Express Explorer ed Econoline 3–6; Chevrolet Traverse 1–6 pur in Comfort Class (TL-53): la classe resta indicata 1–4 e 5 o 6 passeggeri si scelgono solo con quel modello. Ogni scheda mostra «min–max passeggeri», bagagli stimati a pieno carico, contrassegni veri per tutte le versioni del modello (elettrica, trazione integrale, sedia a rotelle) e il collegamento «Dettagli»; il prezzo «da» della classe sta solo nei dettagli. Fino a 560 px bagagli, elettrica e trazione integrale si leggono solo nei dettagli (TL-55, valori in [FLOTTA](FLOTTA.md)). | Alta | Media |
 | TL-R07 | Contenuti e interfaccia in italiano e inglese. Presentare la storia dal 2011, la formazione iniziale degli autisti, l’esperienza con il servizio VIP e la collaborazione con hotel e boutique aeroportuali senza elencare nomi. Indicare italiana, inglese e spagnola tra le lingue disponibili e le altre su richiesta. | Alta | Media |
-| TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata che spegne le animazioni e flussi utilizzabili da telefono. Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
+| TL-R08 | Navigazione da tastiera, contrasto adeguato, interruttore «Animazioni» nella testata (sul telefono nel menu) che spegne le animazioni e flussi utilizzabili da telefono. Sul telefono una barra in fondo porta a prezzi, auto, richiesta, chiamata e menu; le sezioni secondarie sono corte e nessun contenuto è tolto (TL-57). Le animazioni sono attive per tutti finché il visitatore non spegne l'interruttore: la preferenza di sistema non si applica da sola (decisione del PM del 16/12/2026). Nessun sistema di analytics nella prima versione. | Media | Media |
 | TL-R09 | In fondo a ogni pagina il copyright («© 2026 TaxiLux Torino. Tutti i diritti riservati.») e un collegamento alla politica aziendale con note legali, un documento su una pagina propria (`politica.html`, `en/policy.html`) con data, indice e articoli numerati in tono formale (TL-54): prenotazione, pagamenti, cancellazione e recesso, attesa, sicurezza e bagagli, comportamento a bordo, informativa privacy (art. 13 GDPR), cookie e dati tecnici, accessibilità, proprietà intellettuale, reclami e controversie, modifiche (TL-43). | Testo scritto su richiesta del PM, da rivedere con un legale; i dati societari obbligatori non sono ancora noti. |
 | TL-R10 | Una sezione di recensioni prima delle domande frequenti: sei schede con valutazione in stelle, citazione, nome abbreviato, tratta, classe e mese, con il cartello «Esempi» (TL-44). | Le recensioni sono d’esempio; nessun dato strutturato di recensione per i motori di ricerca. |
 
@@ -186,6 +187,7 @@ I requisiti sono raggruppati per categoria (FURPS+). Le categorie Implementazion
 | SC-TL-12 · Leggere la politica come documento | Paolo, responsabile acquisti di un'azienda; Operatore. | Paolo deve allegare le condizioni del servizio a una pratica. In fondo alla home preme «Politica aziendale e note legali» e apre una pagina separata con data, indice e 13 articoli numerati. Dall'indice va all'articolo 4, legge il punto 4.1 sulla cancellazione, stampa la pagina e torna al sito. | In inglese lo stesso documento, con gli stessi numeri. Postcondizione: Paolo può citare un punto preciso, ad esempio 4.1. (TL-54) |
 | SC-TL-13 · Le valigie ci stanno? | Elena, in vacanza sulla neve con due amici; Operatore. | Elena apre il sito dal computer. Hanno tre valigie grandi e devono salire a Sestriere. Sulla scheda Audi Q7 legge «1–3 passeggeri», «3 valigie + 3 a mano» e «Trazione integrale». Preme «Dettagli»: legge «Per la montagna e per chi porta molti bagagli», acqua, salviette e caricabatterie a bordo, «da €100 per veicolo (aeroporto → Torino)». Preme «Richiedi» e la richiesta si apre con Audi Q7 già scelta. | Dal telefono la scheda mostra solo passeggeri e «Dettagli»: il resto è nella finestra. Postcondizione: Elena sa che le valigie ci stanno, salvo conferma dell'Operatore. (TL-55) |
 | SC-TL-14 · In valle con poca rete | Marta, albergatrice a Sestriere, con l'app già installata; Operatore. | A Sestriere il telefono ha una tacca. Marta apre l'app dall'icona: dopo 3 secondi vede la home salvata, senza schermo bianco. Scorre la flotta e mostra a un ospite la foto della Classe V. Poi la rete sparisce del tutto: le foto restano, compare il numero da chiamare. | Con il risparmio dati acceso l'app salva solo le foto già viste. Postcondizione: Marta consulta flotta e tariffe anche senza rete. (TL-56) |
+| SC-TL-15 · Tutto con il pollice | Chiara, in arrivo a Caselle con una mano sulla valigia; Operatore. | Chiara apre il sito dal telefono. Nella barra in fondo tocca «Prezzi»: arriva a «Quanto costa», fa scorrere le mete di lato e sceglie Sestriere. Apre «Pagamento e costi extra» e legge che i pedaggi si concordano. Tocca «Menu», poi «Domande frequenti». Torna alla barra e tocca «Richiedi»: si apre la richiesta. | Dal menu spegne le animazioni o installa l'app. Senza JavaScript la testata ha il menu di prima e tutti i testi sono aperti. Postcondizione: Chiara raggiunge ogni sezione senza scorrere tutta la pagina. (TL-57) |
 
 #### 3.4.2 Casi d'uso
 
@@ -220,7 +222,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 
 - **1.a1 · Richiesta con modello.** Il Visitatore attiva **Richiedi** su una scheda della flotta. Il Sistema apre la richiesta guidata al passo Meta con il modello e la sua classe già scelti; dopo la meta passa a Invio e il messaggio riporta "Modello preferito: `<modello>`" (TL-49, scenario SC-TL-05). Se poi il Visitatore sceglie un'altra classe, il modello esce dal messaggio. **WhatsApp** sulla scheda apre invece subito la chat con il modello nel campo "Modello preferito".
 - **1.a2 · Richiesta dal calcolo del prezzo.** Il Visitatore attiva **Richiedi un transfer** nella sezione «Quanto costa» (EN «What it costs»). Il Sistema apre la richiesta guidata al passo Invio con la meta e la classe scelte nel calcolo e lo stesso prezzo (TL-54, scenario SC-TL-11). Senza JavaScript il collegamento apre l'email con "Partenza: Aeroporto di Torino" (EN: "Turin Airport") già compilato.
-- **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo o, sul telefono, nella barra in fondo. Il Sistema apre la richiesta guidata al passo Meta: sei mete con il prezzo «da» e il collegamento WhatsApp per un'altra meta (TL-49, scenario SC-TL-06). Prosegue come 1.a4. Senza JavaScript il collegamento porta alla sezione Contatti.
+- **1.a3 · Richiesta dall'hero.** Il Visitatore attiva **Richiedi un transfer** nel primo schermo o, sul telefono, **Richiedi** nella barra in fondo. Il Sistema apre la richiesta guidata al passo Meta: sei mete con il prezzo «da» e il collegamento WhatsApp per un'altra meta (TL-49, scenario SC-TL-06). Prosegue come 1.a4. Senza JavaScript il collegamento porta alla sezione Contatti.
 - **1.a4 · Richiesta in tre passi dalla mappa.** Il Visitatore sceglie una fermata sulla mappa delle tariffe (sul telefono, una riga del tabellone), poi la classe dell'auto, poi, se vuole, data, orario e passeggeri (al massimo quelli della classe o del modello), poi il canale. Il Sistema compone il messaggio con partenza, destinazione, classe, prezzo, acconto e saldo (TL-35) e con data, orario e passeggeri indicati; le voci vuote restano da completare. Una data passata non entra nel messaggio e compare «Scegli una data da oggi in poi.» (TL-49). **Indietro** riporta al passo precedente; **Annulla**, Esc e, sul telefono, la croce in alto chiudono il pannello. Sotto 900 px il pannello è a tutto schermo; da 900 px sta accanto alla mappa, oppure al centro dello schermo se si apre da una scheda. Senza JavaScript il pannello non compare e restano gli altri canali. Sequenza in [SD-TL-06](diagrams/SD-TL-06.md).
 
 *Errori*
@@ -284,6 +286,7 @@ Il diagramma [UCD-TL-01](diagrams/UCD-TL-01.md) mostra attori e casi d'uso. I te
 *Flussi alternativi*
 
 - **1.a1 · Politica aziendale (TL-54).** Dal piè di pagina il Visitatore apre la politica aziendale nella lingua corrente, si sposta tra gli articoli con l'indice, passa allo stesso documento nell'altra lingua con «IT | EN» e torna alla home con **Torna al sito** (scenario SC-TL-12).
+- **1.a2 · Navigazione dal telefono (TL-57).** Sotto 900 px il Visitatore usa la barra in fondo (**Prezzi**, **Auto**, **Richiedi**, **Chiama**, **Menu**). **Menu** apre un pannello dal basso con le altre sezioni, le animazioni, l'installazione quando è disponibile e la politica; si chiude con la croce, Esc, un tocco fuori o la scelta di una voce (scenario SC-TL-15).
 
 *Note.* Le ancore delle sezioni sono localizzate (es. `#tariffe` e `#fares`). Il cambio lingua porta all'inizio della pagina.
 

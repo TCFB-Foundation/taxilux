@@ -336,9 +336,10 @@ test('TL-49: richiesta guidata, foto d’apertura e barra in fondo uguali in IT 
   for (const [language, anchor, label] of [['it', '#contatti', 'Richiedi un transfer'], ['en', '#contact', 'Request a transfer']]) {
     const page = html[language];
     // Senza JavaScript i due collegamenti portano ai contatti.
-    for (const place of ['hero', 'bar']) assert.ok(page.includes(`<a class="button button-yellow" href="${anchor}" data-request="${place}">${label}</a>`), `${language}: ${place}`);
+    assert.ok(page.includes(`<a class="button button-yellow" href="${anchor}" data-request="hero">${label}</a>`), `${language}: hero`);
+    assert.ok(page.includes(`<a class="tab tab-main" href="${anchor}" data-request="bar">${label.split(' ')[0]}</a>`), `${language}: bar`);
     assert.match(page, /<img class="hero-car" src="(?:\.\.\/)?assets\/hero-s-class\.jpg"[^>]* alt="[^"]+"/);
-    assert.match(page, /<div class="quick-bar"[^>]*>.*href="tel:\+393509234138"/);
+    assert.match(page, /<div class="quick-bar"[^>]*>[\s\S]*?href="tel:\+393509234138"[\s\S]*?<\/div>/);
     const panel = page.match(/<dialog class="request"[\s\S]*?<\/dialog>/)[0];
     assert.deepEqual([...panel.matchAll(/data-step-panel="([a-z]+)"/g)].map(m => m[1]), ['meta', 'auto', 'invio']);
     assert.deepEqual([...panel.matchAll(/<(?:input|select)[^>]* name="([a-z]+)"/g)].map(m => m[1]), ['date', 'time', 'passengers']);
@@ -359,4 +360,27 @@ test('TL-55: finestra «Dettagli» in IT ed EN, collegamento discreto e scheda c
   }
   assert.match(css.match(/\.car-more \{[^}]*\}/)[0], /border: 0; background: none;/);
   assert.match(css, /@media \(max-width: 560px\) \{\s*\.car-luggage, \.car-badges li:not\(\[data-badge="access"\]\), [^{]*\{ display: none; \}/);
+});
+
+test('TL-57: barra, menu e testi apribili del telefono in IT ed EN', () => {
+  const css = read('style.css');
+  const labels = { it: ['Prezzi', 'Auto', 'Richiedi', 'Chiama', 'Menu'], en: ['Prices', 'Cars', 'Request', 'Call', 'Menu'] };
+  for (const language of ['it', 'en']) {
+    const page = html[language];
+    const bar = page.match(/<div class="quick-bar"[\s\S]*?<\/div>/)[0];
+    assert.deepEqual([...bar.matchAll(/class="tab[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)</g)].map(m => m[1]), labels[language]);
+    const menu = page.match(/<dialog class="menu"[\s\S]*?<\/dialog>/)[0];
+    assert.equal((menu.match(/<a href="#/g) ?? []).length, 6, 'cinque sezioni e installazione');
+    assert.match(menu, /class="menu-motion" role="switch"/);
+    assert.match(menu, language === 'it' ? /href="politica\.html"/ : /href="policy\.html"/);
+    // Aperti nell'HTML: senza JavaScript non manca nessun testo.
+    const more = [...page.matchAll(/class="more" aria-expanded="true" aria-controls="([a-z-]+)"/g)].map(m => m[1]);
+    assert.deepEqual(more, ['planner-extra', 'included-note', 'about-copy']);
+    for (const id of more) assert.match(page, new RegExp(`class="[^"]*more-panel" id="${id}"`));
+  }
+  assert.doesNotMatch(html.it + html.en, /is-closed/);
+  // Fuori dal telefono i pulsanti non ci sono e i pannelli restano aperti.
+  assert.match(css, /\n\.more \{ display: none; \}/);
+  assert.ok(css.indexOf('.more-panel.is-closed') > css.indexOf('/* TL-57: sezioni corte sul telefono.'));
+  assert.match(css, /:root:not\(\.js\) \.tab-menu \{ display: none; \}/);
 });

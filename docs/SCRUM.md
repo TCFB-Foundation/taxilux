@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-SCRUM-ver1.5.28 |
+| Riferimento | TL-SCRUM-ver1.5.29 |
 | Documento | Piano operativo SCRUM |
 | Progetto | TaxiLux Torino |
-| Versione | 1.5.28 |
+| Versione | 1.5.29 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -77,6 +77,7 @@
 | 22/12/2026 | 1.5.26 | Scheda TL-54. | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.27 | Scheda TL-55. | Denis7Kom (DK) |
 | 22/12/2026 | 1.5.28 | Scheda TL-56. | Denis7Kom (DK) |
+| 22/12/2026 | 1.5.29 | Scheda TL-57. | Denis7Kom (DK) |
 
 ## Team members
 
@@ -200,6 +201,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-54 | Politica su una pagina propria e home orientata alla richiesta (#152) | Sito | Alta | DK | GF | In revisione |
 | TL-55 | Bagagli, contrassegni e dettagli nelle schede della flotta (#154) | Sito | Alta | DK | GF | In revisione |
 | TL-56 | App: foto della flotta senza rete e apertura con rete lenta (#156) | Sito | Alta | DK | GF | In revisione |
+| TL-57 | Interfaccia per il telefono: barra, menu e sezioni corte (#158) | Sito | Alta | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

@@ -47,10 +47,12 @@ langPlate?.querySelector("a[hreflang]")?.addEventListener("click", event => {
 addEventListener("pageshow", event => { if (event.persisted) langPlate?.classList.remove("is-switching"); });
 
 const motionToggle = document.querySelector("#motion-toggle");
+const menuMotion = document.querySelector(".menu-motion");
 if (motionToggle) {
   const page = document.documentElement;
   const apply = reduce => {
     motionToggle.setAttribute("aria-checked", String(!reduce));
+    menuMotion?.setAttribute("aria-checked", String(!reduce));
     if (reduce) { page.dataset.motion = "reduce"; page.classList.remove("motion"); } else delete page.dataset.motion;
     motion.setReduced(reduce);
     marquee?.setReduced(reduce);
@@ -620,6 +622,39 @@ if (install) {
     try { await current.prompt(); await current.userChoice; } catch (error) { /* Finestra non disponibile: resta il menu del browser. */ }
     install.hidden = true;
   });
+}
+
+// TL-57: sul telefono il menu si apre dal basso. Contiene le sezioni che non stanno nella barra, le animazioni,
+// l'installazione (solo quando il riquadro «TaxiLux sul telefono» è disponibile) e la politica.
+const menu = document.querySelector("#menu");
+if (menu) {
+  const menuInstall = menu.querySelector(".menu-install");
+  document.querySelector(".tab-menu").addEventListener("click", () => {
+    menuInstall.hidden = !install || install.hidden;
+    menu.showModal();
+  });
+  menu.addEventListener("click", event => {
+    if (event.target === menu || event.target.closest("a, .request-close")) menu.close();
+  });
+  menuMotion.addEventListener("click", () => motionToggle.click());
+  menuInstall.addEventListener("click", event => {
+    const button = install.querySelector(".install-button");
+    if (button.hidden) return;
+    event.preventDefault();
+    button.click();
+  });
+}
+
+// TL-57: testi secondari che sul telefono si aprono con un tocco. Il foglio di stile li chiude solo sotto 720 px;
+// senza JavaScript restano aperti.
+for (const button of document.querySelectorAll(".more")) {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  const show = open => {
+    button.setAttribute("aria-expanded", String(open));
+    panel.classList.toggle("is-closed", !open);
+  };
+  show(false);
+  button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
 }
 
 // TL-50: avviso senza rete, con il telefono che funziona anche senza dati.

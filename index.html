@@ -123,7 +123,7 @@
       </div>
       <noscript><p>Attiva JavaScript per consultare i modelli della flotta.</p></noscript>
     </section>
-    <section class="wrap conditions" aria-labelledby="conditions-heading">
+    <section id="conditions" class="wrap conditions" aria-labelledby="conditions-heading">
       <div class="section-head"><h2 id="conditions-heading">Quanto costa<span>.</span></h2><p>Scegli meta e classe: vedi subito quanto paghi alla prenotazione e quanto dopo il viaggio.</p></div>
       <div class="planner">
         <div class="planner-fare">
@@ -139,7 +139,8 @@
           </div>
           <p class="planner-note">Prezzo per veicolo e per viaggio, secondo meta e classe, entro la capienza. Il prezzo minimo è €65,48 e l’acconto viene detratto dal totale. Il prezzo vale dopo la conferma dell’operatore.</p>
         </div>
-        <div class="planner-extra">
+        <button type="button" class="more" aria-expanded="true" aria-controls="planner-extra"><span>Pagamento e costi extra</span></button>
+        <div class="planner-extra more-panel" id="planner-extra">
           <h3>Da concordare a parte</h3>
           <div class="toggles">
             <button type="button" class="toggle" aria-expanded="true" aria-controls="planner-tolls"><span>Pedaggi e parcheggi</span></button>
@@ -153,7 +154,7 @@
       </div>
       <a class="button button-yellow tariffs-action planner-request" href="mailto:taxilux@gmail.com?subject=Richiesta%20transfer%20dall%27aeroporto%20di%20Torino&amp;body=Buongiorno%2C%20vorrei%20richiedere%20un%20transfer.%0A%0ADestinazione%3A%0AData%20e%20orario%3A%0ANumero%20di%20passeggeri%3A%0AModello%20preferito%3A%0A%0AGrazie.">Richiedi un transfer per Torino</a>
     </section>
-    <section class="wrap steps" aria-labelledby="steps-heading">
+    <section id="steps" class="wrap steps" aria-labelledby="steps-heading">
       <h2 id="steps-heading">Come si prenota<span>.</span></h2>
       <ol class="steps-list">
         <li><h3>Scegli meta e modello</h3><p>Prezzi fissi dall’aeroporto di Torino. Il modello preferito lo indichi nella richiesta.</p></li>
@@ -177,7 +178,8 @@
           <canvas class="trunk-canvas" aria-hidden="true" data-engine="vendor/rapier/rapier2d-compat.mjs"></canvas>
           <figcaption><h3>Prova il bagagliaio</h3><p>Trascina e lancia gli oggetti con il mouse, oppure toccali. È un gioco: per i bagagli del tuo viaggio indicaci quantità e dimensioni nella richiesta.</p><div class="trunk-actions"><button type="button" class="button button-dark trunk-shake">Scuoti</button><button type="button" class="button button-dark-outline trunk-reset">Ricomincia</button></div></figcaption>
         </figure>
-        <p class="photo-note">In aeroporto, l’attesa è gratuita per due ore dall’arrivo effettivo del volo. Dopo questo periodo il conducente lascia l’aeroporto. Su tutti i veicoli sono disponibili acqua, salviette e caricabatterie per iOS e Android. Gli animali viaggiano gratuitamente in un trasportino chiuso.</p>
+        <button type="button" class="more" aria-expanded="true" aria-controls="included-note"><span>Attesa, dotazione e animali</span></button>
+        <div class="more-panel" id="included-note"><p class="photo-note">In aeroporto, l’attesa è gratuita per due ore dall’arrivo effettivo del volo. Dopo questo periodo il conducente lascia l’aeroporto. Su tutti i veicoli sono disponibili acqua, salviette e caricabatterie per iOS e Android. Gli animali viaggiano gratuitamente in un trasportino chiuso.</p></div>
       </div>
     </section>
     <section id="viaggio" class="journey" aria-labelledby="journey-heading">
@@ -234,7 +236,8 @@
       <div class="section-head">
         <div><h2 id="drivers-heading">I nostri autisti<span>.</span></h2></div>
       </div>
-      <p class="about-copy">TaxiLux opera dal 2011. I nostri autisti hanno esperienza con i clienti VIP e seguono una formazione iniziale obbligatoria. Collaboriamo con hotel e boutique negli aeroporti internazionali di Torino e Milano. Per il viaggio puoi richiedere un autista che parli italiano, inglese o spagnolo. Greco, arabo, russo e ucraino sono disponibili su richiesta, secondo l’autista.</p>
+      <p class="about-copy more-panel" id="about-copy">TaxiLux opera dal 2011. I nostri autisti hanno esperienza con i clienti VIP e seguono una formazione iniziale obbligatoria. Collaboriamo con hotel e boutique negli aeroporti internazionali di Torino e Milano. Per il viaggio puoi richiedere un autista che parli italiano, inglese o spagnolo. Greco, arabo, russo e ucraino sono disponibili su richiesta, secondo l’autista.</p>
+      <button type="button" class="more" aria-expanded="true" aria-controls="about-copy"><span>Tutto sui nostri autisti</span></button>
       <div class="drivers-grid">
         <article class="driver"><div class="driver-avatar driver-one" role="img" aria-label="Luca Moretti"></div><h3>Luca Moretti</h3><p>8 anni di esperienza</p></article>
         <article class="driver"><div class="driver-avatar driver-two" role="img" aria-label="Marco Bellini"></div><h3>Marco Bellini</h3><p>15 anni di esperienza</p></article>
@@ -283,7 +286,24 @@
     </section>
   </main>
   <footer class="wrap footer"><a class="wordmark" href="#" aria-label="TaxiLux, torna all’inizio"><img src="logo-torino-dark.svg" alt="" width="640" height="160"></a><span>TaxiLux · Torino, Italia</span><p class="footer-legal"><span>© 2026 TaxiLux Torino. Tutti i diritti riservati.</span> <a href="politica.html">Politica aziendale e note legali</a></p></footer>
-  <div class="quick-bar" role="group" aria-label="Azioni rapide"><a class="button button-yellow" href="#contatti" data-request="bar">Richiedi un transfer</a><a class="button button-outline" href="tel:+393509234138">Chiama</a></div>
+  <div class="quick-bar" role="group" aria-label="Azioni rapide">
+    <a class="tab" href="#conditions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 6.5a6 6 0 1 0 0 11M4 10.5h9M4 13.5h8"/></svg>Prezzi</a>
+    <a class="tab" href="#flotta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>Auto</a>
+    <a class="tab tab-main" href="#contatti" data-request="bar">Richiedi</a>
+    <a class="tab" href="tel:+393509234138"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l1.5 5L8 10.5a12 12 0 0 0 5.5 5.5l1.5-2.5 5 1.5v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/></svg>Chiama</a>
+    <button type="button" class="tab tab-menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </div>
+  <dialog class="menu" id="menu" aria-labelledby="menu-heading">
+    <div class="menu-head"><h2 id="menu-heading">Menu</h2><button type="button" class="request-close" aria-label="Chiudi">×</button></div>
+    <a href="#steps">Come si prenota</a>
+    <a href="#servizi">Servizi</a>
+    <a href="#recensioni">Recensioni</a>
+    <a href="#domande">Domande frequenti</a>
+    <a href="#contatti">Contatti</a>
+    <button type="button" class="menu-motion" role="switch" aria-checked="true">Animazioni<span class="menu-state" aria-hidden="true"><span>accese</span><span>spente</span></span></button>
+    <a href="#app" class="menu-install" hidden>Installa l’app</a>
+    <a href="politica.html">Politica aziendale</a>
+  </dialog>
   <dialog class="car-details" id="car-details" aria-labelledby="car-details-heading">
     <button type="button" class="request-close" aria-label="Chiudi">×</button>
     <p class="car-class"></p>

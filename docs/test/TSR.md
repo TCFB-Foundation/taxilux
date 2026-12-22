@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.20.0 |
+| Riferimento | TL-TSR-ver1.21.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.20.0 |
+| Versione | 1.21.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -45,6 +45,7 @@
 | 22/12/2026 | 1.18.0 | Test di TL-54 in `pages.test.mjs` e `request-flow.test.mjs`. | Denis7Kom (DK) |
 | 22/12/2026 | 1.19.0 | Test di TL-55 in `fleet.test.mjs` e `pages.test.mjs`. | Denis7Kom (DK) |
 | 22/12/2026 | 1.20.0 | Test di TL-56 in `pwa.test.mjs`. | Denis7Kom (DK) |
+| 22/12/2026 | 1.21.0 | Test di TL-57 in `pages.test.mjs`. | Denis7Kom (DK) |
 
 ## Team members
 
