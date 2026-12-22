@@ -24,7 +24,7 @@
 | 16/12/2026 | 1.2.1 | Origine delle foto delle schede (TL-40). | Denis7Kom (DK) |
 | 21/12/2026 | 1.2.2 | Tre foto per modello (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.2.3 | Bentley Flying Spur bianca (TL-48). | Denis7Kom (DK) |
-| 22/12/2026 | 1.3.0 | Dieci modelli nuovi con posti e fonti (TL-52). | Denis7Kom (DK) |
+| 22/12/2026 | 1.3.0 | Nove modelli nuovi con posti e fonti (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -76,7 +76,6 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Zeekr 009 | 6 | 5 | [Scheda di riferimento](https://www.datocms-assets.com/130529/1771919710-zeekr-009-brochure_2026.pdf#page=14) |
 | Mercedes-Benz Classe E | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/mercedes-benz/e-class/2025/sedan/features-specs) |
 | Lexus ES | 5 | 4 | [Scheda di riferimento](https://edmunds.com/lexus/es/2025/st-402038800/features-specs) |
-| Volvo ES90 | 5 | 4 | [Scheda di riferimento](https://www.volvocars.com/mt/cars/es90-electric/specifications/) |
 | Genesis G80 | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/genesis/g80/2025/features-specs) |
 | Range Rover Sport | 5 | 4 | [Scheda di riferimento](https://edmunds.com/land-rover/range-rover-sport/2025/features-specs) |
 | Tesla Model X | 5 | 4 | [Scheda di riferimento](https://www.tesla.com/ownersmanual/modelx/en_mo/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html) |
@@ -87,4 +86,4 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche; dei dieci modelli aggiunti con TL-52, nove da Wikimedia Commons e Volvo ES90 dall'annuncio di un concessionario. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, Ford Econoline (TL-51) e Škoda Superb (TL-52), che ne hanno due. Le aggiunte vengono da Wikimedia Commons.
+Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche; i nove modelli aggiunti con TL-52 da Wikimedia Commons. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, Ford Econoline (TL-51) e Škoda Superb (TL-52), che ne hanno due. Le aggiunte vengono da Wikimedia Commons.

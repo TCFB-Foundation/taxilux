@@ -44,7 +44,7 @@ Le modifiche significative sono registrate qui. Il sito non ha ancora numeri di 
 - Sul telefono la prima schermata mostra subito la Classe S nera e una barra in fondo tiene «Richiedi un transfer» e «Chiama»; «Richiedi un transfer» e «Richiedi» sulle schede aprono la richiesta guidata, che ora raccoglie data, orario, passeggeri e modello (TL-49).
 - App: riquadro «TaxiLux sul telefono» con «Installa l'app» (su iPhone i passi), avviso «Sei senza rete» con il telefono, scorciatoie dell'icona per richiesta e flotta, schermate nella finestra di installazione, area sicura dello schermo (TL-50).
 - Flotta: le foto delle schede cambiano in momenti diversi; il nastro si trascina con il mouse e i pulsanti rispondono su tutto l'anello; tolti Changan CS95 e BYD Destroyer 05 (26 modelli) e la foto di un vecchio Ford Econoline; Audi A7 passa in Business Class (TL-51).
-- Flotta: dieci modelli nuovi (36 in tutto). In Business Class Mercedes-Benz Classe E, Lexus ES, Volvo ES90, Genesis G80, Range Rover Sport e Tesla Model X; in Comfort Class Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3 e BYD Seal (TL-52).
+- Flotta: nove modelli nuovi (35 in tutto). In Business Class Mercedes-Benz Classe E, Genesis G80, Range Rover Sport e Tesla Model X; in Comfort Class Mercedes-Benz Classe C, Škoda Superb, Tesla Model 3, BYD Seal e Lexus ES (TL-52).
 
 ### Documenti e test
 

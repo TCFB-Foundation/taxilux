@@ -191,7 +191,7 @@ Stato letto dalle issue GitHub al 15/12/2026. Assegnatario: Denis7Kom (DK), che 
 | TL-49 | Richiesta rapida e prima schermata sul telefono (#141) | Sito | Alta | DK | GF | In revisione |
 | TL-50 | App: installazione, avviso senza rete e scorciatoie (#143) | Sito | Media | DK | GF | In revisione |
 | TL-51 | Flotta: foto sfasate, nastro trascinabile e catalogo aggiornato (#145) | Sito | Media | DK | GF | In revisione |
-| TL-52 | Flotta: dieci modelli nuovi in Business e Comfort Class (#147) | Sito | Media | DK | GF | In revisione |
+| TL-52 | Flotta: nove modelli nuovi in Business e Comfort Class (#147) | Sito | Media | DK | GF | In revisione |
 | TL-T1 | Test automatici (#27) | Test | Alta | DK | GF | Completata |
 | TL-D1…D5 | Pacchetto documenti e test (#18–#22) | Documenti | Alta | DK | GF | Completate |
 | TL-D6…D8 | Processo, manuali, verifica finale (#23–#25) | Documenti | Media | DK | GF | D6 e D7 completate; D8 in revisione (#35) |

@@ -139,7 +139,7 @@
 | TL-49 | TL-R02, TL-R08 | Richiesta rapida e prima schermata sul telefono | In revisione (#141) |
 | TL-50 | TL-NF07 | App: installazione, avviso senza rete e scorciatoie | In revisione (#143) |
 | TL-51 | TL-R06, TL-NF06 | Flotta: foto sfasate, nastro trascinabile e catalogo aggiornato | In revisione (#145) |
-| TL-52 | TL-R06 | Flotta: dieci modelli nuovi in Business e Comfort Class | In revisione (#147) |
+| TL-52 | TL-R06 | Flotta: nove modelli nuovi in Business e Comfort Class | In revisione (#147) |
 
 ## TL-01 · Prima versione visuale e bilingue
 

@@ -39,7 +39,7 @@
 | 22/12/2026 | 1.8.0 | Richiesta guidata con data, orario e passeggeri; barra sul telefono (TL-49). | Denis7Kom (DK) |
 | 22/12/2026 | 1.9.0 | Installare dal riquadro, scorciatoie e avviso senza rete (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.10.0 | Trascinare la flotta con il mouse (TL-51). | Denis7Kom (DK) |
-| 22/12/2026 | 1.11.0 | Dieci modelli nuovi (TL-52). | Denis7Kom (DK) |
+| 22/12/2026 | 1.11.0 | Nove modelli nuovi (TL-52). | Denis7Kom (DK) |
 
 ## Team members
 
