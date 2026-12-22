@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MM-ver1.1.3 |
+| Riferimento | TL-MM-ver1.1.4 |
 | Documento | Manuale di manutenzione |
 | Progetto | TaxiLux Torino |
-| Versione | 1.1.3 |
+| Versione | 1.1.4 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -26,6 +26,7 @@
 | 17/12/2026 | 1.1.1 | Numero di test aggiornato a 140 (TL-46). | Denis7Kom (DK) |
 | 21/12/2026 | 1.1.2 | Campi `photos`, `focus` e `zoom` (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.1.3 | Colore delle auto nelle foto (TL-48). | Denis7Kom (DK) |
+| 22/12/2026 | 1.1.4 | Schermate del manifest (TL-50). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -97,7 +98,7 @@ Dal TL-35 tariffe base, coefficienti di classe, minimo e acconto stanno solo in 
 
 | Passi | Riferimento |
 |---|---|
-| 1. Un file nuovo del sito va in `scripts/package-site.mjs` **e** in `PRECACHE` di `sw.js`; il test `tests/pwa.test.mjs` fallisce se i due elenchi divergono. | TL-NF07 |
+| 1. Un file nuovo del sito va in `scripts/package-site.mjs` **e** in `PRECACHE` di `sw.js`; il test `tests/pwa.test.mjs` fallisce se i due elenchi divergono. Fanno eccezione le schermate del manifest in `assets/screenshots/`, che restano fuori da `PRECACHE`: se cambi la prima schermata o la richiesta, rifalle con le stesse misure (TL-50). | TL-NF07 |
 | 2. Se cambi l'elenco `PRECACHE`, cambia anche `CACHE` (`taxilux-v1` → `taxilux-v2`): all'attivazione il service worker cancella le cache vecchie. Per una semplice modifica di contenuto non serve: con la rete risponde sempre la versione pubblicata. | TC-TL-40 |
 | 3. Icone in `assets/icons/`, ricavate da `favicon.svg` (192, 512, maskable 512 con margine, Apple 180). | DESIGN |
 

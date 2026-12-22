@@ -9,6 +9,8 @@ const files = [
   'index.html', 'en/index.html', 'style.css', 'fleet.js', 'pricing.js', 'site.js', 'booking.js', 'images.js', 'request-flow.js', 'motion.js', 'sky.js', 'trunk.js', 'vendor/rapier/rapier2d-compat.mjs', 'vendor/rapier/LICENSE', 'vendor/rapier/README.md', 'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/gsap/README.md',
   'manifest.webmanifest', 'en/manifest.webmanifest', 'sw.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png',
+  'assets/screenshots/home-it.jpg', 'assets/screenshots/request-it.jpg', 'assets/screenshots/wide-it.jpg',
+  'assets/screenshots/home-en.jpg', 'assets/screenshots/request-en.jpg', 'assets/screenshots/wide-en.jpg',
   'favicon.svg', 'logo-torino-dark.svg', 'logo-torino-light.svg', 'assets/hero-s-class.jpg',
   'assets/fleet/byd-han.jpg', 'assets/fleet/chevrolet-traverse.jpg', 'assets/fleet/mercedes-sprinter.jpg', 'assets/fleet/volkswagen-crafter.jpg',
   'assets/fonts/barlow-latin-400-normal.woff2', 'assets/fonts/barlow-latin-500-normal.woff2', 'assets/fonts/barlow-latin-600-normal.woff2',

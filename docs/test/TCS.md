@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TCS-ver1.29.0 |
+| Riferimento | TL-TCS-ver1.30.0 |
 | Documento | Test Case Specification |
 | Progetto | TaxiLux Torino |
-| Versione | 1.29.0 |
+| Versione | 1.30.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -53,6 +53,7 @@
 | 21/12/2026 | 1.28.0 | Nuovo TC-TL-43; TC-TL-04 e TC-TL-39 aggiornati (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.28.1 | TC-TL-43: auto bianche in First e Business Class (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.29.0 | Nuovo TC-TL-44; TC-TL-04 e TC-TL-18 aggiornati (TL-49). | Denis7Kom (DK) |
+| 22/12/2026 | 1.30.0 | Nuovo TC-TL-45 (TL-50). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -115,11 +116,12 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | TC-TL-37 | Prezzi per classe nella richiesta, nel biglietto e in «Prima di partire» | TL-R03, TL-R02 | UC-TL-01, UC-TL-04 |
 | TC-TL-38 | Rimessa notturna | TL-R06, TL-NF06 | — |
 | TC-TL-39 | Foto scelte, doppia foto e fine della rimessa | TL-R06, TL-NF06 | — |
-| TC-TL-40 | App installabile e uso senza rete | TL-NF07 | — |
+| TC-TL-40 | App installabile e uso senza rete | TL-NF07 | UC-TL-05 |
 | TC-TL-41 | Copyright e politica aziendale | TL-R09 | — |
 | TC-TL-42 | Recensioni d’esempio | TL-R10 | — |
 | TC-TL-43 | Tre foto per modello e classi premium in testa | TL-R06, TL-NF06 | UC-TL-02 |
 | TC-TL-44 | Richiesta rapida dal telefono | TL-R02, TL-R08 | UC-TL-01 |
+| TC-TL-45 | Installazione, avviso senza rete e scorciatoie | TL-NF07 | UC-TL-05 |
 
 ### 1.1 Presentazione e lingua
 
@@ -749,6 +751,27 @@ Ogni caso è una tabella con test frame, pre-condizione, flusso di eventi e orac
 | Data, orario, passeggeri | 24/12/2026, 14:30, 2 |
 
 **Oracolo.** 1: si vedono l'auto nera, il titolo e «Richiedi un transfer» (EN «Request a transfer»). 2: il pannello è a tutto schermo e parte da sei mete con il prezzo «da»; il messaggio contiene «Destinazione: Sestriere», «Classe: First Class», «Prezzo del transfer: €469», «Data e orario: 24 dicembre 2026, 14:30», «Numero di passeggeri: 2» (EN «24 December 2026, 14:30», «Number of passengers: 2»). 3: «Data e orario:» resta vuota; con la data passata compare «Scegli una data da oggi in poi.» e la data non entra nel messaggio. 4: First Class propone 1–2 passeggeri, Comfort Class 1–4; dopo il cambio di classe i passeggeri si scelgono di nuovo. 5: «Richiedi un transfer» e «Chiama» sono sempre visibili e non coprono la fine della pagina. 6: dopo la meta si passa a Invio; il messaggio contiene «Classe: First Class» e «Modello preferito: Mercedes-Benz Classe S». 7: il pannello si chiude e il fuoco torna al pulsante di partenza. 8: dal primo schermo il pannello sta nella pagina, dalla scheda al centro dello schermo, senza barra in fondo; senza JavaScript «Richiedi un transfer» porta ai contatti. Nessuno scorrimento orizzontale, nessun errore JS, nessun messaggio parte da solo.
+
+### TC-TL-45 · Installazione, avviso senza rete e scorciatoie
+
+| Campo | Valore |
+|---|---|
+| Test case ID | TC-TL-45 |
+| Test frame | — |
+
+**Pre-condizione.** UC-TL-05, scenario SC-TL-07. Pacchetto servito su localhost o HTTPS; IT ed EN a 390 × 844 px.
+
+**Flusso di eventi**
+
+1. Aprire la pagina in un browser che non propone l'installazione.
+2. Simulare `beforeinstallprompt`, premere **Installa l'app** e accettare; ripetere rifiutando.
+3. Aprire con lo user agent di iPhone, poi con l'app già a schermo intero.
+4. Togliere la rete, leggere l'avviso, ricaricare, ridare la rete.
+5. Aprire le due scorciatoie del manifest, anche con la pagina già aperta.
+6. Confrontare scorciatoie e schermate del manifest con i file.
+7. Su un telefono con tacca, controllare testata, barra in fondo e richiesta.
+
+**Oracolo.** 1: nessun riquadro. 2: compare «TaxiLux sul telefono» (EN «TaxiLux on your phone») con un pulsante; la finestra del browser si apre una volta sola e solo dopo il tocco; poi il riquadro sparisce in entrambi i casi. 3: su iPhone i passi «Condividi» e «Aggiungi alla schermata Home» senza pulsante; a schermo intero nessun riquadro. 4: «Sei senza rete» (EN «You are offline») con +39 350 923 41 38 anche dopo la ricarica; con la rete l'avviso sparisce. 5: «Richiedi un transfer» apre la richiesta al passo Meta, «La flotta» porta alla flotta; chiusa la richiesta, una ricarica non la riapre. 6: file presenti, con le misure dichiarate. 7: nessun testo o pulsante sotto tacca o barra di sistema (verifica manuale). Nessuno scorrimento orizzontale, nessun errore JS.
 
 ### TC-TL-40 · App installabile e uso senza rete
 

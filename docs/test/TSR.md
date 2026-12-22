@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.13.0 |
+| Riferimento | TL-TSR-ver1.14.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.13.0 |
+| Versione | 1.14.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -38,6 +38,7 @@
 | 16/12/2026 | 1.11.1 | Esecuzioni 11, 12 e 13 accettate dal PM. | Denis7Kom (DK) |
 | 17/12/2026 | 1.12.0 | Esecuzioni 14…19, tutte accettate; elenco completo dei file di test; 28 modelli. | Denis7Kom (DK) |
 | 22/12/2026 | 1.13.0 | `request-flow.test.mjs` copre TC-TL-44 (TL-49). | Denis7Kom (DK) |
+| 22/12/2026 | 1.14.0 | `pwa.test.mjs` copre TC-TL-45 (TL-50). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -118,7 +119,7 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/scroll-story.test.mjs` | Racconto a scorrimento con ScrollTrigger 3.15.1 e ingressi di sezione | TC-TL-26, TC-TL-30 |
 | `tests/sky.test.mjs` | Cielo su GPU: ripiego senza WebGPU e WebGL2, costanti uguali in WGSL e GLSL | TC-TL-27 |
 | `tests/trunk.test.mjs` | Bagagliaio con Rapier caricato solo vicino alla sezione, fisica, interruttore spento | TC-TL-28 |
-| `tests/pwa.test.mjs` | Manifest IT ed EN, icone, un solo service worker, cache uguale al pacchetto, rete prima e senza rete | TC-TL-40 |
+| `tests/pwa.test.mjs` | Manifest IT ed EN, icone, un solo service worker, cache uguale al pacchetto, rete prima e senza rete; scorciatoie, schermate, riquadro e avviso | TC-TL-40, TC-TL-45 |
 
 Struttura dei test: importazioni, inizializzazione (contesto `node:vm` o lettura delle pagine), esecuzione, nessuna pulizia. Non ci sono mock di persistenza perché il sito non ha un database. pgTAP non è applicabile.
 

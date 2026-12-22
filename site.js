@@ -169,7 +169,7 @@ marquee = setupMarquee(grid, {
 });
 mountFleetImage(hero, { image: hero.getAttribute("src"), page: heroReference.page }, heroReference);
 
-for (const link of document.querySelectorAll(".top-cta, .contact-actions a, .tariffs-action, .quick-bar a[href^='tel:']")) {
+for (const link of document.querySelectorAll(".top-cta, .offline-note a, .contact-actions a, .tariffs-action, .quick-bar a[href^='tel:']")) {
   const existing = link.getAttribute("href");
   const channel = existing.startsWith("tel:") ? "phone" : existing.startsWith("mailto:") ? "email" : "whatsapp";
   const pickup = link.classList.contains("tariffs-action") ? (english ? "Turin Airport" : "Aeroporto di Torino") : "";
@@ -412,6 +412,15 @@ if (request) {
     });
   }
 
+  // TL-50: la scorciatoia dell'icona apre la pagina con #request. L'ancora si toglie, così una ricarica non riapre il pannello.
+  const openFromShortcut = () => {
+    if (location.hash !== "#request") return;
+    history.replaceState(null, "", location.pathname + location.search);
+    startRequest(document.querySelector('[data-request="hero"]'));
+  };
+  addEventListener("hashchange", openFromShortcut);
+  openFromShortcut();
+
   // Data, orario e passeggeri restano nella pagina e nel messaggio (TL-49): niente archivio e niente invio.
   details.addEventListener("input", event => {
     const field = event.target;
@@ -493,6 +502,43 @@ if (planner) {
   const pays = [...planner.querySelectorAll(".pay")];
   for (const pay of pays) pay.addEventListener("click", () => { for (const other of pays) other.setAttribute("aria-pressed", String(other === pay)); });
   showFare();
+}
+
+// TL-50: riquadro «TaxiLux sul telefono». Compare solo se il browser permette l'installazione; su iPhone e iPad, dove
+// il pulsante non esiste, mostra i passi. La finestra del browser si apre solo dopo il tocco.
+const install = document.querySelector("#app");
+if (install) {
+  const button = install.querySelector(".install-button");
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let invite = null;
+  if (ios && !installed) {
+    install.querySelector(".install-ios").hidden = false;
+    install.hidden = false;
+  }
+  addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    invite = event;
+    button.hidden = false;
+    install.hidden = false;
+  });
+  addEventListener("appinstalled", () => { install.hidden = true; });
+  button.addEventListener("click", async () => {
+    if (!invite) return;
+    const current = invite;
+    invite = null;
+    try { await current.prompt(); await current.userChoice; } catch (error) { /* Finestra non disponibile: resta il menu del browser. */ }
+    install.hidden = true;
+  });
+}
+
+// TL-50: avviso senza rete, con il telefono che funziona anche senza dati.
+const offlineNote = document.querySelector(".offline-note p");
+if (offlineNote) {
+  const showConnection = () => { offlineNote.hidden = navigator.onLine; };
+  addEventListener("online", showConnection);
+  addEventListener("offline", showConnection);
+  showConnection();
 }
 
 // TL-42: app installabile e consultabile senza rete. Un solo service worker per IT ed EN, nella radice del sito;
