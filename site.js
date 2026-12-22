@@ -198,10 +198,16 @@ const money = cents => pricing.formatFare(cents, locale);
 const routeName = routeId => pricing.getRoute(routeId)[english ? "en" : "it"];
 const fromWord = english ? "from" : "da";
 const fromFare = routeId => pricing.getFromFare(routeId, bookable);
+// TL-53: la classe dichiara il suo massimo anche se un modello ne porta di più (Traverse); quel numero si
+// sceglie solo con il modello.
+const classMax = (classId, cars) => {
+  const rule = vehicleClasses.find(item => item.id === classId);
+  return Math.min(rule?.max ?? Infinity, Math.max(...cars.map(car => car.passengers[1])));
+};
 const seatsText = classId => {
   const cars = fleet.filter(car => car.category === classId);
   const min = Math.min(...cars.map(car => car.passengers[0]));
-  const max = Math.max(...cars.map(car => car.passengers[1]));
+  const max = classMax(classId, cars);
   return `${min}–${max} ${english ? "passengers" : "passeggeri"}`;
 };
 // Aggiorna un importo; se cambia e il movimento è acceso, un breve passaggio lo segnala (CSS .price-tick).
@@ -320,7 +326,7 @@ if (request) {
   // Passeggeri: da 1 al massimo del modello o della classe; con «Indifferente» il massimo della flotta.
   function renderDetails() {
     const cars = fleet.filter(car => state.model ? car.name === state.model : state.vehicleClass === "any" || car.category === state.vehicleClass);
-    const max = String(Math.max(...cars.map(car => car.passengers[1])));
+    const max = String(classMax(state.model ? "" : state.vehicleClass, cars));
     if (passengers.dataset.max !== max) {
       passengers.dataset.max = max;
       passengers.replaceChildren(passengers.options[0], ...Array.from({ length: Number(max) }, (_, i) => new Option(String(i + 1))));
