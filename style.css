@@ -550,13 +550,13 @@ body { padding-top: env(safe-area-inset-top); }
 .car-more:hover { color: var(--notte); }
 .car-luggage { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; color: #4b5058; font-size: .95rem; white-space: nowrap; }
 .car-luggage svg { flex: none; fill: currentColor; }
-.car-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .car-badges:empty, .car-details-badges:empty { display: none; }
-.car-badges li { padding: 3px 7px; border: 1px solid #b9bdc4; border-radius: 4px; color: #3a3f47; font-size: .82rem; line-height: 1.3; }
+/* TL-60: simboli sull'angolo della foto; la scheda non si allunga, neanche sul telefono. */
+.car-badges { position: absolute; z-index: 1; top: 8px; right: 8px; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.car-badges li, .car-details-badges svg { display: grid; place-items: center; box-sizing: border-box; border-radius: 50%; background: var(--notte); color: var(--giallo-segnale); }
+.car-badges li { width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / .28); }
 @media (max-width: 560px) {
-  .car-luggage, .car-badges li:not([data-badge="access"]), .car-badges:not(:has([data-badge="access"])) { display: none; }
-  .car-badges { margin-top: 4px; }
-  .car-badges li { padding: 0; border: 0; color: #4b5058; font-size: .9rem; line-height: inherit; }
+  .car-luggage { display: none; }
 }
 .car-details { width: min(520px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: var(--raggio-cartello); background: var(--bianco); color: var(--notte); }
 .car-details::backdrop { background: rgb(8 9 11 / .78); }
@@ -569,7 +569,9 @@ body { padding-top: env(safe-area-inset-top); }
 .car-details dl div { display: grid; grid-template-columns: minmax(6em, 8.5em) minmax(0, 2fr); gap: 12px; padding: 10px 0; border-top: 1px solid #d5d8dd; }
 .car-details dt { color: #4b5058; }
 .car-details dd { margin: 0; font-weight: 600; }
-.car-details-badges { margin: 0; padding: 12px 0; border-top: 1px solid #d5d8dd; list-style: none; }
+.car-details-badges { display: grid; gap: 10px; margin: 0; padding: 12px 0; border-top: 1px solid #d5d8dd; list-style: none; }
+.car-details-badges li { display: flex; align-items: center; gap: 12px; }
+.car-details-badges svg { flex: none; width: 36px; height: 36px; padding: 8px; }
 .car-details-note { margin: 0; padding-top: 10px; border-top: 1px solid #d5d8dd; color: #4b5058; font-size: .92rem; }
 .car-details :is(a, button):focus-visible { outline-color: var(--notte); outline-offset: 2px; }
 :root:has(.car-details:modal) { overflow: hidden; }

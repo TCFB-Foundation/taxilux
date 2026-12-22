@@ -359,7 +359,16 @@ test('TL-55: finestra «Dettagli» in IT ed EN, collegamento discreto e scheda c
     assert.doesNotMatch(page.match(/<template id="car-card">[\s\S]*?<\/template>/)[0], /price|€/);
   }
   assert.match(css.match(/\.car-more \{[^}]*\}/)[0], /border: 0; background: none;/);
-  assert.match(css, /@media \(max-width: 560px\) \{\s*\.car-luggage, \.car-badges li:not\(\[data-badge="access"\]\), [^{]*\{ display: none; \}/);
+  assert.match(css, /@media \(max-width: 560px\) \{\s*\.car-luggage \{ display: none; \}/);
+});
+
+test('TL-60: contrassegni come simboli sulla foto, con il nome per i lettori di schermo', () => {
+  const css = read('style.css');
+  const site = read('site.js');
+  assert.equal((site.match(/\{ id: "(?:electric|awd|access)", fill: "M/g) ?? []).length, 3);
+  assert.match(css.match(/\.car-badges \{[^}]*\}/)[0], /position: absolute; .*top: 8px; right: 8px;/);
+  assert.match(site, /name\.className = "visually-hidden";\s*name\.textContent = badge\.label;/);
+  assert.match(site, /item\.append\(badgeSymbol\(badge\), text\);/);
 });
 
 test('TL-57: barra, menu e testi apribili del telefono in IT ed EN', () => {

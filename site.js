@@ -86,11 +86,23 @@ const luggageText = ({ luggage: [large, cabin] }) => english
 
 // TL-55: contrassegni veri per tutte le versioni del modello (FLOTTA.md), con la spiegazione per «Dettagli».
 const badges = [
-  { id: "electric", has: car => car.electric, it: ["Elettrica", "motore solo elettrico, viaggio silenzioso"], en: ["Electric", "electric motor only, a quiet ride"] },
-  { id: "awd", has: car => car.awd, it: ["Trazione integrale", "utile sulle strade di montagna in inverno"], en: ["All-wheel drive", "useful on mountain roads in winter"] },
-  { id: "access", has: car => car.wheelchairAvailable, it: ["Accessibile in sedia a rotelle", "l’operatore conferma l’allestimento"], en: ["Wheelchair accessible", "the operator confirms the fittings"] },
+  { id: "electric", fill: "M13.5 2 5 13.5h5.6L9.8 22 19 10h-6.2Z", has: car => car.electric, it: ["Elettrica", "motore solo elettrico, viaggio silenzioso"], en: ["Electric", "electric motor only, a quiet ride"] },
+  { id: "awd", fill: "M3 3h4v6H3ZM17 3h4v6h-4ZM3 15h4v6H3ZM17 15h4v6h-4Z", line: "M7 6h10M7 18h10M12 6v12", has: car => car.awd, it: ["Trazione integrale", "utile sulle strade di montagna in inverno"], en: ["All-wheel drive", "useful on mountain roads in winter"] },
+  { id: "access", fill: "M10 1.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z", line: "M10 8v6.5h6l2.5 5.5M10.2 10.8h4.6M7.3 11.6a5.4 5.4 0 1 0 7 6.8", has: car => car.wheelchairAvailable, it: ["Accessibile in sedia a rotelle", "l’operatore conferma l’allestimento"], en: ["Wheelchair accessible", "the operator confirms the fittings"] },
 ];
-const badgesOf = car => badges.filter(badge => badge.has(car)).map(({ id, [locale]: [label, note] }) => ({ id, label, note }));
+const badgesOf = car => badges.filter(badge => badge.has(car)).map(({ id, fill, line, [locale]: [label, note] }) => ({ id, fill, line, label, note }));
+// TL-60: il simbolo è un disegno; il nome lo dicono il testo accanto o quello per i lettori di schermo.
+const badgeSymbol = ({ fill, line }) => {
+  const make = (name, attributes) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  };
+  const svg = make("svg", { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true", focusable: "false" });
+  svg.append(make("path", { d: fill, fill: "currentColor" }));
+  if (line) svg.append(make("path", { d: line, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  return svg;
+};
 
 // TL-55: finestra «Dettagli», una sola per tutte le schede. Il prezzo «da» della classe sta solo qui.
 const carDetails = document.querySelector("#car-details");
@@ -109,11 +121,13 @@ function openDetails(index) {
   detail("price").textContent = english
     ? `from ${price} per vehicle (airport → ${cheapest.en})`
     : `da ${price} per veicolo (aeroporto → ${cheapest.it})`;
-  carDetails.querySelector(".car-details-badges").replaceChildren(...badgesOf(car).map(({ label, note }) => {
+  carDetails.querySelector(".car-details-badges").replaceChildren(...badgesOf(car).map(badge => {
     const item = document.createElement("li");
+    const text = document.createElement("span");
     const name = document.createElement("strong");
-    name.textContent = label;
-    item.append(name, `: ${note}.`);
+    name.textContent = badge.label;
+    text.append(name, `: ${badge.note}.`);
+    item.append(badgeSymbol(badge), text);
     return item;
   }));
   carDetails.querySelector(".car-whatsapp").href = bookingLinks.build("whatsapp", { locale, model: car.name });
@@ -148,12 +162,16 @@ function createCar(car, index) {
   seats.replaceChildren(...Array.from({ length: Math.min(max, 12) }, () => document.createElement("i")));
   article.querySelector("h3").textContent = car.name;
   article.querySelector(".car-capacity-text").textContent = passengersText(car);
-  // TL-55: bagagli e contrassegni; sul telefono style.css lascia solo l'accessibilità, così la scheda resta corta.
+  // TL-55: bagagli, sul telefono solo nei dettagli. TL-60: contrassegni come simboli sull'angolo della foto.
   article.querySelector(".car-luggage-text").textContent = luggageText(car);
-  article.querySelector(".car-badges").replaceChildren(...badgesOf(car).map(({ id, label }) => {
+  article.querySelector(".car-badges").replaceChildren(...badgesOf(car).map(badge => {
     const item = document.createElement("li");
-    item.dataset.badge = id;
-    item.textContent = label;
+    const name = document.createElement("span");
+    item.dataset.badge = badge.id;
+    item.title = badge.label;
+    name.className = "visually-hidden";
+    name.textContent = badge.label;
+    item.append(badgeSymbol(badge), name);
     return item;
   }));
   const more = article.querySelector(".car-more");
