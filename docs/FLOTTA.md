@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-FLT-ver1.3.0 |
+| Riferimento | TL-FLT-ver1.4.0 |
 | Documento | Capienza di riferimento della flotta |
 | Progetto | TaxiLux Torino |
-| Versione | 1.3.0 |
+| Versione | 1.4.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -25,6 +25,7 @@
 | 21/12/2026 | 1.2.2 | Tre foto per modello (TL-47). | Denis7Kom (DK) |
 | 22/12/2026 | 1.2.3 | Bentley Flying Spur bianca (TL-48). | Denis7Kom (DK) |
 | 22/12/2026 | 1.3.0 | Nove modelli nuovi con posti e fonti (TL-52). | Denis7Kom (DK) |
+| 22/12/2026 | 1.4.0 | Tolta BMW iX; Traverse fino a 6 passeggeri in Comfort Class (TL-53). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -60,7 +61,6 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 | Cadillac CTS | 5 | 4 | [Scheda di riferimento](https://www.cadillac.com/content/dam/cadillac/na/us/english/index/downloads/vehiclebrochures/brochures/2016/2016-cadillac-cts-sedan-brochure.pdf#page=26) |
 | Chrysler 300C | 5 | 4 | [Scheda di riferimento](https://www.australiancar.reviews/_pdfs/Chrysler_300C_LXII_TechnicalSpecifications_200802.pdf#page=3) |
 | Ford Fusion | 5 | 4 | [Scheda di riferimento](https://manuals.plus/m/8c30578b2cc67a341dd502c20cf309c95cc840dcd8e48755f592ec767cc507b7.pdf#page=1) |
-| BMW iX | 5 | 4 | [Scheda di riferimento](https://www.edmunds.com/bmw/ix/2024/xdrive50/features-specs/) |
 | Cadillac Escalade | 7 | 6 | [Scheda di riferimento](https://www.cadillac.com/escalades) |
 | Audi Q7 | 5 | 4 | [Scheda di riferimento](https://emea-dam.audi.com/adobe/assets/urn%3Aaaid%3Aaem%3Ac38167d5-42e8-479b-897c-eb4a26d5c674/original/as/preisliste_q7-suv.pdf#page=140) |
 | Li Auto L7 | 5 | 4 | [Scheda di riferimento](https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-unveils-li-l8-its-six-seat-large-premium-smart-suv/) |
@@ -86,4 +86,4 @@ Riferimento tecnico, non garanzia sul veicolo assegnato. Il valore esposto equiv
 
 L'accessibilità confermata da TaxiLux riguarda Volkswagen Crafter e Mercedes-Benz Sprinter. La capacità con spazio riservato alla sedia a rotelle va confermata per il veicolo disponibile.
 
-Le foto delle schede: 20 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche; i nove modelli aggiunti con TL-52 da Wikimedia Commons. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, Ford Econoline (TL-51) e Škoda Superb (TL-52), che ne hanno due. Le aggiunte vengono da Wikimedia Commons.
+Le foto delle schede: 19 modelli da Wikimedia Commons scelti dal PM (TL-40, file e licenze in [DECISIONI](DECISIONI.md)), 4 fornite dal PM (TL-39), 2 da siti di vendita o di schede tecniche; i nove modelli aggiunti con TL-52 da Wikimedia Commons. Dal TL-47 le auto nelle foto sono nere (Bentley Flying Spur bianca, TL-48) e ogni modello ha tre foto che si alternano, tranne Volkswagen Crafter, che ne ha una, Ford Econoline (TL-51) e Škoda Superb (TL-52), che ne hanno due. Le aggiunte vengono da Wikimedia Commons.

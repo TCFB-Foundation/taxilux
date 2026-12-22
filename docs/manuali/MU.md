@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-MU-ver1.11.0 |
+| Riferimento | TL-MU-ver1.12.0 |
 | Documento | Manuale d'uso per il visitatore |
 | Progetto | TaxiLux Torino |
-| Versione | 1.11.0 |
+| Versione | 1.12.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -40,6 +40,7 @@
 | 22/12/2026 | 1.9.0 | Installare dal riquadro, scorciatoie e avviso senza rete (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.10.0 | Trascinare la flotta con il mouse (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.11.0 | Nove modelli nuovi (TL-52). | Denis7Kom (DK) |
+| 22/12/2026 | 1.12.0 | Classi riviste e Traverse fino a 6 passeggeri (TL-53). | Denis7Kom (DK) |
 
 ## Team members
 

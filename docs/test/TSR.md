@@ -2,10 +2,10 @@
 
 | Campo | Valore |
 |---|---|
-| Riferimento | TL-TSR-ver1.16.0 |
+| Riferimento | TL-TSR-ver1.17.0 |
 | Documento | Test Summary Report |
 | Progetto | TaxiLux Torino |
-| Versione | 1.16.0 |
+| Versione | 1.17.0 |
 | Data | 15/12/2026 |
 | Destinatario | Referente TaxiLux |
 | Presentato da | Denis7Kom (DK) |
@@ -41,6 +41,7 @@
 | 22/12/2026 | 1.14.0 | `pwa.test.mjs` copre TC-TL-45 (TL-50). | Denis7Kom (DK) |
 | 22/12/2026 | 1.15.0 | `marquee.test.mjs` e `fleet.test.mjs` coprono TC-TL-46 (TL-51). | Denis7Kom (DK) |
 | 22/12/2026 | 1.16.0 | `fleet.test.mjs` con 35 modelli (TL-52). | Denis7Kom (DK) |
+| 22/12/2026 | 1.17.0 | `fleet.test.mjs` con 34 modelli (TL-53). | Denis7Kom (DK) |
 
 ## Team members
 
@@ -108,7 +109,7 @@ Eseguito con `npm test` (Node v22.23.5) e con `deno test --allow-read tests/` (D
 | `tests/fares.test.mjs` | Sei tariffe, acconto e saldo, condizioni, riga TL-R03 del RAD | TC-TL-05, TC-TL-06 |
 | `tests/contacts.test.mjs` | Telefono, WhatsApp, email, nessun modulo né script esterno | TC-TL-03, TC-TL-14 |
 | `tests/booking.test.mjs` | Canali, lingue, modello, caratteri speciali, iniezione | TC-TL-03, 04, 12, 15, 16 |
-| `tests/fleet.test.mjs` | 35 modelli, classi, capienze, accessibilità, FLOTTA, foto PM e seconda foto | TC-TL-04, TC-TL-07, TC-TL-39 |
+| `tests/fleet.test.mjs` | 34 modelli, classi, capienze, accessibilità, FLOTTA, foto PM e seconda foto | TC-TL-04, TC-TL-07, TC-TL-39 |
 | `tests/images.test.mjs` | Foto primaria, riserva, fallimenti | TC-TL-10 |
 | `tests/pages.test.mjs` | Parità IT/EN, ancore, script, layout, mappa, passi e pannello | TC-TL-01, TC-TL-02, TC-TL-09, TC-TL-18, TC-TL-19, TC-TL-41, TC-TL-42 |
 | `tests/release.test.mjs` | Pacchetto e CI | TC-TL-02 |
